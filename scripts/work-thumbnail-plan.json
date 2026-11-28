@@ -2095,5 +2095,16 @@
 			"at": 0.9
 		},
 		"alt": "A crowd of people waiting in line"
+	},
+	"bechdel-test-movie-scripts": {
+		"picture": {
+			"photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Democratic_National_Convention,_Held_in_the_New_Merchants%27_Exchange,_in_St._Louis,_June_27th,_28th_and_29th._The_Chairman,_General_McClernand,_Announcing_the_Nomination_of_Governor_Samuel_J._Tilden_of_New_York,_As_Presidential_Candidate.jpg?width=1600",
+			"credit": "https://commons.wikimedia.org/wiki/File:Democratic_National_Convention,_Held_in_the_New_Merchants%27_Exchange,_in_St._Louis,_June_27th,_28th_and_29th._The_Chairman,_General_McClernand,_Announcing_the_Nomination_of_Governor_Samuel_J._Tilden_of_New_York,_As_Presidential_Candidate.jpg"
+		},
+		"look": "flat",
+		"alt": "An 1876 engraving of a convention hall packed with men cheering and waving their hats",
+		"focus": 0.85,
+		"mark": { "name": "star", "at": [84, 4, 12, 20], "color": "chalk" },
+		"motion": "boil"
 	}
 }

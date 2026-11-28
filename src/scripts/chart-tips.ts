@@ -49,12 +49,24 @@ function cardElement(): HTMLDivElement {
 	return card;
 }
 
+/**
+ * The card's lines under the title. A record is "title|year|rating|kept" (the script-vs-screen
+ * chart), or "title|year|line|line..." when its third field isn't a number: those lines are
+ * shown as written, so another chart can say what its dots mean.
+ */
+export function tipLines([, , third = '', ...rest]: string[]): string[] {
+	if (third !== '' && Number.isNaN(Number(third))) return [third, ...rest];
+	const lines = [`${rest[0]}% of the script kept`];
+	if (third) lines.unshift(`IMDb rating ${Number(third).toFixed(1)}`);
+	return lines;
+}
+
 /** The card's text, built as nodes so a title is never parsed as HTML. */
-function describe([title, year, rating, kept]: string[]): Node[] {
+function describe(tip: string[]): Node[] {
+	const [title, year] = tip;
 	const name = document.createElement('strong');
 	name.textContent = title;
-	const lines = [`${kept}% of the script kept`];
-	if (rating) lines.unshift(`IMDb rating ${Number(rating).toFixed(1)}`);
+	const lines = tipLines(tip);
 	return [name, ` (${year})`, ...lines.flatMap((line) => [document.createElement('br'), line])].map(
 		(part) => (typeof part === 'string' ? document.createTextNode(part) : part),
 	);
@@ -118,7 +130,9 @@ export function initChartTips(): void {
 		card.replaceChildren(...describe(best.tip));
 		card.style.display = 'block';
 		const left = Math.min(event.clientX + 14, window.innerWidth - card.offsetWidth - 8);
-		const top = event.clientY - card.offsetHeight - 12;
+		// A thumb covers more than a cursor, so a touch gets more room under the card
+		const gap = event.pointerType === 'mouse' ? 12 : 44;
+		const top = event.clientY - card.offsetHeight - gap;
 		card.style.left = `${left}px`;
 		card.style.top = `${top < 8 ? event.clientY + 18 : top}px`;
 	};
