@@ -264,7 +264,8 @@ test.describe('Film review frame pairs', () => {
 
 	test("a comparison's clips play together, in step (Joe, 2026-11-28)", async ({ page }) => {
 		await page.goto('/reviews/three-colours-blue/');
-		const clips = page.locator('figure.frame-pair video');
+		// The comparison: a figure with two frames (a lone loop has a wide figure of its own too)
+		const clips = page.locator('figure.frame-pair:has(.frame-pair-cell + .frame-pair-cell) video');
 		await expect(clips).toHaveCount(2);
 		await clips.first().evaluate((video) => video.scrollIntoView({ block: 'center' }));
 		const state = () =>

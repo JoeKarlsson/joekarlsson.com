@@ -31,6 +31,21 @@ describe('rehype-frames', () => {
 		);
 	});
 
+	it('gives a single picture on a review page the wide pair figure, captioned or not', async () => {
+		const fileURL = new URL('file:///site/src/content/reviews/three-colours-red.md');
+		const review = async (markdown: string) =>
+			(await processor.render(markdown, { fileURL })).code.replace(/>\s+</g, '><');
+		expect(await review('![A](/a.webp)\n\nText.')).toBe(
+			`<figure class="frame-pair"><div class="frame-pair-grid"><div class="frame-pair-cell"><img src="/a.webp" alt="A" sizes="${PAIR_SIZES}"></div></div></figure><p>Text.</p>`,
+		);
+		expect(await review('<video controls src="/line.mp4"></video>\n\nText.')).toMatch(
+			/^<figure class="frame-pair"><div class="frame-pair-grid"><div class="frame-pair-cell"><div class="frame-clip"><video controls src="\/line.mp4"><\/video><\/div><\/div><\/div><\/figure>/,
+		);
+		expect(await review('![A](/a.webp)\n\n_Cap_')).toBe(
+			`<figure class="frame-pair"><div class="frame-pair-grid"><div class="frame-pair-cell"><img src="/a.webp" alt="A" sizes="${PAIR_SIZES}"></div></div><figcaption class="frame-caption">Cap</figcaption></figure>`,
+		);
+	});
+
 	it('takes an italic line written right under the pictures in the same paragraph', async () => {
 		expect(await render('![A](/a.webp) ![B](/b.webp)\n_Cap_')).toMatch(
 			/<\/div><\/div><figcaption class="frame-caption">Cap<\/figcaption><\/figure>$/,

@@ -456,7 +456,10 @@ export default function rehypeMarginNotes() {
 				tree.children[i] = picture;
 				continue;
 			}
-			if (block.type !== 'element' || !['p', 'ul', 'ol', 'blockquote'].includes(block.tagName)) {
+			if (
+				block.type !== 'element' ||
+				!['p', 'ul', 'ol', 'blockquote', 'figure'].includes(block.tagName)
+			) {
 				continue;
 			}
 			const blockNotes = [];
@@ -579,7 +582,13 @@ export default function rehypeMarginNotes() {
 				// A copy: a citation's number goes in after it, and forEach stops at the old length
 				[...(node.children ?? [])].forEach((child) => walk(child, node));
 			};
-			[...block.children].forEach((child) => walk(child, block));
+			// In a figure only its caption takes notes: a review's caption under a frame used to be a
+			// paragraph before rehype-frames made it a figcaption (2026-11-28, Maddie's Secret)
+			const searched =
+				block.tagName === 'figure'
+					? block.children.filter((c) => c.tagName === 'figcaption')
+					: block.children;
+			[...searched].forEach((child) => walk(child, block));
 			if (after.length) tree.children.splice(i + 1, 0, ...after);
 			if (blockNotes.length) {
 				tree.children.splice(i, 0, ...blockNotes);

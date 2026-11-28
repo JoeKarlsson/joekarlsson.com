@@ -120,6 +120,31 @@ describe('rehypeMarginNotes', async () => {
 			/no paragraph or list containing "the docs"/,
 		);
 	});
+	it("anchors a note in a frame's caption, and not in its picture's label", async () => {
+		const caption: HastNode = {
+			type: 'element',
+			tagName: 'figcaption',
+			properties: {},
+			children: [text('Maddie to Deena, at the class.')],
+		};
+		const figure: HastNode = {
+			type: 'element',
+			tagName: 'figure',
+			properties: { className: ['frame-pair'] },
+			children: [
+				{ type: 'element', tagName: 'span', properties: {}, children: [text('Deena')] },
+				caption,
+			],
+		};
+		const root = await runWith(
+			[{ type: 'term', at: 'Deena', term: 'Deena', text: 'her friend.' }],
+			figure,
+		);
+		expect(notes(root)).toEqual(['1 Deena: her\u00A0friend.']);
+		expect(textOf(figure.children![0])).toBe('Deena');
+		expect(caption.children!.some((n) => n.properties?.id === 'mn-w-1')).toBe(true);
+	});
+
 	it('puts a note in a list at the top of the item holding its phrase', async () => {
 		const li = (...children: HastNode[]): HastNode => ({
 			type: 'element',

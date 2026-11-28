@@ -6,6 +6,9 @@
  *   `![alt](/a.webp "The Devils · 1971")`.
  * - One or two pictures with an all-italic line after them, in the next paragraph or on the
  *   next line of the same one, take that line as their figcaption.
+ * - On a review page a single picture or loop gets the pair's wide figure too, so every frame
+ *   runs at the same width as the comparisons (Joe, 2026-11-28: switching widths was jarring,
+ *   and the frames carry the analysis).
  * Runs after rehype-spoilers: a spoiler paragraph's class, spoken label and Show spoiler button
  * move onto a wrapper around just the pictures, so the button covers the pictures, not the caption.
  */
@@ -17,6 +20,14 @@ const isImage = (node) =>
 	node.type === 'element' &&
 	(node.tagName === 'img' ||
 		(node.tagName === 'video' && node.properties?.className?.includes('gif-video')));
+// On a review page a clip with sound (a line clip) is a frame too. Markdown leaves its HTML as two
+// raw pieces, `<video ...>` and `</video>`, so they're held together in one block
+const isRaw = (node, pattern) => node?.type === 'raw' && pattern.test(node.value.trim());
+const isClip = (node) => node.type === 'element' && node.tagName === 'video';
+const rawClip = (children) =>
+	children.length === 2 && isRaw(children[0], /^<video\b/) && isRaw(children[1], /^<\/video>$/)
+		? element('div', 'frame-clip', children)
+		: undefined;
 const isEm = (node) => node?.type === 'element' && node.tagName === 'em';
 const isSrOnly = (node) =>
 	node.type === 'element' &&
@@ -29,13 +40,16 @@ const isSpoilerShow = (node) =>
 const content = (node) => node.children.filter((child) => !isBlank(child));
 
 // A paragraph's pictures, and an italic line written right under them in the same paragraph
-const pictures = (node) => {
+const pictures = (node, wide = false) => {
 	if (node?.type !== 'element' || node.tagName !== 'p') return { images: [] };
 	const children = content(node).filter((child) => !isSpoilerShow(child));
+	const clip = wide && rawClip(children);
+	if (clip) return { images: [clip] };
+	const isPicture = (child) => isImage(child) || (wide && isClip(child));
 	const inlineCaption = children.length > 1 && isEm(children.at(-1)) ? children.at(-1) : undefined;
 	const rest = inlineCaption ? children.slice(0, -1) : children;
-	const images = rest.filter(isImage);
-	return images.length >= 1 && images.length <= 3 && rest.every((c) => isImage(c) || isSrOnly(c))
+	const images = rest.filter(isPicture);
+	return images.length >= 1 && images.length <= 3 && rest.every((c) => isPicture(c) || isSrOnly(c))
 		? { images, inlineCaption }
 		: { images: [] };
 };
@@ -59,7 +73,7 @@ function pairGrid(images) {
 		images.map((img) => {
 			const label = img.properties.title;
 			delete img.properties.title;
-			img.properties.sizes = PAIR_SIZES;
+			if (img.tagName === 'img') img.properties.sizes = PAIR_SIZES;
 			return element('div', 'frame-pair-cell', [
 				img,
 				...(label
@@ -71,20 +85,24 @@ function pairGrid(images) {
 	return grid;
 }
 
+// A review's markdown file, wherever the content folder sits
+const isReview = (file) => /[\\/]content[\\/]reviews[\\/]/.test(file?.path ?? '');
+
 export default function rehypeFrames() {
-	return (tree) => {
+	return (tree, file) => {
+		const wide = isReview(file);
 		const kids = tree.children;
 		for (let i = 0; i < kids.length; i++) {
-			const { images, inlineCaption } = pictures(kids[i]);
+			const { images, inlineCaption } = pictures(kids[i], wide);
 			if (!images.length) continue;
 			let next = i + 1;
 			while (kids[next] && isBlank(kids[next])) next++;
 			const nextCaption = !inlineCaption && isCaption(kids[next]) ? kids[next] : undefined;
 			const caption = inlineCaption ?? (nextCaption && content(nextCaption)[0]);
-			if (images.length === 1 && !caption) continue;
+			if (images.length === 1 && !caption && !wide) continue;
 
 			const paragraph = kids[i];
-			const isPair = images.length > 1;
+			const isPair = images.length > 1 || wide;
 			let pictured = isPair ? pairGrid(images) : images[0];
 			if (paragraph.properties?.className?.includes('spoiler-frame')) {
 				const wrapper = isPair ? pictured : element('div', 'spoiler-frame', [pictured]);
