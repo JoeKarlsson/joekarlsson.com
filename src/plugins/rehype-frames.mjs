@@ -12,7 +12,9 @@
  * Runs after rehype-spoilers: a spoiler paragraph's class, spoken label and Show spoiler button
  * move onto a wrapper around just the pictures, so the button covers the pictures, not the caption.
  */
-export const PAIR_SIZES = '(min-width: 80rem) 464px, (min-width: 48rem) 50vw, 100vw';
+// The frames' real widths (article.css): the text plus the margin from 80rem, at most 856px from
+// tablets up, the screen below. The old 464px dated from side-by-side pairs and fetched soft frames.
+export const PAIR_SIZES = '(min-width: 80rem) 928px, (min-width: 48rem) 856px, 100vw';
 
 const isBlank = (node) => node.type === 'text' && !node.value.trim();
 // A loop from rehype-gif-video counts as a picture, so two clips can be compared too
