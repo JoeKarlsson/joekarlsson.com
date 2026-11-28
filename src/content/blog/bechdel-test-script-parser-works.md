@@ -59,4 +59,4 @@ In the scene, I collected dialogue by character by using simple parsing techniqu
 
 ## What came next
 
-Ten years later I took the same idea further: I lined up 2,112 screenplays with what was actually said on screen to see [how far movies stray from their scripts](/blog/script-vs-screen/).
+Ten years later I took the same idea further: I lined up 2,112 screenplays with what was actually said on screen to see [how far movies stray from their scripts](/blog/script-vs-screen/). Then I ran all 3,711 through the parser and found [the movies fans rate highest fail the Bechdel test most](/blog/bechdel-test-movie-scripts/).

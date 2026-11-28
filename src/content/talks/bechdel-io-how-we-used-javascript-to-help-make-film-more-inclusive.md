@@ -61,7 +61,7 @@ The example in the talk is a kitchen scene from a 2015 Best Picture nominee, wit
 
 I end with Laurie Voss's Bechdel Test for code: a function written by a woman calls another function written by a woman. Does your company's code base pass? If it doesn't, that's a problem.
 
-For the parsing algorithm in more detail, I wrote up [how the Bechdel Test script parser works](/blog/bechdel-test-script-parser-works/). The project has its own page on my [work page](/work/bechdel-script-test/).
+For the parsing algorithm in more detail, I wrote up [how the Bechdel Test script parser works](/blog/bechdel-test-script-parser-works/). What it found across 3,711 scripts is in [which movies fail the Bechdel test, and why fans' favorites fail most](/blog/bechdel-test-movie-scripts/). The project has its own page on my [work page](/work/bechdel-script-test/).
 
 ## Where I've given it
 
