@@ -51,7 +51,7 @@ You can see where that anger went. The boy who ran a business out of his bedroom
 
 ![Young Chas in a gray suit and tie, on the phone behind a desk with a computer and a coffee maker.](/images/reviews/the-royal-tenenbaums/young-chas-suit-then-red-tracksuits-1.webp) ![Grown Chas in a red tracksuit hauling silver suitcases and sleeping bags, one of his sons beside him in the same tracksuit.](/images/reviews/the-royal-tenenbaums/young-chas-suit-then-red-tracksuits-2.webp)
 
-![Chas in a red tracksuit stands between his two sons in pajamas on a dark street at night, holding a stopwatch.](/images/reviews/the-royal-tenenbaums/chas-fire-drill.webp)
+![Chas in a red tracksuit stands between his two sons in pajamas on a dark street at night, holding a stopwatch.](/images/reviews/the-royal-tenenbaums/chas-fire-drill-2026-11-28.webp)
 
 ||At the end, Royal finally tells him, "Sorry I let you down, Chas. All of you."|| Chas says, "I've had a rough year, Dad." Royal says, "I know you have, Chassie." Chas gets to say it and be heard.
 
@@ -69,7 +69,7 @@ The prologue tours the house room by room, each one labeled by floor like a doll
 
 When he finally gets the grandsons out of that house, they ride the back of a garbage truck.
 
-![Royal and his two grandsons, in red tracksuits and sunglasses, hang off the back of a garbage truck on a sunny street.](/images/reviews/the-royal-tenenbaums/royal-and-grandsons-on-garbage-truck.webp)
+![Royal and his two grandsons, in red tracksuits and sunglasses, hang off the back of a garbage truck on a sunny street.](/images/reviews/the-royal-tenenbaums/royal-and-grandsons-on-garbage-truck-2026-11-28.webp)
 
 It still touches the themes he keeps coming back to, and every piece of it just fucking works.
 

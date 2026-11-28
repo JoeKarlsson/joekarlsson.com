@@ -43,7 +43,7 @@ You'd think a movie called Street Fighter would have better street fighting in i
 
 Most of it is talking and shitty comedy, which tracks for [Kitao Sakurai](https://en.wikipedia.org/wiki/Kitao_Sakurai), who directed Bad Trip and The Eric Andre Show. When the fights finally show up, the wirework and CGI look so fake and bad.
 
-![Ken leaping across the tournament ring at Dhalsim under shafts of stage light, the crowd on its feet behind them.](/images/reviews/street-fighter-2026/arena-flying-kick.webp)
+![Ken leaping across the tournament ring at Dhalsim under shafts of stage light, the crowd on its feet behind them.](/images/reviews/street-fighter-2026/arena-flying-kick-2026-11-28.webp)
 
 Half the cast looks like they were filmed on a blue screen in another room.
 

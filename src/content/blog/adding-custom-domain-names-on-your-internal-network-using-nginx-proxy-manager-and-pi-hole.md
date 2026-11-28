@@ -32,8 +32,8 @@ marginNotes:
     at: MagicMirror defaults to 8080
     text: I built a MagicMirror of my own and wrote a Spotify player for it in another post.
     post: how-to-build-a-spotify-player-with-react-in-15-minutes
-heroVideo: '/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/archival-ef428064.mp4'
-mastheadImage: '/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/archival-ef428064.webp'
+heroVideo: '/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/archival-ef428064-2026-11-28.mp4'
+mastheadImage: '/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/archival-ef428064-2026-11-28.webp'
 ---
 
 **Update (September 2026):** A reader pointed out that my original SSL steps couldn't work, and they're right. I've rewritten Step 3; Steps 1 and 2 are unchanged.

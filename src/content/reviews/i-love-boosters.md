@@ -73,7 +73,7 @@ _One of the stop-motion flayed men, animated by Mystery Meat._
 
 This film is lowbrow and high ideal, with creative energy bursting out of the literal seams.
 
-![A yellow delivery van tips up a steep model street at night, a police tank behind it.](/images/reviews/i-love-boosters/miniature-van-chase.webp)
+![A yellow delivery van tips up a steep model street at night, a police tank behind it.](/images/reviews/i-love-boosters/miniature-van-chase-2026-11-28.webp)
 
 _The getaway, shot on a miniature San Francisco. Riley [told American Cinematographer](https://theasc.com/article/i-love-boosters-interview/), “So, I reasoned, as we were on a miniature stage, let’s make this fun.”_
 

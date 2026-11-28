@@ -60,4 +60,4 @@ William Petersen as Will Graham was okay. I didn't love him. However, I did love
 
 Michael Mann's direction was a bit distracting for me, which feels like it might be controversial to say after reading the Letterboxd reviews for this film. But that's where I landed.
 
-![Graham smashing through Dollarhyde's plate-glass window at night, glass bursting around him.](/images/reviews/manhunter/graham-crashes-through-the-window.webp 'spoiler')
+![Graham smashing through Dollarhyde's plate-glass window at night, glass bursting around him.](/images/reviews/manhunter/graham-crashes-through-the-window-2026-11-28.webp 'spoiler')

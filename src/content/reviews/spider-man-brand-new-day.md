@@ -52,7 +52,7 @@ That's the Spider-Man I want. Holland is good at sad.
 
 The action is the best of the Tom Holland Spider-Man movies. Destin Daniel Cretton made Shang-Chi, and he stages these fights like Hong Kong action, which suits a hero whose whole deal is flipping around people in tight spaces.
 
-![Spider-Man kicks and flips through a crowd of red-hooded fighters in a prison cell block.](/images/reviews/spider-man-brand-new-day/spider-man-fights-in-the-prison-block.webp)
+![Spider-Man kicks and flips through a crowd of red-hooded fighters in a prison cell block.](/images/reviews/spider-man-brand-new-day/spider-man-fights-in-the-prison-block-2026-11-28.webp)
 
 The weird part is how fake the whole thing looks. Almost every scene seemed like it was shot on a green screen. Then I watched the behind-the-scenes footage and a lot of it wasn't, which I still can't wrap my head around. Real sets, and somehow it looks like a render.
 

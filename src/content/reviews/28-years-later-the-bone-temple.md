@@ -38,7 +38,7 @@ Alex Garland has a lot to say about society, religion, and healing. Also there's
 
 The Bone Temple is Nia DaCosta and Alex Garland's take on where this franchise is going, and it is such a breath of fresh air. I don't think normies are going to love it - this is weird, challenging, swerving hard in directions you don't expect. But I really did. The [needle drops](<https://en.wikipedia.org/wiki/Rio_(Duran_Duran_song)>) are fun. The history and lore are genuinely interesting. And I love how it's less about zombies and more an exploration of how humans behave when society breaks down.
 
-![Ralph Fiennes as Kelson, shirtless and stained orange, dancing alone among the bone pillars with his arms flung out.](/images/reviews/28-years-later-the-bone-temple/kelson-dancing-to-rio.webp)
+![Ralph Fiennes as Kelson, shirtless and stained orange, dancing alone among the bone pillars with his arms flung out.](/images/reviews/28-years-later-the-bone-temple/kelson-dancing-to-rio-2026-11-28.webp)
 
 I'll be honest - the Jimmys at the end of [28 Years Later](/reviews/28-years-later/) Part One were shocking in a bad way. I was laughing, and not with the movie. Those last two minutes did not leave me optimistic. But here, the Jimmys and the Fingers were absolutely enthralling at every step. Garland obviously has a lot to say about society, religion, healing, and whether we should punish those who hurt us or try to cure them. Spending an entire film exploring what the virus actually is and whether it can be cured? Fascinating choice.
 
@@ -62,7 +62,7 @@ Not all of it resonated with me deeply, but god damn - I'm so excited there are 
 ![A stone farmhouse with outbuildings, a big metal barn and an old caravan in a green valley, edged by dark woods.](/images/reviews/28-years-later-the-bone-temple/the-farm-the-jimmys-walk-into.webp)
 _The farm the Jimmys walk into._
 
-![Jimmy Crystal staring into the dark, then the temple's bone pillars bursting into flame behind the silhouetted Jimmies.](/images/reviews/28-years-later-the-bone-temple/pillars-ignite-for-the-number-of-the-beast.webp 'spoiler')
+![Jimmy Crystal staring into the dark, then the temple's bone pillars bursting into flame behind the silhouetted Jimmies.](/images/reviews/28-years-later-the-bone-temple/pillars-ignite-for-the-number-of-the-beast-2026-11-28.webp 'spoiler')
 
 _Kelson's show starts with Iron Maiden's ["The Number of the Beast"](<https://en.wikipedia.org/wiki/The_Number_of_the_Beast_(song)>)._
 

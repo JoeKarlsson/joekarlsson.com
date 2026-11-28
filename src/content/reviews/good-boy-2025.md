@@ -41,7 +41,7 @@ Indy is giving hands down the best performance in the entire film and is an incr
 
 Also, this has some of the best editing of the year, which is wild to say about a movie where the main character is a Nova Scotia Duck Tolling Retriever.
 
-![Indy lying flat under a table in the dark, staring ahead, then the shot he's staring at: a doorway in a green hallway, the door ajar and no one there.](/images/reviews/good-boy-2025/indy-then-the-empty-doorway.webp)
+![Indy lying flat under a table in the dark, staring ahead, then the shot he's staring at: a doorway in a green hallway, the door ajar and no one there.](/images/reviews/good-boy-2025/indy-then-the-empty-doorway-2026-11-28.webp)
 
 I should note this is more of a tonal horror film à la Skinamarink than a by-the-numbers horror movie. It's shocking to me that this got a wide release, but I get it - I was immediately drawn to the trailer as well, which went viral for a reason. It's such an unusual concept.
 

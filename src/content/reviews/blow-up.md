@@ -60,7 +60,7 @@ _The propeller, carried out to his convertible._
 
 They're the one thing he can't put down.
 
-![The camera drifts across black-and-white prints pinned to Thomas's studio wall, from a woman in a checked shirt holding up her hand to the same woman pulling at a man in the park.](/images/reviews/blow-up/prints-on-the-wall.webp)
+![The camera drifts across black-and-white prints pinned to Thomas's studio wall, from a woman in a checked shirt holding up her hand to the same woman pulling at a man in the park.](/images/reviews/blow-up/prints-on-the-wall-2026-11-28.webp)
 
 He stares deeper and deeper into the grain, and the closer he gets, the less there is.
 
@@ -72,7 +72,7 @@ His heart ultimately finds nothing. This is [The Conversation](https://letterbox
 
 ||At the end, mimes play tennis without a ball.|| ||Thomas picks up the ball that isn't there and throws it back||. I spent two hours doing the same thing with this movie, and I'm glad I played along.
 
-![Thomas, in a dark jacket and white trousers, stoops in an empty park to pick up a tennis ball that isn't there, then winds up and throws it back overhand.](/images/reviews/blow-up/invisible-tennis-ball.webp 'spoiler')
+![Thomas, in a dark jacket and white trousers, stoops in an empty park to pick up a tennis ball that isn't there, then winds up and throws it back overhand.](/images/reviews/blow-up/invisible-tennis-ball-2026-11-28.webp 'spoiler')
 
 Stray thoughts:
 

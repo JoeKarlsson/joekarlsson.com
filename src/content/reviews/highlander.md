@@ -55,7 +55,7 @@ I know Christopher Lambert most notably from the [Mortal Kombat](/reviews/mortal
 
 Some of the special effects were incredible - the sparking swords, the hand-drawn animation of the final quickening. Gorgeous stuff.
 
-![Connor standing with his arms flung wide in a dark warehouse, hand-drawn blue lightning bolts pouring down onto him and rings of light swirling on the floor.](/images/reviews/highlander/final-quickening.webp 'spoiler')
+![Connor standing with his arms flung wide in a dark warehouse, hand-drawn blue lightning bolts pouring down onto him and rings of light swirling on the floor.](/images/reviews/highlander/final-quickening-2026-11-28.webp 'spoiler')
 
 This is also a deeply gay movie. It's very focused on male relationships, and the quickening really does feel like an orgasm. There are a lot of gay jokes throughout that don't land right - one character even drops the F-slur directly at Jon Polito, which made me feel absolutely terrible for that poor man. By the way, I love Jon Polito in whatever he's in. God bless him in this movie.
 

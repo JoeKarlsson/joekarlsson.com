@@ -52,13 +52,13 @@ Revisiting 90s action cinema hits different now. You can see all the seams in th
 ![A gray propeller plane flies low just above a giant neon Hard Rock guitar sign against a dusk sky.](/images/reviews/con-air/the-jailbird-comes-in-low-over.webp 'spoiler')
 _The Jailbird comes in low over the Hard Rock sign in Las Vegas._
 
-![The Jailbird's propeller and fuselage smashing through the Sands hotel's entrance, past parked white cars, in a burst of sparks and flame.](/images/reviews/con-air/jailbird-crashes-into-the-sands.webp)
+![The Jailbird's propeller and fuselage smashing through the Sands hotel's entrance, past parked white cars, in a burst of sparks and flame.](/images/reviews/con-air/jailbird-crashes-into-the-sands-2026-11-28.webp)
 
 John Cusack just being himself, Chappelle being funny while clearly reading a script written by a white man for a Black man, and Nicolas Cage with those incredible wigs as always.
 
 Cage's character is one of the most admirable misunderstood men in cinematic history. I literally do not know a single person who would make the choices he makes throughout this movie - but you know what? It works out for him.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/con-air/put-the-bunny-back-in-the-box-poster.webp" width="1280" height="546" src="/images/reviews/con-air/put-the-bunny-back-in-the-box.mp4" aria-label="Cage as Poe, crouched in the cargo hold under a danger sign, staring up at Billy Bedlam, a convict in a stolen guard's uniform who's found the stuffed bunny, and saying: I said, put the bunny back in the box."></video>
+<video controls playsinline preload="none" data-poster="/images/reviews/con-air/put-the-bunny-back-in-the-box-2026-11-28-poster.webp" width="1280" height="546" src="/images/reviews/con-air/put-the-bunny-back-in-the-box-2026-11-28.mp4" aria-label="Cage as Poe, crouched in the cargo hold under a danger sign, staring up at Billy Bedlam, a convict in a stolen guard's uniform who's found the stuffed bunny, and saying: I said, put the bunny back in the box."></video>
 
 _Poe to Billy Bedlam, who's going through the present for Poe's daughter._
 

@@ -53,8 +53,8 @@ marginNotes:
     at: 'sort by URL Rating'
     text: "Ahrefs' 0 to 100 score for how strong a single page's backlink profile is."
     term: 'URL Rating'
-heroVideo: '/images/blog/reversing-seo-traffic-decline-ai-overviews/archival-fe027357.mp4'
-mastheadImage: '/images/blog/reversing-seo-traffic-decline-ai-overviews/archival-fe027357.webp'
+heroVideo: '/images/blog/reversing-seo-traffic-decline-ai-overviews/archival-fe027357-2026-11-28.mp4'
+mastheadImage: '/images/blog/reversing-seo-traffic-decline-ai-overviews/archival-fe027357-2026-11-28.webp'
 ---
 
 _A traffic decline usually has two failure modes that need different fixes. Once Claude Code made the fixes cheap, telling them apart became the hard part._

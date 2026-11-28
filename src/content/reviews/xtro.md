@@ -60,7 +60,7 @@ It's clear the filmmakers are earnestly taking this seriously and doing their be
 
 ![A man-sized toy soldier with a molded plastic face, green cap and combat vest stands in a dark doorway holding a gun.](/images/reviews/xtro/life-size-toy-soldier.webp)
 
-![A camouflaged toy tank rolls out from behind a doorframe across a wooden hallway floor and turns its gun toward the camera.](/images/reviews/xtro/toy-tank-rolls-out.webp)
+![A camouflaged toy tank rolls out from behind a doorframe across a wooden hallway floor and turns its gun toward the camera.](/images/reviews/xtro/toy-tank-rolls-out-2026-11-28.webp)
 
 It feels like a schlocky Lynchian nightmare about aliens and toys.
 

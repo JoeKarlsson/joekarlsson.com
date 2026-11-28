@@ -38,7 +38,7 @@ Every single time that little guy showed up on screen, I lost it.
 
 I think I figured out why he wrecks me. It's hard enough to see someone little, especially a small animal, get rejected that harshly. But this time it felt like being an adult and looking back at feeling rejected as a kid by your family, and still trying to recover from that hurt. The movie has a line for exactly that: "That's what a winter lamb hears, over and over, until one day, he starts to believe it's true."
 
-<video controls playsinline preload="none" data-poster="/images/reviews/the-sheep-detectives-1/what-a-winter-lamb-hears-poster.webp" width="1280" height="640" src="/images/reviews/the-sheep-detectives-1/what-a-winter-lamb-hears.mp4" aria-label="The flock stands over the Winter Lamb in the grass while the line about what a winter lamb hears is spoken."></video>
+<video controls playsinline preload="none" data-poster="/images/reviews/the-sheep-detectives-1/what-a-winter-lamb-hears-2026-11-28-poster.webp" width="1280" height="640" src="/images/reviews/the-sheep-detectives-1/what-a-winter-lamb-hears-2026-11-28.mp4" aria-label="The flock stands over the Winter Lamb in the grass while the line about what a winter lamb hears is spoken."></video>
 
 And George whispers to the lamb that a winter lamb is the best lamb.
 

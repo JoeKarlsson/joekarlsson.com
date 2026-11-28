@@ -47,7 +47,7 @@ The cartel is a hydra that keeps fighting and grows stronger every time someone 
 
 Villeneuve is a master of building dread, and Deakins shot this, which makes it another banger.
 
-![A line of black SUVs racing along the border highway into Juárez.](/images/reviews/sicario-2015/convoy-into-juarez.webp)
+![A line of black SUVs racing along the border highway into Juárez.](/images/reviews/sicario-2015/convoy-into-juarez-2026-11-28.webp)
 
 I'm still shocked by how many kinds of light he can handle in one film. The tunnel sequence alone goes from silhouettes against a burning dusk sky
 

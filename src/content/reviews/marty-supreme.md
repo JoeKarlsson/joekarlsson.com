@@ -64,7 +64,7 @@ The soundtrack and score are great. I need to look up [who did this](https://en.
 
 It's horny, sexy, confident and weird.
 
-![A bathtub crashing through a ceiling in a burst of plaster, then Marty, soaked and knees up, clutching his head in the tub as it lands.](/images/reviews/marty-supreme/bathtub-crashes-through-the-floor.webp 'spoiler')
+![A bathtub crashing through a ceiling in a burst of plaster, then Marty, soaked and knees up, clutching his head in the tub as it lands.](/images/reviews/marty-supreme/bathtub-crashes-through-the-floor-2026-11-28.webp 'spoiler')
 
 I teared up at the end, ||watching Marty look at his child||. That hit me hard. I don't think much is going to change for him. I don't think he'll be happier. But [that needle drop](https://en.wikipedia.org/wiki/Everybody_Wants_to_Rule_the_World) was perfectly executed.
 

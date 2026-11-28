@@ -42,13 +42,13 @@ marginNotes:
 
 Max Cady cackling through Problem Child with a lit cigar is the worst movie date ever filmed.
 
-![Robert De Niro as Max Cady slumped in a dark movie theater seat in a loud printed shirt, head thrown back, mouth wide open, a cigar in his hand and smoke drifting through the projector beam.](/images/reviews/cape-fear-1991/cady-cackling-through-problem-child.webp)
+![Robert De Niro as Max Cady slumped in a dark movie theater seat in a loud printed shirt, head thrown back, mouth wide open, a cigar in his hand and smoke drifting through the projector beam.](/images/reviews/cape-fear-1991/cady-cackling-through-problem-child-2026-11-28.webp)
 
 This was the movie I was too scared to watch as a kid. I remember picking it up at Blockbuster, staring at the box and deciding it was too adult for me. I put it back and never picked it up again. Now I'm back on my [Scorsese kick](/reviews/the-color-of-money/), and I finally watched it.
 
 It's not my favorite Scorsese, but it's the one where he seems to be having the most fun. He's playing with Hitchcock and Brian De Palma here, all the way down to [Bernard Herrmann's score from the 1962 original, reworked by Elmer Bernstein](<https://en.wikipedia.org/wiki/Cape_Fear_(1991_film)#Style>). Even the opening titles come from [Saul and Elaine Bass](/reviews/the-age-of-innocence/), and Saul made Hitchcock's titles for Vertigo and Psycho.
 
-![Dark water ripples in streaks of brown and gold behind the opening credit for the title sequence designers.](/images/reviews/cape-fear-1991/elaine-and-saul-bass-titles.webp)
+![Dark water ripples in streaks of brown and gold behind the opening credit for the title sequence designers.](/images/reviews/cape-fear-1991/elaine-and-saul-bass-titles-2026-11-28.webp)
 
 The camera work was a bit distracting, honestly, but I didn't mind too much. It feels like him playing around more than usual, and I had fun playing along. Some scenes even fade out through solid red.
 

@@ -73,7 +73,7 @@ Cregger keeps finding different structural problems to solve, film by film, and 
 
 Horror-comedies tend to drop the comedy somewhere in the second act, when the stakes arrive. Cregger never lets that happen here. The whole theater was dying (with laughter) from beginning to end, including me.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/resident-evil-2026/guns-in-video-games-poster.webp" width="1280" height="534" src="/images/reviews/resident-evil-2026/guns-in-video-games.mp4" aria-label="In a car at night, Bryan fumbles with a gun and says he's only used guns in video games, it's confusing in real life. The driver says of course, video games. Bryan finds the safety, and the gun goes off."></video>
+<video controls playsinline preload="none" data-poster="/images/reviews/resident-evil-2026/guns-in-video-games-2026-11-28-poster.webp" width="1280" height="534" src="/images/reviews/resident-evil-2026/guns-in-video-games-2026-11-28.mp4" aria-label="In a car at night, Bryan fumbles with a gun and says he's only used guns in video games, it's confusing in real life. The driver says of course, video games. Bryan finds the safety, and the gun goes off."></video>
 
 _Bryan and Paul Walter Hauser, looking for the safety._
 
@@ -85,7 +85,7 @@ More than any Resident Evil film (or frankly any video game adaptation) before i
 
 Cregger makes you walk the farmhouse's upstairs hall at the speed you'd walk it with a controller in your hands.
 
-![Bryan, a silhouette at the far end of a dim upstairs hallway, edging along the banister toward a door.](/images/reviews/resident-evil-2026/creeping-the-upstairs-hall.webp)
+![Bryan, a silhouette at the far end of a dim upstairs hallway, edging along the banister toward a door.](/images/reviews/resident-evil-2026/creeping-the-upstairs-hall-2026-11-28.webp)
 
 The Easter eggs are fun and completely unnecessary to enjoy the film for the newly inducted into the RE universe, which is exactly how adaptation should work. The film works independently of whether you've ever heard of Raccoon City, or ever stopped at a typewriter.
 

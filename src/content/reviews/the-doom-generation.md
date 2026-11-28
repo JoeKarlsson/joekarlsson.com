@@ -45,7 +45,7 @@ But the ["heterosexual movie" card](https://en.wikipedia.org/wiki/The_Doom_Gener
 
 Even lighting a cigarette turns into a held breath.
 
-![Xavier leans in and lights the cigarette in Jordan's mouth, and Jordan grins with his eyes closed.](/images/reviews/the-doom-generation/x-lights-jordans-cigarette.webp)
+![Xavier leans in and lights the cigarette in Jordan's mouth, and Jordan grins with his eyes closed.](/images/reviews/the-doom-generation/x-lights-jordans-cigarette-2026-11-28.webp)
 
 Their looks penetrate deeper than the penis ever could, but the fluids only ever pass between man and woman. A straight world does not let these two touch, so onscreen, they don't.
 

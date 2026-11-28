@@ -53,7 +53,7 @@ levels=$(python3 "$here/clip-levels.py" "$in" "$s" "$len" "$w:$h:$x:$y")
 for crf in 30 32 34 36; do
 ffmpeg -v error -y -ss "$s" -t "$len" -i "$in" -filter_complex \
 	"[0]crop=$w:$h:$x:$y,$levels,scale=1440:810:flags=lanczos,fps=24,split[a][b];[a]trim=start=$fade,setpts=PTS-STARTPTS[m];[b]trim=0:$fade,setpts=PTS-STARTPTS[head];[m][head]xfade=transition=fade:duration=$fade:offset=$(calc "$len - 2 * $fade")" \
-	-an -c:v libx264 -preset slow -crf "$crf" -pix_fmt yuv420p -movflags +faststart "$out.mp4"
+	-an -sn -dn -map_chapters -1 -map_metadata -1 -c:v libx264 -preset slow -crf "$crf" -pix_fmt yuv420p -movflags +faststart "$out.mp4"
 	(($(wc -c <"$out.mp4") <= 450 * 1024)) && break
 done
 jumps=$(ffmpeg -v info -i "$out.mp4" -vf "select='gt(scene,0.12)',showinfo" -f null - 2>&1 | grep -c pts_time || true)

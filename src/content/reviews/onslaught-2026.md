@@ -46,7 +46,7 @@ And it looks fantastic. The night exteriors are the best thing in the movie, wit
 
 Wingard has said this was a cheap shoot by today's standards. You'd never know it from the frame.
 
-![A string of bulbs hangs over the trailer park at night while fog rolls past the mobile homes behind it.](/images/reviews/onslaught-2026/trailer-park-fog-rolling.webp)
+![A string of bulbs hangs over the trailer park at night while fog rolls past the mobile homes behind it.](/images/reviews/onslaught-2026/trailer-park-fog-rolling-2026-11-28.webp)
 
 The problem is everything between the setup and the payoff. Onslaught runs 92 minutes and still feels padded, which is a rare trick for an action movie this short. The plotting is weird, a lot of the middle feels like stalling, and by the time the super soldiers actually lay siege to the place, it's over almost as soon as it starts.
 

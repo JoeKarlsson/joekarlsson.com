@@ -82,7 +82,7 @@ Cage is manic, but still restrained by Nicolas Cage standards, which says a lot.
 
 And it's genuinely beautiful. The manic camera speed-ups, the whips and pans, all those visual flourishes: classic Scorsese.
 
-![The camera on the ambulance roof in fast motion, tearing down a wet avenue at night with the city lights smearing past.](/images/reviews/bringing-out-the-dead/speed-up.webp)
+![The camera on the ambulance roof in fast motion, tearing down a wet avenue at night with the city lights smearing past.](/images/reviews/bringing-out-the-dead/speed-up-2026-11-28.webp)
 
 It still didn't save the movie for me, and I served my two hours anyway.
 

@@ -47,7 +47,7 @@ _Old New York, all bowler hats._
 
 You can tell Martin Scorsese is having a blast adapting [Edith Wharton](https://en.wikipedia.org/wiki/The_Age_of_Innocence) and making his first drawing-room costume drama. The camera work is gorgeous, and Saul and Elaine Bass's opening titles are beautiful before anyone has said a word.
 
-![A red flower opening behind a layer of lace in the opening titles, then dissolving into a yellow tulip.](/images/reviews/the-age-of-innocence/title-flowers-through-lace.webp)
+![A red flower opening behind a layer of lace in the opening titles, then dissolving into a yellow tulip.](/images/reviews/the-age-of-innocence/title-flowers-through-lace-2026-11-28.webp)
 
 He even fades whole scenes out to a solid color. Ellen smiles at a vase of yellow roses, and the frame floods yellow.
 

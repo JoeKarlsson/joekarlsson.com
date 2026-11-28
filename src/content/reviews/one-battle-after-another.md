@@ -60,7 +60,7 @@ _The French 75, and The Spook Who Sat by the Door in its [4K restoration trailer
 
 I caught this in IMAX since there are no 70mm Dolby Vision theaters in the Midwest, and that final car chase sequence made me genuinely seasick as the camera rolled over waves of hills.
 
-![A desert highway rising and dropping over hill after hill, a blue car cresting far ahead.](/images/reviews/one-battle-after-another/road-rolls-like-waves.webp 'spoiler')
+![A desert highway rising and dropping over hill after hill, a blue car cresting far ahead.](/images/reviews/one-battle-after-another/road-rolls-like-waves-2026-11-28.webp 'spoiler')
 
 That's the power of the format and what this film demands.
 
@@ -74,7 +74,7 @@ Regina Hall, Junglepussy, Teyana Taylor, and Chase Infiniti are incredible.
 
 And if you told me Sean Penn had a butt plug up his ass the entire shoot as a method acting choice, I would fully believe you. His performance is completely unhinged with wild physical tics that somehow work perfectly.
 
-![Sean Penn as Lockjaw walking down a gold hotel hallway in a suit, two men behind him.](/images/reviews/one-battle-after-another/lockjaw-walks-the-hallway.webp)
+![Sean Penn as Lockjaw walking down a gold hotel hallway in a suit, two men behind him.](/images/reviews/one-battle-after-another/lockjaw-walks-the-hallway-2026-11-28.webp)
 
 Benicio Del Toro will probably get overshadowed, which is a shame because his character is an absolute saint, and his underground railroad is genuinely inspiring.
 

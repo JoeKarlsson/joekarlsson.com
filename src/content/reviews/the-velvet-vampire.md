@@ -55,7 +55,7 @@ The dream sequences are where it goes from fun to stunning.
 
 Lee and Susan asleep on a bed with red sheets, set down in the middle of the open desert, while Diane steps out of a mirror toward them.
 
-![Diane in a flowing red robe walks forward inside a tall mirror frame that stands in the desert under a blue sky.](/images/reviews/the-velvet-vampire/diane-steps-out-of-the-mirror.webp)
+![Diane in a flowing red robe walks forward inside a tall mirror frame that stands in the desert under a blue sky.](/images/reviews/the-velvet-vampire/diane-steps-out-of-the-mirror-2026-11-28.webp)
 
 Red shows up everywhere else too: her dresses, her lipstick, the drapes she watches them through.
 

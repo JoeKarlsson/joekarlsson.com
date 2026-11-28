@@ -20,8 +20,8 @@ marginNotes:
     at: 'CIS Benchmark coverage'
     text: "security configuration baselines published by the Center for Internet Security. There's one written for AWS accounts."
     term: 'CIS Benchmarks'
-heroVideo: '/images/blog/unicorne-cloudquery-case-study/archival-0d8eee92.mp4'
-mastheadImage: '/images/blog/unicorne-cloudquery-case-study/archival-0d8eee92.webp'
+heroVideo: '/images/blog/unicorne-cloudquery-case-study/archival-0d8eee92-2026-11-28.mp4'
+mastheadImage: '/images/blog/unicorne-cloudquery-case-study/archival-0d8eee92-2026-11-28.webp'
 ---
 
 Unicorne, a Quebec-based AWS Advanced Tier Services Partner, used CloudQuery to change how it delivers Well-Architected Framework Reviews (WAFR) and built its FinOps SaaS product Stable on top of the same infrastructure. The company won "2025 AWS Canada Rising Star Consulting Partner of the Year" at AWS re:2025.

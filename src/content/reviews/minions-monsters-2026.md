@@ -44,7 +44,7 @@ My last Minions-adjacent trip to a theater was Despicable Me, somewhere around h
 
 The whole thing is a love letter to the birth of Hollywood. The Minions crash a 1920s Western shoot, accidentally become silent-film stars, and the movie turns into a giddy tour of early cinema.
 
-![A bandit in a black cowboy hat, a sack of loot in his fist, runs screaming down a 1920s street with a tide of Minions rolling after him and over him.](/images/reviews/minions-monsters-2026/bandit-outrunning-the-minions.webp)
+![A bandit in a black cowboy hat, a sack of loot in his fist, runs screaming down a 1920s street with a tide of Minions rolling after him and over him.](/images/reviews/minions-monsters-2026/bandit-outrunning-the-minions-2026-11-28.webp)
 
 ![A wild-haired man raises a gloved hand beside a gleaming metal robot woman while another man looks on.](/images/reviews/minions-monsters-2026/rotwang-and-the-robot-on-the.webp 'margin: Rotwang and the robot on the set of Metropolis, 1926. Wikimedia Commons, public domain.')
 
