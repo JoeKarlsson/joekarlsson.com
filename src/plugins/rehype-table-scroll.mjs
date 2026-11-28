@@ -30,6 +30,13 @@ export default function rehypeTableScroll() {
 			let th;
 			visit(node, 'element', (cell) => {
 				if (!th && cell.tagName === 'th' && text(cell)) th = cell;
+				// A cell that is only a link gets its whole box as the tap target on touch (prose.css)
+				const content = cell.children?.filter((c) => c.type !== 'text' || c.value.trim());
+				if (cell.tagName === 'td' && content?.length === 1 && content[0].tagName === 'a')
+					cell.properties = {
+						...cell.properties,
+						className: [...(cell.properties?.className ?? []), 'link-cell'],
+					};
 			});
 			const name = captionText
 				? { ariaLabel: captionText.match(/^(Table \d+)\./)?.[1] ?? captionText }

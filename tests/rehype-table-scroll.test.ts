@@ -56,4 +56,16 @@ describe('rehype-table-scroll', () => {
 			'Table 4',
 		]);
 	});
+
+	it('marks a cell that holds only a link, and not one with text beside its link', () => {
+		const onlyLink = el('td', [text(' '), el('a', [text('1/3')], { href: '/x/' })]);
+		const linkAndText = el('td', [el('a', [text('Fargo')], { href: '/y/' }), text(' (1996)')]);
+		const root: Node = {
+			type: 'root',
+			children: [el('table', [el('tbody', [el('tr', [onlyLink, linkAndText])])])],
+		};
+		run(root);
+		expect(onlyLink.properties?.className).toEqual(['link-cell']);
+		expect(linkAndText.properties?.className).toBeUndefined();
+	});
 });

@@ -403,6 +403,17 @@ pre.astro-code {
 	.prose .heading-anchor:not(:focus-visible) {
 		@apply sr-only;
 	}
+	/* A cell that is only a link (rehype-table-scroll marks it) is all tap target: the link
+	   covers the cell, so a phone gets a 44px target without rows changing size or overlapping */
+	.prose td.link-cell {
+		position: relative;
+		padding-block: 0.625rem;
+	}
+	.prose td.link-cell > a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
 	.prose pre .copy-button {
 		@apply px-3 py-3 text-sm;
 		top: 0;
