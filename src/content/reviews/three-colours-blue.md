@@ -67,7 +67,7 @@ None of it is loose. [Kieślowski had a sugar cube tested](https://www.youtube.c
 
 He timed a sugar cube.
 
-I watched Three Colours: Red right after and loved it too. It's surprisingly different from Blue, but Kieślowski is playing with the same things in both: synchronicity, coincidence, people coming up with similar ideas at similar times, bumping into each other's lives and then coming back around again. Blue is the "liberty" film of the trilogy, and I don't fully get what he's doing with that yet. It seems like liberty is a launching point for his bigger interests: Jungian psychology, European society, and the terrible chance moments in life that make you question whether people are good.
+I watched [Three Colours: Red](/reviews/three-colours-red/) right after and loved it too. It's surprisingly different from Blue, but Kieślowski is playing with the same things in both: synchronicity, coincidence, people coming up with similar ideas at similar times, bumping into each other's lives and then coming back around again. Blue is the "liberty" film of the trilogy, and I don't fully get what he's doing with that yet. It seems like liberty is a launching point for his bigger interests: Jungian psychology, European society, and the terrible chance moments in life that make you question whether people are good.
 
 He still comes across as a humanist to me. He trusts people and thinks they're good underneath, he knows life is hard, and he challenges us to be better and to keep going anyway. He also writes and directs women better than almost anyone. The only other male director I can think of who gets a woman's experience this right without sexualizing her is Miyazaki, and like Miyazaki, you can tell he admires them.
 
