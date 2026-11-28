@@ -28,6 +28,10 @@ poster: '/images/reviews/moonlight-2016/poster.webp'
 heroImage: '/images/reviews/moonlight-2016/backdrop.webp'
 heroAlt: 'A shirtless boy in silhouette walking along a beach at dusk, with palm trees against a blue sky.'
 marginNotes:
+  - type: see
+    at: One of the most important films of my life
+    text: "It fails the Bechdel test, and I'm not surprised: why that isn't a verdict on the film."
+    post: bechdel-test-movie-scripts
   - type: aside
     at: What an incredible breakout
     text: Jenkins' second feature, after Medicine for Melancholy (2008). It's adapted from Tarell Alvin McCraney's semi-autobiographical play In Moonlight Black Boys Look Blue.

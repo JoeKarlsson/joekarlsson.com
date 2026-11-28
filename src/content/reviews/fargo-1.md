@@ -29,6 +29,10 @@ heroImage: '/images/reviews/fargo-1/backdrop.webp'
 heroAlt: 'Frances McDormand in a fur police hat and parka, aiming a pistol in snowy woods beside a frozen lake.'
 marginNotes:
   - type: see
+    at: This played like gangbusters
+    text: 'It fails the Bechdel test: Marge has the most lines in the script and never talks to another woman.'
+    post: bechdel-test-movie-scripts
+  - type: see
     at: a bunch of Minnesotans
     text: 'The folk legend Fargo started: my review of Kumiko, the Treasure Hunter.'
     post: reviews/kumiko-the-treasure-hunter

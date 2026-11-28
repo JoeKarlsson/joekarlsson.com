@@ -27,14 +27,14 @@ poster: '/images/reviews/citizen-kane/poster.webp'
 heroImage: '/images/reviews/citizen-kane/backdrop.webp'
 heroAlt: 'Orson Welles in a pinstripe suit and hat standing among piles of bundled newspapers, in black and white.'
 marginNotes:
+  - type: see
+    at: This Is The best film
+    text: "It fails the Bechdel test, like 7 of Metacritic's 10 highest-rated films: how the canon scores."
+    post: bechdel-test-movie-scripts
   - type: aside
     at: every film on the AFI top
     text: 'AFI agrees: Citizen Kane is number one on both the 1998 list and the 2007 update.'
     url: https://en.wikipedia.org/wiki/AFI%27s_100_Years...100_Movies
-  - type: aside
-    at: This Is The best film
-    text: "It fails the Bechdel test, like 7 of Metacritic's 10 highest-rated films. How the canon scores:"
-    url: https://www.joekarlsson.com/blog/bechdel-test-movie-scripts/
 ---
 
 I watched every film on the AFI top 100, and can confirm, This Is The best film on that list
