@@ -35,4 +35,8 @@ pid=$(lsof -tiTCP:"$port" -sTCP:LISTEN | head -1)
 cwd=$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')
 [ "$(cd "$cwd" && pwd -P)" = "$root" ] || { echo "dev-url: port $port is served from $cwd, not $root" >&2; exit 1; }
 curl -fsS -o /dev/null --max-time 60 "$url/" || { echo "dev-url: $url doesn't answer" >&2; exit 1; }
+# A content file that fails to render leaves the server on its last good build, and every page still
+# answers 200 (2026-11-28: a plugin change looked like it did nothing for half an hour). Say so.
+errors=$(npx astro dev logs 2>&1 | grep -F '[ERROR]' | tail -3 || true)
+[ -z "$errors" ] || printf 'dev-url: some content failed to render, so pages may be stale:\n%s\n' "$errors" >&2
 echo "$url"
