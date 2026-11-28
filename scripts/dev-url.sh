@@ -22,7 +22,12 @@ if [ -z "$url" ]; then
 		[ -n "$url" ] && break
 	done
 fi
-[ -n "$url" ] || { echo "dev-url: the dev server didn't start in 45 s" >&2; exit 1; }
+# On a timeout, show why: the server's own log, since its output went to /dev/null.
+[ -n "$url" ] || {
+	echo "dev-url: the dev server didn't start in 45 s. Its log:" >&2
+	npx astro dev logs 2>&1 | tail -20 >&2
+	exit 1
+}
 
 port=${url##*:}
 pid=$(lsof -tiTCP:"$port" -sTCP:LISTEN | head -1)
