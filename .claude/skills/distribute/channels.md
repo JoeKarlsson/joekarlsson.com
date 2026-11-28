@@ -536,3 +536,19 @@ r/homeassistant, r/devops (named in blog-new's old Distribution fit), r/ClaudeAI
 - status: unclear
 - source: https://nofilmschool.com/about
 - verified: 2026-11-24
+
+### Women and Hollywood (Melissa Silverstein)
+- lanes: film
+- rule: no public pitch rules found; old guest-post page asks for under 700 words, text or Word files
+- submit: email Melissa Silverstein (melissa@womenandhollywood.com per search results; confirm on the site's contact page)
+- status: active (newsletter on Substack)
+- source: https://womenandhollywood.com/ , search 2026-11-28
+- verified: 2026-11-28 (secondhand)
+
+### TidyTuesday (R for Data Science)
+- lanes: data, dataviz, research
+- rule: anyone can "curate a dataset for a future TidyTuesday" by pull request; participants are told not to draw causal conclusions
+- format: a dataset PR (cleaning script, readme, CSVs); only data Joe can share (no script text)
+- status: active
+- source: https://github.com/rfordatascience/tidytuesday (README, pr_instructions.md)
+- verified: 2026-11-28
