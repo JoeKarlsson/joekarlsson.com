@@ -81,6 +81,8 @@ One calendar, day 0 = publish day. Every row: date, channel, what goes there, th
 | Day 7 | Awesome-list and handbook pull requests that fit |
 | Day 2, 7, 30 | Traffic check (step 6) |
 
+Every row's **What** says in plain words what the venue is and what Joe gets from it, the first time it appears ("TidyTuesday: a weekly R/Python data-viz challenge; if they pick your dataset, hundreds of people chart it and link back"). Joe asked twice what "the TidyTuesday PR" meant (2026-11-28).
+
 Copy for each row:
 - **HN:** the page's `<title>` as published (HN wants the original title, and an H1 written as a hook reads as linkbait to its mods); an author comment (who he is, why he made it, what feedback he wants; 3-5 sentences). Show HN links the repo or the thing to try.
 - **Reddit text post:** a title written for that sub's angle (never the blog title, never the same title twice), 3-6 bullets of the actual findings so the post stands on its own, the link at the bottom, flair if the sub wants it, the AI disclosure only if the sub requires it.
