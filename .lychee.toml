@@ -59,6 +59,7 @@ exclude = [
   "icebreakers\\.ws",
   "sonoff\\.tech",
   "embrace\\.io",
+  "gutenberg\\.org", # blocks automated access by policy, 503s every bot
   "dspace\\.pdau\\.edu\\.ua", # times out from GitHub runners, loads in a browser
 
   # Not real external links
@@ -71,6 +72,13 @@ exclude = [
 
 # Exclude paths that don't map to files or are known broken
 exclude_path = ["404", "hero-illustration", "http:/https:"]
+
+# GitHub answers 503 to file pages (/blob/) fetched from Actions runners, token or
+# not (2026-11-29: 77 of 91 errors). The raw file proves the same thing: the file
+# exists at that ref.
+remap = [
+  "^https://github\\.com/([^/]+)/([^/]+)/blob/([^#?]+).*$ https://raw.githubusercontent.com/$1/$2/$3",
+]
 
 # Accept these status codes as valid
 # 206: some servers answer a full GET with Partial Content (kalzumeus.com)
