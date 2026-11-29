@@ -102,7 +102,7 @@ I went with OpenRouter on the hosted side because one key reaches every open mod
 
 ![Line chart from Dirac showing open-weight versus proprietary share of OpenRouter tokens from March 19 to October 5, 2026. Open-weight models start near 40 percent, cross proprietary in late May, and end near 74 percent.](/images/blog/breaking-up-with-claude-code/openrouter-open-weight-share-dirac.webp)
 
-_Source: [Dirac](https://dirac.run/labs-market-share), from OpenRouter's usage data, through October 5, 2026. It only tracks 10 labs._
+_Source: [Dirac](https://web.archive.org/web/20261117140943/https://dirac.run/labs-market-share), from OpenRouter's usage data, through October 5, 2026. It only tracks 10 labs._
 
 <div class="callout">
 
