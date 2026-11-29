@@ -59,6 +59,7 @@ exclude = [
   "icebreakers\\.ws",
   "sonoff\\.tech",
   "embrace\\.io",
+  "dspace\\.pdau\\.edu\\.ua", # times out from GitHub runners, loads in a browser
 
   # Not real external links
   "localhost",
@@ -74,7 +75,9 @@ exclude_path = ["404", "hero-illustration", "http:/https:"]
 # Accept these status codes as valid
 # 206: some servers answer a full GET with Partial Content (kalzumeus.com)
 # 203: PubMed answers through a proxy with Non-Authoritative Information
-accept = [200, 202, 203, 204, 206, 301, 302, 307, 403, 429]
+# 405, 418: bot walls on academic sites that load fine in a browser (doi.org's
+# Brill landing, repozitorij.unipu.hr), the same reason 403 and 429 are here
+accept = [200, 202, 203, 204, 206, 301, 302, 307, 403, 405, 418, 429]
 
 # Timeout per request (seconds)
 timeout = 30

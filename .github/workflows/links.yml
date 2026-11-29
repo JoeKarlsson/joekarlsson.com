@@ -29,6 +29,8 @@ jobs:
         with:
           args: --no-progress --root-dir dist/ --config .lychee.toml dist/
           fail: false
+          # unauthenticated github.com checks get 503s (2026-11-29: 28 of 64 errors)
+          token: ${{ secrets.GITHUB_TOKEN }}
       # create-issue-from-file has no update-existing input - it only takes
       # issue-number - so look the open issue up ourselves. Passing an empty
       # value creates a new issue, which is what we want when none is open.
