@@ -1,6 +1,18 @@
 // Two panels on one shared time axis (no dual axis): top, how many nominees each ceremony were
 // mostly in another language; bottom, the Academy's international share of members.
-import { COLORS, DATA, MUTED, layers, n, panel, pct, prog, source, title } from './_chart.mjs';
+import {
+	COLORS,
+	DATA,
+	MUTED,
+	label,
+	layers,
+	n,
+	panel,
+	pct,
+	prog,
+	source,
+	title,
+} from './_chart.mjs';
 
 const Y0 = 1971;
 const Y1 = 2026;
@@ -99,22 +111,7 @@ function chart(f, { W, H, phone }) {
 		const labelled = [2016, 2020, 2026];
 		DATA.membership.forEach(([yr, v]) => {
 			if (!labelled.includes(yr)) return;
-			out.push(
-				el(
-					'text',
-					{
-						x: n(x(yr)),
-						y: n(ym(v) - 12),
-						'font-family': "var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif",
-						'font-size': 13,
-						'font-weight': 700,
-						fill: COLORS.paper,
-						'text-anchor': 'middle',
-					},
-					{ opacity: shown },
-					pct(v),
-				),
-			);
+			out.push(label(el, x(yr), ym(v) - 12, pct(v), { size: 13, anims: { opacity: shown } }));
 		});
 		return out.join('');
 	});

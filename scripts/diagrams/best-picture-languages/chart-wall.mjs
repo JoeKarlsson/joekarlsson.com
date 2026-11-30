@@ -46,7 +46,7 @@ function chart(f, { W, H, phone }) {
 		const dec = year >= 2020 ? '2020' : `${Math.floor(year / 10) * 10}`;
 		if (dec === last) return;
 		last = dec;
-		f.text(L - 8, top + i * rowH, `${dec}s`.replace('2020s', '2020s'), {
+		f.text(L - 8, top + i * rowH, `${dec}s`, {
 			size: 13,
 			color: MUTED,
 			anchor: 'end',
