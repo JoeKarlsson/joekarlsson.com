@@ -51,7 +51,7 @@
 		# Evergreen guides lost the year in their URL (2026-11-09); the homelab post's
 		# -in-2024 slug was its top Google landing page when it moved
 		~^/(?:blog|\d{4}(?:/\d{2})?)/how-to-get-started-with-home-assistant-in-20\d\d/?$ /blog/how-to-get-started-with-home-assistant/
-		~^/(?:blog|\d{4}(?:/\d{2})?)/running-devrel-2026/?$ /blog/running-devrel/
+		~^/(?:blog|\d{4}(?:/\d{2})?)/(running-devrel-2026|founding-devrel-from-scratch-2026)/?$ /blog/running-devrel/
 		~^/(?:blog|\d{4}(?:/\d{2})?)/self-hosted-music-still-sucks-in-2025/?$ /blog/self-hosted-music-still-sucks-in-2026/
 		~^/(?:blog|\d{4}(?:/\d{2})?)/how-to-get-started-building-a-(not-expensive-homelab-server|homelab-server-in-20\d\d) /blog/how-to-get-started-building-a-homelab-server/
 		# Outdated MongoDB post
