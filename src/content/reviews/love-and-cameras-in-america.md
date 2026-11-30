@@ -71,7 +71,7 @@ Even in skeptical 2008 D.C., these people are everywhere.
 
 When Ashley mentions that her pearl necklace was a Christmas gift from her longtime boyfriend, Nathan gets out of the car and ends shooting for the day. He sees her once more and says she was "more acting like Ashley rather than just being herself."
 
-<video controls playsinline preload="none" data-poster="/images/reviews/love-and-cameras-in-america/acting-like-ashley-poster.webp" width="1280" height="720" src="/images/reviews/love-and-cameras-in-america/acting-like-ashley.mp4" aria-label="Ashley in an orange top walking away barefoot across a beach toward a wooden boardwalk, the camera following her feet through the sand, as Nathan says: I saw Ashley one more time, but it wasn't the same. She was more acting like Ashley rather than just being herself, if that makes sense."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/love-and-cameras-in-america/acting-like-ashley-poster.webp" width="1280" height="720" src="/images/reviews/love-and-cameras-in-america/acting-like-ashley.mp4" aria-label="Ashley in an orange top walking away barefoot across a beach toward a wooden boardwalk, the camera following her feet through the sand, as Nathan says: I saw Ashley one more time, but it wasn't the same. She was more acting like Ashley rather than just being herself, if that makes sense."></video>
 
 _Nathan, over the last footage of Ashley._
 

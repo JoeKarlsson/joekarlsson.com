@@ -32,7 +32,7 @@ _Gerald and Birkin, mid-fight._
 
 The wrestling reminded me of a lot of modern men, especially the alpha-male types obsessed with other men: showing off, being hard, impressing each other. Here the naked wrestling is just the excuse these two need to touch and be near each other, to express the love and affection the social order denies them, and that their own fear and shame deny them too. Afterward they sit by the fire panting like it's post-coital, after nearly kissing. Then Bates's Rupert Birkin asks Reed's Gerald Crich to swear to love him, "Implicitly. Perfectly. Finally." Gerald says they'll wait till he understands it better, and he never does.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/women-in-love/swear-to-each-other-poster.webp" width="1280" height="720" src="/images/reviews/women-in-love/swear-to-each-other.mp4" aria-label="By the fire, Alan Bates as Birkin asks: Shall we swear to each other one day? After a long pause, Oliver Reed as Gerald answers: We'll wait till I understand it better."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/women-in-love/swear-to-each-other-poster.webp" width="1280" height="720" src="/images/reviews/women-in-love/swear-to-each-other.mp4" aria-label="By the fire, Alan Bates as Birkin asks: Shall we swear to each other one day? After a long pause, Oliver Reed as Gerald answers: We'll wait till I understand it better."></video>
 
 _Birkin asks, and Gerald takes his time answering._
 

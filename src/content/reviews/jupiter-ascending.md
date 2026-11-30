@@ -46,7 +46,7 @@ Channing Tatum plays a shirtless wolf man on roller skates and Eddie Redmayne wh
 
 ![Channing Tatum as Caine skating through a cornfield on his gravity boots, the corn whipping past.](/images/reviews/jupiter-ascending/caine-gliding-through-the-corn.webp)
 
-<video controls playsinline preload="none" data-poster="/images/reviews/jupiter-ascending/balem-i-create-life-poster.webp" width="1280" height="534" src="/images/reviews/jupiter-ascending/balem-i-create-life.mp4" aria-label="Eddie Redmayne as Balem, his back to Jupiter, throws his arms up at a window over his refinery and shouts: I create life! Then, quietly: And I destroy it."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/jupiter-ascending/balem-i-create-life-poster.webp" width="1280" height="534" src="/images/reviews/jupiter-ascending/balem-i-create-life.mp4" aria-label="Eddie Redmayne as Balem, his back to Jupiter, throws his arms up at a window over his refinery and shouts: I create life! Then, quietly: And I destroy it."></video>
 
 _Redmayne's Balem, to Jupiter at his refinery._
 
