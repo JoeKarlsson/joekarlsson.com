@@ -75,7 +75,7 @@ The only animal here who doesn't even try to act civilized is Willem Dafoe's Rat
 ![Rat, in a striped sweater, lounging against a jug of Bean's alcoholic cider and striking a match in the dark cellar.](/images/reviews/fantastic-mr-fox-1/rat-strikes-a-match-in-the-cider-cellar.webp)
 _Rat, Bean's cellar guard, striking a match against a jug of cider. Still via FILM-GRAB._
 
-The scene I'd describe to anyone is the wolf. Mr. Fox has a phobia of wolves, and when he sees one standing on a far-off ridge, he yells Latin at it, tries French, and then raises a fist.
+Mr. Fox has a phobia of wolves, and when he sees one standing on a far-off ridge, he yells Latin at it, tries French, and then raises a fist.
 
 ![A tiny black wolf standing on a rocky ridge above a golden field, snowy pines and white mountains behind it.](/images/reviews/fantastic-mr-fox-1/the-wolf-on-the-snowy-ridge.webp)
 _The wolf alone on a far ridge in the snow, the moment before Mr. Fox raises his fist. Still via FILM-GRAB._
