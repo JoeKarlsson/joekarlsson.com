@@ -1,5 +1,13 @@
 [
 	{
+		"title": "Fantastic Mr. Fox",
+		"year": 2009,
+		"watched": "2026-11-29",
+		"logged": "2026-11-30",
+		"rating": 4.5,
+		"rewatch": true
+	},
+	{
 		"title": "Love and Cameras in America",
 		"year": 2009,
 		"watched": "2026-11-27",
