@@ -1,0 +1,140 @@
+// Every nominee as a dot by decade: the pile at zero and the tail. The y axis is a square
+// root scale, labeled at real percentages, so the pile near 0% and the tail near 100% both
+// show; the pink bar is each decade's median.
+import {
+	COLORS,
+	DATA,
+	MUTED,
+	escapeXml,
+	label,
+	layers,
+	n,
+	panel,
+	pct,
+	source,
+	title,
+	yAxisLabel,
+} from './_chart.mjs';
+
+const DECADE = (y) => (y >= 2020 ? '2020-25' : `${Math.floor(y / 10) * 10}s`);
+const median = (xs) => {
+	const s = [...xs].sort((a, b) => a - b);
+	return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
+const BY = Object.fromEntries(
+	DATA.decades.map((d) => [d, DATA.films.filter(([, y]) => DECADE(y) === d)]),
+);
+const NAMED = [
+	'The Emigrants',
+	'Parasite',
+	'Inglourious Basterds',
+	'The Godfather Part II',
+	'Anatomy of a Fall',
+];
+const spread = (i) => (((i * 2654435761) >>> 0) / 4294967296 - 0.5) * 0.7;
+
+export const alt = `Dot plot of the non-English share of every Best Picture nominee, by decade. In every decade most films sit in a pile at zero, and the median stays near zero: ${DATA.decades.map((d) => `${d} ${(median(BY[d].map(([, , s]) => s)) * 100).toFixed(1)}%`).join(', ')}. The change is in the tail of films with a lot of foreign speech, which is biggest in 2020-25.`;
+
+function chart(f, { W, H, phone }) {
+	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
+	title(f, phone, phone ? 'The pile and the tail' : 'The pile and the tail, by decade');
+	const L = phone ? 62 : 80;
+	const R = W - (phone ? 16 : 24);
+	const top = phone ? 80 : 80;
+	const bottom = H - 70;
+	const y = (s) => bottom - Math.sqrt(s) * (bottom - top);
+	const band = (R - L) / DATA.decades.length;
+	[0, 0.01, 0.05, 0.25, 0.5, 1].forEach((v) => {
+		f.line(
+			[
+				[L, y(v)],
+				[R, y(v)],
+			],
+			{ color: v ? '#2c2c2c' : MUTED, width: v ? 1 : 1.5 },
+		);
+		f.text(L - 8, y(v), pct(v), { size: 13, color: MUTED, anchor: 'end' });
+	});
+	DATA.decades.forEach((d, i) =>
+		f.text(L + band * (i + 0.5), bottom + 16, phone ? d.replace('2020-25', '2020s') : d, {
+			size: 13,
+			color: MUTED,
+		}),
+	);
+	f.text((L + R) / 2, bottom + 34, 'Release decade', { size: 13, color: MUTED });
+	f.raw(yAxisLabel(phone ? 18 : 22, (top + bottom) / 2, 'Not in English (% of speech)'), 'groups');
+	const r = phone ? 2 : 2.6;
+	const all = DATA.decades.flatMap((d, i) =>
+		BY[d].map((fm, j) => [fm, L + band * (i + 0.5 + spread(j + i * 97))]),
+	);
+	const tips = all
+		.map(([[t, yr, s]]) => `${t}|${yr}|${(s * 100).toFixed(1)}% not in English`)
+		.join('\n');
+	f.raw(
+		`<g fill="${COLORS.chalk}" fill-opacity="0.5" data-tips="${escapeXml(tips).replace(/\n/g, '&#10;')}">${all.map(([[, , s], cx]) => `<circle cx="${n(cx)}" cy="${n(y(s))}" r="${r}"/>`).join('')}</g>`,
+		'groups',
+	);
+	source(
+		f,
+		phone ? 20 : 16,
+		H - 16,
+		phone
+			? 'Square-root scale. Source: Babel Strip'
+			: 'Square-root scale, so the pile near zero shows. Source: Babel Strip',
+	);
+	layers(f, phone, (el) => {
+		const out = [];
+		DATA.decades.forEach((d, i) => {
+			const m = median(BY[d].map(([, , s]) => s));
+			const at = 0.4 + i * 0.25;
+			const shown = (t) => (t >= at ? 1 : 0);
+			const x0 = L + band * i + 8;
+			const x1 = L + band * (i + 1) - 8;
+			out.push(
+				el(
+					'rect',
+					{ x: n(x0), y: n(y(m) - 2), width: n(x1 - x0), height: 4, fill: COLORS.pink },
+					{ opacity: shown },
+				),
+			);
+		});
+		const shownNames = (t) => (t >= 2.2 ? 1 : 0);
+		(phone ? NAMED.slice(0, 3) : NAMED).forEach((t) => {
+			const hit = all.find(([[tt]]) => tt === t);
+			if (!hit) return;
+			const [[, , s], cx] = hit;
+			const left = cx > (L + R) / 2;
+			out.push(
+				el(
+					'circle',
+					{
+						cx: n(cx),
+						cy: n(y(s)),
+						r: 4.5,
+						fill: COLORS.paper,
+						stroke: '#151515',
+						'stroke-width': 1.5,
+					},
+					{ opacity: shownNames },
+				),
+				label(el, cx + (left ? -8 : 8), y(s) + (s > 0.9 ? 12 : 0), t, {
+					size: 13,
+					anchor: left ? 'end' : 'start',
+					weight: 600,
+					anims: { opacity: shownNames },
+				}),
+			);
+		});
+		out.push(
+			label(el, R - 4, y(0) - 12, 'median', {
+				size: 13,
+				anchor: 'end',
+				color: COLORS.pink,
+				anims: { opacity: (t) => (t >= 1.8 ? 1 : 0) },
+			}),
+		);
+		return out.join('');
+	});
+}
+
+export const desktop = { height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) };
+export const phone = { height: 430, draw: (f) => chart(f, { W: 360, H: 430, phone: true }) };
