@@ -70,6 +70,11 @@ Test a preview with the [LinkedIn Post Inspector](https://www.linkedin.com/post-
 | `/robots.txt`                                                                                                                | crawlers. Also points at `llms.txt` and `llms-full.txt`                                                                                                                                                                                                                                                                                                                 |
 | `/.well-known/security.txt`                                                                                                  | security researchers (RFC 9116). Its `Policy` and first `Contact` point at `.github/SECURITY.md` and GitHub private vulnerability reporting. **Renew `Expires` every year.** A test fails 30 days before it lapses                                                                                                                                                      |
 
+### Added by Cloudflare, not the build
+
+- `agent:instructions`, `agent:endpoint`, `agent:method`, `agent:documentation` metas and `/.well-known/search?q=`: Cloudflare's Search for Agents (beta, on since 2026-11-30, dashboard: domain Overview -> Quick Actions) injects the metas into every HTML page at the edge and answers the endpoint from an AI Search index of the site. AI agents read them. They are not in `dist/`, so look at the live page. A rate-limit rule ("Search for Agents endpoint", 30 per minute per IP) guards the endpoint, since each query past 1,000 a month is billed.
+- `Accept: text/markdown` on any page: Cloudflare's Markdown for Agents converts the HTML at the edge. Check with `curl -sI -H 'Accept: text/markdown' https://www.joekarlsson.com/`.
+
 Check rich results with Google's [Rich Results Test](https://search.google.com/test/rich-results) and the [Schema Markup Validator](https://validator.schema.org/).
 
 ## Left out on purpose
