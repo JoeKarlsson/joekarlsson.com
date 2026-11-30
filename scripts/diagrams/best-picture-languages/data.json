@@ -1,2209 +1,2913 @@
 {
 	"source": "Babel Strip, dataset-v1 with judges, hand labels and language corrections; 351 Best Picture nominees released 1970-2025",
 	"decades": ["1970s", "1980s", "1990s", "2000s", "2010s", "2020-25"],
+	"langs": {
+		"a": "Italian",
+		"b": "Japanese",
+		"c": "French",
+		"d": "Portuguese",
+		"f": "German",
+		"g": "Korean",
+		"h": "Spanish",
+		"i": "Swedish",
+		"j": "Mandarin",
+		"k": "Norwegian",
+		"l": "Russian",
+		"m": "Hindi",
+		"n": "Arabic",
+		"o": "not English (by ear)",
+		"p": "Latin",
+		"q": "Somali",
+		"r": "Hungarian",
+		"s": "Danish",
+		"t": "Hebrew",
+		"u": "Turkish",
+		"v": "Persian",
+		"w": "Khmer",
+		"x": "Yiddish",
+		"y": "Polish",
+		"z": "Swahili",
+		"A": "Lakota",
+		"B": "Armenian",
+		"C": "Tamil",
+		"D": "Bengali",
+		"E": "Dutch",
+		"F": "not English (unnamed)",
+		"G": "Aramaic",
+		"H": "Hawaiian",
+		"I": "Zulu",
+		"J": "Greek",
+		"e": "English"
+	},
 	"films": [
 		[
 			"Airport",
 			1970,
 			0.004,
-			"10011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110011111111111111111111111101111110"
+			"e..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeee.eeeeee.",
+			[["Italian", 0.3]]
 		],
 		[
 			"Five Easy Pieces",
 			1970,
 			0.0,
-			"000111111111111111100001110100111110011011111111111110001111111101111001111111111111011111111000100"
+			"...eeeeeeeeeeeeeeee....eee.e..eeeee..ee.eeeeeeeeeeeee...eeeeeeee.eeee..eeeeeeeeeeeee.eeeeeeee...e..",
+			[]
 		],
 		[
 			"Love Story",
 			1970,
 			0.0,
-			"11111111111111111111110011111111111111111111111101111111001000111111111111111111010111011111111110000"
+			"eeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeee.eeeeeee..e...eeeeeeeeeeeeeeeeee.e.eee.eeeeeeeeee....",
+			[]
 		],
 		[
 			"M*A*S*H",
 			1970,
 			0.017,
-			"10011111111111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111111101111012111"
+			"e..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.ebeee",
+			[["Japanese", 1.2]]
 		],
 		[
 			"Patton",
 			1970,
 			0.105,
-			"0111111000011111101111111111111211101111220000100000111221111111211111111111111101111011101111111111100121122111111111111111121101111101111111111101011111112001111111111110"
+			".eeeeee....eeeeee.eeeeeeeeeeeeefeee.eeeeff....e.....eeeffeeeeeeefeeeeeeeeeeeeeee.eeee.eee.eeeeeeeeeee..eceeffeeeeeeeeeeeeeeeefee.eeeee.eeeeeeeeeee.e.eeeeeeef..eeeeeeeeeeee.",
+			[
+				["German", 5.5],
+				["French", 0.7],
+				["Russian", 0.2]
+			]
 		],
 		[
 			"A Clockwork Orange",
 			1971,
 			0.001,
-			"01111101101001111011111111111111110111111111111110101111111111011111111111111001111101111111111111111010111111111111111011011111111110100"
+			".eeeee.ee.e..eeee.eeeeeeeeeeeeeeee.eeeeeeeeeeeeee.e.eeeeeeeeee.eeeeeeeeeeeeee..eeeee.eeeeeeeeeeeeeeee.e.eeeeeeeeeeeeeee.ee.eeeeeeeeee.e..",
+			[]
 		],
 		[
 			"Fiddler on the Roof",
 			1971,
 			0.002,
-			"10111111110001111111111111111111111111111001111111110000111111111111111111111111111111111100110000001111111000000011111111111111111111111111111111111111011111111100101110111110000000"
+			"e.eeeeeeee...eeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeee....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..ee......eeeeeee.......eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeee..e.eee.eeeee.......",
+			[]
 		],
 		[
 			"Nicholas and Alexandra",
 			1971,
 			0.001,
-			"000111111111111111111111111111110111111001111111111111111110001111111111111100111111110000001011111111111111111011011101111111111001111111011011111111111111111111111101111110111111111100000"
+			"...eeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeee..eeeeeeeeeeeeeeeeee...eeeeeeeeeeeeee..eeeeeeee......e.eeeeeeeeeeeeeeeee.ee.eee.eeeeeeeeee..eeeeeee.ee.eeeeeeeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeee.....",
+			[]
 		],
 		[
 			"The French Connection",
 			1971,
 			0.145,
-			"00011012221111111100002111111111121100121111000000111111000010112110001000000000100011011112200010000100"
+			"...ee.eccceeeeeeee....ceeeeeeeeeecee..eceeee......eeeeee....e.eecee...e.........e...ee.eeeecc...e....e..",
+			[["French", 3.5]]
 		],
 		[
 			"The Last Picture Show",
 			1971,
 			0.001,
-			"0111111111111111111111111110111011111111011111000111111111111111111000011011110001111111111111111111111111110111101110101011110"
+			".eeeeeeeeeeeeeeeeeeeeeeeeee.eee.eeeeeeee.eeeee...eeeeeeeeeeeeeeeeee....ee.eeee...eeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.eee.e.e.eeee.",
+			[]
 		],
 		[
 			"Cabaret",
 			1972,
 			0.052,
-			"0011012111111111111111111110111111111111111111111001111111111111111111111100110101101111110011111111111112211011111121111000"
+			"..ee.efeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeee..ee.e.ee.eeeeee..eeeeeeeeeeeeettee.eeeeeefeeee...",
+			[
+				["German", 2.2],
+				["Hebrew", 0.3]
+			]
 		],
 		[
 			"Deliverance",
 			1972,
 			0.0,
-			"11111110011111101111010111111111100110011111111111111111100010000000000000000000011011100110011111111111110000"
+			"eeeeeee..eeeeee.eeee.e.eeeeeeeeee..ee..eeeeeeeeeeeeeeeeee...e....................ee.eee..ee..eeeeeeeeeeeee....",
+			[]
 		],
 		[
 			"Sounder",
 			1972,
 			0.002,
-			"1000111111100111111100011110110111111101111111011111111111111110001100110111111101111001101111111011111000"
+			"e...eeeeeee..eeeeeee...eeee.ee.eeeeeee.eeeeeee.eeeeeeeeeeeeeeee...ee..ee.eeeeeee.eeee..ee.eeeeeee.eeeee...",
+			[]
 		],
 		[
 			"The Emigrants",
 			1972,
 			0.911,
-			"0022222000020222022000200002222222222220202020022222220222222222222022200022222222211220020222220222022222202220220022220222202220222222022222220121110222222222202220020212211022222222220000000"
+			"..iiiii....i.iic.ii...i....kiiiiiiiiiii.i.i.i..iiiiiii.iiiiiiiiiiii.iii...iiiiiiiiieeii..i.iiiii.ssi.iisiii.iii.ii..iiii.iiii.sii.iiiiii.aiiiiii.eieee.iiiiiiiiii.iii..i.ieiiee.iiiiiiiiii.......",
+			[
+				["Swedish", 41.2],
+				["Danish", 0.8],
+				["Italian", 0.2]
+			]
 		],
 		[
 			"The Godfather",
 			1972,
 			0.12,
-			"0111111111111111211111111110111110111111112110101111111111011101111001111111111111101211020011111222222220111000011000011112211111111111111111111111111000011221211111110111000000"
+			".eeeeeeeeeeeeeeeoeeeeeeeeee.eeeee.eeeeeeeeaee.e.eeeeeeeeee.eee.eeee..eeeeeeeeeeeeee.eaee.a..eeeeeaaaaaaaa.eee....ee....eeeeaaeeeeeeeeeeeeeeeeeeeeeeeeee....eeppepeeeeeee.eee......",
+			[
+				["Italian", 5.1],
+				["Latin", 2.1],
+				["not English (by ear)", 0.1]
+			]
 		],
 		[
 			"A Touch of Class",
 			1973,
 			0.001,
-			"00011111111111011111111111111111111011111110111111110111111111111001111111101011111111111111111111111110110"
+			"...eeeeeeeeeee.eeeeeeeeeeeeeeeeeeee.eeeeeee.eeeeeeee.eeeeeeeeeeee..eeeeeeee.e.eeeeeeeeeeeeeeeeeeeeeeeee.ee.",
+			[]
 		],
 		[
 			"American Graffiti",
 			1973,
 			0.0,
-			"10111111111111011111111111111101101111111111111111111111011011111111111111111101111110111111111101111110011111000"
+			"e.eeeeeeeeeeee.eeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeee.eeeeee..eeeee...",
+			[]
 		],
 		[
 			"Cries and Whispers",
 			1973,
 			0.995,
-			"00000000020020222000002220222200020220020020000022222220200200222222222222000022022022222222"
+			".........i..i.iii.....iii.iiii...i.Ei..i..i.....iiiiiii.i..i..iiiiiiiiiiii....ii.ii.iiiiiiii",
+			[
+				["Swedish", 14.2],
+				["German", 0.1]
+			]
 		],
 		[
 			"The Exorcist",
 			1973,
 			0.004,
-			"00000022000011111101111111111011111111111111111010111011111111111101111110111111111111111000110111111011110010001110100000"
+			"......nn....eeeeee.eeeeeeeeee.eeeeeeeeeeeeeeeee.e.eee.eeeeeeeeeeee.eeeeee.eeeeeeeeeeeeeee...ee.eeeeee.eeee..e...eee.e.....",
+			[["Arabic", 0.1]]
 		],
 		[
 			"The Sting",
 			1973,
 			0.0,
-			"0011111111111111111111110111111110011111111111111111111111101111110111110111111111111111111111111111011111110010000011111111111000"
+			"..eeeeeeeeeeeeeeeeeeeeee.eeeeeeee..eeeeeeeeeeeeeeeeeeeeeeee.eeeeee.eeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee..e.....eeeeeeeeeee...",
+			[]
 		],
 		[
 			"Chinatown",
 			1974,
 			0.001,
-			"00111111000011111111111111011111111111010011111111111111111101111111100111111111111111111000111110001111111111111111111111111110000"
+			"..eeeeee....eeeeeeeeeeeeee.eeeeeeeeeee.e..eeeeeeeeeeeeeeeeee.eeeeeeee..eeeeeeeeeeeeeeeeee...eeeee...eeeeeeeeeeeeeeeeeeeeeeeeeee....",
+			[]
 		],
 		[
 			"Lenny",
 			1974,
 			0.0,
-			"0111100111011111111111111111111111111111110011111111111111111111111111111111111111111111111111111110111111111100"
+			".eeee..eee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeee..",
+			[]
 		],
 		[
 			"The Conversation",
 			1974,
 			0.002,
-			"000111111001111111110101111111100111110111111111111111111111101111111111111110110010101111100000100000101100000000"
+			"...eeeeee..eeeeeeeee.e.eeeeeeee..eeeee.eeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeee.ee..e.e.eeeee.....e.....e.ee........",
+			[]
 		],
 		[
 			"The Godfather Part II",
 			1974,
 			0.25,
-			"00002222012101111111111111111111110010111111022222022222210000111111111110111121111111111111111211111101221011022222222022200020011122222222111111111111101111111111100222001111011111111100111111110000000"
+			"....aaaa.eae.eeeeeeeeeeeeeeeeeeeee..e.eeeeee.aaaaa.aaaaaae....eeeeeeeeeee.eeeeheeeeeeeeeeeeeeeeheeeeee.ehhe.ee.aaaaaaaa.aap...a..eeeaaaaaaaaeeeeeeeeeeeee.eeeeeeeeeee..aaa..eeee.eeeeeeeee..eeeeeeee.......",
+			[
+				["Italian", 14.4],
+				["Spanish", 2.6],
+				["Portuguese", 0.1]
+			]
 		],
 		[
 			"The Towering Inferno",
 			1974,
 			0.0,
-			"000001111111111111111110111110111111110111011111111111111011111000001011110001010011011111010111101111111111111010111000011000010010001111111100100000000000011110000"
+			".....eeeeeeeeeeeeeeeeee.eeeee.eeeeeeee.eee.eeeeeeeeeeeeee.eeeee.....e.eeee...e.e..ee.eeeee.e.eeee.eeeeeeeeeeeee.e.eee....ee....e..e...eeeeeeee..e............eeee....",
+			[]
 		],
 		[
 			"Barry Lyndon",
 			1975,
 			0.02,
-			"011110011111111001111111111111111111111011111001111111111111111111000111111111111111111112111100001111111111101211111111111111111111011111111111111111111111111101111110111111111110000000"
+			".eeee..eeeeeeee..eeeeeeeeeeeeeeeeeeeeee.eeeee..eeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeeeeeeeceeee....eeeeeeeeeee.eceeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeeee.......",
+			[
+				["French", 0.9],
+				["German", 0.5]
+			]
 		],
 		[
 			"Dog Day Afternoon",
 			1975,
 			0.0,
-			"00001111111111111111111111111111111011111111101111111011111110111111111111101111111111111111111111111111111111101100010110100"
+			"....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeee.eeeeeee.eeeeeee.eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee...e.ee.e..",
+			[]
 		],
 		[
 			"Jaws",
 			1975,
 			0.0,
-			"0000011111111111101111111111111111111101111111111011111111110100111111111110111111111111111111011110001001010010000000000010"
+			".....eeeeeeeeeeee.eeeeeeeeeeeeeeeeeeee.eeeeeeeeee.eeeeeeeeee.e..eeeeeeeeeee.eeeeeeeeeeeeeeeeee.eeee...e..e.e..e...........e.",
+			[]
 		],
 		[
 			"Nashville",
 			1975,
 			0.001,
-			"11111111111111111111111111111111111111111111111111111111111111111111111111111111111100111101111111111111000001111111110011111111110011111111111111111111100010000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeee.eeeeeeeeeeeee.....eeeeeeeee..eeeeeeeeee..eeeeeeeeeeeeeeeeeeeee...e....",
+			[]
 		],
 		[
 			"One Flew Over the Cuckoo's Nest",
 			1975,
 			0.0,
-			"00100011111111111111111111111111111111111111111111111001111111100111111111111111110101111111111111111110111111011111111111111000000000"
+			"..e...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeee..eeeeeeeeeeeeeeeee.e.eeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeeeeeee.........",
+			[]
 		],
 		[
 			"All the President's Men",
 			1976,
 			0.0,
-			"1110111111111111111111111111111111100011111111111111111111111111111111111111111111111111111111111111111111100111111111111111110111011110000"
+			"eee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeee.eee.eeee....",
+			[]
 		],
 		[
 			"Bound for Glory",
 			1976,
 			0.0,
-			"01111111111111011111100001110000000110011101110111101110100011111111110011101111000011111111111111111101111111111111111111111010111111101111111100000"
+			".eeeeeeeeeeeee.eeeeee....eee.......ee..eee.eee.eeee.eee.e...eeeeeeeeee..eee.eeee....eeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeee.e.eeeeeee.eeeeeeee.....",
+			[]
 		],
 		[
 			"Network",
 			1976,
 			0.0,
-			"11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..",
+			[]
 		],
 		[
 			"Rocky",
 			1976,
 			0.0,
-			"001011001111111111111111111111111111111111111111111101111111111111111101000111101111111101100001001111111111111111111100"
+			"..e.ee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeee.e...eeee.eeeeeeee.ee....e..eeeeeeeeeeeeeeeeeeee..",
+			[]
 		],
 		[
 			"Taxi Driver",
 			1976,
 			0.015,
-			"001111111111110111111111111111100112111111111111111001111111011111111100111111111111111111110111101100000011110000"
+			"..eeeeeeeeeeee.eeeeeeeeeeeeeeee..eeieeeeeeeeeeeeeee..eeeeeee.eeeeeeeee..eeeeeeeeeeeeeeeeeeee.eeee.ee......eeee....",
+			[["Swedish", 0.6]]
 		],
 		[
 			"Annie Hall",
 			1977,
 			0.0,
-			"1111111111111111111111111111111111111111111111111111111111111111101111111111111111111111111100"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee..",
+			[]
 		],
 		[
 			"Julia",
 			1977,
 			0.036,
-			"0110111111111111111111110100111011110100101111111101111111001111111110111012001111021111111111111111112211111101111000"
+			".ee.eeeeeeeeeeeeeeeeeeee.e..eee.eeee.e..e.eeeeeeee.eeeeeee..eeeeeeeee.eee.ec..eeee.feeeeeeeeeeeeeeeeeelleeeeee.eeee...",
+			[
+				["Russian", 0.6],
+				["French", 0.4],
+				["German", 0.2]
+			]
 		],
 		[
 			"Star Wars",
 			1977,
 			0.0,
-			"00100111111110001111111111111111111111110111111111111111111111111111111111111111100111111011111011111111111111111111111000000"
+			"..e..eeeeeeee...eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeee.eeeee.eeeeeeeeeeeeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"The Goodbye Girl",
 			1977,
 			0.0,
-			"111111111011111111111111111111111111111111111111111111111111111111111111111111111111011111111111111111111111000"
+			"eeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeee...",
+			[]
 		],
 		[
 			"The Turning Point",
 			1977,
 			0.014,
-			"1110011111111111111111111001111111111111000011000111111111111111111101111111110000111001111111110111111000000001000"
+			"eee..eeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeee....ee...eeeeeeeeeeeeeeeeeee.eeeeeeeee....eee..eeeeeeeee.eeeeee........e...",
+			[
+				["Russian", 0.3],
+				["French", 0.2]
+			]
 		],
 		[
 			"An Unmarried Woman",
 			1978,
 			0.0,
-			"00111101111111111111111111110111111110011111111111111111111111111111111111101011110111111111110001111111111011111111111100000"
+			"..eeee.eeeeeeeeeeeeeeeeeeeee.eeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eeee.eeeeeeeeeee...eeeeeeeeee.eeeeeeeeeeee.....",
+			[]
 		],
 		[
 			"Coming Home",
 			1978,
 			0.0,
-			"11111111110111011111111111111111111111110111111111110001111111111111111111000011011110100111111111111111111011010111111111111100"
+			"eeeeeeeeee.eee.eeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeee...eeeeeeeeeeeeeeeeeee....ee.eeee.e..eeeeeeeeeeeeeeeeee.ee.e.eeeeeeeeeeeee..",
+			[]
 		],
 		[
 			"Heaven Can Wait",
 			1978,
 			0.0,
-			"011111110111111111111111111111110111111111111110111111111111111111111101111111111111111100111011110000"
+			".eeeeeee.eeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeee..eee.eeee....",
+			[]
 		],
 		[
 			"Midnight Express",
 			1978,
 			0.12,
-			"2001011100122211100011001011111111111221111111101100111111111001111111111010100100111002111000201101101111100010100000000"
+			"u..e.eee..euuueee...ee..e.eeeeeeeeeeeuueeeeeeee.ee..eeeeeeeee..eeeeeeeeee.e.e..e..eee..neee...c.ee.ee.eeeee...e.e........",
+			[
+				["Turkish", 2.6],
+				["Arabic", 0.3],
+				["French", 0.1]
+			]
 		],
 		[
 			"The Deer Hunter",
 			1978,
 			0.052,
-			"0000011111110100011111101100000000000000000100001101111001111100000000000000011011112110000000000011110000111001100001111100111110011011101001011000111111100021122001220011001110000000"
+			".....eeeeeee.e...eeeeee.ee.................e....ee.eeee..eeeee...............ee.eeeejee...........eeee....eee..ee....eeeee..eeeee..ee.eee.e..e.ee...eeeeeee...ceecj..ecc..ee..eee.......",
+			[
+				["French", 0.6],
+				["Mandarin", 0.5],
+				["Vietnamese", 0.2]
+			]
 		],
 		[
 			"All That Jazz",
 			1979,
 			0.0,
-			"1000000111111111111111111111111111111111111111001111001111111111101111111111111111111111111011011011111111111110100000000110"
+			"e......eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeee..eeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee.ee.ee.eeeeeeeeeeeee.e........ee.",
+			[]
 		],
 		[
 			"Apocalypse Now",
 			1979,
 			0.0,
-			"0100110111111111111111111111111111100110001010010111111011111111000101111111111111110111111111111110111000111111111111111110001111111111111000000100"
+			".e..ee.eeeeeeeeeeeeeeeeeeeeeeeeeeee..ee...e.e..e.eeeeee.eeeeeeee...e.eeeeeeeeeeeeeee.eeeeeeeeeeeeee.eee...eeeeeeeeeeeeeeeee...eeeeeeeeeeeee......e..",
+			[]
 		],
 		[
 			"Breaking Away",
 			1979,
 			0.022,
-			"11111111111111111101011100001111111110111011111110111100111111000001111011111011101101101111111000100"
+			"eeeeeeeeeeeeeeeeee.e.eee....eeeeeeeee.eee.eeeeeee.eeee..eeeeee.....eeee.eeeee.eee.ee.ee.eeeeeee...e..",
+			[["Italian", 0.6]]
 		],
 		[
 			"Kramer vs. Kramer",
 			1979,
 			0.0,
-			"001111111110111111111111111100001111111011111111111111111111111111111111011111111111111111111111111011000"
+			"..eeeeeeeee.eeeeeeeeeeeeeeee....eeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee.ee...",
+			[]
 		],
 		[
 			"Norma Rae",
 			1979,
 			0.0,
-			"0100111111111111111110111110111111111001111111111011111111111111111111001111101111111111111000111111111110010111000"
+			".e..eeeeeeeeeeeeeeeee.eeeee.eeeeeeeee..eeeeeeeeee.eeeeeeeeeeeeeeeeeeee..eeeee.eeeeeeeeeeeee...eeeeeeeeeee..e.eee...",
+			[]
 		],
 		[
 			"Coal Miner's Daughter",
 			1980,
 			0.0,
-			"01111111111111111111111111111111111111111111111111111111111111100111111111111111111111111111111111111111111111111101111111111"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeee",
+			[]
 		],
 		[
 			"Ordinary People",
 			1980,
 			0.0,
-			"00011111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111010111111101111110111100110000"
+			"...eeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eeeeeee.eeeeee.eeee..ee....",
+			[]
 		],
 		[
 			"Raging Bull",
 			1980,
 			0.001,
-			"0001111111111111111111101011110111000011100011111111111110011111111111111111110000111111111101111110111111111111111011111111000000"
+			"...eeeeeeeeeeeeeeeeeeee.e.eeee.eee....eee...eeeeeeeeeeeee..eeeeeeeeeeeeeeeeeee....eeeeeeeeee.eeeeee.eeeeeeeeeeeeeee.eeeeeeee......",
+			[]
 		],
 		[
 			"Tess",
 			1980,
 			0.0,
-			"0000111111111110111111111101110101111000111001111100111110111111111111111011111100001110111101100111111111000111101110001110111111111011111101101100100000001111000000"
+			"....eeeeeeeeeee.eeeeeeeeee.eee.e.eeee...eee..eeeee..eeeee.eeeeeeeeeeeeeee.eeeeee....eee.eeee.ee..eeeeeeeee...eeee.eee...eee.eeeeeeeee.eeeeee.ee.ee..e.......eeee......",
+			[]
 		],
 		[
 			"The Elephant Man",
 			1980,
 			0.0,
-			"0000011010010101111111111111011110001111111111111111111111111111111111111100111111111111000011100000000000011100100000000000"
+			".....ee.e..e.e.eeeeeeeeeeeee.eeee...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeee....eee............eee..e...........",
+			[]
 		],
 		[
 			"Atlantic City",
 			1981,
 			0.002,
-			"000100111111111111111111111111111111111000111111111000101111111111111111111111111111111111111111111111000"
+			"...e..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeee...e.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...",
+			[]
 		],
 		[
 			"Chariots of Fire",
 			1981,
 			0.01,
-			"1100111111111110111101111111111001011111111111110111111111111111111111111111111102001111111111111111111000201111111000000000"
+			"ee..eeeeeeeeeee.eeee.eeeeeeeeee..e.eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.c..eeeeeeeeeeeeeeeeeee...c.eeeeeee.........",
+			[["French", 0.4]]
 		],
 		[
 			"On Golden Pond",
 			1981,
 			0.0,
-			"00001011111111111110111111111111111111111111111111111111111111111111111111101111111001111111111111111111111000"
+			"....e.eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee..eeeeeeeeeeeeeeeeeeeeee...",
+			[]
 		],
 		[
 			"Raiders of the Lost Ark",
 			1981,
 			0.046,
-			"00111010101101111111111001110110001111100021111111100011110211110011011111001000111000000011111011221211101001100000"
+			"..eee.e.e.ee.eeeeeeeeee..eee.ee...eeeee...feeeeeeee...eeee.oeeee..ee.eeeee..e...eee.......eeeee.eeffefeee.e..ee.....",
+			[
+				["German", 1.1],
+				["not English (by ear)", 0.1]
+			]
 		],
 		[
 			"Reds",
 			1981,
 			0.034,
-			"0111111111111111111111111111111111111111111111111110111001111111111111111111111111111111211111112121000011111111111111111111111111111111101111111111111111111111011111211111001111110000111112201110"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeleeeeeeelele....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeee.eeeeeleeeee..eeeeee....eeeeeln.eee.",
+			[
+				["Russian", 3.6],
+				["Italian", 0.2],
+				["French", 0.1]
+			]
 		],
 		[
 			"E.T. the Extra-Terrestrial",
 			1982,
 			0.0,
-			"0000000011111000111000000011111111110110011111110011111111111111100101101101000011111011101101111111010001000000000"
+			"........eeeee...eee.......eeeeeeeeee.ee..eeeeeee..eeeeeeeeeeeeeee..e.ee.ee.e....eeeee.eee.ee.eeeeeee.e...e.........",
+			[]
 		],
 		[
 			"Gandhi",
 			1982,
 			0.004,
-			"011111111111111111111111111111111011111111111111100111111111111111111111111111111111111101100011111111111101110111111111111111111011011110111111111111110001111111001111111011111111111100000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee...eeeeeeeeeeee.eee.eeeeeeeeeeeeeeeeee.ee.eeee.eeeeeeeeeeeeee...eeeeeee..eeeeeee.eeeeeeeeeeee........",
+			[
+				["Hindi", 0.2],
+				["Arabic", 0.1]
+			]
 		],
 		[
 			"Missing",
 			1982,
 			0.021,
-			"021101011111111111110100111111111111111111111111111111111111112111111111122111112111111111111112111011111111111111011111000"
+			".hee.e.eeeeeeeeeeeee.e..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedeeeeeeeeeehheeeeeheeeeeeeeeeeeeeheee.eeeeeeeeeeeeee.eeeee...",
+			[["Spanish", 1.2]]
 		],
 		[
 			"The Verdict",
 			1982,
 			0.0,
-			"001011111100111111111110111111111111111100011111111010111111111111111111111011111111111111111101110011111111111111111111111110000"
+			"..e.eeeeee..eeeeeeeeeee.eeeeeeeeeeeeeeee...eeeeeeee.e.eeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeee.eee..eeeeeeeeeeeeeeeeeeeeeeeee....",
+			[]
 		],
 		[
 			"Tootsie",
 			1982,
 			0.0,
-			"011111111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111111111111100111111000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeee...",
+			[]
 		],
 		[
 			"Tender Mercies",
 			1983,
 			0.0,
-			"01111111111111111111111100111111111001111111111111111111111111100000111111111111111000000"
+			".eeeeeeeeeeeeeeeeeeeeeee..eeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeee.....eeeeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"Terms of Endearment",
 			1983,
 			0.0,
-			"110111111111111011111111111111111111111111111111111111111111011111110111111111111111111111101111111111111101111111111111111101111000"
+			"ee.eeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee.eeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeee.eeeeeeeeeeeeeeeee.eeee...",
+			[]
 		],
 		[
 			"The Big Chill",
 			1983,
 			0.0,
-			"1100001111111101111111111110111111111111111111111111111111111111111111111111111111111111111111010101111000"
+			"ee....eeeeeeee.eeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.e.eeee...",
+			[]
 		],
 		[
 			"The Dresser",
 			1983,
 			0.001,
-			"01111111100111111111111111111111111111111111111111111111111111111111111110011111111111101111111011111101111111011111000"
+			".eeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeee.eeeeeee.eeeeee.eeeeeee.eeeee...",
+			[]
 		],
 		[
 			"The Right Stuff",
 			1983,
 			0.004,
-			"1110000111111011100000111110001111111111100111111111111111111110100111111111111111111111100111111111111121110111111111111111011011111110111111111110011111111111110111011111111010000000111100000"
+			"eee....eeeeee.eee.....eeeee...eeeeeeeeeee..eeeeeeeeeeeeeeeeeeee.e..eeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeleee.eeeeeeeeeeeeeee.ee.eeeeeee.eeeeeeeeeee..eeeeeeeeeeeee.eee.eeeeeeee.e.......eeee.....",
+			[["Russian", 0.3]]
 		],
 		[
 			"A Passage to India",
 			1984,
 			0.007,
-			"00011011111111011111011111111111111111111111111100000110011111111111110111100011110002100111111111111111111111111010011111111111111111110011111111111100110011110100"
+			"...ee.eeeeeeee.eeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee.....ee..eeeeeeeeeeeee.eeee...eeee...me..eeeeeeeeeeeeeeeeeeeeeeee.e..eeeeeeeeeeeeeeeeeee..eeeeeeeeeeee..ee..eeee.e..",
+			[["Hindi", 0.4]]
 		],
 		[
 			"A Soldier's Story",
 			1984,
 			0.0,
-			"11011111111111111111111111111110011111111111110111111111011111111101111111111111111111101111111101000"
+			"ee.eeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeee.eeeeeeeee.eeeeeeeee.eeeeeeeeeeeeeeeeeeee.eeeeeeee.e...",
+			[]
 		],
 		[
 			"Amadeus",
 			1984,
 			0.01,
-			"01100011111111110111111111111011111101111101111111111111011011110101111110001111111111111111111111111100011111000111111101110010011111111111110010111000111000000"
+			".ee...eeeeeeeeee.eeeeeeeeeeee.eeeeee.eeeee.eeeeeeeeeeeee.ee.eeee.e.eeeeee...eeeeeeeeeeeeeeeeeeeeeeeeee...eeeee...eeeeeee.eee..e..eeeeeeeeeeeee..e.eee...eee......",
+			[["Italian", 0.4]]
 		],
 		[
 			"Places in the Heart",
 			1984,
 			0.0,
-			"0011110111101111111111111111111111111111101011111111111000000001111111111110011110110001111111011110101111100000"
+			"..eeee.eeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eeeeeeeeeee........eeeeeeeeeeee..eeee.ee...eeeeeee.eeee.e.eeeee.....",
+			[]
 		],
 		[
 			"The Killing Fields",
 			1984,
 			0.119,
-			"1111111111111101111120111111001111111011100001100100002022200111121111111111110011111011000011211002000000011111111002111200000000000110000000"
+			"eeeeeeeeeeeeee.eeeeew.eeeeee..eeeeeee.eee....ee..e....o.www..eeeeceeeeeeeeeeee..eeeee.ee....eewee..o.......eeeeeeee..oeeew...........ee.......",
+			[
+				["Khmer", 2.0],
+				["French", 1.0],
+				["not English (by ear)", 0.8]
+			]
 		],
 		[
 			"Kiss of the Spider Woman",
 			1985,
 			0.008,
-			"0111111111211001111111111111111111111111111111111101111111111111111111111110101111111111111111111101011101110001011110000"
+			".eeeeeeeeecee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeee.e.eeeeeeeeeeeeeeeeeeee.e.eee.eee...e.eeee....",
+			[["French", 0.4]]
 		],
 		[
 			"Out of Africa",
 			1985,
 			0.021,
-			"111110011111111111111112110111111111111111111201110001111111111111111011111101011011110111111001000101110111111120001111111111111111111111111111100111111111110000"
+			"eeeee..eeeeeeeeeeeeeeeezee.eeeeeeeeeeeeeeeeeen.eee...eeeeeeeeeeeeeeee.eeeeee.e.ee.eeee.eeeeee..e...e.eee.eeeeeeez...eeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeee....",
+			[
+				["Swahili", 0.8],
+				["Arabic", 0.2]
+			]
 		],
 		[
 			"Prizzi's Honor",
 			1985,
 			0.002,
-			"1111000011111111111111111111111101111111111111111111111111111111101101111111111111111111111111111111111110111111111111111101101100"
+			"eeee....eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee.ee.ee..",
+			[]
 		],
 		[
 			"The Color Purple",
 			1985,
 			0.004,
-			"0001111111101111111111101000100111111111111111111111011110111111111111111111101111011101111111011110101110111111111101111111110001111111111100100001200110"
+			"...eeeeeeee.eeeeeeeeeee.e...e..eeeeeeeeeeeeeeeeeeeee.eeee.eeeeeeeeeeeeeeeeeee.eeee.eee.eeeeeee.eeee.e.eee.eeeeeeeeee.eeeeeeeee...eeeeeeeeeee..e....ez..ee.",
+			[["Swahili", 0.1]]
 		],
 		[
 			"Witness",
 			1985,
 			0.054,
-			"00021101101000101111111111100110111111211011112111111021011101111111111110001110011111111000011000000010000000000"
+			"...fee.ee.e...e.eeeeeeeeeee..ee.eeeeeefee.eeeefeeeeee.fe.eee.eeeeeeeeeeee...eee..eeeeeeee....ee.......e..........",
+			[["German", 1.2]]
 		],
 		[
 			"A Room with a View",
 			1986,
 			0.017,
-			"0001111111101112111111001211111111110011111111111111111111111111100111111101111111111111111111111111111111111111100000"
+			"...eeeeeeee.eeeaeeeeee..eaeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.....",
+			[["Italian", 1.0]]
 		],
 		[
 			"Children of a Lesser God",
 			1986,
 			0.0,
-			"00001101111110000111111111011111100101111111010111111111110001111111111110111110001011111111110111000011000000111000000"
+			"....ee.eeeeee....eeeeeeeee.eeeeee..e.eeeeeee.e.eeeeeeeeeee...eeeeeeeeeeee.eeeee...e.eeeeeeeeee.eee....ee......eee......",
+			[]
 		],
 		[
 			"Hannah and Her Sisters",
 			1986,
 			0.0,
-			"00111111111111111111111101111111111111111111111011111111111111111111111111101111111111111001111111111111000"
+			"..eeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee..eeeeeeeeeeeee...",
+			[]
 		],
 		[
 			"Platoon",
 			1986,
 			0.016,
-			"001011111111111111000011111111111111101111111101111121110111111111110011110111000111111111111111111000010000000110110000"
+			"..e.eeeeeeeeeeeeee....eeeeeeeeeeeeeee.eeeeeeee.eeeeejeee.eeeeeeeeeee..eeee.eee...eeeeeeeeeeeeeeeeee....e.......ee.ee....",
+			[
+				["Mandarin", 0.3],
+				["not English (by ear)", 0.2]
+			]
 		],
 		[
 			"The Mission",
 			1986,
 			0.018,
-			"111011100000001010111100001010110000000000000001111111111111111011111111101100002111111011200000011000000000100000000110100000"
+			"eee.eee.......e.e.eeee....e.e.ee...............eeeeeeeeeeeeeeee.eeeeeeeee.ee....heeeeee.eep......ee.........e........ee.e.....",
+			[
+				["Latin", 0.2],
+				["Somali", 0.1]
+			]
 		],
 		[
 			"Broadcast News",
 			1987,
 			0.006,
-			"1111111011111111111111111111111111111111111112111111111011111111111111111111111111111111111111111111111111111111111111111111111100100"
+			"eeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeceeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..e..",
+			[
+				["French", 0.3],
+				["Spanish", 0.2]
+			]
 		],
 		[
 			"Fatal Attraction",
 			1987,
 			0.0,
-			"001111111111111110000011110111111110001010111111011111111111100111111111111001100011110011101111100101000101101110000000"
+			"..eeeeeeeeeeeeeee.....eeee.eeeeeeee...e.e.eeeeee.eeeeeeeeeeee..eeeeeeeeeeee..ee...eeee..eee.eeeee..e.e...e.ee.eee.......",
+			[]
 		],
 		[
 			"Hope and Glory",
 			1987,
 			0.0,
-			"01111111111111111110001111111011110011101011110010001011111111111111101111111110011111111111111111011111111111010"
+			".eeeeeeeeeeeeeeeeee...eeeeeee.eeee..eee.e.eeee..e...e.eeeeeeeeeeeeeee.eeeeeeeee..eeeeeeeeeeeeeeeee.eeeeeeeeeee.e.",
+			[]
 		],
 		[
 			"Moonstruck",
 			1987,
 			0.034,
-			"0001111111111101111112111111111111111111111111221111111100010011111120011111111011111101111111111110000"
+			"...eeeeeeeeeee.eeeeeeaeeeeeeeeeeeeeeeeeeeeeeeeaaeeeeeeee...e..eeeeeea..eeeeeeee.eeeeee.eeeeeeeeeeee....",
+			[["Italian", 1.4]]
 		],
 		[
 			"The Last Emperor",
 			1987,
 			0.04,
-			"00011001100111000011110111111010001010110111111111011001111111111111111111111101011011001111111110111111111111101021011110021111111111111011120101111001110011110000"
+			"...ee..ee..eee....eeee.eeeeee.e...e.e.ee.eeeeeeeee.ee..eeeeeeeeeeeeeeeeeeeeeee.e.ee.ee..eeeeeeeee.eeeeeeeeeeeee.e.be.eeee..jeeeeeeeeeeeee.eeeb.e.eeee..eee..eeee....",
+			[
+				["Japanese", 1.2],
+				["Mandarin", 0.3]
+			]
 		],
 		[
 			"Dangerous Liaisons",
 			1988,
 			0.008,
-			"000011111111111111111111111111111111111111111111111111111100112111011111111111111111111111111111111111111110101110000000"
+			"....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eepeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eee.......",
+			[["Latin", 0.4]]
 		],
 		[
 			"Mississippi Burning",
 			1988,
 			0.0,
-			"0000000111111111111111111111111110010111111111111111011111111111111101111100111111101111011011111110111111111111011001111111011"
+			".......eeeeeeeeeeeeeeeeeeeeeeeeee..e.eeeeeeeeeeeeeee.eeeeeeeeeeeeeee.eeeee..eeeeeee.eeee.ee.eeeeeee.eeeeeeeeeeee.ee..eeeeeee.ee",
+			[]
 		],
 		[
 			"Rain Man",
 			1988,
 			0.002,
-			"00011111111111111111111111111111101111111111111111111111111011111111111111110011111011110110111111111111111111111100111111111111110000"
+			"...eeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee..eeeee.eeee.ee.eeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeee....",
+			[["Italian", 0.2]]
 		],
 		[
 			"The Accidental Tourist",
 			1988,
 			0.001,
-			"11111111111101111111111111111111111111111111111111111111111100011111111111111110111110111111011111111101111111011100100000"
+			"eeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeee.eeeee.eeeeee.eeeeeeeee.eeeeeee.eee..e.....",
+			[]
 		],
 		[
 			"Working Girl",
 			1988,
 			0.006,
-			"000111111111111111111111111011111111111101101111111111111111111111011111111001011111111011111111111111111111111000"
+			"...eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeeeeeee.eeeeeeee..e.eeeeeeee.eeeeeeeeeeeeeeeeeeeeeee...",
+			[["German", 0.3]]
 		],
 		[
 			"Born on the Fourth of July",
 			1989,
 			0.012,
-			"1100000011111111111111111100111110011110000111111111110111111111111110111111111111111100011111111111112112011111111110011111110111111111110000000"
+			"ee......eeeeeeeeeeeeeeeeee..eeeee..eeee....eeeeeeeeeee.eeeeeeeeeeeeee.eeeeeeeeeeeeeeee...eeeeeeeeeeeeeheeh.eeeeeeeeee..eeeeeee.eeeeeeeeeee.......",
+			[["Spanish", 0.7]]
 		],
 		[
 			"Dead Poets Society",
 			1989,
 			0.002,
-			"111111111111111111111111111111111100111111111111101111111101111111111111011111111111111111111111111011000000010011110111111110000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeee.eeeeeeee.eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee.ee.......e..eeee.eeeeeeee....",
+			[["French", 0.1]]
 		],
 		[
 			"Driving Miss Daisy",
 			1989,
 			0.0,
-			"0001111111111111111111111111111111101111111111101111111111111111111001111111111111101111001111100000"
+			"...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeee.eeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeee.eeee..eeeee.....",
+			[]
 		],
 		[
 			"Field of Dreams",
 			1989,
 			0.0,
-			"0111011111111111111100111111111111111111111111111111110111111110111111111111111111111111111111001100000000"
+			".eee.eeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeee..ee........",
+			[]
 		],
 		[
 			"My Left Foot",
 			1989,
 			0.002,
-			"01011101111110111111100011011111100111011001110111111110111011111111011110111110111111111111111111111000"
+			".e.eee.eeeeee.eeeeeee...ee.eeeeee..eee.ee..eee.eeeeeeee.eee.eeeeeeee.eeee.eeeee.eeeeeeeeeeeeeeeeeeeee...",
+			[]
 		],
 		[
 			"Awakenings",
 			1990,
 			0.0,
-			"0010011111010011100111111111111111111011111101000000011111101111111011111111111111111111111111100111111111100001111110000"
+			"..e..eeeee.e..eee..eeeeeeeeeeeeeeeeee.eeeeee.e.......eeeeee.eeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeee....eeeeee....",
+			[]
 		],
 		[
 			"Dances With Wolves",
 			1990,
 			0.234,
-			"01001111001111110010101111101001210011110111221000101000012221122210111001111101110011000000001111200111111121112220100000120000001112222122212100211011101101100000012111000000000000"
+			".e..eeee..eeeeee..e.e.eeeee.e..eoe..eeee.eeeooe...e.e....eoooeeooAe.eee..eeeee.eee..ee........eeeeA..eeeeeeeoeeeooo.e.....eo......eeeoooAeoooeoe..oee.eee.ee.ee......eoeee............",
+			[
+				["not English (by ear)", 6.2],
+				["Lakota", 1.2],
+				["ab", 0.2]
+			]
 		],
 		[
 			"Ghost",
 			1990,
 			0.0,
-			"0011111111111000111100011111111100000101111111111111111111111111101111111011111111111111111111111111000011111100000000010000000"
+			"..eeeeeeeeeee...eeee...eeeeeeeee.....e.eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee....eeeeee.........e.......",
+			[]
 		],
 		[
 			"Goodfellas",
 			1990,
 			0.0,
-			"01111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"The Godfather Part III",
 			1990,
 			0.106,
-			"011111011111111111111111111111101111111111111111121111111111111011111111111111111111121121211111111111112112221111021211111221111110021111000200000101100020111100000000000"
+			".eeeee.eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeaeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeFeeaeaeeeeeeeeeeeeeaeeaaaeeee.aeaeeeeeaaeeeeee..aeeee...a.....e.ee...a.eeee...........",
+			[
+				["Italian", 5.1],
+				["Latin", 0.6],
+				["not English (by ear)", 0.2]
+			]
 		],
 		[
 			"Beauty and the Beast",
 			1991,
 			0.001,
-			"01111111111111111111111111111111111111111111101101111111111111111111111111110000110011000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeeeeeeeeeeee....ee..ee......",
+			[]
 		],
 		[
 			"Bugsy",
 			1991,
 			0.0,
-			"01111111111111111111111111111111111111111111111110111111111111111111111111111111111111011111111110111111111111111111111111111111101000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e......",
+			[]
 		],
 		[
 			"JFK",
 			1991,
 			0.0,
-			"11111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111011111011111111111111111111111111111111111111110000000"
+			"eeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.......",
+			[]
 		],
 		[
 			"The Prince of Tides",
 			1991,
 			0.001,
-			"0111111111101111111111111111111111111111111111111111111111111111111111111111111111111111011111011111110111111011110110100110111000000"
+			".eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeee.eeeeeee.eeeeee.eeee.ee.e..ee.eee......",
+			[]
 		],
 		[
 			"The Silence of the Lambs",
 			1991,
 			0.0,
-			"00001111111111111111011110011111010111110111111111111111111111111111111111110011110111111101110011101110010000111000000"
+			"....eeeeeeeeeeeeeeee.eeee..eeeee.e.eeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeee.eeeeeee.eee..eee.eee..e....eee......",
+			[]
 		],
 		[
 			"A Few Good Men",
 			1992,
 			0.0,
-			"0000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111111111111111100000"
+			"....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee.....",
+			[]
 		],
 		[
 			"Howards End",
 			1992,
 			0.0,
-			"00001111111111111111111111111111111111111011111111111111111111111111111111111011111111111111111111111111111111111111111111111100011111011110000"
+			"....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeee.eeee....",
+			[]
 		],
 		[
 			"Scent of a Woman",
 			1992,
 			0.0,
-			"0011111111111111111111111111111111111111111111111111111111111111111101111111111111111001111101111111111111111111111111111111111111101111111111111111011110000"
+			"..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee..eeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee.eeee....",
+			[]
 		],
 		[
 			"The Crying Game",
 			1992,
 			0.002,
-			"0011101101111111111111111111111101011110111111101111111100111110111111111111111111111110110111111111111111111000"
+			"..eee.ee.eeeeeeeeeeeeeeeeeeeeeee.e.eeee.eeeeeee.eeeeeeee..eeeee.eeeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeee...",
+			[]
 		],
 		[
 			"Unforgiven",
 			1992,
 			0.0,
-			"01111111111111111011111111111111111011111111101111111111111111110111111111111111111111111111111111111111001111111111111111110000000"
+			".eeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeee.eeeeeeeee.eeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeee.......",
+			[]
 		],
 		[
 			"In the Name of the Father",
 			1993,
 			0.0,
-			"1111111111111111111111111111111111111110011111111110111111111111111111111111100111111111111111110111111111110011111111111111111100000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeee.eeeeeeeeeee..eeeeeeeeeeeeeeeeee.....",
+			[]
 		],
 		[
 			"Schindler's List",
 			1993,
 			0.065,
-			"2122000111011111110001111111111111111111111111110111111110001001011110000121111111111111111111111111111111111011111001111010010111111101110111111111111100220011121101111111112211111010000000000000"
+			"tefy...eee.eeeeeee...eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeee...e..e.eeee....efeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeee..eeee.e..e.eeeeeee.eee.eeeeeeeeeeeee..yy..eeefee.eeeeeeeeeGteeeee.e.............",
+			[
+				["German", 1.8],
+				["Hebrew", 1.2],
+				["Polish", 0.3]
+			]
 		],
 		[
 			"The Fugitive",
 			1993,
 			0.007,
-			"00011111111111010001011111101111100100011100111001111111100111001101211111111111001010001111111111111111111001111111111111101100000"
+			"...eeeeeeeeeee.e...e.eeeeee.eeeee..e...eee..eee..eeeeeeee..eee..ee.eyeeeeeeeeeee..e.e...eeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeee.ee.....",
+			[["Polish", 0.2]]
 		],
 		[
 			"The Piano",
 			1993,
 			0.056,
-			"0110011012111111111111100001111111110011110011011011111110110100100111100110000100011011110101010010000011121110011110000"
+			".ee..ee.eoeeeeeeeeeeeee....eeeeeeeee..eeee..ee.ee.eeeeeee.ee.e..e..eeee..ee....e...ee.eeee.e.e.e..e.....eeeoeee..eeee....",
+			[
+				["not English (by ear)", 1.0],
+				["Maori", 0.2]
+			]
 		],
 		[
 			"The Remains of the Day",
 			1993,
 			0.011,
-			"011111111111111111110111111111111111111111111101111111120111111111111111111111111111111111111111111111112111111111010111111111111110000"
+			".eeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeef.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefeeeeeeeee.e.eeeeeeeeeeeeee....",
+			[
+				["German", 0.6],
+				["French", 0.1]
+			]
 		],
 		[
 			"Forrest Gump",
 			1994,
 			0.001,
-			"00011111111111111111111111011111111111111111111111011111111111111111111111111111100111111101111111111111010111001111111111111110111111000000000"
+			"...eeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeee.eeeeeeeeeeeee.e.eee..eeeeeeeeeeeeeee.eeeeee.........",
+			[]
 		],
 		[
 			"Four Weddings and a Funeral",
 			1994,
 			0.0,
-			"1101111111111111111111111111111111110111111111111100011110111111111111111111111111101111111111111111111110011111100000"
+			"ee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee...eeee.eeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeee..eeeeee.....",
+			[]
 		],
 		[
 			"Pulp Fiction",
 			1994,
 			0.0,
-			"11111001111111111111111111111111101111111111111100111111111111101111111111111111111111111000001111110100001111111111111111111111111111111111111111111100000"
+			"eeeee..eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeee..eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee.....eeeeee.e....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.....",
+			[]
 		],
 		[
 			"Quiz Show",
 			1994,
 			0.0,
-			"1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.....",
+			[]
 		],
 		[
 			"The Shawshank Redemption",
 			1994,
 			0.0,
-			"00111111111111111111111111111110111111111111111101111111111111111111011111101111111111111111111111111111111111111111110111111111111100011100000"
+			"..eeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee...eee.....",
+			[]
 		],
 		[
 			"Apollo 13",
 			1995,
 			0.0,
-			"11111111111111111111111111111011111001111111111111111111111111111111111110111111111111111111111111111111111111111111111111111111110111000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee......",
+			[]
 		],
 		[
 			"Babe",
 			1995,
 			0.0,
-			"00111111111011111101101111011111110011111111111111111111111111101111110111111111111101100000"
+			"..eeeeeeeee.eeeeee.ee.eeee.eeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeeeeee.ee.....",
+			[]
 		],
 		[
 			"Braveheart",
 			1995,
 			0.034,
-			"0111011000220111111111011111011101111100011001100000011011011121112211111111111111101100000001111110111100111111111111111010110000010110111111101111011111110001010011011010000000"
+			".eee.ee...pp.eeeeeeeee.eeeee.eee.eeeee...ee..ee......ee.ee.eeeceeecceeeeeeeeeeeeeee.ee.......eeeeee.eeee..eeeeeeeeeeeeeee.e.ee.....e.ee.eeeeeee.eeee.eeeeeee...e.e..ee.ee.e.......",
+			[
+				["French", 1.0],
+				["Latin", 0.3]
+			]
 		],
 		[
 			"Il Postino: The Postman",
 			1995,
 			0.99,
-			"000222220222222222222222022222220222220222222022222222202222222222222202222220220222222222222022220222022022200000"
+			"...aaaaa.aaaahaaaaaaaaaa.aaaaaaa.aaaaa.aaaaaa.aahaaaaaa.aaaaahaaaaaaaa.aaaaaa.aa.aaaaaaaaaaaa.aaaa.haa.aa.aaa.....",
+			[
+				["Italian", 44.6],
+				["Spanish", 2.5]
+			]
 		],
 		[
 			"Sense and Sensibility",
 			1995,
 			0.002,
-			"01111111111111011111111111111111111111111111111111111111111111111111111111111111110111111111111111111111111111010111000111111101111100000"
+			".eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee.e.eee...eeeeeee.eeeee.....",
+			[]
 		],
 		[
 			"Fargo",
 			1996,
 			0.0,
-			"000111111111111111101110111111000011111111111111111111111111111111111111001100111111111000101110000"
+			"...eeeeeeeeeeeeeeee.eee.eeeeee....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..ee..eeeeeeeee...e.eee....",
+			[]
 		],
 		[
 			"Jerry Maguire",
 			1996,
 			0.0,
-			"1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeee...",
+			[]
 		],
 		[
 			"Secrets & Lies",
 			1996,
 			0.0,
-			"0001111111111111111111111111111110111111011111111111111011111111111101110111111111111111111111111111101111111111111111111111111111111111011100"
+			"...eeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeeeeeee.eeeeeeeeeeee.eee.eeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee..",
+			[]
 		],
 		[
 			"Shine",
 			1996,
 			0.002,
-			"1111110011110011111111111001111101001111111111101111111101100000001101111110100100110111111111101101100000"
+			"eeeeee..eeee..eeeeeeeeeee..eeeee.e..eeeeeeeeeee.eeeeeeee.ee.......ee.eeeeee.e..e..ee.eeeeeeeeee.ee.ee.....",
+			[]
 		],
 		[
 			"The English Patient",
 			1996,
 			0.054,
-			"200011110111011011110211011111111111111101111111112201111111111110111110011011110111111111111111111111111111100101110100011111110011111111111011110110011110000000"
+			"n...eeee.eee.ee.eeee.nee.eeeeeeeeeeeeeee.eeeeeeeeenn.eeeeeeeeeeee.eeeee..ee.eeee.eeeeeeeeeeeeeeeeeeeeeeeeeeee..e.eee.e...eeeeeee..eeeeeeeeeee.eeee.ee..eeee.......",
+			[
+				["Arabic", 1.6],
+				["German", 1.0]
+			]
 		],
 		[
 			"As Good as It Gets",
 			1997,
 			0.001,
-			"1111111111111111111111111111111111111111011111111111111111111110111111111111111111111111111111110111111111111111111111111111111111111111100"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..",
+			[]
 		],
 		[
 			"Good Will Hunting",
 			1997,
 			0.0,
-			"0001111111111111111111111111111111111111111111111110111111111111111111111111111111111111111111111110111111111110111111100111010"
+			"...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeee.eeeeeee..eee.e.",
+			[]
 		],
 		[
 			"L.A. Confidential",
 			1997,
 			0.0,
-			"111111111111111111111111111111111111111111111111111111111011101111111111101111111111111111111111111111111110111111111110100011011110110000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.eeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeee.e...ee.eeee.ee....",
+			[]
 		],
 		[
 			"The Full Monty",
 			1997,
 			0.001,
-			"11111111111111111111111111111111111111111111111111111111110011101111111110110111111111000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eee.eeeeeeeee.ee.eeeeeeeee......",
+			[]
 		],
 		[
 			"Titanic",
 			1997,
 			0.002,
-			"001111111111111111111011111111001111101111111111111111111111111110000111111111111111111111100010010000111111111111111111010100011111111111000100001011110000001000000001111110000011111000011000000"
+			"..eeeeeeeeeeeeeeeeeee.eeeeeeee..eeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee....eeeeeeeeeeeeeeeeeeeeee...e..e....eeeeeeeeeeeeeeeeee.e.e...eeeeeeeeeee...e....e.eeee......e........eeeeee.....eeeee....ee......",
+			[["Italian", 0.1]]
 		],
 		[
 			"Elizabeth",
 			1998,
 			0.044,
-			"0011111100101100111111111120111111110111011100211111111111102111211111111111112111111010111111111111111100011111110000000000"
+			"..eeeeee..e.ee..eeeeeeeeeep.eeeeeeee.eee.eee..ceeeeeeeeeeee.ceeeceeeeeeeeeeeeeceeeeee.e.eeeeeeeeeeeeeeee...eeeeeee..........",
+			[
+				["French", 1.0],
+				["Latin", 0.3]
+			]
 		],
 		[
 			"Life Is Beautiful",
 			1998,
 			0.989,
-			"222222222222222222222222222222222222222222222220222202222222000222222222222222002222222222020220022222222202001120000"
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa.aaaaaaa...aaaafaaaaaaaaaa..aaaaaaaaaa.a.aa..aaaaaaaaa.f..eea....",
+			[
+				["Italian", 57.2],
+				["German", 1.7]
+			]
 		],
 		[
 			"Saving Private Ryan",
 			1998,
 			0.015,
-			"0000010000000111101111001000111011111111111111111111111111011111111111111111111111111110111210011111110101111111111101111111112101000000001000002000000002001111000000000"
+			".....e.......eeee.eeee..e...eee.eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeee.eeefe..eeeeeee.e.eeeeeeeeeee.eeeeeeeeece.e........e.....f........f..eeee.........",
+			[
+				["French", 0.4],
+				["German", 0.4]
+			]
 		],
 		[
 			"Shakespeare in Love",
 			1998,
 			0.0,
-			"0111011111111111111111111111111111111111111111101111111111111111111111111111111111111111101100111111111111011111111110000000"
+			".eee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee..eeeeeeeeeeee.eeeeeeeeee.......",
+			[]
 		],
 		[
 			"The Thin Red Line",
 			1998,
 			0.008,
-			"001010111001111011101111111001010000111101111000111101011011011011111111110000111111110101111000001011111100000111200111100111111111111001110111011001011220011111100000000"
+			"..e.e.eee..eeee.eee.eeeeeee..e.e....eeee.eeee...eeee.e.ee.ee.ee.eeeeeeeeee....eeeeeeee.e.eeee.....e.eeeeee.....eeeb..eeee..eeeeeeeeeeee..eee.eee.ee..e.eebb..eeeeee........",
+			[["Japanese", 0.2]]
 		],
 		[
 			"American Beauty",
 			1999,
 			0.0,
-			"11111111111110110111110111111111111111110101111111111111111111110111101111111111111111011011111111111011010111100111110000"
+			"eeeeeeeeeeeee.ee.eeeee.eeeeeeeeeeeeeeeee.e.eeeeeeeeeeeeeeeeeeeee.eeee.eeeeeeeeeeeeeeee.ee.eeeeeeeeeee.ee.e.eeee..eeeee....",
+			[]
 		],
 		[
 			"The Cider House Rules",
 			1999,
 			0.0,
-			"011111011111100111111111111111111111111110111111111111111111111111111111110111111111111111111111111111111111101111111011100000"
+			".eeeee.eeeeee..eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee.eee.....",
+			[]
 		],
 		[
 			"The Green Mile",
 			1999,
 			0.004,
-			"001101111101111111100011111111111011111111111011111111011100111010111111111111111011111111100111111111111000111110111111111111111001100101111111100010100011111111100111110001011111100000000"
+			"..ee.eeeee.eeeeeeee...eeeeeeeeeee.eeeeeeeeeee.eeeeeeee.eee..eee.e.eeeeeeeeeeeeeee.eeeeeeeee..eeeeeeeeeeee...eeeee.eeeeeeeeeeeeeee..ee..e.eeeeeeee...e.e...eeeeeeeee..eeeee...e.eeeeee........",
+			[["French", 0.2]]
 		],
 		[
 			"The Insider",
 			1999,
 			0.013,
-			"00011110111112111111001011111111111001101111111111111011111111111111111111111110111111101001111111001111111111111111111111111111011111111111111111111111000000"
+			"...eeee.eeeeeneeeeee..e.eeeeeeeeeee..ee.eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee.e..eeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeee......",
+			[
+				["Arabic", 0.7],
+				["Japanese", 0.2]
+			]
 		],
 		[
 			"The Sixth Sense",
 			1999,
 			0.0,
-			"000011111110011001111111111111111111111111111111111111011110111111111110111001011000111111111111100011000000"
+			"....eeeeeee..ee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.eeeeeeeeeee.eee..e.ee...eeeeeeeeeeeee...ee......",
+			[]
 		],
 		[
 			"Chocolat",
 			2000,
 			0.003,
-			"01111111111011111111111110111111111111111111111111111111111111111111111111110111010011100000111111111111111001111111100000"
+			".eeeeeeeeee.eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.e..eee.....eeeeeeeeeeeeeee..eeeeeeee.....",
+			[["French", 0.1]]
 		],
 		[
 			"Crouching Tiger, Hidden Dragon",
 			2000,
 			0.992,
-			"0222222222222220020002222222222222022202222222222222200000202022222022222222222222222222220000220222200202202002020010000"
+			".jjjjjjjjjjjjjj..j...jjjjjjjjjjjjj.jjj.jjjjjjjjjjjjjj.....j.j.jjjuj.jjjjjjjjjjjjjjjjjjjjjj....jj.jjjj..j.jj.j..j.j..e....",
+			[
+				["Mandarin", 30.6],
+				["Turkish", 0.2]
+			]
 		],
 		[
 			"Erin Brockovich",
 			2000,
 			0.0,
-			"111011111111111101111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111011011111111111111000000"
+			"eee.eeeeeeeeeeee.eeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"Gladiator",
 			2000,
 			0.001,
-			"000110110000011110011111111111111011111010010000111111111110000111111110111110011111111111011000111100001111111101111000011011111111000100110111101001111110000100100000000"
+			"...ee.ee.....eeee..eeeeeeeeeeeeee.eeeee.e..e....eeeeeeeeeee....eeeeeeee.eeeee..eeeeeeeeeee.ee...eeee....eeeeeeee.eeee....ee.eeeeeeee...e..ee.eeee.e..eeeeee....e..e........",
+			[]
 		],
 		[
 			"Traffic",
 			2000,
 			0.157,
-			"0222221111110111111111111112211102111122111111221111122201111111221111112221111111111110111111120000111122222001111111111121011110111101111100000000"
+			".hhhhheeeeee.eeeeeeeeeeeeeehheee.heeeehheeeeeehheeeeehhh.eeeeeeehheeeeeehhheeeeeeeeeeee.eeeeeeeh....eeeehhhhh..eeeeeeeeeeehe.eeee.eeee.eeeee........",
+			[["Spanish", 9.1]]
 		],
 		[
 			"A Beautiful Mind",
 			2001,
 			0.001,
-			"0111111111111111111111011111111111111111111110011111111110111111111111111100111111111110011011101111111011111111010011111111111010000000"
+			".eeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeee..eeeeeeeeee.eeeeeeeeeeeeeeee..eeeeeeeeeee..ee.eee.eeeeeee.eeeeeeee.e..eeeeeeeeeee.e.......",
+			[]
 		],
 		[
 			"Gosford Park",
 			2001,
 			0.0,
-			"010111111111111111111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111111111101111111111111111000"
+			".e.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee...",
+			[]
 		],
 		[
 			"In the Bedroom",
 			2001,
 			0.0,
-			"001100111111111111111111111111111111110011001111111111110111101111110111111100011111111011111110111101010111111111010011000100000000"
+			"..ee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..ee..eeeeeeeeeeee.eeee.eeeeee.eeeeeee...eeeeeeee.eeeeeee.eeee.e.e.eeeeeeeee.e..ee...e........",
+			[]
 		],
 		[
 			"Moulin Rouge!",
 			2001,
 			0.0,
-			"00111111111110111111101111111110111111111111110111110111111111111111111111111110110000111111110111110011111110000000011100000000"
+			"..eeeeeeeeeee.eeeeeee.eeeeeeeee.eeeeeeeeeeeeee.eeeee.eeeeeeeeeeeeeeeeeeeeeeeeee.ee....eeeeeeee.eeeee..eeeeeee........eee........",
+			[]
 		],
 		[
 			"The Lord of the Rings: The Fellowship of the Ring",
 			2001,
 			0.001,
-			"11111111111111111111111111101011111111111111110101111111111111001001110001111111111111111111111111101011111111111111000001001001001111111111111111010111111000100010011111010001000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeee.e.eeeeeeeeeeeeeeee.e.eeeeeeeeeeeee..e..eee...eeeeeeeeeeeeeeeeeeeeeeeeee.e.eeeeeeeeeeeeee.....e..e..e..eeeeeeeeeeeeeeee.e.eeeeee...e...e..eeeee.e...e...",
+			[]
 		],
 		[
 			"Chicago",
 			2002,
 			0.001,
-			"000011011111111111111111111111111111111111111111111111111111111111111111111110111111111111111111110111110000000000"
+			"....ee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeee.eeeee..........",
+			[]
 		],
 		[
 			"Gangs of New York",
 			2002,
 			0.001,
-			"01011011100011111111111111111111111111111111111111111111111111110101011111111111111110111111100111111110111101111011111111101111111111111011111111111000000111000000000"
+			".e.ee.eee...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.e.eeeeeeeeeeeeeeee.eeeeeee..eeeeeeee.eeee.eeee.eeeeeeeee.eeeeeeeeeeeee.eeeeeeeeeee......eee.........",
+			[]
 		],
 		[
 			"The Hours",
 			2002,
 			0.001,
-			"01110000111111111011111111111111111111111011111111111111111001011110111111101111101110111111111011111101110000"
+			".eee....eeeeeeeee.eeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeee..e.eeee.eeeeeee.eeeee.eee.eeeeeeeee.eeeeee.eee....",
+			[]
 		],
 		[
 			"The Lord of the Rings: The Two Towers",
 			2002,
 			0.004,
-			"010011101111011111111111011100001100001101111110101101110111101111111111111011001111110100001011110111011111111100110111110111011110100001100110000001111110111100001111111100000000"
+			".e..eee.eeee.eeeeeeeeeee.eee....ee....ee.eeeeee.e.ee.eee.eeee.eeeeeeeeeeeee.ee..eeeeee.e....e.eeee.eee.eeeeeeeee..ee.eeeee.eee.eeee.e....ee..ee......eeeeee.eeee....eeeeeeee........",
+			[["Sindarin", 0.1]]
 		],
 		[
 			"The Pianist",
 			2002,
 			0.099,
-			"001111111111111111121110110110001121111112101011100000110001101110122220011111100011100010111011011111110000000000000000001000000020202201120100000000"
+			"..eeeeeeeeeeeeeeeeefeee.ee.ee...eefeeeeeefe.e.eee.....ee...ee.eee.effff..eeeeee...eee...e.eee.ee.eeeeeee..................e.......f.f.ff.eel.e........",
+			[
+				["German", 2.4],
+				["Russian", 0.3]
+			]
 		],
 		[
 			"Lost in Translation",
 			2003,
 			0.169,
-			"021111012222211121111111111111211112011111111111111100011111121111021111100002221221111001111000000000"
+			".beeee.ebbbbbeeebeeeeeeeeeeeeebeeeeb.eeeeeeeeeeeeeee...eeeeeebeeee.aeeeee....bbbefbeeee..eeee.........",
+			[
+				["Japanese", 5.2],
+				["German", 0.3],
+				["Italian", 0.2]
+			]
 		],
 		[
 			"Master and Commander: The Far Side of the World",
 			2003,
 			0.0,
-			"0000111111101101111110111110111111111111000111111110001111111111111111111111111011101111101101111101111111111110100000101110111000000000000"
+			"....eeeeeee.ee.eeeeee.eeeee.eeeeeeeeeeee...eeeeeeee...eeeeeeeeeeeeeeeeeeeeeeeee.eee.eeeee.ee.eeeee.eeeeeeeeeeee.e.....e.eee.eee............",
+			[]
 		],
 		[
 			"Mystic River",
 			2003,
 			0.0,
-			"011111101111011111111111111111111110111111111111111111101111111111011111111111111111111111111111111111111111111111110101011111101100000000"
+			".eeeeee.eeee.eeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeee.eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.e.eeeeee.ee........",
+			[]
 		],
 		[
 			"Seabiscuit",
 			2003,
 			0.001,
-			"011011111101111101101100010111110111010111111111011100110110111011111111111111100111111111111011111111010001101101111111111111110001000000000"
+			".ee.eeeeee.eeeee.ee.ee...e.eeeee.eee.e.eeeeeeeee.eee..ee.ee.eee.eeeeeeeeeeeeeee..eeeeeeeeeeee.eeeeeeee.e...ee.ee.eeeeeeeeeeeeeee...e.........",
+			[]
 		],
 		[
 			"The Lord of the Rings: The Return of the King",
 			2003,
 			0.003,
-			"0000000111111111111100011111110111111111000100000111100100111111110101011110111111111101111100001010010001101000011000000001000111110001111101111110101110111100000000000100001000100111111100010100000000"
+			".......eeeeeeeeeeeee...eeeeeee.eeeeeeeee...e.....eeee..e..eeeeeeee.e.e.eeee.eeeeeeeeee.eeeee....e.e..e...ee.e....ee........e...eeeee...eeeee.eeeeee.e.eee.eeee...........e....e...e..eeeeeee...e.e........",
+			[]
 		],
 		[
 			"Finding Neverland",
 			2004,
 			0.001,
-			"111111111111111111111111111111111111111111111111111111111111111111110110111111111111111100111111000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeee..eeeeee......",
+			[]
 		],
 		[
 			"Million Dollar Baby",
 			2004,
 			0.0,
-			"0111111111111111111111111111001111111111111111111111111111111111011111111111111111111011111100111111111111111001111011101100111100000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeee.eeeeee..eeeeeeeeeeeeeee..eeee.eee.ee..eeee.....",
+			[]
 		],
 		[
 			"Ray",
 			2004,
 			0.0,
-			"011111111111111111111011101111111101111111111111111111111111111111011101111111111111111111111111111111111111111111111111111111111111111111111111100001000"
+			".eeeeeeeeeeeeeeeeeeee.eee.eeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee....e...",
+			[]
 		],
 		[
 			"Sideways",
 			2004,
 			0.011,
-			"10101111111111111111111111111111111111111111111111111111111111111110111111111111101001111111111111111111111010111221110111100000"
+			"e.e.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee.e..eeeeeeeeeeeeeeeeeeeeee.e.eeeBBeee.eeee.....",
+			[["Armenian", 0.7]]
 		],
 		[
 			"The Aviator",
 			2004,
 			0.0,
-			"011111111111111111111111101111111111111111110001111111111111111111111111111111101111111011111111111111111101111111111111111111111111111111011111111111111111111111110000010"
+			".eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee.eeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee.....e.",
+			[]
 		],
 		[
 			"Brokeback Mountain",
 			2005,
 			0.001,
-			"000011111101111111111111110000001011111111011110110111010111111011111111101110111101111110111111111111111111101111111110000111000101000"
+			"....eeeeee.eeeeeeeeeeeeeee......e.eeeeeeee.eeee.ee.eee.e.eeeeee.eeeeeeeee.eee.eeee.eeeeee.eeeeeeeeeeeeeeeeeee.eeeeeeeee....eee...e.e...",
+			[]
 		],
 		[
 			"Capote",
 			2005,
 			0.0,
-			"0001111111111011111111111111011111111111111111100111111111111111111111111111111111111111011101011111110111100000000"
+			"...eeeeeeeeee.eeeeeeeeeeeeee.eeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.e.eeeeeee.eeee........",
+			[]
 		],
 		[
 			"Crash",
 			2005,
 			0.002,
-			"00111111111111111111111111111111111111111111111111110111211001011111111111111111011101101110101111111100000011000010"
+			"..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeevee..e.eeeeeeeeeeeeeeeee.eee.ee.eee.e.eeeeeeee......ee....e.",
+			[]
 		],
 		[
 			"Good Night, and Good Luck",
 			2005,
 			0.0,
-			"001111111111111111111110111111111111111111111111111111111111111111111111111111111111111111100"
+			"..eeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..",
+			[]
 		],
 		[
 			"Munich",
 			2005,
 			0.102,
-			"01111211112111111111111120111211112220211111112011110211111111110011111112001101111111110111111111111111121111111111000111111111000011011111111001110000111100000000"
+			".eeeeneeeeteeeeeeeeeeeeeh.eeefeeeeaaa.neeeeeeec.eeee.ceeeeeeeeee..eeeeeeen..ee.eeeeeeeee.eeeeeeeeeeeeeeeeneeeeeeeeee...eeeeeeeee....ee.eeeeeeee..eee....eeee........",
+			[
+				["French", 1.6],
+				["Arabic", 1.5],
+				["Italian", 1.4]
+			]
 		],
 		[
 			"Babel",
 			2006,
 			0.554,
-			"022222020121122111010222000022200222110111211022222222222020021210000000002222202211011000002102202220022010000101001001110000111222000000000000"
+			".nnnnn.n.eheehheee.e.bbb....nnn..hhhee.eeenee.bbbbnnnnnnh.h..nece.........bbnnn.hhee.ee.....ne.bb.bbb..nn.e....e.e..e..eee....eeebbb............",
+			[
+				["Arabic", 5.3],
+				["Spanish", 4.4],
+				["Japanese", 2.9]
+			]
 		],
 		[
 			"Letters from Iwo Jima",
 			2006,
 			0.921,
-			"002220222222222222222220222222222222222222220022222222220202222220002202002222222222022112220221122002200222020110020222220220000020112000000"
+			"..bbb.bbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbb..bbbbbbbbbb.b.bbbbbb...bb.b..bbbbbbbbbb.bbeebbb.bbeebb..bb..bbb.b.ee..b.bbbbb.bb.....b.eeb......",
+			[["Japanese", 24.4]]
 		],
 		[
 			"Little Miss Sunshine",
 			2006,
 			0.0,
-			"1111111111111111111111111111111111111111011111001111101101100011111011111111111101111101111000010111110"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeee..eeeee.ee.ee...eeeee.eeeeeeeeeeee.eeeee.eeee....e.eeeee.",
+			[]
 		],
 		[
 			"The Departed",
 			2006,
 			0.009,
-			"11111111111111111111111111111111111111111111111111111111111111111121111111111111111111110011111111111110111111111000111111011111101111111111110000000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeejeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeee.eeeeeeeee...eeeeee.eeeeee.eeeeeeeeeeee..........",
+			[["Mandarin", 0.7]]
 		],
 		[
 			"The Queen",
 			2006,
 			0.0,
-			"11111111111101111111111111111111111111111111111111111111111011011111111111111111111111110111111111000000"
+			"eeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeee......",
+			[]
 		],
 		[
 			"Atonement",
 			2007,
 			0.035,
-			"001111100111001111111100111011100110001110111100012111111011011111001000011010111111111010222111111101111011111110000000000"
+			"..eeeee..eee..eeeeeeee..eee.eee..ee...eee.eeee...eceeeeee.ee.eeeee..e....ee.e.eeeeeeeee.e.ccceeeeeee.eeee.eeeeeee..........",
+			[["French", 0.9]]
 		],
 		[
 			"Juno",
 			2007,
 			0.0,
-			"0111110111111111111111111110111111111111111111111111111111111111111111111000111111111111011111000"
+			".eeeee.eeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeee.eeeee...",
+			[]
 		],
 		[
 			"Michael Clayton",
 			2007,
 			0.0,
-			"111111111111100011111111111111111111111111111111111111111111110111111100111111111111100011111111011110100111111110000000"
+			"eeeeeeeeeeeee...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee..eeeeeeeeeeeee...eeeeeeee.eeee.e..eeeeeeee.......",
+			[]
 		],
 		[
 			"No Country for Old Men",
 			2007,
 			0.001,
-			"111111000110001100000111111111110111110111111000000011111000001000100000111111110111111111111111011100111111111011111000000"
+			"eeeeee...ee...ee.....eeeeeeeeeee.eeeee.eeeeee.......eeeee.....e...e.....eeeeeeee.eeeeeeeeeeeeeee.eee..eeeeeeeee.eeeee......",
+			[]
 		],
 		[
 			"There Will Be Blood",
 			2007,
 			0.0,
-			"000000000000001111111111101111011111111111110011110111111110001101001101110111111001111101011111100111011100011111111011111110010111111011111111111111000000000"
+			"..............eeeeeeeeeee.eeee.eeeeeeeeeeeee..eeee.eeeeeeee...ee.e..ee.eee.eeeeee..eeeee.e.eeeeee..eee.eee...eeeeeeee.eeeeeee..e.eeeeee.eeeeeeeeeeeeee.........",
+			[]
 		],
 		[
 			"Frost/Nixon",
 			2008,
 			0.0,
-			"11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111111111111111000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"Milk",
 			2008,
 			0.0,
-			"001111111111111111111111111111111111111110111101111111111111111111111111111111101111111111111111111111111111111111111111100000000"
+			"..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee........",
+			[]
 		],
 		[
 			"Slumdog Millionaire",
 			2008,
 			0.215,
-			"0111111012122021110112012012002022220010001111101111122111110211111111111111011011111201111111111212021111111000022000001"
+			".eeeeee.ememm.meee.eem.em.em..m.mmmm..e...eeeee.eeeeemmeeeee.oeeeeeeeeeeeeee.ee.eeeeem.eeeeeeeeeemem.meeeeeee....mm.....e",
+			[
+				["Hindi", 6.3],
+				["not English (by ear)", 0.2]
+			]
 		],
 		[
 			"The Curious Case of Benjamin Button",
 			2008,
 			0.01,
-			"11111111110111111111111111111111111111111111111111111111111111111111111111011111001111111111111111111101001111111111111111111111111111101111111111111001111110100000000"
+			"eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeee..eeeeeeeeeeeeeeeeeeee.e..eeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee..eeeeee.e........",
+			[["Russian", 0.4]]
 		],
 		[
 			"The Reader",
 			2008,
 			0.0,
-			"0100011110011000111111101011111111010111110001011111111111111111111001110111000011111111110011111111100110111111011000000000"
+			".e...eeee..ee...eeeeeee.e.eeeeeeee.e.eeeee...e.eeeeeeeeeeeeeeeeeeee..eee.eee....eeeeeeeeee..eeeeeeeee..ee.eeeeee.ee.........",
+			[]
 		],
 		[
 			"A Serious Man",
 			2009,
 			0.062,
-			"1221222101011111111111111111000201111111111111111112111111111111111111111111111111111112101101111111000000"
+			"exxexxxe.e.eeeeeeeeeeeeeeeee...f.eeeeeeeeeeeeeeeeeefeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeete.ee.eeeeeee......",
+			[
+				["Yiddish", 1.7],
+				["Hebrew", 0.7],
+				["German", 0.6]
+			]
 		],
 		[
 			"An Education",
 			2009,
 			0.007,
-			"00011111111111111111111011111111111111111110111111011111111111011111111111111111111111111111111100000"
+			"...eeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.....",
+			[["French", 0.3]]
 		],
 		[
 			"Avatar",
 			2009,
 			0.002,
-			"111111111111111111111111001111000101011111111111111111111111111111001101011101111011111111111111111111100101111111110111111111111111111010011010000110001101000000"
+			"eeeeeeeeeeeeeeeeeeeeeeee..eeee...e.e.eeeeeeeeeeeeeeeeeeeeeeeeeeeee..ee.e.eee.eeee.eeeeeeeeeeeeeeeeeeeee..e.eeeeeeeee.eeeeeeeeeeeeeeeeee.e..ee.e....ee...ee.e......",
+			[]
 		],
 		[
 			"District 9",
 			2009,
 			0.002,
-			"11111111111111111111011111111111111111111111101111111101111101111111111111011100010111010011010000010111100000000"
+			"eeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeee.eeeee.eeeeeeeeeeeee.eee...e.eee.e..ee.e.....e.eeee........",
+			[]
 		],
 		[
 			"Inglourious Basterds",
 			2009,
 			0.533,
-			"002022221111111111122111222111111101210222222220222222222222222211111111222222222222222222221111111112112202222222222222111011111111001112220101001111000"
+			"..c.cccceeeeeeeeeeecceeefffeeeeeee.efe.ccccfccc.fcfcfffccccccfcceeeeeeeeffffffffffffffffffffeeeeeeeeefeeff.ccffffaafcfffeee.eeeeeeee..eeeccc.e.e..eeee...",
+			[
+				["German", 24.2],
+				["French", 13.1],
+				["Italian", 1.1]
+			]
 		],
 		[
 			"Precious: Based on the Novel \"Push\" by Sapphire",
 			2009,
 			0.002,
-			"01111110111111111111111111011111111111111110111111111111111111001000011111111111111011111111111111111110000000"
+			".eeeeee.eeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeee..e....eeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeee.......",
+			[["Italian", 0.1]]
 		],
 		[
 			"The Blind Side",
 			2009,
 			0.0,
-			"111101111111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000"
+			"eeee.eeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.....",
+			[]
 		],
 		[
 			"The Hurt Locker",
 			2009,
 			0.051,
-			"22111111110111111110001000111112111111111111111111111111111111111101011111111100111100111011111011110111111101111111101111111000000"
+			"nneeeeeeee.eeeeeeee...e...eeeeeneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eeeeeeeee..eeee..eee.eeeee.eeee.eeeeeee.eeeeeeee.eeeeeee......",
+			[
+				["Arabic", 1.7],
+				["not English (by ear)", 0.2]
+			]
 		],
 		[
 			"Up",
 			2009,
 			0.0,
-			"1111111100000111111011001110111111111111111111111111111111111001111010000001111111000111100000110"
+			"eeeeeeee.....eeeeee.ee..eee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeee.e......eeeeeee...eeee.....ee.",
+			[]
 		],
 		[
 			"Up in the Air",
 			2009,
 			0.0,
-			"00011111111111111111111111101111111111111111111111111111111111111111111111111111111111001111111111111111011011"
+			"...eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeee.ee.ee",
+			[]
 		],
 		[
 			"127 Hours",
 			2010,
 			0.0,
-			"0110010011111110000000001001000011101101000111011000000011111000100111110000000000000010010000"
+			".ee..e..eeeeeee.........e..e....eee.ee.e...eee.ee.......eeeee...e..eeeee..............e..e....",
+			[]
 		],
 		[
 			"Black Swan",
 			2010,
 			0.0,
-			"0000101111110111111111000111111110111110011001110111011111111111100110011101111001000111000011000010001000000"
+			"....e.eeeeee.eeeeeeeee...eeeeeeee.eeeee..ee..eee.eee.eeeeeeeeeeee..ee..eee.eeee..e...eee....ee....e...e......",
+			[]
 		],
 		[
 			"Inception",
 			2010,
 			0.001,
-			"02111111110111111111111111111101111111111111111111111111111111111101111111111111111111111111111111001101101111110110111111111101100000101100000000000"
+			".beeeeeeee.eeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..ee.ee.eeeeee.ee.eeeeeeeeee.ee.....e.ee...........",
+			[]
 		],
 		[
 			"The Fighter",
 			2010,
 			0.0,
-			"11111111111111111111111111111111111111111111111111101111111110101111111101111111111111111111111111111111111111110000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeee.e.eeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee....",
+			[]
 		],
 		[
 			"The Kids Are All Right",
 			2010,
 			0.0,
-			"01111111111111111111111111111111111111111111111111111111111111111111111111111111111111111011111101110000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeee.eee.......",
+			[]
 		],
 		[
 			"The King's Speech",
 			2010,
 			0.003,
-			"01110111011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111111111110100000000"
+			".eee.eee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e........",
+			[["German", 0.2]]
 		],
 		[
 			"The Social Network",
 			2010,
 			0.0,
-			"1111110011111111111111111111111111111111111111111110111111111111111111111111111111111011111111111111111111111111110000000"
+			"eeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeee.......",
+			[]
 		],
 		[
 			"Toy Story 3",
 			2010,
 			0.023,
-			"0111001111111111111111111111100111111101111111111111110111111111111211211111110000011111111110111102000"
+			".eee..eeeeeeeeeeeeeeeeeeeeeee..eeeeeee.eeeeeeeeeeeeeee.eeeeeeeeeeeeheeheeeeeee.....eeeeeeeeee.eeee.h...",
+			[["Spanish", 1.0]]
 		],
 		[
 			"True Grit",
 			2010,
 			0.0,
-			"011111111111111111111111111111111110111111111111111111111111111011111111011111011111111111111001100001110000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeee.eeeee.eeeeeeeeeeeeee..ee....eee.......",
+			[]
 		],
 		[
 			"Winter's Bone",
 			2010,
 			0.0,
-			"11111111111111111011111111111111111111111111011111000111110101001111101001111111111111011011010100000"
+			"eeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee.eeeee...eeeee.e.e..eeeee.e..eeeeeeeeeeeee.ee.ee.e.e.....",
+			[]
 		],
 		[
 			"Extremely Loud & Incredibly Close",
 			2011,
 			0.0,
-			"0111111111111100111111111101111111111001101111111111110111111111111110111111011101111101101101111111111100111111111111100000000000"
+			".eeeeeeeeeeeee..eeeeeeeeee.eeeeeeeeee..ee.eeeeeeeeeeee.eeeeeeeeeeeeee.eeeeee.eee.eeeee.ee.ee.eeeeeeeeeee..eeeeeeeeeeeee...........",
+			[]
 		],
 		[
 			"Hugo",
 			2011,
 			0.003,
-			"0000011100000100111101100011111111001111011111111100100111110010111111111111111111000011111101111111111011100001111110110200000"
+			".....eee.....e..eeee.ee...eeeeeeee..eeee.eeeeeeeee..e..eeeee..e.eeeeeeeeeeeeeeeeee....eeeeee.eeeeeeeeee.eee....eeeeee.ee.c.....",
+			[]
 		],
 		[
 			"Midnight in Paris",
 			2011,
 			0.034,
-			"0001111111111111111111111111111111111111111111111111111111111111111111111111111221111111111000"
+			"...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecceeeeeeeeee...",
+			[["French", 2.1]]
 		],
 		[
 			"Moneyball",
 			2011,
 			0.001,
-			"11111111111111111111111111111011111111111111111111111111011111111111111111111111111111111111111111111111111101111011111111100111000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.eeeeeeeee..eee......",
+			[]
 		],
 		[
 			"The Artist",
 			2011,
 			0.0,
-			"00000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000010000"
+			"......................................................ee........................................e....",
+			[]
 		],
 		[
 			"The Descendants",
 			2011,
 			0.006,
-			"01111111111111111111111111111111111111111111111111111111111111111111000111111111111111101110001111011110000011020000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeee.eee...eeee.eeee.....ee.H....",
+			[["Hawaiian", 0.3]]
 		],
 		[
 			"The Help",
 			2011,
 			0.0,
-			"011111111111111111111111111111110111111111111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111101110"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.",
+			[]
 		],
 		[
 			"The Tree of Life",
 			2011,
 			0.0,
-			"0011100111100111000000000000000000001001101001111011010001111111111111100001110010100000001000000010101100100000001110000000000000000000000"
+			"..eee..eeee..eee....................e..ee.e..eeee.ee.e...eeeeeeeeeeeeee....eee..e.e.......e.......e.e.ee..e.......eee......................",
+			[]
 		],
 		[
 			"War Horse",
 			2011,
 			0.004,
-			"010000111111110111111111111101110101111011111110111111111000101111111011000111111111111111111000111101000110000101111111111011011111111000000000000"
+			".e....eeeeeeee.eeeeeeeeeeeee.eee.e.eeee.eeeeeee.eeeeeeeee...e.eeeeeee.ee...eeeeeeeeeeeeeeeeee...eeee.e...ee....e.eeeeeeeeee.ee.eeeeeeee............",
+			[["German", 0.1]]
 		],
 		[
 			"Amour",
 			2012,
 			0.99,
-			"02000222222222222222222222222220222222222222022222200020020222020022222222222202202222222220022222000220222220000000000000000000"
+			".c...cccccccccccccccccccccccccc.cccccccccccc.cccccc...c..c.ccc.c..cccccccccccc.cc.ccccccccc..ccccc...cc.ccccc...................",
+			[["French", 30.3]]
 		],
 		[
 			"Argo",
 			2012,
 			0.082,
-			"1111111112011111111111111111111111111101111111111111001111111111101011112211111101111111010122101200101011111000011000000"
+			"eeeeeeeeev.eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee..eeeeeeeeeee.e.eeeevveeeeee.eeeeeee.e.evve.ev..e.e.eeeee....ee......",
+			[["Persian", 3.7]]
 		],
 		[
 			"Beasts of the Southern Wild",
 			2012,
 			0.0,
-			"0010111011011101011011011110011101111100111010111100110111101111010011101101111000100011000000"
+			"..e.eee.ee.eee.e.ee.ee.eeee..eee.eeeee..eee.e.eeee..ee.eeee.eeee.e..eee.ee.eeee...e...ee......",
+			[]
 		],
 		[
 			"Django Unchained",
 			2012,
 			0.013,
-			"0000111111111111111111111111111111111111111111111110111101011111111111111110111111111000111111101222111111111111111111111111011111100001101111111111110010011111111110"
+			"....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.e.eeeeeeeeeeeeeeee.eeeeeeeee...eeeeeee.efffeeeeeeeeeeeeeeeeeeeeeeee.eeeeee....ee.eeeeeeeeeeee..e..eeeeeeeeee.",
+			[["German", 1.0]]
 		],
 		[
 			"Les Misérables",
 			2012,
 			0.0,
-			"00101111111111111111111111111110111111111111101111111111111110011111111111111111111111111111111111111111111111111111111110001111111111111111111111110000000000"
+			"..e.eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee.eeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeeeeeeeeeee..........",
+			[]
 		],
 		[
 			"Life of Pi",
 			2012,
 			0.04,
-			"0000111111111211111111111111111122111000000000011001000001011111110001010100110111000010000001000010011111111111111111100000000"
+			"....eeeeeeeeeCeeeeeeeeeeeeeeeeeecceee..........ee..e.....e.eeeeeee...e.e.e..ee.eee....e......e....e..eeeeeeeeeeeeeeeeee........",
+			[
+				["Tamil", 0.6],
+				["French", 0.6]
+			]
 		],
 		[
 			"Lincoln",
 			2012,
 			0.0,
-			"001111111101111111111111111111111111111111111101111111111111111111111111111111111111110111111111111111111111111111111111100111111111101110011100000000"
+			"..eeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeee.eee..eee........",
+			[]
 		],
 		[
 			"Silver Linings Playbook",
 			2012,
 			0.0,
-			"111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111001111011110011111111000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeee.eeee..eeeeeeee......",
+			[]
 		],
 		[
 			"Zero Dark Thirty",
 			2012,
 			0.025,
-			"1111111111011111110111111111101111111110211111111011111101011111111111111211111111211111111111011111111111111111111100110000000111011101001100000111100000000"
+			"eeeeeeeeee.eeeeeee.eeeeeeeeee.eeeeeeeee.meeeeeeee.eeeeee.e.eeeeeeeeeeeeeemeeeeeeeeneeeeeeeeeee.eeeeeeeeeeeeeeeeeeeee..ee.......eee.eee.e..ee.....eeee........",
+			[
+				["Arabic", 0.8],
+				["Hindi", 0.4]
+			]
 		],
 		[
 			"12 Years a Slave",
 			2013,
 			0.0,
-			"010000011111111011111111011111111111111111111111100011111100111111111111100011011111100111111111101111111111111010011110011100100001100"
+			".e.....eeeeeeee.eeeeeeee.eeeeeeeeeeeeeeeeeeeeeeee...eeeeee..eeeeeeeeeeeee...ee.eeeeee..eeeeeeeeee.eeeeeeeeeeeee.e..eeee..eee..e....ee..",
+			[]
 		],
 		[
 			"American Hustle",
 			2013,
 			0.001,
-			"0001111111111111111111111111111111111111111111111111111111010111111111111111111111111110111111111111111111111111111111111111111111110000000"
+			"...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.......",
+			[]
 		],
 		[
 			"Captain Phillips",
 			2013,
 			0.175,
-			"011102222001110121111111110111221111112111111111111111111011111111211211111121211121211121111100111111111111111111011111111111100000000"
+			".eee.qqqq..eee.eqeeeeeeeee.eeeqqeeeeeeqeeeeeeeeeeeeeeeeee.eeeeeeeeqeeqeeeeeeqeqeeeqeqeeeqeeeee..eeeeeeeeeeeeeeeeee.eeeeeeeeeeee........",
+			[
+				["Somali", 8.6],
+				["Japanese", 0.2],
+				["Spanish", 0.1]
+			]
 		],
 		[
 			"Dallas Buyers Club",
 			2013,
 			0.001,
-			"011111111111011111111111111011111110001111111101111111111111111111111111111111111111111111110111011011111011110000000"
+			".eeeeeeeeeee.eeeeeeeeeeeeee.eeeeeee...eeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.ee.eeeee.eeee.......",
+			[]
 		],
 		[
 			"Gravity",
 			2013,
 			0.002,
-			"0111111111111101001111111111111110110000011100000100001101111111111111100001100000000000000"
+			".eeeeeeeeeeeee.e..eeeeeeeeeeeeeee.ee.....eee.....e....ee.eeeeeeeeeeeeee....ee..............",
+			[]
 		],
 		[
 			"Her",
 			2013,
 			0.0,
-			"111110111111111111111111111111111111111111101111111111111111111111111111111111011111111111101111101111111111111110011000000000"
+			"eeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeee.eeeee.eeeeeeeeeeeeeee..ee.........",
+			[]
 		],
 		[
 			"Nebraska",
 			2013,
 			0.003,
-			"0101111111111110111111100111101111111111011111111111111111111111111111111111111111111110111011111001111101010000000"
+			".e.eeeeeeeeeeee.eeeeeee..eeee.eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.eeeee..eeeee.e.e.......",
+			[["Spanish", 0.1]]
 		],
 		[
 			"Philomena",
 			2013,
 			0.0,
-			"11111111111111111110111111011111111111111111111111111011111111111111111111111111011111111111100000"
+			"eeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeee.....",
+			[]
 		],
 		[
 			"The Wolf of Wall Street",
 			2013,
 			0.008,
-			"111111111111111111111111111111111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111111111111111111111111110000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.......",
+			[["French", 0.9]]
 		],
 		[
 			"American Sniper",
 			2014,
 			0.019,
-			"0111111111111111111111111111110001111111111111110010111111111111111211011111111111111111111111101100111111011000111111111111100000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeee..e.eeeeeeeeeeeeeeenee.eeeeeeeeeeeeeeeeeeeeeeee.ee..eeeeee.ee...eeeeeeeeeeeee........",
+			[["Arabic", 0.9]]
 		],
 		[
 			"Birdman or (The Unexpected Virtue of Ignorance)",
 			2014,
 			0.001,
-			"201111111111111111111111111111111111101110111111111110111111111111111111100111111111101111110111111001001111100000000000"
+			"h.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.eeeeeeeeeee.eeeeeeeeeeeeeeeeeee..eeeeeeeeee.eeeeee.eeeeee..e..eeeee...........",
+			[]
 		],
 		[
 			"Boyhood",
 			2014,
 			0.002,
-			"0111111111111111111111111111111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111111111111000010"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeee....e.",
+			[["Spanish", 0.2]]
 		],
 		[
 			"Selma",
 			2014,
 			0.0,
-			"111110111111111111111011111111111111111111111111100111111111101111111111111111111111111001111111111111111111111111011111111100000"
+			"eeeee.eeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeee.....",
+			[]
 		],
 		[
 			"The Grand Budapest Hotel",
 			2014,
 			0.005,
-			"0111111111111111111111111111111211111111111111111111000101011111111111111111111111111111111111000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeceeeeeeeeeeeeeeeeeeee...e.e.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee......",
+			[["French", 0.2]]
 		],
 		[
 			"The Imitation Game",
 			2014,
 			0.0,
-			"011111111111111111101111111011111111111110111111111111111111111110111111111111111111111111111111111111111111000000"
+			".eeeeeeeeeeeeeeeeee.eeeeeee.eeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"The Theory of Everything",
 			2014,
 			0.003,
-			"0111111111111111111011101111110110111100111110100111111111111011111111001111111110012110110111111101111110011111101000000000"
+			".eeeeeeeeeeeeeeeeee.eee.eeeeee.ee.eeee..eeeee.e..eeeeeeeeeeee.eeeeeeee..eeeeeeeee..ecee.ee.eeeeeee.eeeeee..eeeeee.e.........",
+			[]
 		],
 		[
 			"Whiplash",
 			2014,
 			0.0,
-			"00110111101111111101111111111100111111011011111111111111111101111111001110100011111110101000100000000000000"
+			"..ee.eeee.eeeeeeee.eeeeeeeeeee..eeeeee.ee.eeeeeeeeeeeeeeeeee.eeeeeee..eee.e...eeeeeee.e.e...e..............",
+			[]
 		],
 		[
 			"Bridge of Spies",
 			2015,
 			0.053,
-			"0000000011111111111111111111011111111111111111111111111111001111111101111111102221111111111111111111111100111111111011111211010111110000000000"
+			"........eeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeee.eeeeeeee.fffeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeee.eeeeelee.e.eeeee..........",
+			[
+				["German", 2.7],
+				["Russian", 0.7]
+			]
 		],
 		[
 			"Brooklyn",
 			2015,
 			0.003,
-			"0111111100101111111111111111111111111111111111110111111111111111110011111111111111111111111111111110011100000000"
+			".eeeeeee..e.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eee........",
+			[["Latin", 0.2]]
 		],
 		[
 			"Mad Max: Fury Road",
 			2015,
 			0.0,
-			"1101000111111111101000000100000000000111111100111010000011010111101111001001100111111111111110000000010001010000000000000"
+			"ee.e...eeeeeeeeee.e......e...........eeeeeee..eee.e.....ee.e.eeee.eeee..e..ee..eeeeeeeeeeeeee........e...e.e.............",
+			[]
 		],
 		[
 			"Room",
 			2015,
 			0.0,
-			"0111111111110011101111011111111011111111111111100001111111111011111111111111111111111111111100011111111100011111000000"
+			".eeeeeeeeeee..eee.eeee.eeeeeeee.eeeeeeeeeeeeeee....eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeee...eeeee......",
+			[]
 		],
 		[
 			"Spotlight",
 			2015,
 			0.0,
-			"0111111111111111111111111111111111111111111111111111111111111111011111111111111111111111111111111111111111111101111111111000000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeee.........",
+			[]
 		],
 		[
 			"The Big Short",
 			2015,
 			0.0,
-			"01111111111111111111111111111111111111111111111111111111111111111111111111111111111111111011011111111111111111111111111111000000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeeeeeeeeeeeeee.........",
+			[]
 		],
 		[
 			"The Martian",
 			2015,
 			0.016,
-			"0011111111110101110011001111011111111111111111011111111111111110000111001111111112111111111111120010110111110011111111111111111111101111000000"
+			"..eeeeeeeeee.e.eee..ee..eeee.eeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee....eee..eeeeeeeeejeeeeeeeeeeeeej..e.ee.eeeee..eeeeeeeeeeeeeeeeeeeee.eeee......",
+			[["Mandarin", 0.9]]
 		],
 		[
 			"The Revenant",
 			2015,
 			0.096,
-			"0000111100001111111111100000011222101111001111111111000001110000000000000010111000000001101110000000022000110000000011101011111100100000001001000000000000000"
+			"....eeee....eeeeeeeeeee......eeccce.eeee..eeeeeeeeee.....eee..............e.eee........ee.eee........cb...ee........eee.e.eeeeee..e.......e..e...............",
+			[["French", 2.3]]
 		],
 		[
 			"Arrival",
 			2016,
 			0.011,
-			"011011111111111011011111000000000111100111111000101111111111111111011111100011111111110001100110111111111011100000000"
+			".ee.eeeeeeeeeee.ee.eeeee.........eeee..eeeeee...e.eeeeeeeeeeeeeeee.eeeeee...eeeeeeeeee...ee..ee.eeeeeeeee.eee........",
+			[
+				["Russian", 0.2],
+				["Mandarin", 0.2]
+			]
 		],
 		[
 			"Fences",
 			2016,
 			0.0,
-			"0111111111111111111111111111111111111111111111111111111111111111011111111111111111110011110011111111101111111111101111111011111111101000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeee..eeee..eeeeeeeee.eeeeeeeeeee.eeeeeee.eeeeeeeee.e......",
+			[]
 		],
 		[
 			"Hacksaw Ridge",
 			2016,
 			0.0,
-			"00111111111111111111101111111111111111111111111111111111111111111111111000000101000111110111010010011011001000011110110011100000011100000000"
+			"..eeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee......e.e...eeeee.eee.e..e..ee.ee..e....eeee.ee..eee......eee........",
+			[]
 		],
 		[
 			"Hell or High Water",
 			2016,
 			0.0,
-			"0011111111111111111111111111111111111111111111111111111111110101110000101111110101011111101111111000000"
+			"..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eee....e.eeeeee.e.e.eeeeee.eeeeeee......",
+			[]
 		],
 		[
 			"Hidden Figures",
 			2016,
 			0.0,
-			"1111111011111111111111110111111111111111111111111111111111111110111111111111111111111111011110111111111110111111111111000000000"
+			"eeeeeee.eeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeee.eeee.eeeeeeeeeee.eeeeeeeeeeee.........",
+			[]
 		],
 		[
 			"La La Land",
 			2016,
 			0.001,
-			"11100111111101000011110001111111111000111111111111110110000100111111110011111111111111110100011111111111111101000000000100000000"
+			"eee..eeeeeee.e....eeee...eeeeeeeeee...eeeeeeeeeeeeee.ee....e..eeeeeeee..eeeeeeeeeeeeeeee.e...eeeeeeeeeeeeeee.e.........e........",
+			[]
 		],
 		[
 			"Lion",
 			2016,
 			0.328,
-			"00002222220002000000001022222000202222222222211110111011111111111000111110111001112111111100000000100010011111000000000"
+			"....mmmmmm...m........e.mmmmm...m.DDmmmmmmmmmeeee.eee.eeeeeeeeeee...eeeee.eee..eeemeeeeeee........e...e..eeeee.........",
+			[
+				["Hindi", 5.9],
+				["Bengali", 0.5]
+			]
 		],
 		[
 			"Manchester by the Sea",
 			2016,
 			0.0,
-			"001111111110111111111110011111111111111111111111111111100001111011111111101111111001111101111110111011111111111110111111101111101011000000"
+			"..eeeeeeeee.eeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeee....eeee.eeeeeeeee.eeeeeee..eeeee.eeeeee.eee.eeeeeeeeeeeee.eeeeeee.eeeee.e.ee......",
+			[]
 		],
 		[
 			"Moonlight",
 			2016,
 			0.02,
-			"011000100111100100111101001111011110111111111111011111100011111010011111111011110200110111111010011011111000000"
+			".ee...e..eeee..e..eeee.e..eeee.eeee.eeeeeeeeeeee.eeeeee...eeeee.e..eeeeeeee.eeee.h..ee.eeeeee.e..ee.eeeee......",
+			[["Spanish", 0.4]]
 		],
 		[
 			"Call Me by Your Name",
 			2017,
 			0.277,
-			"0002101011111221110111110012202121111112001111111110211012221122100221111100021100001001000111200011102111000200020201111102010000000"
+			"...ce.e.eeeeeaaeee.eeeee..eac.ceceeeeeea..eeeeeeeee.aee.eaaaeecce..cceeeee...cee....e..e...eeea...eee.ceee...a...c.c.eeeee.a.e.......",
+			[
+				["Italian", 4.4],
+				["French", 2.6],
+				["German", 0.3]
+			]
 		],
 		[
 			"Darkest Hour",
 			2017,
 			0.004,
-			"01111111111111111111111111111111101111111111111111111111111111111111111111111111111111111111111110111111111111111111111000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeee......",
+			[["French", 0.3]]
 		],
 		[
 			"Dunkirk",
 			2017,
 			0.003,
-			"00000010111111110101111011001100011101000110111000001111111001011011111110000000100000011110111111110000000"
+			"......e.eeeeeeee.e.eeee.ee..ee...eee.e...ee.eee.....eeeeeee..e.ee.eeeeeee.......e......eeee.eeeeeeee.......",
+			[]
 		],
 		[
 			"Get Out",
 			2017,
 			0.0,
-			"011000111110111111111111111110011111000111110111111111111110110010111110001111111111110000000100000100000"
+			".ee...eeeee.eeeeeeeeeeeeeeeee..eeeee...eeeee.eeeeeeeeeeeeee.ee..e.eeeee...eeeeeeeeeeee.......e.....e.....",
+			[]
 		],
 		[
 			"Lady Bird",
 			2017,
 			0.0,
-			"1111111111111111111111111111111111111111111111111111111111111111111111101111111100111001000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeee..eee..e......",
+			[]
 		],
 		[
 			"Phantom Thread",
 			2017,
 			0.014,
-			"11011110111101100111111110111111111110111111111111111111111211111111111011011111110111111100110110111111000111110001000111100000000"
+			"ee.eeee.eeee.ee..eeeeeeee.eeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeceeeeeeeeeee.ee.eeeeeee.eeeeeee..ee.ee.eeeeee...eeeee...e...eeee........",
+			[["French", 0.4]]
 		],
 		[
 			"The Post",
 			2017,
 			0.0,
-			"01001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111000000"
+			".e..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"The Shape of Water",
 			2017,
 			0.08,
-			"0010011111111111111111110011111110002211111111111112211111111111110001111111111111100122100112111110001111111110000001100000"
+			"..e..eeeeeeeeeeeeeeeeeee..eeeeeee...lleeeeeeeeeeeeelleeeeeeeeeeeee...eeeeeeeeeeeeee..elle..eeleeeee...eeeeeeeee......ee.....",
+			[
+				["Russian", 2.8],
+				["Portuguese", 0.1]
+			]
 		],
 		[
 			"Three Billboards Outside Ebbing, Missouri",
 			2017,
 			0.0,
-			"00011111101111111111111111111111111111111111111111101111111111111111111101111111101111111111111111110110111001000000"
+			"...eeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeee.eeeeeeee.eeeeeeeeeeeeeeeeee.ee.eee..e......",
+			[]
 		],
 		[
 			"A Star Is Born",
 			2018,
 			0.004,
-			"0001111120011111111111111111111111110111101010111111110111101111111111111111111111111101111111111111111111111110111111001011110000110001"
+			"...eeeeec..eeeeeeeeeeeeeeeeeeeeeeeee.eeee.e.e.eeeeeeee.eeee.eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeee.eeeeee..e.eeee....ee...e",
+			[["French", 0.1]]
 		],
 		[
 			"BlacKkKlansman",
 			2018,
 			0.0,
-			"011101111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111101111011001100"
+			".eee.eeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.ee..ee..",
+			[]
 		],
 		[
 			"Black Panther",
 			2018,
 			0.03,
-			"111111111111101111100111111111021111111112111111111111111121111111100111111111101111111111111111111111110110011111101111111001100000011"
+			"eeeeeeeeeeeee.eeeee..eeeeeeeee.oeeeeeeeeegeeeeeeeeeeeeeeeeIeeeeeeee..eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeee.ee..eeeeee.eeeeeee..ee......ee",
+			[
+				["not English (by ear)", 0.8],
+				["Korean", 0.5]
+			]
 		],
 		[
 			"Bohemian Rhapsody",
 			2018,
 			0.0,
-			"010011111111111111111111111111111110111011111111111111111111111111110111111111111111111111111111111111111111111111101000000001001000000"
+			".e..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee.eeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e........e..e......",
+			[]
 		],
 		[
 			"Green Book",
 			2018,
 			0.017,
-			"01111102111111111111111111110111111111101111111111111111111111111111111111111211111111111111111111111111111000111111111111100100000"
+			".eeeee.aeeeeeeeeeeeeeeeeeeee.eeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeaeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeee..e.....",
+			[
+				["Italian", 0.8],
+				["Russian", 0.1]
+			]
 		],
 		[
 			"Roma",
 			2018,
 			0.964,
-			"000020202222200022202222222002222220000022222220222202201122220000022220000022022222222222022020022222222220002200222202000000222000000"
+			"....h.h.hhhhh...hhh.hhhhhhh..hhhhhh.....hhhhhhh.hhhh.hh.eehhhh.....hhhh.....hh.hhhhhhhhhhh.hh.h..hhhhhhhhhh...hh..hhhh.h......hhh......",
+			[
+				["Spanish", 28.3],
+				["Mixtec", 0.2]
+			]
 		],
 		[
 			"The Favourite",
 			2018,
 			0.0,
-			"011111111111111111111111111101001111110111111111101111101111010101111111101111111111011111111111101111111011111000000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeee.e..eeeeee.eeeeeeeeee.eeeee.eeee.e.e.eeeeeeee.eeeeeeeeee.eeeeeeeeeeee.eeeeeee.eeeee.........",
+			[]
 		],
 		[
 			"Vice",
 			2018,
 			0.0,
-			"0011111111111111111111111111111111111111111111110011111111111111111111111111111111111111111111111111111111111111011100111100011000000"
+			"..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eee..eeee...ee......",
+			[]
 		],
 		[
 			"1917",
 			2019,
 			0.004,
-			"01111111111111111000000000010001111111110010011111011111111111000000000001001010010000100011111110111101111000000000000"
+			".eeeeeeeeeeeeeeee..........e...eeeeeeeee..e..eeeee.eeeeeeeeeee...........e..e.e..e....e...eeeeeee.eeee.eeee............",
+			[]
 		],
 		[
 			"Ford v Ferrari",
 			2019,
 			0.055,
-			"111111111111111111111111111222211111111111111111111011111111111111011111111111111111111111111111011111101211111112111111211111111111111111111111110000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeaaaaeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeee.eceeeeeeeaeeeeeeaeeeeeeeeeeeeeeeeeeeeeeeee.......",
+			[
+				["Italian", 3.0],
+				["French", 0.7]
+			]
 		],
 		[
 			"Jojo Rabbit",
 			2019,
 			0.004,
-			"1110111111111111111100001111111111111111111111111111111111111111111111111111100011100110000111101111000000000"
+			"eee.eeeeeeeeeeeeeeee....eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eee..ee....eeee.eeee.........",
+			[["German", 0.2]]
 		],
 		[
 			"Joker",
 			2019,
 			0.0,
-			"11000111101111111110111111011101100011111111111101100111111111100111111111110100111100111100000111111111111100000010000000"
+			"ee...eeee.eeeeeeeee.eeeeee.eee.ee...eeeeeeeeeeee.ee..eeeeeeeeee..eeeeeeeeeee.e..eeee..eeee.....eeeeeeeeeeeee......e.......",
+			[]
 		],
 		[
 			"Little Women",
 			2019,
 			0.003,
-			"011111111111111111111111111111111111111111111101111011111111111111111111111111111111111011011111111111111111111000111111111111100000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ee.eeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeee........",
+			[["French", 0.2]]
 		],
 		[
 			"Marriage Story",
 			2019,
 			0.0,
-			"111111111111111111111111111111111111111111111111111111111111111111110111111111111111111111111111111111111111111111110001111111111111000000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"Once Upon a Time in Hollywood",
 			2019,
 			0.003,
-			"111011111111111111111001111100011111111011111111111111111111111111111111111111110011111011111101111111111111111111111111111101111111101111110001110001111111101111"
+			"eee.eeeeeeeeeeeeeeeee..eeeee...eeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeee.eeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeee.eeeeee...eee...eeeeeeee.eeee",
+			[["Italian", 0.1]]
 		],
 		[
 			"Parasite",
 			2019,
 			0.995,
-			"0222222222222222222222222222222222222222222222222222222222222222202222222222222222222022200202220000022222222200002022222222220000000"
+			".gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg.ggggggggggggggggggg.ggg..g.ggg.....ggggggggg....g.gggggggggg.......",
+			[["Korean", 62.7]]
 		],
 		[
 			"The Irishman",
 			2019,
 			0.006,
-			"001111011110111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111111110000011111110001111111111111110111111111111100000000000"
+			"..eeee.eeee.eeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeee.....eeeeeee...eeeeeeeeeeeeeee.eeeeeeeeeeeee...........",
+			[["Italian", 0.6]]
 		],
 		[
 			"Judas and the Black Messiah",
 			2020,
 			0.001,
-			"111111111111111111111111111111111111111111111111111111111111100011111101111011111111111011111111111111111111110001111111100000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeee.eeee.eeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeee...eeeeeeee.....",
+			[]
 		],
 		[
 			"Mank",
 			2020,
 			0.0,
-			"0011111111111111111011111111111111111111111111111111111111111111111111011111111111111111111111111100111111111111111111111111111000000"
+			"..eeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"Minari",
 			2020,
 			0.679,
-			"00222212222222121222111220222222112112222222211122202222112201212222222222222121111221112210122212222220000000200000"
+			"..ggggegggggggegegggeeegg.ggggggeegeeggggggggeeeggg.ggggeegg.egegggggggggggggegeeeeggeeegge.egggegggggg.......g.....",
+			[["Korean", 23.4]]
 		],
 		[
 			"Nomadland",
 			2020,
 			0.0,
-			"001011111111111110111110111111111111111111111011111111111111111110001111111111111011111110000011111100001000"
+			"..e.eeeeeeeeeeeee.eeeee.eeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeee...eeeeeeeeeeeee.eeeeeee.....eeeeee....e...",
+			[]
 		],
 		[
 			"Promising Young Woman",
 			2020,
 			0.0,
-			"111111111111111111111111111111111101111110111111111111111111110111111111111110011110111111111100011111111101111000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeee..eeee.eeeeeeeeee...eeeeeeeee.eeee...",
+			[]
 		],
 		[
 			"Sound of Metal",
 			2020,
 			0.016,
-			"0000001011101101110111111101111111111111110001000000001110100000000011000011111100111111100001001111111002000110000001110"
+			"......e.eee.ee.eee.eeeeeee.eeeeeeeeeeeeeee...e........eee.e.........ee....eeeeee..eeeeeee....e..eeeeeee..c...ee......eee.",
+			[["French", 0.3]]
 		],
 		[
 			"The Father",
 			2020,
 			0.0,
-			"0011111111100011111111111111111111100111111111110001111111111111111111010011111110011111111100000"
+			"..eeeeeeeee...eeeeeeeeeeeeeeeeeeeee..eeeeeeeeeee...eeeeeeeeeeeeeeeeeee.e..eeeeeee..eeeeeeeee.....",
+			[]
 		],
 		[
 			"The Trial of the Chicago 7",
 			2020,
 			0.0,
-			"01111111111111111111111111111111111111111111111111111111111111111111111111011111111111111111111111111111111111111111111010000000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e..........",
+			[]
 		],
 		[
 			"Belfast",
 			2021,
 			0.001,
-			"011110011111111111111111111111111111111111111111111111111111111111101111111001101011111100110000000"
+			".eeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee..ee.e.eeeeee..ee.......",
+			[]
 		],
 		[
 			"CODA",
 			2021,
 			0.001,
-			"00011111101111101111111111100111111011111111111111111011111111100111110001100000011011011101001111111111000111110"
+			"...eeeeee.eeeee.eeeeeeeeeee..eeeeee.eeeeeeeeeeeeeeeee.eeeeeeeee..eeeee...ee......ee.ee.eee.e..eeeeeeeeee...eeeee.",
+			[]
 		],
 		[
 			"Don't Look Up",
 			2021,
 			0.001,
-			"011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111011111111111111111111111111111100110000001000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeee..ee......e......",
+			[]
 		],
 		[
 			"Drive My Car",
 			2021,
 			0.978,
-			"22222222222222000222222002222202222022220022222202222222222222222222222222222222222222222222220022212202222222222222222222222222222220202222222222222200002022222222222020000200000"
+			"bbbbbbbbbbbbbb...bbbbbb..bbbbb.bbbb.bbbb..bbbbbb.bbbbbbbbbbbbbbbgbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..gbbebb.bbbbbbbjjjbbbbbbbbbbbbbbbbbbbb.b.bbbbbbbbbbbbbb....b.bbbbbbbbbbb.b....g.....",
+			[
+				["Japanese", 42.5],
+				["Korean", 2.4],
+				["Mandarin", 2.0]
+			]
 		],
 		[
 			"Dune",
 			2021,
 			0.0,
-			"111111111111111111111110110111110001111111111111111111111111111110011111111100110000000010001110110010001111100001001011100000111000011111011110010000000000"
+			"eeeeeeeeeeeeeeeeeeeeeee.ee.eeeee...eeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeee..ee........e...eee.ee..e...eeeee....e..e.eee.....eee....eeeee.eeee..e..........",
+			[]
 		],
 		[
 			"King Richard",
 			2021,
 			0.0,
-			"0111111111111111111111100011111111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111011011011011111011100000"
+			".eeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeee.ee.ee.ee.eeeee.eee.....",
+			[]
 		],
 		[
 			"Licorice Pizza",
 			2021,
 			0.005,
-			"11111111111111111110111111011111111110111111111111111111111001111111111111001100111111111110010111111111111111101111111111010100000000"
+			"eeeeeeeeeeeeeeeeeee.eeeeee.eeeeeeeeee.eeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeee..ee..eeeeeeeeeee..e.eeeeeeeeeeeeeeee.eeeeeeeeee.e.e........",
+			[["Japanese", 0.3]]
 		],
 		[
 			"Nightmare Alley",
 			2021,
 			0.0,
-			"0001101011111101111111111111111111111111111111111011111111101111111111111111111111111111111111111101111111111111111111111111011111100000011110000000000"
+			"...ee.e.eeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeee.eeeeee......eeee..........",
+			[]
 		],
 		[
 			"The Power of the Dog",
 			2021,
 			0.0,
-			"011111111111111001000111111111011111111100011100011111111111111111111101000010111011111110010101111100111110110110000011100000000"
+			".eeeeeeeeeeeeee..e...eeeeeeeee.eeeeeeeee...eee...eeeeeeeeeeeeeeeeeeeee.e....e.eee.eeeeeee..e.e.eeeee..eeeee.ee.ee.....eee........",
+			[]
 		],
 		[
 			"West Side Story",
 			2021,
 			0.059,
-			"0000000111111111111111111111112201000000111111001111111100111111111121111111111111210111111001111011111000011111211200011111001111111111111110001000000000000"
+			".......eeeeeeeeeeeeeeeeeeeeeeehh.e......eeeeee..eeeeeeee..eeeeeeeeeeheeeeeeeeeeeeehe.eeeeee..eeee.eeeee....eeeeeheeh...eeeee..eeeeeeeeeeeeeee...e............",
+			[["Spanish", 3.3]]
 		],
 		[
 			"All Quiet on the Western Front",
 			2022,
 			0.976,
-			"00000000222222222222222200202200002202022222222222222200202202002222000000000002220000000022222222200220020222222002022202202200200000000000000000000"
+			"........ffffffffffffffff..f.ff....ff.f.fffcfffffffffff..f.ff.f..ffff...........fff........fffffffff..ff..f.ffffff..f.fff.ff.ff..c....................",
+			[
+				["German", 21.5],
+				["French", 0.7]
+			]
 		],
 		[
 			"Avatar: The Way of Water",
 			2022,
 			0.001,
-			"0111111001111011111111111110101111111011111111111101111111001111101111111111100000100111111010101111100111111001111111110111111111111000011110000001101111111111011111110011110000101011110000110"
+			".eeeeee..eeee.eeeeeeeeeeeee.e.eeeeeee.eeeeeeeeeeee.eeeeeee..eeeee.eeeeeeeeeee.....e..eeeeee.e.e.eeeee..eeeeee..eeeeeeeee.eeeeeeeeeeee....eeee......ee.eeeeeeeeee.eeeeeee..eeee....e.e.eeee....ee.",
+			[]
 		],
 		[
 			"Elvis",
 			2022,
 			0.0,
-			"1110111111100111111111111111111111111111111111111111111111111111111111111111111011111111111111111111111100111111111111111111111111111111011110111011011111111110"
+			"eee.eeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeee.eee.ee.eeeeeeeeee.",
+			[]
 		],
 		[
 			"Everything Everywhere All at Once",
 			2022,
 			0.166,
-			"02211111121221211111111112111101111111111111221111121110111111111111111110001010021111121111111211100011212221011111111222111111111110000000"
+			".jjeeeeeejejjejeeeeeeeeeejeeee.eeeeeeeeeeeeejjeeeeejeee.eeeeeeeeeeeeeeeee...e.e..jeeeeejeeeeeeejeee...eejejjje.eeeeeeeejjjeeeeeeeeeee.......",
+			[["Mandarin", 8.1]]
 		],
 		[
 			"The Banshees of Inisherin",
 			2022,
 			0.007,
-			"001111111111111111111111111111121111111111110011111111111110111101111111111111111111100000101111111001110110000000"
+			"..eeeeeeeeeeeeeeeeeeeeeeeeeeeeepeeeeeeeeeeee..eeeeeeeeeeeee.eeee.eeeeeeeeeeeeeeeeeeee.....e.eeeeeee..eee.ee.......",
+			[["Latin", 0.2]]
 		],
 		[
 			"The Fabelmans",
 			2022,
 			0.006,
-			"1111111111111111111011111101110111111111101111111111110100000010110001111000111111111111111111101111111111100111101111100011111111111111110101100000000"
+			"eeeeeeeeeeeeeeeeeee.eeeeee.eee.eeeeeeeeee.eeeeeeeeeeee.e......e.ee...eeee...eeeeeeeeeeeeeeeeeee.eeeeeeeeeee..eeee.eeeee...eeeeeeeeeeeeeeee.e.ee........",
+			[["Russian", 0.3]]
 		],
 		[
 			"Top Gun: Maverick",
 			2022,
 			0.0,
-			"00000111111111111111111111111110111111111111111111111101111100101111111111111111001100111111111111111101110111111111111100000000000"
+			".....eeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeee.eeeee..e.eeeeeeeeeeeeeeee..ee..eeeeeeeeeeeeeeee.eee.eeeeeeeeeeeee...........",
+			[]
 		],
 		[
 			"Triangle of Sadness",
 			2022,
 			0.038,
-			"1111111220111110111110111111121111111111101111111111111111111111111110011111001111111110011000111111111110111111110111100100111111111110110010100000"
+			"eeeeeeeii.eeeee.eeeee.eeeeeeeJeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeee..eeeee..eeeeeeeee..ee...eeeeeeeeeee.eeeeeeee.eeee..e..eeeeeeeeeee.ee..e.e.....",
+			[
+				["Swedish", 1.3],
+				["Tagalog", 0.4],
+				["German", 0.2]
+			]
 		],
 		[
 			"Tár",
 			2022,
 			0.043,
-			"01000111111111111111111111111111111111111011111112111111000112111111111111111111111111120211111111111111121211002110011211111111111111100110012101111111101000"
+			".e...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeefeeeeee...eefeeeeeeeeeeeeeeeeeeeeeeeeef.feeeeeeeeeeeeeeefefee..fee..eefeeeeeeeeeeeeeee..ee..eCe.eeeeeeee.e...",
+			[
+				["German", 2.5],
+				["French", 0.2],
+				["Tamil", 0.2]
+			]
 		],
 		[
 			"Women Talking",
 			2022,
 			0.0,
-			"111111111111111111111111111111111010111111101111111111111111111111111111111111111100111111011110010100000"
+			"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeee.eeee..e.e.....",
+			[]
 		],
 		[
 			"American Fiction",
 			2023,
 			0.0,
-			"011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111001111111111111111111000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeee......",
+			[]
 		],
 		[
 			"Anatomy of a Fall",
 			2023,
 			0.611,
-			"11111000122011111111221111111222222012222211222111111222222222222222222222212211111112211111111112221121222222222222211102222222200222222211110000000000"
+			"eeeee...ecc.eeeeeeeecceeeeeeecccccc.eccccceeccceeeeeeccccccccccccccccccccccecceeeeeeecceeeeeeeeeeccceececcccccccccccceee.cccccccc..ccccccceeee..........",
+			[["French", 52.7]]
 		],
 		[
 			"Barbie",
 			2023,
 			0.0,
-			"0111111111111111111111111111111101111111111111111111111111111111111111111111111111111110111111111111111110110000000"
+			".eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeee.ee.......",
+			[]
 		],
 		[
 			"Killers of the Flower Moon",
 			2023,
 			0.006,
-			"11100001111111111111111111111111112110111111111111110111111111111111111111111111111111110111111111111111111111110001111111111111111111111111111111110001111111111111111101111111111111011111110111111000000000"
+			"eee....eeeeeeeeeeeeeeeeeeeeeeeeeeebee.eeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeeee.eeeeeeeeeeeee.eeeeeee.eeeeee.........",
+			[
+				["Latin", 0.2],
+				["Japanese", 0.1],
+				["Portuguese", 0.1]
+			]
 		],
 		[
 			"Maestro",
 			2023,
 			0.0,
-			"001111111111111111111111111100111111111111111111111111111011111111110100011111111111111100000011111111111111110000111110000000000000"
+			"..eeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeee.e...eeeeeeeeeeeeeee......eeeeeeeeeeeeeeee....eeeee.............",
+			[]
 		],
 		[
 			"Oppenheimer",
 			2023,
 			0.002,
-			"0111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111001111111000011111101101111111111111111111111111111111111111111111110000000"
+			".eeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeee....eeeeee.ee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.......",
+			[["German", 0.2]]
 		],
 		[
 			"Past Lives",
 			2023,
 			0.633,
-			"0102222221101222200022222222222222000022011111112200002222222222011111111112202221222222221100020000000000"
+			".e.ggggggee.egggg...gggggggggggggg....gg.eeeeeeegg....gggggggggg.eeeeeeeeeegg.gggeggggggggee...g..........",
+			[
+				["Korean", 15.2],
+				["French", 0.1]
+			]
 		],
 		[
 			"Poor Things",
 			2023,
 			0.042,
-			"0000111111111101111101111001111111111111111110021111111111111100111111111111010111111111111101111110221111121111111111111111111111111111000000"
+			"....eeeeeeeeee.eeeee.eeee..eeeeeeeeeeeeeeeeee..deeeeeeeeeeeeee..eeeeeeeeeeee.e.eeeeeeeeeeeee.eeeeee.cceeeeeceeeeeeeeeeeeeeeeeeeeeeeeeeee......",
+			[
+				["French", 2.1],
+				["Portuguese", 0.3]
+			]
 		],
 		[
 			"The Holdovers",
 			2023,
 			0.0,
-			"11101110111111111111111111111111111111010111110111111111111111111011111111111111111111011111111111011111111111111111111111111110010000"
+			"eee.eee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeee.e.eeeee.eeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeee.eeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeee..e....",
+			[]
 		],
 		[
 			"The Zone of Interest",
 			2023,
 			0.973,
-			"000000002200202222222221002222222222222222222202202222220022220220002022022000222222222200020000000000000"
+			"........ff..f.fffffffffe..ffffffffffffffffffff.ff.ffffff..ffff.ff...f.ff.ff...ffffffffff...f.............",
+			[["German", 25.8]]
 		],
 		[
 			"A Complete Unknown",
 			2024,
 			0.0,
-			"1111111110111111111011111111111111111111110001111111111111111111111111011111001111111110111111101111111101111111111111100000011111111001111110"
+			"eeeeeeeee.eeeeeeeee.eeeeeeeeeeeeeeeeeeeeee...eeeeeeeeeeeeeeeeeeeeeeeee.eeeee..eeeeeeeee.eeeeeee.eeeeeeee.eeeeeeeeeeeeee......eeeeeeee..eeeeee.",
+			[]
 		],
 		[
 			"Anora",
 			2024,
 			0.287,
-			"0111111121211111111111221221111121111111112222212202222211122111111111121111111111211111121111111111111111222111122221111111111110000000000"
+			".eeeeeeeleleeeeeeeeeeellelleeeeeleeeeeeeeelllllell.llllleeelleeeeeeeeeeleeeeeeeeeeleeeeeeleeeeeeeeeeeeeeeellleeeelllleeeeeeeeeeee..........",
+			[
+				["Russian", 22.6],
+				["Armenian", 0.4]
+			]
 		],
 		[
 			"Conclave",
 			2024,
 			0.221,
-			"0022111121101111110111122211111110221111202222211111110221111111122111111111110000011111111101122120100211111110000000000"
+			"..ppeeeeaee.eeeeee.eeeeaaaeeeeeee.aaeeeep.apaaaeeeeeee.aaeeeeeeeepaeeeeeeeeeee.....eeeeeeeee.eeaaeh.e..peeeeeee..........",
+			[
+				["Italian", 7.3],
+				["Latin", 1.9],
+				["Spanish", 1.0]
+			]
 		],
 		[
 			"Dune: Part Two",
 			2024,
 			0.01,
-			"1111000101101110111111111101011211100011111111101111000000111110110011111110100111111110001111111111010111111110122100110111111111101100000000001111110001111000000000"
+			"eeee...e.ee.eee.eeeeeeeeee.e.eeneee...eeeeeeeee.eeee......eeeee.ee..eeeeeee.e..eeeeeeee...eeeeeeeeee.e.eeeeeeee.enne..ee.eeeeeeeeee.ee..........eeeeee...eeee.........",
+			[
+				["German", 0.1],
+				["Arabic", 0.1]
+			]
 		],
 		[
 			"Emilia Pérez",
 			2024,
 			0.85,
-			"0002222222222202222221101111112222202220001222222222222222022002022222022222222222222022002100022222222220202022202222220000000200020"
+			"...hhhhhhhhhhh.hhhhhhee.eeeeeehhhhh.hhh...ehhhhhhhhhhhhhhh.hh..h.hhhhh.hhhhhhhhhhhhhh.hh..he...hhhhhhhhhh.h.h.hhh.hhhhhh.......h...h.",
+			[["Spanish", 37.5]]
 		],
 		[
 			"I'm Still Here",
 			2024,
 			0.995,
-			"022222222222222222222222222222222222222222022022222202202000000022222222220222222220222222022002222220220000222222222200002222222022200000"
+			".ddddddddddddddddddddddddddddddddddddddddd.dd.dddddd.dd.d.......dddddddddd.dddddddd.dddddd.dd..dddddd.dd....dddddddddd....ddddddd.ddd.....",
+			[
+				["Portuguese", 46.2],
+				["German", 0.1],
+				["Italian", 0.1]
+			]
 		],
 		[
 			"Nickel Boys",
 			2024,
 			0.0,
-			"01100111011011100011111111101111001111111100000001111111111111111111111001111111110011101111111111111101111111111111111110111000000101100000"
+			".ee..eee.ee.eee...eeeeeeeee.eeee..eeeeeeee.......eeeeeeeeeeeeeeeeeeeeee..eeeeeeeee..eee.eeeeeeeeeeeeee.eeeeeeeeeeeeeeeeee.eee......e.ee.....",
+			[]
 		],
 		[
 			"The Brutalist",
 			2024,
 			0.118,
-			"0222211111011211111111112211111111111111111111112111011111111111111111111111111111111111221111111112201211121101111111111111111111111111001111111111111122110011111221111111000011001111110010011111000000"
+			".rrrreeeee.eereeeeeeeeeetteeeeeeeeeeeeeeeeeeeeeereee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeerreeeeeeeeerr.ereeeree.eeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeeeeeeeeaaee..eeeeerreeeeeee....ee..eeeeee..e..eeeee......",
+			[
+				["Hungarian", 7.1],
+				["Hebrew", 1.2],
+				["Italian", 1.2]
+			]
 		],
 		[
 			"The Substance",
 			2024,
 			0.0,
-			"00111111111111110100000100000000000001111100011001101110000010110111111100001110111111011111100110101010100010010011010100111000010000000000000"
+			"..eeeeeeeeeeeeee.e.....e.............eeeee...ee..ee.eee.....e.ee.eeeeeee....eee.eeeeee.eeeeee..ee.e.e.e.e...e..e..ee.e.e..eee....e.............",
+			[]
 		],
 		[
 			"Wicked",
 			2024,
 			0.0,
-			"11111111111011111111111111111111111111111111111111111111111111111111110010001111111111111111011100001111111111111100111111111111111111101111110101100100000000000"
+			"eeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..e...eeeeeeeeeeeeeeee.eee....eeeeeeeeeeeeee..eeeeeeeeeeeeeeeeeee.eeeeee.e.ee..e...........",
+			[]
 		],
 		[
 			"Bugonia",
 			2025,
 			0.003,
-			"01111111111111110011111111111111111011111111111011111110111111111111110111111111111111000001111111111111102000000000000"
+			".eeeeeeeeeeeeeee..eeeeeeeeeeeeeeeee.eeeeeeeeeee.eeeeeee.eeeeeeeeeeeeee.eeeeeeeeeeeeeee.....eeeeeeeeeeeeee.b............",
+			[]
 		],
 		[
 			"F1",
 			2025,
 			0.003,
-			"011111111111111111111110011111110111111111111111111111111111111111111111111101111111111111111111111111111111111111111111101111111111111011011101110100000000"
+			".eeeeeeeeeeeeeeeeeeeeee..eeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeee.ee.eee.eee.e........",
+			[["German", 0.1]]
 		],
 		[
 			"Frankenstein",
 			2025,
 			0.021,
-			"020200001111111111111111111111111111211111111111111110001111000011111111101111001111110110001001111101111111111000111111111110100110001101002000000000000"
+			".s.s....eeeeeeeeeeeeeeeeeeeeeeeeeeeeseeeeeeeeeeeeeeee...eeee....eeeeeeeee.eeee..eeeeee.ee...e..eeeee.eeeeeeeeee...eeeeeeeeeee.e..ee...ee.e..s............",
+			[
+				["Danish", 0.8],
+				["French", 0.1]
+			]
 		],
 		[
 			"Hamnet",
 			2025,
 			0.0,
-			"000011011111111111101111100000111111011111110111111111111100011111000001110011001111111111101011110111111110110011000000000000"
+			"....ee.eeeeeeeeeeee.eeeee.....eeeeee.eeeeeee.eeeeeeeeeeeee...eeeee.....eee..ee..eeeeeeeeeee.e.eeee.eeeeeeee.ee..ee............",
+			[]
 		],
 		[
 			"Marty Supreme",
 			2025,
 			0.087,
-			"111101111111111111111111111111101000022111111111111111111111111111111111111111111111110111111111110011111110111111111111101021212211222122221100000000"
+			"eeee.eeeeeeeeeeeeeeeeeeeeeeeeee.e....bbeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeee..eeeeeee.eeeeeeeeeeeee.e.bebebbeebbbebbbbee........",
+			[["Japanese", 7.4]]
 		],
 		[
 			"One Battle After Another",
 			2025,
 			0.02,
-			"011011111111010011111110011111110101111111111111111111111111111100111111111011111111111111111111111111111110011111111101010101111000101000000101111011111100011101"
+			".ee.eeeeeeee.e..eeeeeee..eeeeeee.e.eeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeeeeee.e.e.e.eeee...e.e......e.eeee.eeeeee...eee.e",
+			[["Spanish", 1.2]]
 		],
 		[
 			"Sentimental Value",
 			2025,
 			0.69,
-			"01222222000202222222222220011111112222222222211111122222112212222222022202011111122002221111220022222200111002222222200220002100000000"
+			".ekkkkkk...k.kkkkkkkkkkkk..eeeeeeekkkkkkkkkkkeeeeeekkkkkeekkekkkkkkk.kkk.k.eeeeeekk..kkkeeeeks..kkkkkk..eee..kkkkkkkk..kk...fe........",
+			[
+				["Norwegian", 26.0],
+				["Danish", 0.4]
+			]
 		],
 		[
 			"Sinners",
 			2025,
 			0.0,
-			"111110111111111111111111111111111111111101111111111111111000111111111101111110111111111111111111111111111110011111101011111001110111001000"
+			"eeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeee...eeeeeeeeee.eeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeee..eeeeee.e.eeeee..eee.eee..e...",
+			[]
 		],
 		[
 			"The Secret Agent",
 			2025,
 			0.983,
-			"222222222220202222222222200222222002022222222222222202222222222222220222222222222222222222222222220000222222202222222220222200222222222222222002222222222220000000"
+			"ddddddddddd.d.ddddddddddd..dddddd..d.ddddddddddddddd.ddddddddddddddd.ddddddddddddddddddddddddddddd....ddddddd.ddddddddd.dddd..ddddddddddddddd..dddddddddddd.......",
+			[
+				["Portuguese", 60.3],
+				["German", 0.7]
+			]
 		],
 		[
 			"Train Dreams",
 			2025,
 			0.0,
-			"01111111010011111111111111111111111101111111000100011111111101111111111110000111111101010111101000001000"
+			".eeeeeee.e..eeeeeeeeeeeeeeeeeeeeeeee.eeeeeee...e...eeeeeeeee.eeeeeeeeeeee....eeeeeee.e.e.eeee.e.....e...",
+			[]
 		]
 	],
 	"perCeremony": [
-		[1971, 0],
-		[1972, 0],
-		[1973, 1],
-		[1974, 1],
-		[1975, 0],
-		[1976, 0],
-		[1977, 0],
-		[1978, 0],
-		[1979, 0],
-		[1980, 0],
-		[1981, 0],
-		[1982, 0],
-		[1983, 0],
-		[1984, 0],
-		[1985, 0],
-		[1986, 0],
-		[1987, 0],
-		[1988, 0],
-		[1989, 0],
-		[1990, 0],
-		[1991, 0],
-		[1992, 0],
-		[1993, 0],
-		[1994, 0],
-		[1995, 0],
-		[1996, 1],
-		[1997, 0],
-		[1998, 0],
-		[1999, 1],
-		[2000, 0],
-		[2001, 1],
-		[2002, 0],
-		[2003, 0],
-		[2004, 0],
-		[2005, 0],
-		[2006, 0],
-		[2007, 2],
-		[2008, 0],
-		[2009, 0],
-		[2010, 1],
-		[2011, 0],
-		[2012, 0],
-		[2013, 1],
-		[2014, 0],
-		[2015, 0],
-		[2016, 0],
-		[2017, 0],
-		[2018, 0],
-		[2019, 1],
-		[2020, 1],
-		[2021, 1],
-		[2022, 1],
-		[2023, 1],
-		[2024, 3],
-		[2025, 2],
-		[2026, 2]
+		[1971, []],
+		[1972, []],
+		[1973, [["The Emigrants", "Swedish", 0.911]]],
+		[1974, [["Cries and Whispers", "Swedish", 0.995]]],
+		[1975, []],
+		[1976, []],
+		[1977, []],
+		[1978, []],
+		[1979, []],
+		[1980, []],
+		[1981, []],
+		[1982, []],
+		[1983, []],
+		[1984, []],
+		[1985, []],
+		[1986, []],
+		[1987, []],
+		[1988, []],
+		[1989, []],
+		[1990, []],
+		[1991, []],
+		[1992, []],
+		[1993, []],
+		[1994, []],
+		[1995, []],
+		[1996, [["Il Postino: The Postman", "Italian", 0.99]]],
+		[1997, []],
+		[1998, []],
+		[1999, [["Life Is Beautiful", "Italian", 0.989]]],
+		[2000, []],
+		[2001, [["Crouching Tiger, Hidden Dragon", "Mandarin", 0.992]]],
+		[2002, []],
+		[2003, []],
+		[2004, []],
+		[2005, []],
+		[2006, []],
+		[
+			2007,
+			[
+				["Babel", "Arabic", 0.554],
+				["Letters from Iwo Jima", "Japanese", 0.921]
+			]
+		],
+		[2008, []],
+		[2009, []],
+		[2010, [["Inglourious Basterds", "German", 0.533]]],
+		[2011, []],
+		[2012, []],
+		[2013, [["Amour", "French", 0.99]]],
+		[2014, []],
+		[2015, []],
+		[2016, []],
+		[2017, []],
+		[2018, []],
+		[2019, [["Roma", "Spanish", 0.964]]],
+		[2020, [["Parasite", "Korean", 0.995]]],
+		[2021, [["Minari", "Korean", 0.679]]],
+		[2022, [["Drive My Car", "Japanese", 0.978]]],
+		[2023, [["All Quiet on the Western Front", "German", 0.976]]],
+		[
+			2024,
+			[
+				["Anatomy of a Fall", "French", 0.611],
+				["Past Lives", "Korean", 0.633],
+				["The Zone of Interest", "German", 0.973]
+			]
+		],
+		[
+			2025,
+			[
+				["Emilia Pérez", "Spanish", 0.85],
+				["I'm Still Here", "Portuguese", 0.995]
+			]
+		],
+		[
+			2026,
+			[
+				["Sentimental Value", "Norwegian", 0.69],
+				["The Secret Agent", "Portuguese", 0.983]
+			]
+		]
 	],
 	"membership": [
-		[2016, 0.13, "Kay 2019"],
-		[2019, 0.2, "Kay 2019"],
-		[2020, 0.22, "Kay 2020"],
+		[2016, 0.13, "Screen Daily (Kay 2019)"],
+		[2019, 0.2, "Screen Daily (Kay 2019)"],
+		[2020, 0.22, "Screen Daily (Kay 2020)"],
 		[2025, 0.21, "AP 2025"],
 		[2026, 0.22, "AP 2026"]
 	],
 	"scripts": [
-		{ "title": "The French Connection", "year": 1971, "planned": 0.0056, "measured": 0.145 },
-		{ "title": "Julia", "year": 1977, "planned": 0.0068, "measured": 0.036 },
-		{ "title": "Reds", "year": 1981, "planned": 0.0016, "measured": 0.034 },
-		{ "title": "Out of Africa", "year": 1985, "planned": 0.0, "measured": 0.021 },
-		{ "title": "Witness", "year": 1985, "planned": 0.0, "measured": 0.054 },
-		{ "title": "Moonstruck", "year": 1987, "planned": 0.0, "measured": 0.034 },
-		{ "title": "Schindler's List", "year": 1993, "planned": 0.0, "measured": 0.065 },
-		{ "title": "The Piano", "year": 1993, "planned": 0.0, "measured": 0.056 },
-		{ "title": "Braveheart", "year": 1995, "planned": 0.0, "measured": 0.034 },
-		{ "title": "The English Patient", "year": 1996, "planned": 0.0068, "measured": 0.054 },
-		{ "title": "Crouching Tiger, Hidden Dragon", "year": 2000, "planned": 0.0, "measured": 0.992 },
-		{ "title": "Traffic", "year": 2000, "planned": 0.0019, "measured": 0.157 },
-		{ "title": "A Serious Man", "year": 2009, "planned": 0.0, "measured": 0.062 },
-		{ "title": "Toy Story 3", "year": 2010, "planned": 0.0, "measured": 0.023 },
-		{ "title": "Midnight in Paris", "year": 2011, "planned": 0.0, "measured": 0.034 },
-		{ "title": "Amour", "year": 2012, "planned": 0.0, "measured": 0.99 },
-		{ "title": "Django Unchained", "year": 2012, "planned": 0.0029, "measured": 0.013 },
-		{ "title": "Life of Pi", "year": 2012, "planned": 0.0683, "measured": 0.04 },
-		{ "title": "Zero Dark Thirty", "year": 2012, "planned": 0.0064, "measured": 0.025 },
-		{ "title": "The Wolf of Wall Street", "year": 2013, "planned": 0.0, "measured": 0.008 },
-		{ "title": "Bridge of Spies", "year": 2015, "planned": 0.0, "measured": 0.053 },
-		{ "title": "The Revenant", "year": 2015, "planned": 0.0, "measured": 0.096 },
-		{ "title": "Lion", "year": 2016, "planned": 0.0059, "measured": 0.328 },
-		{ "title": "The Shape of Water", "year": 2017, "planned": 0.0005, "measured": 0.08 },
-		{ "title": "Parasite", "year": 2019, "planned": 0.0064, "measured": 0.995 },
-		{ "title": "All Quiet on the Western Front", "year": 2022, "planned": 0.0, "measured": 0.976 },
-		{ "title": "Triangle of Sadness", "year": 2022, "planned": 0.0, "measured": 0.038 },
-		{ "title": "Poor Things", "year": 2023, "planned": 0.0, "measured": 0.042 },
-		{ "title": "The Zone of Interest", "year": 2023, "planned": 0.0, "measured": 0.973 }
+		{
+			"title": "The French Connection",
+			"year": 1971,
+			"planned": 0.0056,
+			"measured": 0.145,
+			"marked": 32
+		},
+		{ "title": "Julia", "year": 1977, "planned": 0.0068, "measured": 0.036, "marked": 16 },
+		{ "title": "Reds", "year": 1981, "planned": 0.0016, "measured": 0.034, "marked": 7 },
+		{ "title": "Out of Africa", "year": 1985, "planned": 0.0, "measured": 0.021, "marked": 1 },
+		{ "title": "Witness", "year": 1985, "planned": 0.0, "measured": 0.054, "marked": 0 },
+		{ "title": "Moonstruck", "year": 1987, "planned": 0.0, "measured": 0.034, "marked": 0 },
+		{ "title": "Schindler's List", "year": 1993, "planned": 0.0, "measured": 0.065, "marked": 0 },
+		{ "title": "The Piano", "year": 1993, "planned": 0.0, "measured": 0.056, "marked": 1 },
+		{ "title": "Braveheart", "year": 1995, "planned": 0.0, "measured": 0.034, "marked": 11 },
+		{
+			"title": "The English Patient",
+			"year": 1996,
+			"planned": 0.0068,
+			"measured": 0.054,
+			"marked": 6
+		},
+		{
+			"title": "Crouching Tiger, Hidden Dragon",
+			"year": 2000,
+			"planned": 0.0,
+			"measured": 0.992,
+			"marked": 0
+		},
+		{ "title": "Traffic", "year": 2000, "planned": 0.0019, "measured": 0.157, "marked": 1 },
+		{ "title": "A Serious Man", "year": 2009, "planned": 0.0, "measured": 0.062, "marked": 1 },
+		{ "title": "Toy Story 3", "year": 2010, "planned": 0.0, "measured": 0.023, "marked": 0 },
+		{ "title": "Midnight in Paris", "year": 2011, "planned": 0.0, "measured": 0.034, "marked": 0 },
+		{ "title": "Amour", "year": 2012, "planned": 0.0, "measured": 0.99, "marked": 0 },
+		{
+			"title": "Django Unchained",
+			"year": 2012,
+			"planned": 0.0029,
+			"measured": 0.013,
+			"marked": 2
+		},
+		{ "title": "Life of Pi", "year": 2012, "planned": 0.0683, "measured": 0.04, "marked": 29 },
+		{
+			"title": "Zero Dark Thirty",
+			"year": 2012,
+			"planned": 0.0064,
+			"measured": 0.025,
+			"marked": 3
+		},
+		{
+			"title": "The Wolf of Wall Street",
+			"year": 2013,
+			"planned": 0.0,
+			"measured": 0.008,
+			"marked": 0
+		},
+		{ "title": "Bridge of Spies", "year": 2015, "planned": 0.0, "measured": 0.053, "marked": 2 },
+		{ "title": "The Revenant", "year": 2015, "planned": 0.0, "measured": 0.096, "marked": 1 },
+		{ "title": "Lion", "year": 2016, "planned": 0.0059, "measured": 0.328, "marked": 4 },
+		{
+			"title": "The Shape of Water",
+			"year": 2017,
+			"planned": 0.0005,
+			"measured": 0.08,
+			"marked": 20
+		},
+		{ "title": "Parasite", "year": 2019, "planned": 0.0064, "measured": 0.995, "marked": 2 },
+		{
+			"title": "All Quiet on the Western Front",
+			"year": 2022,
+			"planned": 0.0,
+			"measured": 0.976,
+			"marked": 1
+		},
+		{
+			"title": "Triangle of Sadness",
+			"year": 2022,
+			"planned": 0.0,
+			"measured": 0.038,
+			"marked": 0
+		},
+		{ "title": "Poor Things", "year": 2023, "planned": 0.0, "measured": 0.042, "marked": 0 },
+		{
+			"title": "The Zone of Interest",
+			"year": 2023,
+			"planned": 0.0,
+			"measured": 0.973,
+			"marked": 0
+		}
 	],
 	"languages": [
 		{
@@ -2216,6 +2920,35 @@
 				"2000s": 2.9,
 				"2010s": 8.9,
 				"2020-25": 8.8
+			},
+			"films": {
+				"1970s": [
+					["The Godfather Part II", 14.4],
+					["The Godfather", 5.1],
+					["Breaking Away", 0.6]
+				],
+				"1980s": [
+					["Moonstruck", 1.4],
+					["A Room with a View", 1.0]
+				],
+				"1990s": [
+					["Life Is Beautiful", 57.2],
+					["Il Postino: The Postman", 44.6],
+					["The Godfather Part III", 5.1]
+				],
+				"2000s": [
+					["Munich", 1.4],
+					["Inglourious Basterds", 1.1]
+				],
+				"2010s": [
+					["Call Me by Your Name", 4.4],
+					["Ford v Ferrari", 3.0],
+					["Green Book", 0.8]
+				],
+				"2020-25": [
+					["Conclave", 7.3],
+					["The Brutalist", 1.2]
+				]
 			}
 		},
 		{
@@ -2228,6 +2961,33 @@
 				"2000s": 16.5,
 				"2010s": 41.1,
 				"2020-25": 56.5
+			},
+			"films": {
+				"1970s": [
+					["The French Connection", 3.5],
+					["Barry Lyndon", 0.9],
+					["Patton", 0.7]
+				],
+				"1980s": [["The Killing Fields", 1.0]],
+				"1990s": [
+					["Elizabeth", 1.0],
+					["Braveheart", 1.0]
+				],
+				"2000s": [
+					["Inglourious Basterds", 13.1],
+					["Munich", 1.6],
+					["Atonement", 0.9]
+				],
+				"2010s": [
+					["Amour", 30.3],
+					["Call Me by Your Name", 2.6],
+					["The Revenant", 2.3]
+				],
+				"2020-25": [
+					["Anatomy of a Fall", 52.7],
+					["Poor Things", 2.1],
+					["All Quiet on the Western Front", 0.7]
+				]
 			}
 		},
 		{
@@ -2240,6 +3000,17 @@
 				"2000s": 0.1,
 				"2010s": 0.2,
 				"2020-25": 106.9
+			},
+			"films": {
+				"1970s": [],
+				"1980s": [],
+				"1990s": [],
+				"2000s": [],
+				"2010s": [],
+				"2020-25": [
+					["The Secret Agent", 60.3],
+					["I'm Still Here", 46.2]
+				]
 			}
 		},
 		{
@@ -2252,6 +3023,18 @@
 				"2000s": 0.0,
 				"2010s": 63.2,
 				"2020-25": 40.9
+			},
+			"films": {
+				"1970s": [],
+				"1980s": [],
+				"1990s": [],
+				"2000s": [],
+				"2010s": [["Parasite", 62.7]],
+				"2020-25": [
+					["Minari", 23.4],
+					["Past Lives", 15.2],
+					["Drive My Car", 2.4]
+				]
 			}
 		},
 		{
@@ -2264,6 +3047,35 @@
 				"2000s": 28.9,
 				"2010s": 4.5,
 				"2020-25": 51.6
+			},
+			"films": {
+				"1970s": [
+					["Patton", 5.5],
+					["Cabaret", 2.2]
+				],
+				"1980s": [
+					["Witness", 1.2],
+					["Raiders of the Lost Ark", 1.1]
+				],
+				"1990s": [
+					["Schindler's List", 1.8],
+					["Life Is Beautiful", 1.7],
+					["The English Patient", 1.0]
+				],
+				"2000s": [
+					["Inglourious Basterds", 24.2],
+					["The Pianist", 2.4],
+					["Munich", 1.2]
+				],
+				"2010s": [
+					["Bridge of Spies", 2.7],
+					["Django Unchained", 1.0]
+				],
+				"2020-25": [
+					["The Zone of Interest", 25.8],
+					["All Quiet on the Western Front", 21.5],
+					["Tár", 2.5]
+				]
 			}
 		},
 		{
@@ -2276,6 +3088,27 @@
 				"2000s": 14.0,
 				"2010s": 30.7,
 				"2020-25": 43.3
+			},
+			"films": {
+				"1970s": [["The Godfather Part II", 2.6]],
+				"1980s": [
+					["Missing", 1.2],
+					["Born on the Fourth of July", 0.7]
+				],
+				"1990s": [["Il Postino: The Postman", 2.5]],
+				"2000s": [
+					["Traffic", 9.1],
+					["Babel", 4.4]
+				],
+				"2010s": [
+					["Roma", 28.3],
+					["Toy Story 3", 1.0]
+				],
+				"2020-25": [
+					["Emilia Pérez", 37.5],
+					["West Side Story", 3.3],
+					["One Battle After Another", 1.2]
+				]
 			}
 		},
 		{
@@ -2288,6 +3121,21 @@
 				"2000s": 32.5,
 				"2010s": 0.4,
 				"2020-25": 50.4
+			},
+			"films": {
+				"1970s": [["M*A*S*H", 1.2]],
+				"1980s": [["The Last Emperor", 1.2]],
+				"1990s": [],
+				"2000s": [
+					["Letters from Iwo Jima", 24.4],
+					["Lost in Translation", 5.2],
+					["Babel", 2.9]
+				],
+				"2010s": [],
+				"2020-25": [
+					["Drive My Car", 42.5],
+					["Marty Supreme", 7.4]
+				]
 			}
 		},
 		{
@@ -2300,6 +3148,18 @@
 				"2000s": 0.0,
 				"2010s": 0.0,
 				"2020-25": 1.3
+			},
+			"films": {
+				"1970s": [
+					["The Emigrants", 41.2],
+					["Cries and Whispers", 14.2],
+					["Taxi Driver", 0.6]
+				],
+				"1980s": [],
+				"1990s": [],
+				"2000s": [],
+				"2010s": [],
+				"2020-25": [["Triangle of Sadness", 1.3]]
 			}
 		}
 	]

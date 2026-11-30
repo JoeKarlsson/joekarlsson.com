@@ -11,6 +11,7 @@ import {
 	pct,
 	prog,
 	source,
+	tips,
 	title,
 } from './_chart.mjs';
 
@@ -37,9 +38,9 @@ function chart(f, { W, H, phone }) {
 			: 'Nominees mostly in another language, per ceremony',
 		{ size: 13, anchor: 'start', weight: 700 },
 	);
-	const max = 3;
+	const max = 4;
 	const yc = (v) => t1 - (v / max) * (t1 - t0);
-	[0, 1, 2, 3].forEach((v) => {
+	[0, 1, 2, 3, 4].forEach((v) => {
 		f.line(
 			[
 				[L, yc(v)],
@@ -72,6 +73,51 @@ function chart(f, { W, H, phone }) {
 		f.text(x(yr), b1 + 16, String(yr), { size: 13, color: MUTED }),
 	);
 	f.text((L + R) / 2, b1 + 34, 'Oscar ceremony year', { size: 13, color: MUTED });
+	// Every ceremony with none gets a small zero mark on the baseline, so the long run of zeros reads
+	const zeros = DATA.perCeremony.filter(([, fs]) => !fs.length);
+	f.raw(
+		`<g fill="${COLORS.chalk}" fill-opacity="0.6">${zeros.map(([yr]) => `<rect x="${n(x(yr) - Math.max(1, colW * 0.25))}" y="${n(yc(0) - 1.5)}" width="${n(Math.max(2, colW * 0.5))}" height="3"/>`).join('')}</g>`,
+		'groups',
+	);
+	const ceremonies = (a, b) => DATA.perCeremony.filter(([yr]) => yr >= a && yr <= b);
+	const filmsIn = (rows) => rows.reduce((sum, [, fs]) => sum + fs.length, 0);
+	const early = ceremonies(1971, 2018);
+	const late = ceremonies(2019, 2026);
+	f.text(L + 4, yc(3.4), `1971-2018: ${filmsIn(early)} films in ${early.length} ceremonies`, {
+		size: 13,
+		anchor: 'start',
+		color: MUTED,
+	});
+	f.text(R, yc(3.4), `${phone ? '' : '2019-2026: '}${filmsIn(late)} in ${late.length}`, {
+		size: 13,
+		anchor: 'end',
+		color: COLORS.pink,
+		weight: 700,
+	});
+	// Hover: each ceremony's whole column, then the membership points
+	tips(
+		f,
+		[
+			...DATA.perCeremony.map(([yr, fs]) =>
+				[
+					`${yr} Oscars`,
+					`${yr - 1} releases`,
+					fs.length ? `${fs.length} mostly in another language` : 'none mostly in another language',
+					...fs.map(([t, lang, s]) => `${t} (${lang}, ${Math.round(s * 100)}%)`),
+				].join('|'),
+			),
+			...DATA.membership.map(
+				([yr, v, src]) => `International members|${yr}|${pct(v)} of the Academy|Source: ${src}`,
+			),
+		],
+		[
+			...DATA.perCeremony.map(
+				([yr]) =>
+					`<rect x="${n(x(yr) - colW / 2)}" y="${n(t0)}" width="${n(colW)}" height="${n(t1 - t0)}"/>`,
+			),
+			...DATA.membership.map(([yr, v]) => `<circle cx="${n(x(yr))}" cy="${n(ym(v))}" r="4.5"/>`),
+		],
+	);
 	source(
 		f,
 		phone ? 20 : 16,
@@ -82,7 +128,8 @@ function chart(f, { W, H, phone }) {
 	);
 	layers(f, phone, (el) => {
 		const out = [];
-		DATA.perCeremony.forEach(([yr, c], i) => {
+		DATA.perCeremony.forEach(([yr, fs]) => {
+			const c = fs.length;
 			if (!c) return;
 			const grow = (t) => prog(t, 0.3 + (yr - Y0) * 0.02, 0.4);
 			const bw = Math.max(2, colW * 0.7);

@@ -1,6 +1,6 @@
 // Which languages rose and fell: minutes of each of the eight most-heard non-English languages
 // by decade, as a grid of numbers. Brighter pink means more minutes.
-import { DATA, MUTED, label, layers, n, panel, source, title } from './_chart.mjs';
+import { DATA, MUTED, label, layers, n, panel, source, tips, title } from './_chart.mjs';
 
 const LANGS = DATA.languages;
 const DEC = DATA.decades;
@@ -38,6 +38,26 @@ function chart(f, { W, H, phone }) {
 			? 'Minutes of speech, all nominees'
 			: 'Minutes of speech in all nominees released that decade',
 		{ size: 13, color: MUTED },
+	);
+	// Hover: every cell, with the films that make it up
+	tips(
+		f,
+		LANGS.flatMap((l) =>
+			DEC.map((d) =>
+				[
+					l.name,
+					d,
+					`${Math.round(l.minutes[d])} min`,
+					...l.films[d].map(([t, m]) => `${t}: ${m} min`),
+				].join('|'),
+			),
+		),
+		LANGS.flatMap((l, j) =>
+			DEC.map(
+				(d, i) =>
+					`<rect x="${n(L + cw * i)}" y="${n(top + ch * j)}" width="${n(cw)}" height="${n(ch)}"/>`,
+			),
+		),
 	);
 	source(f, phone ? 20 : 16, H - 16, 'Source: Babel Strip, measured from the audio');
 	layers(f, phone, (el) => {

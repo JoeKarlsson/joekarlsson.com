@@ -5,13 +5,15 @@ import {
 	COLORS,
 	DATA,
 	MUTED,
-	escapeXml,
 	label,
+	langsText,
 	layers,
 	n,
 	panel,
 	pct,
+	share,
 	source,
+	tips,
 	title,
 	yAxisLabel,
 } from './_chart.mjs';
@@ -33,7 +35,7 @@ const NAMED = [
 ];
 const spread = (i) => (((i * 2654435761) >>> 0) / 4294967296 - 0.5) * 0.7;
 
-export const alt = `Dot plot of the non-English share of every Best Picture nominee, by decade. In every decade most films sit in a pile at zero, and the median stays near zero: ${DATA.decades.map((d) => `${d} ${(median(BY[d].map(([, , s]) => s)) * 100).toFixed(1)}%`).join(', ')}. The change is in the tail of films with a lot of foreign speech, which is biggest in 2020-25.`;
+export const alt = `Dot plot of the non-English share of every Best Picture nominee, by decade. In every decade most films sit in a pile at zero, and the median stays near zero: ${DATA.decades.map((d) => `${d} ${share(median(BY[d].map(([, , s]) => s)))}`).join(', ')}. The change is in the tail of films with a lot of foreign speech, which is biggest in 2020-25.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
@@ -66,12 +68,29 @@ function chart(f, { W, H, phone }) {
 	const all = DATA.decades.flatMap((d, i) =>
 		BY[d].map((fm, j) => [fm, L + band * (i + 0.5 + spread(j + i * 97))]),
 	);
-	const tips = all
-		.map(([[t, yr, s]]) => `${t}|${yr}|${(s * 100).toFixed(1)}% not in English`)
-		.join('\n');
 	f.raw(
-		`<g fill="${COLORS.chalk}" fill-opacity="0.5" data-tips="${escapeXml(tips).replace(/\n/g, '&#10;')}">${all.map(([[, , s], cx]) => `<circle cx="${n(cx)}" cy="${n(y(s))}" r="${r}"/>`).join('')}</g>`,
+		`<g fill="${COLORS.chalk}" fill-opacity="0.5">${all.map(([[, , s], cx]) => `<circle cx="${n(cx)}" cy="${n(y(s))}" r="${r}"/>`).join('')}</g>`,
 		'groups',
+	);
+	// Hover: every dot, then every decade's median bar
+	tips(
+		f,
+		[
+			...all.map(
+				([[t, yr, s, , langs]]) => `${t}|${yr}|${share(s)} not in English|${langsText(langs)}`,
+			),
+			...DATA.decades.map(
+				(d) =>
+					`${d} median|${BY[d].length} nominees|${share(median(BY[d].map(([, , s]) => s)))} not in English`,
+			),
+		],
+		[
+			...all.map(([[, , s], cx]) => `<circle cx="${n(cx)}" cy="${n(y(s))}" r="${r}"/>`),
+			...DATA.decades.map((d, i) => {
+				const m = median(BY[d].map(([, , s]) => s));
+				return `<rect x="${n(L + band * i + 8)}" y="${n(y(m) - 2)}" width="${n(band - 16)}" height="4"/>`;
+			}),
+		],
 	);
 	source(
 		f,

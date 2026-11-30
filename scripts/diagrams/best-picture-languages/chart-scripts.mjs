@@ -5,14 +5,15 @@ import {
 	COLORS,
 	DATA,
 	MUTED,
-	escapeXml,
 	label,
 	layers,
 	n,
 	panel,
 	pct,
 	prog,
+	share,
 	source,
+	tips,
 	title,
 } from './_chart.mjs';
 
@@ -20,7 +21,7 @@ const FILMS = DATA.scripts;
 const FALLS = FILMS.filter((s) => s.measured < s.planned);
 const NAMED = ["Schindler's List", 'Traffic', 'Parasite'];
 
-export const alt = `Slope chart of ${FILMS.length} Best Picture nominees with a minute or more of foreign speech: the share of dialogue the screenplay marks as foreign, against the share measured in the audio. ${FILMS.length - FALLS.length} of ${FILMS.length} rise: most scripts mark well under 1%, while the films run 2-15%, and foreign-language films written in English translation rise from 0% to nearly 100%. The one that falls is ${FALLS.map((s) => `${s.title}, from ${pct(s.planned)} marked to ${pct(s.measured)} heard`).join(', ')}.`;
+export const alt = `Slope chart of ${FILMS.length} Best Picture nominees with a minute or more of foreign speech: the share of dialogue the screenplay marks as foreign, against the share measured in the audio. ${FILMS.length - FALLS.length} of ${FILMS.length} rise: most scripts mark well under 1%, while the films run 2-15%, and foreign-language films written in English translation rise from 0% to nearly 100%. The one that falls is ${FALLS.map((s) => `${s.title}, from ${share(s.planned)} marked to ${share(s.measured)} heard`).join(', ')}.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
@@ -58,12 +59,16 @@ function chart(f, { W, H, phone }) {
 		size: 13,
 		color: MUTED,
 	});
-	const tips = FILMS.map(
-		(s) => `${s.title}|${s.year}|script marks ${pct(s.planned)}|film plays ${pct(s.measured)}`,
-	).join('\n');
-	f.raw(
-		`<g fill="${COLORS.chalk}" data-tips="${escapeXml(tips).replace(/\n/g, '&#10;')}">${FILMS.map((s) => `<circle cx="${n(R)}" cy="${n(y(s.measured))}" r="3.2"/>`).join('')}</g>`,
-		'groups',
+	// Hover: each film's whole line
+	tips(
+		f,
+		FILMS.map(
+			(s) =>
+				`${s.title}|${s.year}|script marks ${share(s.planned)}|film plays ${share(s.measured)}|${s.marked} marked ${s.marked === 1 ? 'line' : 'lines'}`,
+		),
+		FILMS.map(
+			(s) => `<line x1="${n(L)}" y1="${n(y(s.planned))}" x2="${n(R)}" y2="${n(y(s.measured))}"/>`,
+		),
 	);
 	source(
 		f,

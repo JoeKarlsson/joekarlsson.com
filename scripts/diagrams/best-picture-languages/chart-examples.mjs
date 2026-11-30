@@ -1,5 +1,19 @@
 // Four films as strips: what a minute-by-minute language strip looks like up close.
-import { DATA, MUTED, film, key, panel, pct, source, stripRects, title } from './_chart.mjs';
+import {
+	MUTED,
+	film,
+	key,
+	langsAttr,
+	langsText,
+	n,
+	panel,
+	pct,
+	share,
+	source,
+	stripRects,
+	tips,
+	title,
+} from './_chart.mjs';
 
 const FILMS = ['The Godfather Part II', 'Inglourious Basterds', 'Parasite', 'Spotlight'];
 
@@ -27,6 +41,18 @@ function chart(f, { W, H, phone }) {
 		f.text(R, y, `${pct(share)} not English`, { size: 13, anchor: 'end', color: MUTED });
 		f.raw(`<g>${stripRects(strip, L, y + 14, minuteW, phone ? 22 : 26)}</g>`, 'groups');
 	});
+	tips(
+		f,
+		FILMS.map((t) => {
+			const [, year, sh, , langs] = film(t);
+			return `${t}|${year}|${share(sh)} not in English|${langsText(langs)}`;
+		}),
+		FILMS.map((t, i) => {
+			const strip = film(t)[3];
+			return `<rect x="${n(L)}" y="${n(top + i * gap + 10)}" width="${n(strip.length * minuteW)}" height="${phone ? 30 : 34}" data-minutes="${strip}"/>`;
+		}),
+		langsAttr(),
+	);
 	const axisY = top + FILMS.length * gap - 18;
 	[0, 60, 120, 180].forEach((m) => {
 		if (m > maxMin) return;

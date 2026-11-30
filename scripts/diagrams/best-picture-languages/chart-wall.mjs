@@ -2,17 +2,20 @@
 // a minute colored by the language heard most in it. The rows are drawn once, outside the
 // motion layers; the build-in is a cover that wipes off top to bottom.
 import {
-	COLORS,
 	DATA,
 	MUTED,
 	easeOut,
 	key,
+	langsAttr,
+	langsText,
 	layers,
 	n,
 	panel,
 	prog,
+	share,
 	source,
 	stripRects,
+	tips,
 	title,
 } from './_chart.mjs';
 
@@ -40,6 +43,18 @@ function chart(f, { W, H, phone }) {
 		)
 		.join('');
 	f.raw(`<g>${rows}</g>`, 'groups');
+	// Hover: one row per film; the card names the film and, along the row, that minute's language
+	tips(
+		f,
+		DATA.films.map(
+			([t, yr, sh, , langs]) => `${t}|${yr}|${share(sh)} not in English|${langsText(langs)}`,
+		),
+		DATA.films.map(
+			([, , , strip], i) =>
+				`<rect x="${n(L)}" y="${n(top + i * rowH)}" width="${n(strip.length * minuteW)}" height="${n(rowH)}" data-minutes="${strip}"/>`,
+		),
+		langsAttr(),
+	);
 	// Decade ticks at each decade's first film
 	let last = '';
 	DATA.films.forEach(([, year], i) => {
