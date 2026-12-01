@@ -83,7 +83,6 @@ describe('sitemap', () => {
 	it('sitemap has a reasonable number of URLs', () => {
 		const sitemap = readDist('sitemap-0.xml');
 		const urls = sitemap.match(/<loc>/g) || [];
-		// Should have at least the main pages + blog posts
 		expect(urls.length).toBeGreaterThan(10);
 	});
 });
@@ -112,7 +111,6 @@ describe('RSS feed', () => {
 	});
 
 	it('items have required fields', () => {
-		// Check first item has all required RSS fields
 		expect(content).toContain('<title>');
 		expect(content).toContain('<link>');
 		expect(content).toContain('<pubDate>');
@@ -358,7 +356,6 @@ describe('SEO meta tags', () => {
 			.filter((e) => e.isDirectory() && e.name !== 'category')
 			.map((e) => e.name)
 			.filter((post) => existsSync(resolve(blogDir, post, 'index.html')));
-		// Spot-check first 5 blog posts
 		for (const post of posts.slice(0, 5)) {
 			const postHtml = readDist(`blog/${post}/index.html`);
 			expect(postHtml).toMatch(/<meta\s+name="description"/);

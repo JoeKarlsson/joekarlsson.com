@@ -135,7 +135,6 @@ export default function rehypeYouTubeEmbed() {
 				],
 			};
 
-			// Replace the parent <p> with the wrapper div
 			const grandparent = findParent(tree, parent);
 			if (grandparent) {
 				const parentIndex = grandparent.children.indexOf(parent);

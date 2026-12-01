@@ -1,4 +1,4 @@
-// Shared by this post's four bar charts: a title, the bars, and the source note.
+// Shared by this post's two bar charts (rows per second, throughput): a title, the bars, and the source note.
 
 /** A vertical bar chart on desktop, horizontal on a phone, every value printed. */
 export function chart(f, { title, unit, bars, format, max, note, phone }) {

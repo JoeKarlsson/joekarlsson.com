@@ -4,7 +4,6 @@ test.describe('Header Navigation', () => {
 	test('desktop nav links are visible and work', async ({ page }) => {
 		await page.goto('/');
 
-		// Check all nav links exist
 		const nav = page.locator('header nav');
 		await expect(nav.getByRole('link', { name: 'Joe Karlsson' })).toHaveAttribute('href', '/');
 		await expect(nav.getByRole('link', { name: 'Blog' })).toBeVisible();
@@ -13,7 +12,6 @@ test.describe('Header Navigation', () => {
 		await expect(nav.getByRole('link', { name: 'Uses' })).toBeVisible();
 		await expect(nav.getByRole('link', { name: 'Contact' })).toBeVisible();
 
-		// Click Blog and verify navigation
 		await nav.getByRole('link', { name: 'Blog' }).click();
 		await expect(page).toHaveURL(/\/blog/);
 	});
@@ -110,7 +108,7 @@ test.describe('Mobile Navigation', () => {
 test.describe('Pause motion', () => {
 	test('freezes animations and videos, and resumes them', async ({ page }) => {
 		await page.goto('/');
-		// A playing video stands in for the hero and collage loops that arrive in Phase 2
+		// A stand-in video whose paused state the test can read, so it doesn't wait on the hero clip
 		await page.evaluate(() => {
 			const video = document.createElement('video');
 			video.id = 'test-video';
@@ -175,10 +173,8 @@ test.describe('Footer', () => {
 
 		const footer = page.locator('footer');
 
-		// Check key footer links exist
 		await expect(footer.getByRole('link', { name: /rss/i })).toBeVisible();
 
-		// Check copyright year
 		const currentYear = new Date().getFullYear().toString();
 		await expect(footer).toContainText(currentYear);
 	});
@@ -226,7 +222,6 @@ test.describe('Page Navigation', () => {
 
 	test('404 page displays for invalid routes', async ({ page }) => {
 		await page.goto('/this-page-does-not-exist-xyz');
-		// Page should contain 404 somewhere
 		await expect(page.locator('body')).toContainText('404');
 	});
 });

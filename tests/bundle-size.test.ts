@@ -16,11 +16,8 @@ function listFiles(dir: string): { path: string; size: number }[] {
 const DIST_DIR = join(process.cwd(), 'dist');
 const ASTRO_DIR = join(DIST_DIR, '_astro');
 
-// Bundle size thresholds (in bytes)
 const THRESHOLDS = {
-	// Individual JS file should not exceed 50KB
 	maxSingleJsFile: 50 * 1024,
-	// Total JS bundle should not exceed 150KB
 	maxTotalJsBundle: 150 * 1024,
 	// No total dist cap: it was raised six times in November 2026 as new media kept tripping
 	// it, while visitors only ever fetch one page. These catch what it was there for (raw

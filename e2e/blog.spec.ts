@@ -111,15 +111,12 @@ test.describe('Individual Blog Post', () => {
 	});
 
 	test('blog post page loads correctly', async ({ page }) => {
-		// Go to blog and click first post
 		await page.goto('/blog');
 		const postLinks = page.locator('a[href*="/blog/"]').filter({ hasNotText: /category|blog$/i });
 		await postLinks.first().click();
 
-		// Should have a title (h1)
 		await expect(page.locator('h1')).toBeVisible();
 
-		// Should have prose content
 		const content = page.locator('.prose, main p').first();
 		await expect(content).toBeVisible();
 	});
@@ -129,7 +126,6 @@ test.describe('Individual Blog Post', () => {
 		const postLinks = page.locator('a[href*="/blog/"]').filter({ hasNotText: /category|blog$/i });
 		await postLinks.first().click();
 
-		// Should have substantial content
 		const mainContent = page.locator('main, article').first();
 		const textContent = await mainContent.textContent();
 		expect(textContent?.trim().length).toBeGreaterThan(200);

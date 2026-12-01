@@ -524,7 +524,7 @@
 
 /* The blog's Newest/Popular toggle (PostFinder.astro) brings the re-sorted rows in 30ms
    apart; past the eighth row the rest land together. The script sets --row-i and takes
-   .sort-in off once they're in, so search and infinite scroll stay instant. */
+   .sort-in off once they're in, so search and Show more stay instant. */
 @media (prefers-reduced-motion: no-preference) {
 	@media (width < 48rem) {
 		#nav-section-links {

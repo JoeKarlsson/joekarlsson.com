@@ -8,7 +8,6 @@ export NVM_DIR="$HOME/.nvm"
 # The main checkout, even when this runs from a worktree: .env and node_modules live there
 MAIN_DIR=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 
-# Load environment variables from .env if present
 if [[ -f "$MAIN_DIR/.env" ]]; then
     set -a
     source "$MAIN_DIR/.env"
@@ -100,7 +99,7 @@ cd "$BUILD_DIR"
 echo "Building a clean copy of $(git rev-parse --short HEAD)..."
 npm run build
 
-# The pre-push hook runs the full npm test, but deploying does not have to go
+# The pre-push hook doesn't build, and deploying does not have to go
 # through a push - and a warm Astro cache can render a converted image as an
 # <img> pointing at a file that no longer exists. Validate what is about to ship.
 echo "Validating build output..."
@@ -109,7 +108,7 @@ npm run test:caddyfile
 
 # The serving container is immutable — managed by OpenTofu.
 # Direct SSH/rsync/scp to the container is forbidden.
-# tofu apply detects dist/index.html has changed and pushes content via push_content resource.
+# tofu apply sees the new site_content_hash (below) and pushes content via push_content.
 #
 # To update the Caddyfile: edit ~/claude/opentofu/services/joekarlsson-astro/provision.sh.tpl
 # and run tofu apply from that directory — do NOT scp Caddyfile directly.

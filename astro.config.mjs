@@ -162,7 +162,7 @@ export default defineConfig({
 				// First: a paper's pandoc HTML becomes elements the plugins below can see
 				rehypePaperRaw,
 				rehypeYouTubeEmbed,
-				// gif-video first: it removes <img> nodes that lazy-images would
+				// gif-video before lazy-images: it removes <img> nodes that lazy-images would
 				// otherwise annotate for no reason
 				rehypeGifVideo,
 				// Before image-dimensions: diagrams stop being <img> here

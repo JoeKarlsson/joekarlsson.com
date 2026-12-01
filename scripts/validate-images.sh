@@ -6,9 +6,9 @@ WARNINGS=0
 IMAGE_DIR="public/images"
 
 # Anything at or above this fails the build. Ratcheted down as the backlog
-# shrinks: 2048 once left room for a 1.9MB image to land silently. The worst
-# offender is now 424KB, so this sits just above it. Lower it again as those
-# come down.
+# shrinks: 2048 once left room for a 1.9MB image to land silently. It sat just
+# above the worst offender (424KB); the largest is now 362KB, so lower it as
+# those come down.
 MAX_IMAGE_KB=500
 
 # Ratchet on the PNG/JPG backlog: the count may fall but never rise. The
@@ -23,7 +23,7 @@ MAX_NON_WEBP=0
 GIF_MP4_MIN_KB=256
 
 # Video budgets. The homepage's decorative loops (public/images/home) each stay
-# at or under 3MB; the hero montage is the biggest at about 2.7MB. Every other
+# at or under 3MB; the hero montage is the biggest at about 1.2MB. Every other
 # video is a ratchet at the largest one now, the narrated PixelPane tour
 # (14.6MB, as of 2026-11-05): lower it as that shrinks, never raise it.
 # Per-page totals live in tests/bundle-size.test.ts.
@@ -183,7 +183,6 @@ while IFS= read -r line; do
   HERO=${HERO//\"/}
   HERO=${HERO//\'/}
   if [ -n "$HERO" ]; then
-    # Skip external URLs (https://, http://)
     case "$HERO" in
       http://*|https://*) continue ;;
     esac

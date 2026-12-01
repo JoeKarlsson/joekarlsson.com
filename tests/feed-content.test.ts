@@ -1,8 +1,3 @@
-/**
- * Additional feed content validation tests
- * Verifies that blog posts are properly included in RSS and sitemap
- */
-
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import { resolve } from 'path';
 import { describe, expect, it } from 'vitest';
@@ -25,7 +20,6 @@ describe('RSS Feed Content', () => {
 	const rss = readDist('rss.xml');
 
 	it('contains recent blog posts', () => {
-		// RSS should have multiple items
 		const items = rss.match(/<item>/g) || [];
 		expect(items.length).toBeGreaterThan(10);
 	});
@@ -69,7 +63,6 @@ describe('RSS Feed Content', () => {
 			return new Date(dateStr).getTime();
 		});
 
-		// Check that first few dates are in descending order
 		for (let i = 0; i < Math.min(dates.length - 1, 5); i++) {
 			expect(dates[i]).toBeGreaterThanOrEqual(dates[i + 1]);
 		}
@@ -82,7 +75,6 @@ describe('Sitemap Content', () => {
 		const urls = sitemap.match(/<loc>(.*?)<\/loc>/g) || [];
 		for (const urlTag of urls) {
 			const url = urlTag.replace(/<\/?loc>/g, '');
-			// Should not have unencoded special chars
 			expect(url).not.toContain(' ');
 			expect(url).not.toContain('<');
 			expect(url).not.toContain('>');
@@ -90,7 +82,6 @@ describe('Sitemap Content', () => {
 	});
 
 	it('sitemap structure is valid', () => {
-		// Sitemap should be valid XML with urlset
 		expect(sitemap).toContain('<urlset');
 		expect(sitemap).toContain('</urlset>');
 	});
@@ -111,7 +102,7 @@ describe('Blog Post Pages', () => {
 	});
 
 	it('each blog post has a generated HTML page', () => {
-		const slugs = getBlogPostSlugs().slice(0, 10); // Check first 10
+		const slugs = getBlogPostSlugs().slice(0, 10);
 
 		for (const slug of slugs) {
 			const pagePath = resolve(dist, 'blog', slug, 'index.html');
@@ -120,11 +111,11 @@ describe('Blog Post Pages', () => {
 	});
 
 	it('blog post pages have content', () => {
-		const slugs = getBlogPostSlugs().slice(0, 3); // Check first 3
+		const slugs = getBlogPostSlugs().slice(0, 3);
 
 		for (const slug of slugs) {
 			const content = readDist(`blog/${slug}/index.html`);
-			expect(content.length).toBeGreaterThan(5000); // Should have substantial content
+			expect(content.length).toBeGreaterThan(5000);
 		}
 	});
 });

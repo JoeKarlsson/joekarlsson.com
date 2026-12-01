@@ -52,7 +52,6 @@ export const desktop = {
 		);
 		f.note(320, 312, 'Separate sign-ins, permissions and logs for each', { anchor: 'middle' });
 
-		// One governed gateway
 		f.group({ x: 16, y: 384, w: 608, h: 360, label: 'One governed gateway' });
 		CLIENTS.forEach((c, i) => f.box({ x: clientX[i], y: 406, w: 200, h: 60, size: 16, ...c }));
 		clientX.forEach((x) =>

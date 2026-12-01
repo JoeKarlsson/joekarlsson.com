@@ -223,11 +223,6 @@ export function measure(content, size, font = 'sans', weight = 400) {
 	return String(content).length * size * GLYPH_WIDTH[font] * bold;
 }
 
-/**
- * Start a figure. `id` must be unique across the site (the SVG is inlined and its
- * filter is looked up by id), so render.mjs passes slug-name-layout.
- * `issues` collects text that overflows its box or the canvas; render.mjs fails on any.
- */
 /** The site's crayon look (CRAYON_FILTER) for one stroke, over the given region */
 function crayonFilter(filterId, { x, y, width, height }) {
 	return [
@@ -237,6 +232,11 @@ function crayonFilter(filterId, { x, y, width, height }) {
 	].join('');
 }
 
+/**
+ * Start a figure. `id` must be unique across the site (the SVG is inlined and its
+ * filter is looked up by id), so render.mjs passes slug-name-layout.
+ * `issues` collects text that overflows its box or the canvas; render.mjs fails on any.
+ */
 export function createFigure({ id, width, height, hand = 'joe' }) {
 	let seed = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 	const random = () => {

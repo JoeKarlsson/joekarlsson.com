@@ -38,7 +38,6 @@ the notes below show. About keeps it in its sidebar. Narrower screens get the fo
 		const links = document.querySelectorAll('.toc-link') as NodeListOf<HTMLAnchorElement>;
 		if (!links.length) return;
 
-		// Track TOC clicks
 		links.forEach((link) => {
 			link.addEventListener('click', () => {
 				if (typeof window.plausible === 'function') {

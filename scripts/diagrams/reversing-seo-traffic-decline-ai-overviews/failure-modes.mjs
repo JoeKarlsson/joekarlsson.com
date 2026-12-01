@@ -49,7 +49,6 @@ export const desktop = {
 		]);
 		fix(f, 344, 322, 272, 'Quality + authority work', FIX_2);
 
-		// Callout: what most advice covers
 		f.handwrite(330, 478, 'Most recovery advice');
 		f.handwrite(330, 502, 'only covers this one.', { arrow: [[512, 476], [540, 442], 14] });
 	},

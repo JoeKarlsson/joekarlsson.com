@@ -240,7 +240,7 @@ const SELECT =
 			{ capture: true },
 		);
 
-		// Moving 547 posters is slow in Safari, so they're reordered only when the sort changes;
+		// Moving hundreds of posters is slow in Safari, so they're reordered only when the sort changes;
 		// typing and the filters just show and hide them in place
 		function sort() {
 			items.sort((a, b) => compare[control('sort')](a.dataset, b.dataset));

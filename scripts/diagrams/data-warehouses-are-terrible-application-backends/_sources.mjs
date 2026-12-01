@@ -1,4 +1,4 @@
-// Shared by this post's three figures: the same sources on the left and the same
+// Shared by this post's four figures: the same sources on the left and the same
 // applications on the right, with something different in the middle.
 
 export const SOURCES = [
