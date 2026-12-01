@@ -264,7 +264,7 @@ The film scholar Chris Wahl called token foreign language "postcarding": a few w
 
 The best-known example of replacement happening on screen is in _The Hunt for Red October_, which isn't a Best Picture nominee. A Soviet political officer reads from the Bible in Russian, the camera pushes in to his mouth on the word "Armageddon," and when it pulls back, everyone is speaking English [[George 2025]](https://www.denofgeek.com/movies/hunt-for-red-october-english-switch-best-way-languages/).
 
-<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/best-picture-languages/red-october-switch-poster.webp" width="1280" height="544" src="/images/blog/best-picture-languages/red-october-switch.mp4" aria-label="A Soviet officer reads from a book in a dim submarine cabin; the camera slowly pushes in to his mouth as his reading switches from Russian to English."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/best-picture-languages/red-october-switch-poster.webp" width="1280" height="544" src="/images/blog/best-picture-languages/red-october-switch.mp4" aria-label="A Soviet officer reads from a book in a dim submarine cabin, his Russian subtitled in white; the camera slowly pushes in to his mouth as his reading switches to English."></video>
 
 _[The Hunt for Red October](/reviews/the-hunt-for-red-october/) (1990): the political officer's reading turns from Russian into English as the camera moves in._
 
