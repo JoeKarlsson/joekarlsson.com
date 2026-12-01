@@ -206,7 +206,7 @@ Are Hollywood's own films adding foreign speech? The English-language nominees a
 
 Scorsese explained his choice. On the same episode, the hosts read his account ([my review of _Kundun_](/reviews/kundun/)): there were many languages on the _Kundun_ set, but he made the film in English to give it any chance of being seen in the West, because a Tibetan film with English subtitles, as he put it, would have gone unseen [[Blank Check 2026]](https://www.youtube.com/watch?v=g_fomu69NoE&t=3426s). The linguist Lukas Bleichenbacher calls this linguistic replacement: characters who would speak another language speak English instead [[Bleichenbacher 2008a]](https://doi.org/10.2478/v10010-008-0008-9).
 
-<video controls playsinline preload="none" data-poster="/images/blog/best-picture-languages/media-10-inglourious-basterds-landa-switch-poster.webp" width="1280" height="528" src="/images/blog/best-picture-languages/media-10-inglourious-basterds-landa-switch.mp4" aria-label="An SS officer sits across a kitchen table from a farmer in a dim farmhouse; yellow subtitles show his French, then the two continue in English."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/best-picture-languages/media-10-inglourious-basterds-landa-switch-poster.webp" width="1280" height="528" src="/images/blog/best-picture-languages/media-10-inglourious-basterds-landa-switch.mp4" aria-label="An SS officer sits across a kitchen table from a farmer in a dim farmhouse; yellow subtitles show his French, then the two continue in English."></video>
 
 _Colonel Landa asks LaPadite, in French, to carry on in English, in the opening scene of Inglourious Basterds (2009)._
 
@@ -264,7 +264,7 @@ The film scholar Chris Wahl called token foreign language "postcarding": a few w
 
 The best-known example of replacement happening on screen is in _The Hunt for Red October_, which isn't a Best Picture nominee. A Soviet political officer reads from the Bible in Russian, the camera pushes in to his mouth on the word "Armageddon," and when it pulls back, everyone is speaking English [[George 2025]](https://www.denofgeek.com/movies/hunt-for-red-october-english-switch-best-way-languages/).
 
-<video controls playsinline preload="none" data-poster="/images/blog/best-picture-languages/red-october-switch-poster.webp" width="1280" height="544" src="/images/blog/best-picture-languages/red-october-switch.mp4" aria-label="A Soviet officer reads from a book in a dim submarine cabin; the camera slowly pushes in to his mouth as his reading switches from Russian to English."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/best-picture-languages/red-october-switch-poster.webp" width="1280" height="544" src="/images/blog/best-picture-languages/red-october-switch.mp4" aria-label="A Soviet officer reads from a book in a dim submarine cabin; the camera slowly pushes in to his mouth as his reading switches from Russian to English."></video>
 
 _[The Hunt for Red October](/reviews/the-hunt-for-red-october/) (1990): the political officer's reading turns from Russian into English as the camera moves in._
 
