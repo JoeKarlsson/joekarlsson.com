@@ -46,7 +46,8 @@ function chart(f, { W, H, phone }) {
 	const bottom = H - 70;
 	const y = (s) => bottom - Math.sqrt(s) * (bottom - top);
 	const band = (R - L) / DATA.decades.length;
-	[0, 0.01, 0.05, 0.25, 0.5, 1].forEach((v) => {
+	const GRID = [0, 0.01, 0.05, 0.25, 0.5, 1];
+	GRID.forEach((v) => {
 		f.line(
 			[
 				[L, y(v)],
@@ -117,6 +118,7 @@ function chart(f, { W, H, phone }) {
 			);
 		});
 		const shownNames = (t) => (t >= 2.2 ? 1 : 0);
+		const onGrid = (s) => s <= 0.9 && GRID.some((v) => Math.abs(y(v) - y(s)) < 7);
 		(phone ? NAMED.slice(0, 3) : NAMED).forEach((t) => {
 			const hit = all.find(([[tt]]) => tt === t);
 			if (!hit) return;
@@ -135,7 +137,8 @@ function chart(f, { W, H, phone }) {
 					},
 					{ opacity: shownNames },
 				),
-				label(el, cx + (left ? -8 : 8), y(s) + (s > 0.9 ? 12 : 0), t, {
+				// a label on a gridline reads as struck through (The Godfather Part II sat on 25%), so lift it
+				label(el, cx + (left ? -8 : 8), y(s) + (s > 0.9 ? 12 : 0) - (onGrid(s) ? 10 : 0), t, {
 					size: 13,
 					anchor: left ? 'end' : 'start',
 					weight: 600,
