@@ -270,6 +270,8 @@ function cardElement(): { card: HTMLDivElement; body: HTMLDivElement } {
 		pointerEvents: 'none',
 		display: 'none',
 		width: 'min(290px, calc(100vw - 16px))',
+		left: '0',
+		top: '0',
 		transform: 'rotate(-1deg)',
 		filter: `drop-shadow(4px 4px 0 ${PINK})`,
 	});
@@ -368,6 +370,8 @@ function lensCells(lens: HTMLDivElement, minutes: string, here: number): void {
 function lensElement(): HTMLDivElement {
 	const lens = el('div', {
 		position: 'fixed',
+		left: '0',
+		top: '0',
 		zIndex: '999',
 		pointerEvents: 'none',
 		display: 'none',
@@ -450,8 +454,8 @@ export function initChartTips(): void {
 			lensCells(lens, best.minutes, minute.index);
 			Object.assign(lens.style, {
 				display: 'flex',
-				left: `${spot.left}px`,
-				top: `${spot.top}px`,
+				// Moved with transform, not left/top, which Chrome counts as layout shift
+				transform: `translate(${spot.left}px, ${spot.top}px)`,
 				width: `${spot.width}px`,
 			});
 		} else lens.style.display = 'none';
@@ -459,8 +463,8 @@ export function initChartTips(): void {
 		// A thumb covers more than a cursor, so a touch gets more room under the card
 		const gap = event.pointerType === 'mouse' ? 12 : 44;
 		const top = event.clientY - card.offsetHeight - gap;
-		card.style.left = `${left}px`;
-		card.style.top = `${top < 8 ? event.clientY + 18 : top}px`;
+		// Moved with transform, not left/top, which Chrome counts as layout shift on every move
+		card.style.transform = `translate(${left}px, ${top < 8 ? event.clientY + 18 : top}px) rotate(-1deg)`;
 	};
 	document.addEventListener('pointermove', show, { passive: true });
 	document.addEventListener('pointerdown', show, { passive: true });

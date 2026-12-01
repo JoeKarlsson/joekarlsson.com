@@ -14,7 +14,8 @@ import {
 	prog,
 	share,
 	source,
-	stripRects,
+	stripPaths,
+	stripSegments,
 	tips,
 	title,
 } from './_chart.mjs';
@@ -37,12 +38,10 @@ function chart(f, { W, H, phone }) {
 	const rowH = (bottom - top) / DATA.films.length;
 	const minuteW = (R - L) / MAXMIN;
 	key(f, L, top - 22);
-	const rows = DATA.films
-		.map(([, , , strip], i) =>
-			stripRects(strip, L, top + i * rowH, minuteW, Math.max(0.6, rowH - 0.4)),
-		)
-		.join('');
-	f.raw(`<g>${rows}</g>`, 'groups');
+	const rows = DATA.films.map(([, , , strip], i) =>
+		stripSegments(strip, L, top + i * rowH, minuteW, Math.max(0.6, rowH - 0.4)),
+	);
+	f.raw(`<g>${stripPaths(rows)}</g>`, 'groups');
 	// Hover: one row per film; the card names the film and, along the row, that minute's language
 	tips(
 		f,

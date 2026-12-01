@@ -61,28 +61,34 @@ export function film(title) {
 }
 
 /**
- * One film's strip as SVG rects: runs of English (chalk) and another language (pink); minutes
- * with no labeled speech stay the panel color. strip: one character per minute, "." for no
- * speech, "e" for English, any other for a language named in DATA.langs.
+ * One film's strip as path segments: runs of English and another language, each a closed
+ * rectangle (`M x y h w v h h -w z`); minutes with no labeled speech stay the panel color.
+ * strip: one character per minute, "." for no speech, "e" for English, any other for a
+ * language named in DATA.langs. Callers join every strip's segments into one path per fill
+ * (stripPaths): the wall has about 4,500 runs, and a <rect> each made the page slow.
  */
-export function stripRects(strip, x, y, minuteW, h) {
-	const out = [];
+export function stripSegments(strip, x, y, minuteW, h) {
+	const out = { pink: '', english: '' };
+	const kind = (ch) => (ch === '.' ? 0 : ch === 'e' ? 1 : 2);
 	let i = 0;
 	while (i < strip.length) {
-		const kind = (ch) => (ch === '.' ? 0 : ch === 'e' ? 1 : 2);
 		const c = kind(strip[i]);
 		let j = i;
 		while (j < strip.length && kind(strip[j]) === c) j++;
 		if (c !== 0) {
-			const fill = c === 2 ? COLORS.pink : ENGLISH;
-			const op = c === 2 ? '' : ` fill-opacity="${ENGLISH_OPACITY}"`;
-			out.push(
-				`<rect x="${n(x + i * minuteW)}" y="${n(y)}" width="${n((j - i) * minuteW)}" height="${n(h)}" fill="${fill}"${op}/>`,
-			);
+			const w = n((j - i) * minuteW);
+			out[c === 2 ? 'pink' : 'english'] += `M${n(x + i * minuteW)} ${n(y)}h${w}v${n(h)}h-${w}z`;
 		}
 		i = j;
 	}
-	return out.join('');
+	return out;
+}
+
+/** Many strips' segments as two paths: pink for another language, dimmed chalk for English. */
+export function stripPaths(segments) {
+	const pink = segments.map((s) => s.pink).join('');
+	const english = segments.map((s) => s.english).join('');
+	return `<path d="${english}" fill="${ENGLISH}" fill-opacity="${ENGLISH_OPACITY}"/><path d="${pink}" fill="${COLORS.pink}"/>`;
 }
 
 /** The source line under a chart, in muted text. */

@@ -1,0 +1,75 @@
+import { expect, test } from '@playwright/test';
+
+// The Babel Strip post: the wall of 351 strips, the site's biggest hover chart. Its hover card
+// and scrubbing lens once moved with left/top, which Chrome counted as layout shift (0.23 in a
+// hover sweep); they move with transform now. ImageLightbox once read every picture's width
+// right after writing to the page (a 659 ms forced layout on this post).
+const POST = '/blog/best-picture-languages/';
+
+test.use({ viewport: { width: 1280, height: 900 } });
+
+test('sweeping the pointer over the wall moves the card and lens without layout shift', async ({
+	page,
+}) => {
+	await page.goto(POST);
+	await page.evaluate(() => {
+		(window as unknown as { cardShift: number }).cardShift = 0;
+		new PerformanceObserver((list) => {
+			for (const entry of list.getEntries() as unknown as {
+				value: number;
+				sources?: { node?: Node }[];
+			}[]) {
+				const fromCard = (entry.sources ?? []).some((s) => {
+					const node = s.node as Element | undefined;
+					return node?.closest?.('.chart-tip, .chart-lens');
+				});
+				if (fromCard) (window as unknown as { cardShift: number }).cardShift += entry.value;
+			}
+		}).observe({ type: 'layout-shift', buffered: false });
+	});
+	const figure = page
+		.locator('figure.diagram[data-diagram-src$="chart-wall.svg"]')
+		.filter({ visible: true })
+		.first();
+	await figure.scrollIntoViewIfNeeded();
+	const wall = figure.locator('svg').first();
+	await expect(wall).toBeVisible();
+	await page.waitForTimeout(500);
+	const box = await wall.boundingBox();
+	if (!box) throw new Error('the wall chart is not on the page');
+	for (let i = 0; i < 40; i++) {
+		await page.mouse.move(
+			box.x + box.width * (0.2 + 0.015 * i),
+			box.y + box.height * (0.15 + 0.018 * i),
+		);
+		await page.waitForTimeout(20);
+	}
+	await expect(page.locator('.chart-tip')).toBeVisible();
+	await expect(page.locator('.chart-lens')).toBeVisible();
+	const shift = await page.evaluate(() => (window as unknown as { cardShift: number }).cardShift);
+	expect(shift).toBeLessThan(0.01);
+});
+
+test('the lightbox adds its zoom buttons without a long frame during load', async ({ page }) => {
+	await page.addInitScript(() => {
+		(window as unknown as { lightboxFrames: number[] }).lightboxFrames = [];
+		new PerformanceObserver((list) => {
+			for (const entry of list.getEntries() as unknown as {
+				duration: number;
+				scripts?: { sourceURL?: string; invoker?: string }[];
+			}[]) {
+				const fromLightbox = (entry.scripts ?? []).some((s) =>
+					`${s.sourceURL ?? ''} ${s.invoker ?? ''}`.includes('ImageLightbox'),
+				);
+				if (fromLightbox && entry.duration > 50)
+					(window as unknown as { lightboxFrames: number[] }).lightboxFrames.push(entry.duration);
+			}
+		}).observe({ type: 'long-animation-frame', buffered: true });
+	});
+	await page.goto(POST, { waitUntil: 'load' });
+	await page.waitForTimeout(1000);
+	const frames = await page.evaluate(
+		() => (window as unknown as { lightboxFrames: number[] }).lightboxFrames,
+	);
+	expect(frames).toEqual([]);
+});

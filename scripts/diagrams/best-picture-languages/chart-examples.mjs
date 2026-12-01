@@ -10,7 +10,8 @@ import {
 	pct,
 	share,
 	source,
-	stripRects,
+	stripPaths,
+	stripSegments,
 	tips,
 	title,
 } from './_chart.mjs';
@@ -39,7 +40,10 @@ function chart(f, { W, H, phone }) {
 		const y = top + i * gap;
 		f.text(L, y, `${t} (${year})`, { size: phone ? 14 : 15, anchor: 'start', weight: 700 });
 		f.text(R, y, `${pct(share)} not English`, { size: 13, anchor: 'end', color: MUTED });
-		f.raw(`<g>${stripRects(strip, L, y + 14, minuteW, phone ? 22 : 26)}</g>`, 'groups');
+		f.raw(
+			`<g>${stripPaths([stripSegments(strip, L, y + 14, minuteW, phone ? 22 : 26)])}</g>`,
+			'groups',
+		);
 	});
 	tips(
 		f,

@@ -1310,3 +1310,68 @@ describe('Caddyfile security headers', () => {
 		);
 	});
 });
+
+// Big inline SVGs make pages slow: the Babel Strip wall once drew 4,529 rects per copy, and its
+// desktop TBT fell from 301 to 3.5 ms when they became one path per fill. Largest elsewhere
+// when this gate went in: bechdel 4,638 tags per svg, ai-gateway 14,763 per page.
+const MAX_TAGS_PER_SVG = 5000;
+const MAX_TAGS_PER_PAGE = 16000;
+
+function htmlFiles(dir: string): string[] {
+	return readdirSync(dir).flatMap((name) => {
+		const path = resolve(dir, name);
+		if (statSync(path).isDirectory()) return htmlFiles(path);
+		return name.endsWith('.html') ? [path] : [];
+	});
+}
+
+const countTags = (html: string) => (html.match(/<[a-zA-Z]/g) ?? []).length;
+
+/** Each top-level <svg>...</svg> in a page, nested SVGs (logos) kept inside their parent. */
+export function topLevelSvgs(html: string): string[] {
+	const spans: string[] = [];
+	let depth = 0;
+	let start = 0;
+	for (const m of html.matchAll(/<(\/?)svg\b/g)) {
+		if (m[1]) {
+			depth--;
+			if (depth === 0) spans.push(html.slice(start, html.indexOf('>', m.index) + 1));
+		} else {
+			if (depth === 0) start = m.index;
+			depth++;
+		}
+	}
+	return spans;
+}
+
+describe('page size in markup tags', () => {
+	const pages = htmlFiles(dist).map((path) => ({
+		path: path.slice(dist.length + 1),
+		html: readFileSync(path, 'utf-8'),
+	}));
+
+	it(`keeps every inline SVG under ${MAX_TAGS_PER_SVG} tags`, () => {
+		const over = pages.flatMap(({ path, html }) =>
+			topLevelSvgs(html)
+				.map(countTags)
+				.filter((tags) => tags > MAX_TAGS_PER_SVG)
+				.map((tags) => `${path}: an svg with ${tags} tags`),
+		);
+		expect(over).toEqual([]);
+	});
+
+	it(`keeps every page under ${MAX_TAGS_PER_PAGE} tags`, () => {
+		const over = pages
+			.map(({ path, html }) => ({ path, tags: countTags(html) }))
+			.filter(({ tags }) => tags > MAX_TAGS_PER_PAGE)
+			.map(({ path, tags }) => `${path}: ${tags} tags`);
+		expect(over).toEqual([]);
+	});
+
+	it('finds a nested logo svg inside its parent, not as a second top-level svg', () => {
+		expect(topLevelSvgs('<p><svg><g><svg><path/></svg></g></svg></p><svg></svg>')).toEqual([
+			'<svg><g><svg><path/></svg></g></svg>',
+			'<svg></svg>',
+		]);
+	});
+});
