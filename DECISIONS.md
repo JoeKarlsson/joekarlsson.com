@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-11-30: The Babel Strip post's how-it-works diagram is the diagrams-kit redraw (cut-paper steps, chalk arrows, three handwritten pink callouts), replacing the hand-made SVG. Joe: "y".
 - 2026-11-30: The Babel Strip post's archival header is option A, "The premiere audience" (~/mockups/best-picture-languages-hero/), over B (the same room, closer) and C (listening on headsets). Joe: "a".
 - 2026-11-30: Approved for the Babel Strip charts: the scrubbing lens on thin strip rows (the film's whole strip popped out 22px tall over its row, 10-minute ticks, the minute outlined) and, on the voters panel, a dashed 2016 line through both panels plus a hatched "No published figure before 2016" band instead of an invented value. Joe: "that looks fine".
 - 2026-11-30: Chart hover cards are the cut-paper scrap (~/mockups/best-picture-languages-tooltips, option A): a torn black scrap, slightly tilted, with a hard pink edge offset; pink Anton title, muted caps meta line, the big number first, a miniature of the film's own strip with the minute under the pointer outlined, and languages or films as small pink bars. Over B (magazine caption) and C (paper sticker). Lands in the shared src/scripts/chart-tips.ts, so every chart with hover cards gets it. Joe: "a".
