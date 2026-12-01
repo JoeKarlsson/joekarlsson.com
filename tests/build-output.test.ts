@@ -27,6 +27,14 @@ describe('robots.txt', () => {
 		expect(content).toContain('Disallow: /?s=');
 	});
 
+	it('blocks only the training crawlers DECISIONS.md names (2026-12-01)', () => {
+		const groups = content.split(/\n\s*\n/).filter((group) => group.includes('User-agent:'));
+		const blocked = groups
+			.filter((group) => /^Disallow: \/$/m.test(group))
+			.flatMap((group) => [...group.matchAll(/^User-agent: (.+)$/gm)].map((m) => m[1]));
+		expect(blocked.sort()).toEqual(['Amazonbot', 'Bytespider', 'CCBot', 'meta-externalagent']);
+	});
+
 	it('references the sitemap with correct URL', () => {
 		expect(content).toMatch(/Sitemap:\s*https:\/\/www\.joekarlsson\.com\/sitemap-index\.xml/);
 	});

@@ -6,6 +6,15 @@ Disallow: /search/
 Disallow: /?s=
 Disallow: /page/*/?s=
 
+# AI training crawlers from companies whose assistants send no readers back (DECISIONS.md, 2026-12-01).
+# Their search and user-triggered fetchers (meta-externalfetcher, Amzn-User) are untouched, and so are
+# OpenAI's and Anthropic's crawlers. Cloudflare blocks these four too, for crawlers that ignore robots.txt
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: CCBot
+Disallow: /
+
 Sitemap: https://www.joekarlsson.com/sitemap-index.xml
 
 # LLM discovery
