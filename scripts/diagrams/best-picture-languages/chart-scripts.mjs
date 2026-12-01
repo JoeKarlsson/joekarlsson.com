@@ -1,6 +1,9 @@
-// Slope chart: for the 29 nominees whose script lines up with their subtitles and that have a
-// minute or more of foreign speech, the share the script marks as foreign (left) against the
-// share measured in the audio (right). Square-root scale; Life of Pi is the one that falls.
+// One named row per English-language nominee with a minute or more of foreign speech: the share
+// of its dialogue the script marks as foreign (open circle) against the share heard in the film
+// (pink dot), on a plain 0-35% scale. Joe approved this design for Nightingale on 2026-11-30
+// (babel-strip DECISIONS.md, paper/nightingale/chart_scripts_dots.py) after finding the slope
+// chart it replaces confusing. Films made in another language (over 50% heard) are left out:
+// their scripts are written in English translation, so the comparison says nothing about them.
 import {
 	COLORS,
 	DATA,
@@ -9,7 +12,6 @@ import {
 	layers,
 	n,
 	panel,
-	pct,
 	prog,
 	share,
 	source,
@@ -17,57 +19,114 @@ import {
 	title,
 } from './_chart.mjs';
 
-const FILMS = DATA.scripts;
-const FALLS = FILMS.filter((s) => s.measured < s.planned);
-const NAMED = ["Schindler's List", 'Traffic', 'Parasite'];
+const PANEL = '#151515';
+const GRID = '#2c2c2c';
+const TOP = 0.35; // Lion, the highest English-language film, is 33%
+const TICKS = [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35];
 
-export const alt = `Slope chart of ${FILMS.length} Best Picture nominees with a minute or more of foreign speech: the share of dialogue the screenplay marks as foreign, against the share measured in the audio. ${FILMS.length - FALLS.length} of ${FILMS.length} rise: most scripts mark well under 1%, while the films run 2-15%, and foreign-language films written in English translation rise from 0% to nearly 100%. The one that falls is ${FALLS.map((s) => `${s.title}, from ${share(s.planned)} marked to ${share(s.measured)} heard`).join(', ')}.`;
+const ENGLISH_FILMS = DATA.scripts
+	.filter((s) => s.measured <= 0.5)
+	.sort((a, b) => b.measured - a.measured);
+const MORE = ENGLISH_FILMS.filter((s) => s.measured > s.planned);
+const LESS = ENGLISH_FILMS.filter((s) => s.measured < s.planned);
+// The counts the title, subtitle, alt text and the post's prose rely on
+if (
+	DATA.scripts.length !== 29 ||
+	ENGLISH_FILMS.length !== 24 ||
+	MORE.length !== 23 ||
+	LESS.length !== 1 ||
+	LESS[0].title !== 'Life of Pi' ||
+	ENGLISH_FILMS.some((s) => s !== LESS[0] && s.planned >= 0.01) ||
+	ENGLISH_FILMS[0].measured >= TOP
+)
+	throw new Error(
+		`chart-scripts: expected 23 of 24 English-language films above their scripts (Life of Pi below) out of 29, all under ${TOP * 100}%; got ${MORE.length} of ${ENGLISH_FILMS.length} out of ${DATA.scripts.length}`,
+	);
+
+const NOTES = {
+	"Schindler's List": {
+		desktop: ['← the script marks none of its German'],
+		phone: ['← the script', 'marks none', 'of its German'],
+	},
+	'Life of Pi': {
+		desktop: ['← the only film with less than its script marks'],
+		phone: ['← the only one', 'below what its', 'script marks'],
+	},
+};
+
+export const alt = `Dot chart of the ${ENGLISH_FILMS.length} English-language Best Picture nominees with a minute or more of foreign speech, one row per film: the share of dialogue the script marks as foreign, against the share heard in the film. In ${MORE.length} of ${ENGLISH_FILMS.length} the film has more. Every script but Life of Pi's marks under 1%, while most of the films run 2-10% and Lion reaches 33%. The script for Schindler's List marks none of its German. Life of Pi is the one film with less than its script marks: ${share(LESS[0].planned)} marked, ${share(LESS[0].measured)} heard. The five films made in other languages are left out, because their scripts are written in English translation.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
 	title(
 		f,
 		phone,
-		phone ? 'The page vs. the screen' : 'Foreign speech: what the script marks vs. what you hear',
+		phone
+			? 'More foreign dialogue than scripted'
+			: 'Films have more foreign dialogue than their scripts mark',
 	);
-	const L = phone ? 110 : 190;
-	const R = W - (phone ? 110 : 190);
-	const top = 96;
-	const bottom = H - 70;
-	const y = (s) => bottom - Math.sqrt(s) * (bottom - top);
-	f.text(L, top - 26, 'Script marks', { size: 13, weight: 700 });
-	f.text(R, top - 26, 'Film plays', { size: 13, weight: 700 });
-	[0, 0.01, 0.05, 0.25, 1].forEach((v) => {
-		f.text(L - 10, y(v), pct(v), { size: 13, color: MUTED, anchor: 'end' });
-		f.text(R + 10, y(v), pct(v), { size: 13, color: MUTED, anchor: 'start' });
+	const sub = `${MORE.length} of ${ENGLISH_FILMS.length} English-language Best Picture nominees with a minute or more of it`;
+	if (phone) {
+		f.text(20, 66, `${MORE.length} of ${ENGLISH_FILMS.length} English-language nominees with`, {
+			size: 13,
+			color: MUTED,
+			anchor: 'start',
+		});
+		f.text(20, 84, 'a minute or more of it', { size: 13, color: MUTED, anchor: 'start' });
+	} else f.text(16, 66, sub, { size: 13, color: MUTED, anchor: 'start' });
+	// The key: what each mark means, in the marks themselves
+	const keyY = phone ? 110 : 94;
+	const keyX = phone ? 26 : 22;
+	f.raw(
+		`<circle cx="${keyX}" cy="${keyY}" r="4.5" fill="${PANEL}" stroke="${COLORS.chalk}" stroke-width="1.5"/><circle cx="${keyX + 130}" cy="${keyY}" r="5" fill="${COLORS.pink}"/>`,
+		'groups',
+	);
+	f.text(keyX + 10, keyY, 'in the script', { size: 13, anchor: 'start' });
+	f.text(keyX + 140, keyY, 'in the finished film', { size: 13, anchor: 'start' });
+
+	const L = phone ? 164 : 190;
+	const R = W - (phone ? 62 : 40);
+	const ROW = phone ? 20 : 18;
+	const rowsTop = phone ? 146 : 130;
+	const x = (v) => L + (v / TOP) * (R - L);
+	const y = (i) => rowsTop + i * ROW;
+	const rowsBottom = y(ENGLISH_FILMS.length - 1) + ROW / 2;
+	TICKS.forEach((t, i) => {
+		f.line(
+			[
+				[x(t), rowsTop - ROW / 2 - 4],
+				[x(t), rowsBottom],
+			],
+			{ color: t ? GRID : MUTED, width: t ? 1 : 1.5 },
+		);
+		if (!phone || i % 2 === 0)
+			f.text(x(t), rowsBottom + 14, `${Math.round(t * 100)}%`, { size: 13, color: MUTED });
 	});
-	f.line(
-		[
-			[L, top],
-			[L, bottom],
-		],
-		{ color: MUTED, width: 1.5 },
+	f.text(
+		phone ? (W - 12) / 2 : (L + R) / 2,
+		rowsBottom + 34,
+		phone
+			? "Share of dialogue that isn't English"
+			: "How much of the film's dialogue isn't in English",
+		{ size: 13, color: MUTED },
 	);
-	f.line(
-		[
-			[R, top],
-			[R, bottom],
-		],
-		{ color: MUTED, width: 1.5 },
+	ENGLISH_FILMS.forEach((s, i) =>
+		f.text(L - 12, y(i), s.title, {
+			size: 13,
+			anchor: 'end',
+			weight: s.measured < s.planned ? 700 : 400,
+		}),
 	);
-	f.text((L + R) / 2, bottom + 22, 'Share of dialogue not in English (square-root scale)', {
-		size: 13,
-		color: MUTED,
-	});
-	// Hover: each film's whole line
+	// Hover: each film's whole row
 	tips(
 		f,
-		FILMS.map(
+		ENGLISH_FILMS.map(
 			(s) =>
-				`${s.title}|${s.year}|${share(s.measured)} in the film|script marks ${share(s.planned)}|${s.marked} marked ${s.marked === 1 ? 'line' : 'lines'}`,
+				`${s.title}|${s.year}|script marks ${share(s.planned)}|${share(s.measured)} heard in the film`,
 		),
-		FILMS.map(
-			(s) => `<line x1="${n(L)}" y1="${n(y(s.planned))}" x2="${n(R)}" y2="${n(y(s.measured))}"/>`,
+		ENGLISH_FILMS.map(
+			(_, i) =>
+				`<rect x="${phone ? 12 : 10}" y="${n(y(i) - ROW / 2)}" width="${n(R + 8 - (phone ? 12 : 10))}" height="${ROW}"/>`,
 		),
 	);
 	source(
@@ -80,53 +139,70 @@ function chart(f, { W, H, phone }) {
 	);
 	layers(f, phone, (el) => {
 		const out = [];
-		const draw = (t) => prog(t, 0.3, 1.4);
-		FILMS.forEach((s) => {
-			const falls = s.measured < s.planned;
-			const y0 = y(s.planned);
-			const y1 = y(s.measured);
+		const shown = (at) => (t) => (t >= at ? 1 : 0);
+		ENGLISH_FILMS.forEach((s, i) => {
+			const x1 = x(s.planned);
+			const x2 = x(s.measured);
+			// Each film's dot travels from what the script marks to what the film plays, top row first
+			const travel = (t) => prog(t, 0.4 + i * 0.05, 0.9);
+			const at = (t) => x1 + (x2 - x1) * travel(t);
 			out.push(
 				el(
 					'line',
 					{
-						x1: n(L),
-						y1: n(y0),
-						stroke: falls ? COLORS.pink : COLORS.chalk,
-						'stroke-width': falls ? 3 : 1.4,
-						'stroke-opacity': falls ? 1 : 0.55,
+						x1: n(x1),
+						y1: n(y(i)),
+						y2: n(y(i)),
+						stroke: COLORS.chalk,
+						'stroke-opacity': 0.45,
+						'stroke-width': 1.5,
 					},
-					{
-						x2: (t) => n(L + (R - L) * draw(t)),
-						y2: (t) => n(y0 + (y1 - y0) * draw(t)),
-					},
+					{ x2: (t) => n(at(t)) },
 				),
+				el('circle', {
+					cx: n(x1),
+					cy: n(y(i)),
+					r: 4.5,
+					fill: PANEL,
+					stroke: COLORS.chalk,
+					'stroke-width': 1.5,
+				}),
+				el('circle', { cy: n(y(i)), r: 5, fill: COLORS.pink }, { cx: (t) => n(at(t)) }),
 			);
-		});
-		const shown = (t) => (t >= 1.9 ? 1 : 0);
-		(phone ? ['Parasite'] : NAMED).forEach((tname) => {
-			const s = FILMS.find((x) => x.title === tname);
+			const labelX = Math.max(x1, x2) + 10;
+			const done = shown(2.6);
 			out.push(
-				label(el, R + (phone ? 44 : 50), y(s.measured), tname, {
+				label(el, labelX, y(i), share(s.measured), {
 					size: 13,
 					anchor: 'start',
-					weight: 600,
-					anims: { opacity: shown },
+					weight: 400,
+					color: MUTED,
+					anims: { opacity: done },
 				}),
 			);
+			const note = NOTES[s.title];
+			if (note)
+				(phone ? note.phone : note.desktop).forEach((line, j) =>
+					out.push(
+						label(el, labelX + (phone ? 36 : 40), y(i) + j * ROW, line, {
+							size: 13,
+							anchor: 'start',
+							color: s.measured < s.planned ? COLORS.pink : COLORS.paper,
+							anims: { opacity: done },
+						}),
+					),
+				);
 		});
-		// The one that falls is named on its own line, above its midpoint
-		FALLS.forEach((s) =>
-			out.push(
-				label(el, (L + R) / 2, (y(s.planned) + y(s.measured)) / 2 - 14, s.title, {
-					size: 13,
-					color: COLORS.pink,
-					anims: { opacity: shown },
-				}),
-			),
-		);
 		return out.join('');
 	});
 }
 
-export const desktop = { height: 480, draw: (f) => chart(f, { W: 640, H: 480, phone: false }) };
-export const phone = { height: 460, draw: (f) => chart(f, { W: 360, H: 460, phone: true }) };
+const ROWS_H = (ROW) => ENGLISH_FILMS.length * ROW;
+export const desktop = {
+	height: 130 + ROWS_H(18) + 66,
+	draw: (f) => chart(f, { W: 640, H: 130 + ROWS_H(18) + 66, phone: false }),
+};
+export const phone = {
+	height: 146 + ROWS_H(20) + 66,
+	draw: (f) => chart(f, { W: 360, H: 146 + ROWS_H(20) + 66, phone: true }),
+};

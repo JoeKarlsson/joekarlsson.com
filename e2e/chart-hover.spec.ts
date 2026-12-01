@@ -138,6 +138,30 @@ test('a chart enlarged in the lightbox still answers on hover', async ({ page })
 	await expect(page.locator('.chart-tip')).toContainText('2024 Oscars');
 });
 
+// The script chart's hover rows: the sixth is Schindler's List, on desktop and in the phone copy
+for (const [width, rows] of [
+	[1280, 'g[data-tips] rect'],
+	[390, '.diagram-phone g[data-tips-from] rect'],
+] as const) {
+	test.describe(`the script chart at ${width} wide`, () => {
+		test.use({ viewport: { width, height: 900 } });
+
+		test('names the film and both shares on hover', async ({ page }) => {
+			await page.goto(POST);
+			const figure = page.locator('figure.diagram[data-diagram-src$="chart-scripts.svg"]').first();
+			await figure.scrollIntoViewIfNeeded();
+			const box = await figure.locator(rows).nth(5).boundingBox();
+			if (!box) throw new Error('the script chart has no film rows');
+			await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+			const card = page.locator('.chart-tip');
+			await expect(card).toBeVisible();
+			await expect(card).toContainText(
+				/Schindler's List[\s\S]*1993[\s\S]*script marks 0%[\s\S]*6\.5% heard/i,
+			);
+		});
+	});
+}
+
 // Every chart whose phone copy reads its records from the desktop copy (scripts/diagrams/phone-tips.mjs)
 // (by file: a later diagram is an <img> until it nears the screen, lazy-diagrams.ts)
 for (const [page, chart] of [
