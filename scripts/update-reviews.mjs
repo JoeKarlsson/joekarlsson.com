@@ -248,8 +248,10 @@ export function parseCsv(text) {
 			else row[row.length - 1] += c;
 		} else if (c === '"') quoted = true;
 		else if (c === ',') row.push('');
-		else if (c === '\n') (rows.push(row), (row = ['']));
-		else if (c !== '\r') row[row.length - 1] += c;
+		else if (c === '\n') {
+			rows.push(row);
+			row = [''];
+		} else if (c !== '\r') row[row.length - 1] += c;
 	}
 	if (row.length > 1 || row[0]) rows.push(row);
 	const [head, ...data] = rows;
@@ -291,7 +293,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	for (const r of reviews) {
 		try {
 			r.url ??= await resolveShortLink(r.shortUrl);
-			if (await importReview(r)) (console.log(`added ${slugFromReviewUrl(r.url)}`), added++);
+			if (await importReview(r)) {
+				console.log(`added ${slugFromReviewUrl(r.url)}`);
+				added++;
+			}
 			// Letterboxd resets the connection when hit back to back
 			await new Promise((done) => setTimeout(done, 500));
 		} catch (err) {
