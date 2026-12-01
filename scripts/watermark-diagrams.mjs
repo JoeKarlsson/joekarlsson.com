@@ -2,7 +2,8 @@
 // public/images that doesn't have one yet, inside its frame: it renders the diagram,
 // finds its background color, and takes the first spot that's all background, nearest
 // the bottom-right corner first (then bottom left, top right, top left), shrinking the
-// mark if nothing fits. Failing that it takes the least busy spot and lists the file.
+// mark if nothing fits. Failing that, an empty spot in a tight gap, then the least busy
+// spot (src/utils/watermark.mjs pickSpot), and lists the file.
 //
 //   node scripts/watermark-diagrams.mjs [files...]   # default: all of public/images
 //   node scripts/watermark-diagrams.mjs --force ...  # move existing marks too
@@ -11,7 +12,7 @@
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { jkMark, MARK_HEIGHT, MARK_WIDTH } from '../src/utils/watermark.mjs';
+import { jkMark, MARK_HEIGHT, MARK_WIDTH, pickSpot } from '../src/utils/watermark.mjs';
 
 const MARK_SHARE = 0.06; // mark width as a share of the diagram's width
 const GREEN = [0, 255, 0]; // page color behind the diagram: shows where it has no panel
@@ -127,7 +128,7 @@ ${svg}`,
 					off++;
 					if (x < x0 || x >= x0 + w || y < y0 || y >= y0 + h) near++;
 				}
-			return { busy: off / total, near };
+			return { busy: off / total, near, inside: off - near };
 		};
 
 		const scaleX = info.width / width;
@@ -164,20 +165,11 @@ ${svg}`,
 					((s.w * MARK_HEIGHT) / MARK_WIDTH) * scaleX,
 				),
 			}));
-		// Full size, then smaller marks, then the least busy spot (listed for a look)
-		let pick;
-		for (const share of [MARK_SHARE, 0.045, 0.035])
-			pick ??= measured(spots(width * share)).find((s) => s.busy < 0.01 && s.near === 0);
-		// A crowded figure with no empty margin anywhere: the old bar, nearly clear under the mark
-		if (!pick) {
-			for (const share of [MARK_SHARE, 0.045, 0.035])
-				pick ??= measured(spots(width * share)).find((s) => s.busy < 0.01);
-			if (pick) busy.push(`${file} (no empty margin; the mark may sit close to something)`);
-		}
-		if (!pick) {
-			pick = measured(spots(width * MARK_SHARE)).sort((a, b) => a.busy - b.busy)[0];
-			busy.push(`${file} (busy ${pick.busy.toFixed(2)})`);
-		}
+		// Full size, then smaller marks (pickSpot's fallbacks are listed for a look)
+		const { spot: pick, note } = pickSpot(
+			[MARK_SHARE, 0.045, 0.035].map((share) => measured(spots(width * share))),
+		);
+		if (note) busy.push(`${file} (${note})`);
 
 		const mark = jkMark(minX + pick.x, minY + pick.y, pick.w);
 		const end = svg.lastIndexOf('</svg>');
@@ -188,4 +180,4 @@ ${svg}`,
 	await browser.close();
 }
 console.log(`marked ${marked} of ${files.length}`);
-if (busy.length) console.log(`no clear corner, look at these:\n  ${busy.join('\n  ')}`);
+if (busy.length) console.log(`no clear spot, look at these:\n  ${busy.join('\n  ')}`);
