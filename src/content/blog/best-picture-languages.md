@@ -222,7 +222,9 @@ IMDb overcounts foreign languages, scripts undercount them, and the audio sits i
 
 I guessed that at least 30% of the foreign languages IMDb lists for these films would barely be heard. It's far more. IMDb lists six languages for _Patton_: English, German, French, Russian, Arabic and Italian. You'd hear two of them for more than a minute, English and German. That's typical: of the 408 foreign languages IMDb lists for these films, 321 (79%) add up to less than a minute of speech.
 
-<!-- media 12: screenshot of Patton's IMDb language list (six languages), stacked over Patton's strip (English and a little German). -->
+![IMDb's Details section for Patton, listing its languages as English, German, French, Russian, Arabic and Italian.](/images/blog/best-picture-languages/media-12-patton-imdb-languages.webp)
+
+_Patton's languages as IMDb lists them, captured November 30, 2026. You hear two of them for more than a minute._
 
 IMDb's own guideline is to list any language spoken, with no minimum, and a note like "(a few words)" only "if necessary" [[IMDb]](https://help.imdb.com/article/contribution/titles/languages/GSCRBZYEH5NX5SXL). So the list tells you a language is present, not how much of it there is, and every count built on IMDb's tags inherits that, including Stephen Follows's count of 8,798 releases, which leans on them. Counts like that make Hollywood look more multilingual than it sounds, which is part of why the trend story gets told.
 
