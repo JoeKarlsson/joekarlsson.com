@@ -2,7 +2,7 @@
 title: 'Is Hollywood going multilingual? I listened to every line of dialogue in every Best Picture nominee since 1970.'
 seoTitle: 'Foreign language in Best Picture nominees'
 shareTitle: 'Is Hollywood going multilingual? I listened to every Best Picture nominee'
-date: 2026-12-28T09:00:00Z
+date: 2027-02-15T09:00:00Z
 slug: 'best-picture-languages'
 description: 'Foreign language in Oscar movies, measured from the audio: Best Picture nominees since 1970 are still over 99% English. The Oscars changed, not Hollywood.'
 categories: ['Web Dev']
@@ -75,7 +75,7 @@ marginNotes:
     at: 'Lorenza Muñoz'
     text: 'We broadened this out to include international so it would be a more global organisation.'
     by: 'Lorenza Muñoz, the Academy, to Screen Daily, 2019'
-    url: 'https://www.screendaily.com/news/is-the-academy-on-track-to-meet-its-diversity-targets/5140952.article'
+    url: 'https://www.screendaily.com/news/why-the-academy-has-increased-its-international-membership-to-20-in-2019/5140952.article'
 heroVideo: '/images/blog/best-picture-languages/archival-894ac404.mp4'
 mastheadImage: '/images/blog/best-picture-languages/archival-894ac404.webp'
 heroImage: '/images/blog/best-picture-languages/thumb-e3b5f971.webp'
@@ -187,7 +187,7 @@ That's 9 of 258 nominees before 2016 and 12 of 93 since.[^years] The jump from f
 
 ![Two charts on one timeline of Oscar ceremonies, 1971 to 2026. Top: Best Picture nominees mostly in another language per ceremony, which is zero almost every year until 2019 and at least one every year since, with three in 2024. Bottom: the Academy's international share of members, unpublished before 2016, when it started recruiting abroad: 13% in 2016, 20% in 2019, 22% in 2020, 21% in 2025, 22% in 2026.](/images/blog/best-picture-languages/chart-list.svg)
 
-The timing does line up with a change in who picks the nominees. Every voting member of the Academy can vote for Best Picture [[Wikipedia 2026a]](https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture), and in 2016 the Academy started a diversity push that brought in far more members from outside the US. International members went from 13% of the Academy in 2016 to 22% in 2020 [[Kay 2019]](https://www.screendaily.com/news/is-the-academy-on-track-to-meet-its-diversity-targets/5140952.article) [[Kay 2020]](https://www.screendaily.com/news/academy-claims-success-with-membership-diversity-goals/5151208.article). The Academy's head of membership, Lorenza Muñoz, said the point was a more global Academy [[Kay 2019]](https://www.screendaily.com/news/is-the-academy-on-track-to-meet-its-diversity-targets/5140952.article). Kerry Hegarty made this argument in The Conversation in 2024 [[Hegarty 2024]](https://theconversation.com/how-non-english-language-cinema-is-reshaping-the-oscars-landscape-222484); this is the first count of the dialogue behind it.
+The timing does line up with a change in who picks the nominees. Every voting member of the Academy can vote for Best Picture [[Wikipedia 2026a]](https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture), and in 2016 the Academy started a diversity push that brought in far more members from outside the US. International members went from 13% of the Academy in 2016 to 22% in 2020 [[Kay 2019]](https://www.screendaily.com/news/why-the-academy-has-increased-its-international-membership-to-20-in-2019/5140952.article) [[Kay 2020]](https://www.screendaily.com/news/academy-claims-success-with-membership-diversity-goals/5151208.article). The Academy's head of membership, Lorenza Muñoz, said the point was a more global Academy [[Kay 2019]](https://www.screendaily.com/news/why-the-academy-has-increased-its-international-membership-to-20-in-2019/5140952.article). Kerry Hegarty made this argument in The Conversation in 2024 [[Hegarty 2024]](https://theconversation.com/how-non-english-language-cinema-is-reshaping-the-oscars-landscape-222484); this is the first count of the dialogue behind it.
 
 <!-- margin exhibit 17: tiny sparkline of the Academy's international share: 13% (2016), 20% (2019), 22% (2020), 21% (2025), 22% (2026). -->
 
@@ -365,7 +365,7 @@ The code, the per-film shares and a ledger tracing every number in this post to 
 - Hegarty, K. (2024). [How non-English language cinema is reshaping the Oscars landscape](https://theconversation.com/how-non-english-language-cinema-is-reshaping-the-oscars-landscape-222484). _The Conversation_, March 4, 2024.
 - IMDb. [Languages](https://help.imdb.com/article/contribution/titles/languages/GSCRBZYEH5NX5SXL). IMDb Help Center, contribution guidelines.
 - Kagan, D., Chesney, T. and Fire, M. (2020). Using data science to understand the film industry's gender gap. _Humanities and Social Sciences Communications_. [doi:10.1057/s41599-020-0436-1](https://doi.org/10.1057/s41599-020-0436-1)
-- Kay, J. (2019). [Is the Academy on track to meet its diversity targets?](https://www.screendaily.com/news/is-the-academy-on-track-to-meet-its-diversity-targets/5140952.article) _Screen Daily_, July 4, 2019.
+- Kay, J. (2019). [Is the Academy on track to meet its diversity targets?](https://www.screendaily.com/news/why-the-academy-has-increased-its-international-membership-to-20-in-2019/5140952.article) _Screen Daily_, July 4, 2019.
 - Kay, J. (2020). [Academy claims success with membership diversity goals](https://www.screendaily.com/news/academy-claims-success-with-membership-diversity-goals/5151208.article). _Screen Daily_, June 30, 2020.
 - O'Sullivan, C. (2007). Multilingualism at the multiplex: a new audience for screen translation? _Linguistica Antverpiensia New Series_. [doi:10.52034/lanstts.v6i.181](https://doi.org/10.52034/lanstts.v6i.181)
 - O'Sullivan, C. (2011). _Translating Popular Film_. Palgrave Macmillan. [doi:10.1057/9780230317543](https://doi.org/10.1057/9780230317543)
