@@ -2104,7 +2104,24 @@
 		"look": "flat",
 		"alt": "An 1876 engraving of a convention hall packed with men cheering and waving their hats",
 		"focus": 0.85,
-		"mark": { "name": "star", "at": [84, 4, 12, 20], "color": "chalk" },
+		"mark": {
+			"name": "star",
+			"at": [84, 4, 12, 20],
+			"color": "chalk"
+		},
 		"motion": "boil"
+	},
+	"best-picture-languages": {
+		"picture": {
+			"video": "/images/blog/best-picture-languages/archival-894ac404.mp4",
+			"at": 0.9
+		},
+		"look": "flat",
+		"alt": "A black-tie audience applauding in a packed theater",
+		"mark": {
+			"name": "oval",
+			"at": [46, 42, 16, 26],
+			"color": "chalk"
+		}
 	}
 }

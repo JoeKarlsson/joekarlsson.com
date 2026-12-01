@@ -81,6 +81,10 @@ marginNotes:
     text: 'Bong Joon-ho at an Okja panel in Los Angeles. Photo: Kevin Paul, CC BY 4.0 (Wikimedia Commons).'
     image: '/images/blog/best-picture-languages/margin-16-bong-joon-ho-okja-panel.webp'
     alt: 'Bong Joon-ho speaking on a panel.'
+heroVideo: '/images/blog/best-picture-languages/archival-894ac404.mp4'
+mastheadImage: '/images/blog/best-picture-languages/archival-894ac404.webp'
+heroImage: '/images/blog/best-picture-languages/thumb-e3b5f971.webp'
+heroAlt: 'A black-tie audience applauding in a packed theater'
 ---
 
 When [_Parasite_](/reviews/parasite-2019/) won Best Picture in 2020, it looked like Hollywood had stopped needing everyone to speak English. Since then a nominee mostly in another language has turned up every year: _Drive My Car_, _Anatomy of a Fall_, _I'm Still Here_, _The Secret Agent_. So I counted the dialogue itself: every line in all 351 Best Picture nominees since 1970, 298 hours of it, run through speech models that name the language every few seconds, and checked by ear. Hollywood isn't going multilingual; the typical nominee is as English as it was in the 1970s. The Oscars are: since 2016 the Academy has nominated far more films made in other languages, and that lines up with when it began recruiting voters from abroad.
