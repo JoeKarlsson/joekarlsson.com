@@ -126,14 +126,14 @@ My first guess was the trend everyone describes, the one the linguist Andrew Che
 
 I was wrong. The typical nominee, the film in the middle, is about 0.1% non-English in both periods: about three seconds of its dialogue. William Hanes found the same thing in Westerns from 1945 to 1976: no pattern over time [[Hanes 2020]](https://doi.org/10.5007/2175-7968.2020v40n2p282).
 
-| Decade  | Nominees | Typical share | Over 10% non-English |
-| ------- | -------: | ------------: | -------------------: |
-| 1970s   |       50 |          0.1% |                  14% |
-| 1980s   |       50 |          0.2% |                   2% |
-| 1990s   |       50 |          0.0% |                   8% |
-| 2000s   |       55 |          0.1% |                  15% |
-| 2010s   |       88 |          0.1% |                   7% |
-| 2020-25 |       58 |         0.25% |                  24% |
+| Decade  | Films | Typical share | Over 10% foreign |
+| ------- | ----: | ------------: | ---------------: |
+| 1970s   |    50 |          0.1% |              14% |
+| 1980s   |    50 |          0.2% |               2% |
+| 1990s   |    50 |          0.0% |               8% |
+| 2000s   |    55 |          0.1% |              15% |
+| 2010s   |    88 |          0.1% |               7% |
+| 2020-25 |    58 |         0.25% |              24% |
 
 ![Two reporters work at cluttered desks in a newspaper office, one standing with papers, the other seated.](/images/blog/best-picture-languages/media-6-spotlight-newsroom.webp)
 
