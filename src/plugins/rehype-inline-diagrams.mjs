@@ -61,7 +61,7 @@ export function inlineDiagram(src, alt, publicDir = 'public') {
 	}));
 }
 
-/** The figure with `content` (the SVG, or its placeholder) for each layout's file. */
+/** The figure with `content` (the SVG, or the sized img that stands in for it) for each layout's file. */
 function diagramFigure(src, alt, publicDir, content) {
 	const root = path.resolve(publicDir);
 	const desktopPath = path.resolve(root, src.slice(1));

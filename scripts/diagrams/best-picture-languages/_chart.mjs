@@ -3,7 +3,7 @@
 // the frozen data (judges, hand labels and language corrections applied).
 import { readFileSync } from 'node:fs';
 
-import { COLORS, MUTED, SANS, n } from '../sentence-length-semicolons-punctuation/_chart.mjs';
+import { COLORS, MUTED, n } from '../sentence-length-semicolons-punctuation/_chart.mjs';
 import { escapeXml } from '../script-vs-screen/_chart.mjs';
 
 export {
