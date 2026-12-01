@@ -143,12 +143,20 @@ function chart(f, { W, H, phone }) {
 				}),
 			);
 		});
+		// A key above the 100% line, where nothing is drawn: a label at the bars sat on
+		// the 2020-25 median, pink on pink
+		const keyShown = (t) => (t >= 1.8 ? 1 : 0);
 		out.push(
-			label(el, R - 4, y(0) - 12, 'median', {
+			el(
+				'rect',
+				{ x: n(R - 74), y: n(top - 22), width: 20, height: 4, fill: COLORS.pink },
+				{ opacity: keyShown },
+			),
+			label(el, R - 4, top - 20, 'median', {
 				size: 13,
 				anchor: 'end',
 				color: COLORS.pink,
-				anims: { opacity: (t) => (t >= 1.8 ? 1 : 0) },
+				anims: { opacity: keyShown },
 			}),
 		);
 		return out.join('');
