@@ -50,28 +50,32 @@ test('sweeping the pointer over the wall moves the card and lens without layout 
 	expect(shift).toBeLessThan(0.01);
 });
 
-test('the lightbox adds its zoom buttons without a long frame during load', async ({ page }) => {
+// Asserts the forced layout ImageLightbox causes, not frame time: frame time also counts whatever
+// else the machine is doing (parallel tests), which made the first version of this test flaky.
+test('the lightbox adds its zoom buttons without forcing layout per picture', async ({ page }) => {
 	await page.addInitScript(() => {
-		(window as unknown as { lightboxFrames: number[] }).lightboxFrames = [];
+		(window as unknown as { lightboxForced: number }).lightboxForced = 0;
 		new PerformanceObserver((list) => {
 			for (const entry of list.getEntries() as unknown as {
-				duration: number;
-				scripts?: { sourceURL?: string; invoker?: string }[];
+				scripts?: { sourceURL?: string; invoker?: string; forcedStyleAndLayoutDuration?: number }[];
 			}[]) {
-				const fromLightbox = (entry.scripts ?? []).some((s) =>
-					`${s.sourceURL ?? ''} ${s.invoker ?? ''}`.includes('ImageLightbox'),
-				);
-				if (fromLightbox && entry.duration > 50)
-					(window as unknown as { lightboxFrames: number[] }).lightboxFrames.push(entry.duration);
+				for (const s of entry.scripts ?? [])
+					if (`${s.sourceURL ?? ''} ${s.invoker ?? ''}`.includes('ImageLightbox'))
+						(window as unknown as { lightboxForced: number }).lightboxForced +=
+							s.forcedStyleAndLayoutDuration ?? 0;
 			}
 		}).observe({ type: 'long-animation-frame', buffered: true });
 	});
+	// A slow phone's CPU, so a per-picture forced layout shows up as it did in Lighthouse
+	const cdp = await page.context().newCDPSession(page);
+	await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
 	await page.goto(POST, { waitUntil: 'load' });
 	await page.waitForTimeout(1000);
-	const frames = await page.evaluate(
-		() => (window as unknown as { lightboxFrames: number[] }).lightboxFrames,
+	const forced = await page.evaluate(
+		() => (window as unknown as { lightboxForced: number }).lightboxForced,
 	);
-	expect(frames).toEqual([]);
+	// 659 ms before the two-pass fix
+	expect(forced).toBeLessThan(150);
 });
 
 test.describe('on a phone', () => {
@@ -133,3 +137,55 @@ test('a chart enlarged in the lightbox still answers on hover', async ({ page })
 	await expect(page.locator('.chart-tip')).toBeVisible();
 	await expect(page.locator('.chart-tip')).toContainText('2024 Oscars');
 });
+
+// Every chart whose phone copy reads its records from the desktop copy (scripts/diagrams/phone-tips.mjs)
+for (const page of [
+	'/blog/bechdel-test-movie-scripts/',
+	'/blog/script-vs-screen/',
+	'/newsletter/bad-movies-threw-out-their-scripts/',
+]) {
+	test.describe(`phone charts on ${page}`, () => {
+		test.use({ viewport: { width: 390, height: 844 } });
+
+		test('show their card inline and in the lightbox', async ({ page: tab }) => {
+			await tab.goto(page);
+			const figure = tab.locator('figure.diagram:has(.diagram-phone g[data-tips-from])').first();
+			await figure.scrollIntoViewIfNeeded();
+			const dot = figure.locator('.diagram-phone g[data-tips-from] circle').nth(5);
+			const box = await dot.boundingBox();
+			if (!box) throw new Error(`no phone chart dot on ${page}`);
+			await tab.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+			const card = tab.locator('.chart-tip');
+			await expect(card).toBeVisible();
+			const inline = await card.innerText();
+			expect(inline.length).toBeGreaterThan(4);
+			await tab.mouse.move(2, 2);
+			await figure.click({ position: { x: 12, y: 12 } });
+			const enlarged = tab
+				.locator('dialog[open] svg')
+				.filter({ has: tab.locator('g[data-tips-from]') })
+				.first();
+			await expect(enlarged).toBeVisible();
+			await tab.waitForTimeout(800);
+			const big = await enlarged.locator('g[data-tips-from] circle').nth(5).boundingBox();
+			if (!big) throw new Error(`no enlarged dot on ${page}`);
+			await tab.mouse.move(big.x + big.width / 2, big.y + big.height / 2);
+			await expect(card).toBeVisible();
+			expect(await card.innerText()).toBe(inline);
+		});
+	});
+}
+
+for (const width of [1280, 390]) {
+	test(`the how-it-works diagram shows at ${width} wide`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto(POST);
+		const figure = page.locator('figure.diagram[data-diagram-src$="diagram-how-i-counted.svg"]');
+		await figure.scrollIntoViewIfNeeded();
+		await expect(figure.locator(':scope > div > svg').filter({ visible: true })).toHaveCount(1);
+		await page.screenshot({
+			path: `test-results/how-i-counted-${width}.png`,
+			clip: (await figure.boundingBox())!,
+		});
+	});
+}

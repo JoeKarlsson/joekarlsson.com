@@ -15,6 +15,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { createFigure, DESKTOP_WIDTH, PHONE_WIDTH } from './draw.mjs';
 import { MissingGlyph } from './handwriting.mjs';
+import { phoneWithoutRepeatedTips } from './phone-tips.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -58,6 +59,8 @@ async function renderAll(hand) {
 			svgs[layout] = f.toString(figure.alt);
 			for (const issue of f.issues) problems.push(`${slug}/${name} ${layout}: ${issue}`);
 		}
+		// The phone copy reads its hover records from the desktop copy (phone-tips.mjs)
+		svgs.phone = phoneWithoutRepeatedTips(svgs.desktop, svgs.phone);
 		rendered.push({ name, alt: figure.alt, ...svgs });
 	}
 	return { rendered, problems };
