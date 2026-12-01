@@ -33,6 +33,8 @@ export default [
 			'.claude/skills/*/vendor/',
 			// Git-ignored originals and one-off render scripts (.gitignore); never shipped
 			'media-sources/',
+			// Local mockups, ignored by Joe's global gitignore; never committed
+			'.mockups/',
 		],
 	},
 	{
