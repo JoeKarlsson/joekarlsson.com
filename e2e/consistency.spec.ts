@@ -177,6 +177,8 @@ test.describe('Silent clips stay out of the Tab order', () => {
 	for (const path of ['/', '/work/', '/talks/', '/about/', '/uses/', '/contact/', PAGES.project])
 		test(`${path} has no focusable clip without controls`, async ({ page }) => {
 			await page.goto(path);
-			await expect(page.locator('video:not([controls]):not([tabindex="-1"])')).toHaveCount(0);
+			await expect(
+				page.locator('video:not([controls]):not([tabindex="-1"]):not([data-hover-controls])'),
+			).toHaveCount(0);
 		});
 });

@@ -8,6 +8,7 @@
 // one most in view, once it's mostly on screen, like the post's animated figures. The
 // clips of one comparison (a .frame-pair) count as one: they start, pause and loop
 // together, in step, since watching them side by side is the point (Joe, 2026-11-28).
+import { HOVER_CONTROLS } from './clip-controls-on-hover';
 import { mostlyInView } from './filter-animations';
 import { DESKTOP_EMBED_QUERY } from './load-desktop-embeds';
 import { MOTION_RESUMED_EVENT, isMotionPaused } from './pause-motion';
@@ -155,11 +156,14 @@ if (videos.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matc
 		const pair = pairOf(video);
 		video.addEventListener('pause', () => {
 			if (video.dataset.autoPausing) delete video.dataset.autoPausing;
-			// Only a clip with controls, on a visible page, can be paused by the viewer.
+			// Only a clip with controls (maybe hidden until hover), on a visible page, can be paused by the viewer.
 			// Any other pause is the browser's (hidden tab, display asleep), and counting
 			// it as the viewer's froze the homepage montage for good. Pausing one clip of a
 			// comparison pauses the others with it.
-			else if (video.controls && document.visibilityState === 'visible')
+			else if (
+				(video.controls || HOVER_CONTROLS in video.dataset) &&
+				document.visibilityState === 'visible'
+			)
 				pair.forEach((clip) => {
 					pausedByViewer.add(clip);
 					autoPause(clip);

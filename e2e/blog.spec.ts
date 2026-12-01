@@ -278,6 +278,21 @@ test.describe('Film review frame pairs', () => {
 		await expect.poll(async () => (await state()).playing).toBe(0);
 	});
 
+	test("a clip shows its controls only on hover, so they don't cover its subtitle (Joe, 2026-11-30)", async ({
+		page,
+	}) => {
+		await page.goto('/reviews/con-air/');
+		const clip = page.locator('video[data-autoplay-in-view]').first();
+		await clip.scrollIntoViewIfNeeded();
+		await expect(clip).not.toHaveJSProperty('controls', true);
+		await clip.hover();
+		await expect(clip).toHaveJSProperty('controls', true);
+		await page.mouse.move(2, 2);
+		await expect(clip).toHaveJSProperty('controls', false);
+		await clip.focus();
+		await expect(clip).toHaveJSProperty('controls', true);
+	});
+
 	test('frames in a comparison stack, never side by side (Joe, 2026-11-27)', async ({ page }) => {
 		await page.goto('/reviews/street-fighter-2026/');
 		const cells = page.locator('figure.frame-pair').first().locator('.frame-pair-cell');
