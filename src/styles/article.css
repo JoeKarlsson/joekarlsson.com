@@ -49,10 +49,14 @@
 .prose .diagram {
 	@apply my-8 cursor-zoom-in;
 }
-.prose .diagram svg {
+/* The img is a later diagram's stand-in until lazy-diagrams.ts swaps in its SVG: the same
+   box, so nothing moves, and none of .prose img's margin or 500px cap */
+.prose .diagram :is(svg, img) {
 	display: block;
 	width: 100%;
 	height: auto;
+	margin: 0;
+	max-height: none;
 }
 .prose .diagram-phone {
 	display: none;

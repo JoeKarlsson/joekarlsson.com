@@ -95,4 +95,40 @@ describe('rehype-inline-diagrams', () => {
 		expect(run(publicDir, paragraphWithImage('/images/../../secret.svg', 'x')).tagName).toBe('p');
 		expect(run(publicDir, paragraphWithImage('/images/a.svg', 'x')).tagName).toBe('figure');
 	});
+
+	// The Babel Strip post's later diagrams doubled its HTML and held back its hero on a phone
+	it('inlines the first diagram and leaves later ones as images sized from their viewBox', () => {
+		const dir = publicDirWith({
+			'images/blog/post/first.svg': SVG('first'),
+			'images/blog/post/later.svg': SVG('x').replace('0 0 10 10', '0 0 640 330'),
+			'images/blog/post/later.phone.svg': SVG('x').replace('0 0 10 10', '0 0 360 700.5'),
+		});
+		const paragraph = (src: string) => paragraphWithImage(src, 'Later').children![0];
+		const tree: HastNode = {
+			type: 'root',
+			children: [
+				paragraph('/images/blog/post/missing.svg'),
+				paragraph('/images/blog/post/first.svg'),
+				paragraph('/images/blog/post/later.svg'),
+			],
+		};
+		rehypeInlineDiagrams({ publicDir: dir })(tree as never);
+		const [, first, later] = tree.children!;
+
+		expect(first.children![0].children![0].type).toBe('raw');
+		expect(later.properties).toMatchObject({ dataDiagramSrc: '/images/blog/post/later.svg' });
+		const [wide, phone] = later.children!.map((div) => div.children![0]);
+		expect(wide.properties).toMatchObject({
+			src: '/images/blog/post/later.svg',
+			alt: 'Later',
+			width: 640,
+			height: 330,
+			loading: 'lazy',
+		});
+		expect(phone.properties).toMatchObject({
+			src: '/images/blog/post/later.phone.svg',
+			width: 360,
+			height: 700.5,
+		});
+	});
 });

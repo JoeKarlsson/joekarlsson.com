@@ -139,17 +139,18 @@ test('a chart enlarged in the lightbox still answers on hover', async ({ page })
 });
 
 // Every chart whose phone copy reads its records from the desktop copy (scripts/diagrams/phone-tips.mjs)
-for (const page of [
-	'/blog/bechdel-test-movie-scripts/',
-	'/blog/script-vs-screen/',
-	'/newsletter/bad-movies-threw-out-their-scripts/',
+// (by file: a later diagram is an <img> until it nears the screen, lazy-diagrams.ts)
+for (const [page, chart] of [
+	['/blog/bechdel-test-movie-scripts/', 'chart-fans-vs-critics.svg'],
+	['/blog/script-vs-screen/', 'chart-rating.svg'],
+	['/newsletter/bad-movies-threw-out-their-scripts/', 'chart-rating.svg'],
 ]) {
 	test.describe(`phone charts on ${page}`, () => {
 		test.use({ viewport: { width: 390, height: 844 } });
 
 		test('show their card inline and in the lightbox', async ({ page: tab }) => {
 			await tab.goto(page);
-			const figure = tab.locator('figure.diagram:has(.diagram-phone g[data-tips-from])').first();
+			const figure = tab.locator(`figure.diagram[data-diagram-src$="/${chart}"]`).first();
 			await figure.scrollIntoViewIfNeeded();
 			const dot = figure.locator('.diagram-phone g[data-tips-from] circle').nth(5);
 			const box = await dot.boundingBox();

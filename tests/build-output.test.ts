@@ -10,6 +10,15 @@ function readDist(path: string): string {
 	return readFileSync(resolve(dist, path), 'utf-8');
 }
 
+/** A page's HTML plus the SVG files of its later diagrams, which load as they near the
+ * screen (rehype-inline-diagrams.mjs): a phone still ends up drawing them. */
+function withLazyDiagrams(html: string): string {
+	const files = [
+		...html.matchAll(/<div class="diagram-(?:wide|phone)"><img src="(\/[^"]+\.svg)"/g),
+	];
+	return [html, ...files.map(([, src]) => readDist(src.slice(1)))].join('\n');
+}
+
 describe('robots.txt', () => {
 	const content = readDist('robots.txt');
 
@@ -1087,7 +1096,9 @@ describe('performance guards', () => {
 		const tooMuch: string[] = [];
 		let figures = 0;
 		for (const page of builtPages.filter((p) => /^(blog|newsletter)\//.test(p))) {
-			for (const [svg] of readDist(page).matchAll(/<svg\b[^>]*viewBox="0 0 [^"]+"[^]*?<\/svg>/g)) {
+			for (const [svg] of withLazyDiagrams(readDist(page)).matchAll(
+				/<svg\b[^>]*viewBox="0 0 [^"]+"[^]*?<\/svg>/g,
+			)) {
 				if (!svg.includes('-crayon')) continue;
 				figures++;
 				const ratio = filteredAreaRatio(svg);
@@ -1117,7 +1128,7 @@ describe('performance guards', () => {
 	it('no page goes over the phone budget', () => {
 		const over: string[] = [];
 		for (const page of builtPages) {
-			const html = readDist(page);
+			const html = withLazyDiagrams(readDist(page));
 			const cost = {
 				'live pink images and clips':
 					html.match(/<(?:img|video)\b[^>]*data-halftone/g)?.length ?? 0,
@@ -1350,9 +1361,10 @@ describe('page size in markup tags', () => {
 		html: readFileSync(path, 'utf-8'),
 	}));
 
+	// Counts the later diagrams' files too; the page cap below counts only what the HTML carries
 	it(`keeps every inline SVG under ${MAX_TAGS_PER_SVG} tags`, () => {
 		const over = pages.flatMap(({ path, html }) =>
-			topLevelSvgs(html)
+			topLevelSvgs(withLazyDiagrams(html))
 				.map(countTags)
 				.filter((tags) => tags > MAX_TAGS_PER_SVG)
 				.map((tags) => `${path}: an svg with ${tags} tags`),

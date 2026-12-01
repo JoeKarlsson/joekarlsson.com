@@ -15,11 +15,19 @@ import { visit } from 'unist-util-visit';
  * diagrams) and carry their own role="img" and aria-label; the markdown alt
  * replaces that label so the post stays the source of truth.
  *
+ * Only the first diagram in a post is inlined in the HTML. Every later one ships as
+ * a sized <img> of its file per layout (the no-JS fallback, and the space it will
+ * take, so nothing shifts) and src/scripts/lazy-diagrams.ts swaps in the same SVG as
+ * it nears the screen. The Babel Strip post's how-it-works drawing alone doubled its
+ * HTML, which held the hero video back on a phone. The first stays inline because it
+ * is the one most likely on the first screen, where a swap would come too late.
+ *
  * Like rehype-gif-video this reads public/ from disk, which Astro doesn't track:
  * after re-rendering a figure, clear .astro before a local build.
  */
 export default function rehypeInlineDiagrams({ publicDir = 'public' } = {}) {
 	return (tree) => {
+		let first = true;
 		visit(tree, 'element', (node, index, parent) => {
 			if (node.tagName !== 'p' || !parent || index === null) return;
 			const children = node.children.filter(
@@ -30,8 +38,13 @@ export default function rehypeInlineDiagrams({ publicDir = 'public' } = {}) {
 
 			const src = String(img.properties?.src ?? '');
 			if (!/^\/images\/.+\.svg$/.test(src) || src.endsWith('.phone.svg')) return;
-			const figure = inlineDiagram(src, String(img.properties.alt ?? ''), publicDir);
-			if (figure) parent.children[index] = figure;
+			const alt = String(img.properties.alt ?? '');
+			const figure = first
+				? inlineDiagram(src, alt, publicDir)
+				: diagramFigure(src, alt, publicDir, placeholder);
+			if (!figure) return;
+			parent.children[index] = figure;
+			first = false;
 		});
 	};
 }
@@ -42,24 +55,49 @@ export default function rehypeInlineDiagrams({ publicDir = 'public' } = {}) {
  * pages (src/pages/work/[slug].astro) use it for their How it's made diagram.
  */
 export function inlineDiagram(src, alt, publicDir = 'public') {
+	return diagramFigure(src, alt, publicDir, ({ file }) => ({
+		type: 'raw',
+		value: withLabel(fs.readFileSync(file, 'utf8'), alt),
+	}));
+}
+
+/** The figure with `content` (the SVG, or its placeholder) for each layout's file. */
+function diagramFigure(src, alt, publicDir, content) {
 	const root = path.resolve(publicDir);
 	const desktopPath = path.resolve(root, src.slice(1));
 	// Only files under public/: an `..` in the src must not inline any SVG on disk
 	if (!desktopPath.startsWith(root + path.sep) || !fs.existsSync(desktopPath)) return null;
 	const phonePath = desktopPath.replace(/\.svg$/, '.phone.svg');
-	const svg = (file) => withLabel(fs.readFileSync(file, 'utf8'), alt);
-	const versions = [{ className: 'diagram-wide', file: desktopPath }];
-	if (fs.existsSync(phonePath)) versions.push({ className: 'diagram-phone', file: phonePath });
+	const versions = [{ className: 'diagram-wide', file: desktopPath, src }];
+	if (fs.existsSync(phonePath))
+		versions.push({
+			className: 'diagram-phone',
+			file: phonePath,
+			src: src.replace(/\.svg$/, '.phone.svg'),
+		});
 	return {
 		type: 'element',
 		tagName: 'figure',
 		properties: { className: ['diagram'], dataDiagramSrc: src, dataDiagramAlt: alt },
-		children: versions.map(({ className, file }) => ({
+		children: versions.map((version) => ({
 			type: 'element',
 			tagName: 'div',
-			properties: { className: [className] },
-			children: [{ type: 'raw', value: svg(file) }],
+			properties: { className: [version.className] },
+			children: [content({ ...version, alt })],
 		})),
+	};
+}
+
+/** A lazy layout's <img>, sized from its viewBox: the SVG's own shape at the column width. */
+function placeholder({ file, src, alt }) {
+	const viewBox = fs.readFileSync(file, 'utf8').match(/<svg\b[^>]*?\sviewBox="([^"]+)"/)?.[1];
+	const [, , width, height] = (viewBox ?? '').split(/[\s,]+/).map(Number);
+	if (!(width > 0 && height > 0)) throw new Error(`${src} has no viewBox to size it by`);
+	return {
+		type: 'element',
+		tagName: 'img',
+		properties: { src, alt, width, height, loading: 'lazy', decoding: 'async' },
+		children: [],
 	};
 }
 

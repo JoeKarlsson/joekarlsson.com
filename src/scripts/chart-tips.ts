@@ -422,7 +422,8 @@ function rowOnScreen(
 }
 
 export function initChartTips(): void {
-	if (!document.querySelector('figure.diagram g[data-tips]')) return;
+	// A later diagram is an <img> until lazy-diagrams.ts inlines it, so any diagram counts
+	if (!document.querySelector('figure.diagram')) return;
 	const { card, body } = cardElement();
 	const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
 	ring.setAttribute('r', '6');
