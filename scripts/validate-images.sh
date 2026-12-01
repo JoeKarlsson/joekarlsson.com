@@ -31,6 +31,12 @@ HOME_LOOP_MAX_KB=3072
 HOME_LOOP_DIR="public/images/home"
 MAX_VIDEO_KB=14600
 
+# Every find below would come back empty from the wrong directory and pass every step
+if [ ! -d "$IMAGE_DIR" ]; then
+  echo "ERROR: $IMAGE_DIR not found; run this from the repo root" >&2
+  exit 1
+fi
+
 echo "=== Image Validation ==="
 echo ""
 
@@ -189,10 +195,11 @@ while IFS= read -r line; do
     # heroImage paths are relative to public/
     HERO_PATH="public${HERO}"
     if [ ! -f "$HERO_PATH" ]; then
-      echo "WARNING: Missing heroImage in $md_file"
+      echo "ERROR: Missing heroImage in $md_file"
       echo "  Referenced: $HERO"
       echo "  Expected at: $HERO_PATH"
       MISSING_HEROES=$((MISSING_HEROES + 1))
+      ERRORS=$((ERRORS + 1))
     elif [ ! -s "$HERO_PATH" ]; then
       echo "ERROR: Empty heroImage file in $md_file"
       echo "  File is 0 bytes: $HERO_PATH"
@@ -203,8 +210,7 @@ while IFS= read -r line; do
 done < <(find src/content/blog src/content/talks -name "*.md" -exec grep -m1 -H "^heroImage:" {} + 2>/dev/null)
 
 if [ "$MISSING_HEROES" -gt 0 ]; then
-  echo "WARNING: $MISSING_HEROES heroImage reference(s) point to missing files (WebP migration in progress)"
-  WARNINGS=$((WARNINGS + 1))
+  echo "ERROR: $MISSING_HEROES heroImage reference(s) point to missing or empty files"
 else
   echo "OK: All heroImage references resolve to real files"
 fi

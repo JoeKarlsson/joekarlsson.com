@@ -57,7 +57,7 @@ describe('validate-images.sh', () => {
 	});
 
 	it('reads quoted heroImage paths with any spacing', () => {
-		expect(run.stdout).toContain('Missing heroImage in src/content/blog/a.md');
+		expect(run.stdout).toContain('ERROR: Missing heroImage in src/content/blog/a.md');
 		expect(run.stdout).toContain('Empty heroImage file in src/content/blog/b.md');
 	});
 });
