@@ -70,8 +70,8 @@ test.describe('Accessibility', () => {
 });
 
 test.describe('Keyboard Navigation', () => {
-	test('can tab through homepage navigation', async ({ page }) => {
-		await page.goto('/about'); // Use about page for simpler structure
+	test('Tab focuses something on /about', async ({ page }) => {
+		await page.goto('/about');
 
 		await page.keyboard.press('Tab');
 

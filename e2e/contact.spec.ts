@@ -17,8 +17,7 @@ test.describe('Contact Page', () => {
 		const socialLinks = page.locator('main a[href^="http"]');
 		const linkCount = await socialLinks.count();
 
-		// All external links should open in new tab
-		for (let i = 0; i < Math.min(linkCount, 5); i++) {
+		for (let i = 0; i < linkCount; i++) {
 			const link = socialLinks.nth(i);
 			await expect(link).toHaveAttribute('target', '_blank');
 		}
