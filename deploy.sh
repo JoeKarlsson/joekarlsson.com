@@ -172,6 +172,10 @@ INFRA_CHANGES=$(tofu -chdir="$TOFU_DIR" show -json "$TOFU_PLAN" |
 if [[ -n "$INFRA_CHANGES" ]]; then
     echo "ERROR: this deploy would also change infrastructure. Review and apply it from $TOFU_DIR first:" >&2
     echo "$INFRA_CHANGES" >&2
+    # 2026-12-01: a fleet-wide change to how provision_hash is computed re-ran provision with an
+    # unchanged script, and finding that out took a plan and a tofu console
+    echo "Who changed it: git -C $TOFU_DIR log --oneline -5 -- . (a provision_hash formula change in main.tf" >&2
+    echo "re-runs an unchanged provision.sh.tpl, which is safe to apply with -target=null_resource.provision)" >&2
     exit 1
 fi
 # terraform.tfvars loads again at apply time, so pass the same dist path the plan used
