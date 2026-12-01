@@ -69,12 +69,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # The release download failed CI intermittently (status 618, 2026-12-01); the pinned
+      # tarball is cached so most runs never hit the release server. Bump the key with the version.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: vale_3.23.0_Linux_64-bit.tar.gz
+          key: vale-3.23.0-linux-64
       - name: Install Vale
         run: |
           # Release assets carry the version in their name, so there is no stable latest/ URL
-          # Bump the version and the sha256 below together (security audit run-1)
+          # Bump the version, the sha256 below and the cache step together (security audit run-1)
           VALE_VERSION=3.23.0
-          wget -q "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          [ -f "vale_${VALE_VERSION}_Linux_64-bit.tar.gz" ] || wget -q "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
           echo "cc35445a45186b8f0b01e11c01359694cf941e72cf6ab0fc44774f0e54c9d5fc  vale_${VALE_VERSION}_Linux_64-bit.tar.gz" | sha256sum -c -
           tar -xzf "vale_${VALE_VERSION}_Linux_64-bit.tar.gz" vale
           sudo mv vale /usr/local/bin/
