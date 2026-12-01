@@ -11,8 +11,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const video of document.querySelectorAll<HTMLVideoElement>('video[data-hover-play]')) {
 	const button = video.closest('button')!;
 	const play = () => {
-		// Rejects when autoplay is blocked (iOS Low Power Mode) or a pause() cuts in; the frame stays still
-		if (!reducedMotion.matches && !isMotionPaused()) video.play().catch(() => {});
+		if (!reducedMotion.matches && !isMotionPaused()) video.play().catch(() => {}); // rejects when autoplay is blocked (iOS Low Power Mode) or a pause() cuts in; the frame stays still
 	};
 	const stop = () => {
 		video.pause();
