@@ -31,6 +31,16 @@ describe('rehype-frames', () => {
 		);
 	});
 
+	// Joe, 2026-11-30: blog clips follow the review rules, captions full width under the clip
+	it('gives a captioned clip in a post a figure, and leaves an uncaptioned one alone', async () => {
+		expect(await render('<video controls src="/line.mp4"></video>\n\n_Cap_')).toBe(
+			'<figure class="frame"><div class="frame-clip"><video controls src="/line.mp4"></video></div><figcaption class="frame-caption">Cap</figcaption></figure>',
+		);
+		expect(await render('<video controls src="/line.mp4"></video>\n\nText.')).toMatch(
+			/^<p><video controls src="\/line.mp4">/,
+		);
+	});
+
 	it('gives a single picture on a review page the wide pair figure, captioned or not', async () => {
 		const fileURL = new URL('file:///site/src/content/reviews/three-colours-red.md');
 		const review = async (markdown: string) =>

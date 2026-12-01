@@ -4,8 +4,9 @@
  *   at every width, wider than the text from tablets up (article.css; Joe, 2026-11-27: side by
  *   side each frame was too small to see). A picture's title labels it under the frame,
  *   `![alt](/a.webp "The Devils · 1971")`.
- * - One or two pictures with an all-italic line after them, in the next paragraph or on the
- *   next line of the same one, take that line as their figcaption.
+ * - One or two pictures or clips with an all-italic line after them, in the next paragraph or
+ *   on the next line of the same one, take that line as their figcaption (a post's clips too:
+ *   Joe, 2026-11-30, posts treat clips as reviews do).
  * - On a review page a single picture or loop gets the pair's wide figure too, so every frame
  *   runs at the same width as the comparisons (Joe, 2026-11-28: switching widths was jarring,
  *   and the frames carry the analysis).
@@ -42,12 +43,12 @@ const isSpoilerShow = (node) =>
 const content = (node) => node.children.filter((child) => !isBlank(child));
 
 // A paragraph's pictures, and an italic line written right under them in the same paragraph
-const pictures = (node, wide = false) => {
+const pictures = (node) => {
 	if (node?.type !== 'element' || node.tagName !== 'p') return { images: [] };
 	const children = content(node).filter((child) => !isSpoilerShow(child));
-	const clip = wide && rawClip(children);
+	const clip = rawClip(children);
 	if (clip) return { images: [clip] };
-	const isPicture = (child) => isImage(child) || (wide && isClip(child));
+	const isPicture = (child) => isImage(child) || isClip(child);
 	const inlineCaption = children.length > 1 && isEm(children.at(-1)) ? children.at(-1) : undefined;
 	const rest = inlineCaption ? children.slice(0, -1) : children;
 	const images = rest.filter(isPicture);
@@ -95,7 +96,7 @@ export default function rehypeFrames() {
 		const wide = isReview(file);
 		const kids = tree.children;
 		for (let i = 0; i < kids.length; i++) {
-			const { images, inlineCaption } = pictures(kids[i], wide);
+			const { images, inlineCaption } = pictures(kids[i]);
 			if (!images.length) continue;
 			let next = i + 1;
 			while (kids[next] && isBlank(kids[next])) next++;
