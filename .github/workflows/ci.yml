@@ -87,7 +87,7 @@ jobs:
           else
             BASE="${{ github.event.before }}"
           fi
-          git fetch --no-tags --depth=1 origin "$BASE" 2>/dev/null || true
+          git fetch --no-tags --depth=1 origin "$BASE"
           VALE_BASE="$BASE" bash scripts/vale-changed.sh
 
   lint:

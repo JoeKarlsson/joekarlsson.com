@@ -4,14 +4,17 @@
 # fail CI fails here first. Older posts aren't linted until they're edited.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# CI passes the commit to diff against in VALE_BASE; locally it is the merge base with origin/main.
+BASE=${VALE_BASE:-$(git merge-base HEAD origin/main 2>/dev/null || git rev-parse HEAD)}
+if ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+  echo "Base commit $BASE not available, so no post can be voice linted" >&2
+  exit 1
+fi
 if ! command -v vale >/dev/null; then
   echo "vale not installed (brew install vale); skipping voice lint" >&2
   exit 0
 fi
 [ -d .vale/styles/JoeKarlsson ] || vale sync >/dev/null
-# CI passes the commit to diff against in VALE_BASE; locally it is the merge base with origin/main.
-BASE=${VALE_BASE:-$(git merge-base HEAD origin/main 2>/dev/null || git rev-parse HEAD)}
-git cat-file -e "${BASE}^{commit}" 2>/dev/null || { echo "Base commit $BASE not available; skipping voice lint"; exit 0; }
 # A post whose only change is its date/updatedDate line (a publish time or a freshness bump)
 # isn't an edit of the writing, so it isn't linted.
 prose_changed() {
