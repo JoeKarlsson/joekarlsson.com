@@ -63,7 +63,7 @@ My whole recording setup lives on one standing desk that rolls. When I'm done, I
 
 Here's a quick tour:
 
-<video data-autoplay-in-view data-phone-still muted playsinline controls preload="none" data-poster="/images/blog/recording-setup-tour/tour-poster-wide.webp" width="1920" height="1080" src="/images/blog/recording-setup-tour/tour.mp4" aria-label="A one-minute tour of my recording desk, with burned-in captions: I show the single cable into my laptop, the camera behind the teleprompter, the mic, the lights I reposition, and how the whole desk moves around my small recording nook">
+<video data-autoplay-in-view data-phone-still loop muted playsinline controls preload="none" data-poster="/images/blog/recording-setup-tour/tour-poster-wide.webp" width="1920" height="1080" src="/images/blog/recording-setup-tour/tour.mp4" aria-label="A one-minute tour of my recording desk, with burned-in captions: I show the single cable into my laptop, the camera behind the teleprompter, the mic, the lights I reposition, and how the whole desk moves around my small recording nook">
 </video>
 
 For years my videos were selfies on my iPhone or a webcam in the living room. I'd talk, trim the ends on my phone, and post it the same day. That's fine for a quick take. Then I started recording a lot more video for work at CData, and those needed to look and sound professional. One of the first I made at this desk was a walkthrough of [ChatGPT dots](/blog/how-to-use-chatgpt-dots/) in October.
