@@ -56,7 +56,7 @@ Early wrote it, directed it, and plays Maddie himself, in drag, and somewhere in
 
 I laughed out loud more than once. Early declaring himself "just an ally" at the dance class wrecked me.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/maddies-secret/just-some-ally-poster.webp" width="1280" height="690" src="/images/reviews/maddies-secret/just-some-ally.mp4" aria-label="Kate Berlant as Deena asks Maddie to come to her movement class after work. Maddie, in a close-up, asks if she would be allowed, just some ally."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/maddies-secret/just-some-ally-poster.webp" width="1280" height="690" src="/images/reviews/maddies-secret/just-some-ally.mp4" aria-label="Kate Berlant as Deena asks Maddie to come to her movement class after work. Maddie, in a close-up, asks if she would be allowed, just some ally."></video>
 
 _Maddie to Deena, when Deena invites her to the class._
 

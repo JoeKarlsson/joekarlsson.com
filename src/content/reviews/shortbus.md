@@ -43,7 +43,7 @@ John Cameron Mitchell's 2006 film arrived wearing its provocation on its sleeve,
 
 Mitchell's real subject is permeability, the terror of letting anyone in, staged through a handful of lost New Yorkers who orbit a Brooklyn salon that is part art space, part group therapy, part pansexual free-for-all. Sofia is a couples counselor who has never had an orgasm. James and Jamie are trying to survive opening their relationship. Everyone here is trying to fuck their way toward a connection they don't quite know how to make with words, and Mitchell shoots the sex not to titillate but to tell you who these people are.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/shortbus/justin-bond-like-the-sixties-poster.webp" width="1280" height="720" src="/images/reviews/shortbus/justin-bond-like-the-sixties.mp4" aria-label="On a couch in the Shortbus salon, Justin Bond, in a sequined top and long black gloves, leans over to Sofia, in a pink shirt, and says: It's just like the sixties. Only with less hope."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/shortbus/justin-bond-like-the-sixties-poster.webp" width="1280" height="720" src="/images/reviews/shortbus/justin-bond-like-the-sixties.mp4" aria-label="On a couch in the Shortbus salon, Justin Bond, in a sequined top and long black gloves, leans over to Sofia, in a pink shirt, and says: It's just like the sixties. Only with less hope."></video>
 
 _Justin Bond, showing Sofia around the salon._
 

@@ -62,6 +62,6 @@ It works best once it stops pretending to be scary and admits it wants to be a b
 
 And yet I can't stay mad at a movie whose big idea is to turn its serial killer into an intergalactic devil with foot-long claws and a shotgun. It makes no sense at all. It is also, more often than not, a genuine blast, the kind of gleefully overreaching B-picture they mostly stopped bothering to make. Come for the Blade Runner cosplay, stay for Rutger Hauer demanding bigger guns.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/split-second-1992/durkin-we-need-bigger-guns-poster.webp" width="1280" height="720" src="/images/reviews/split-second-1992/durkin-we-need-bigger-guns.mp4" aria-label="In a smoky morgue corridor, beside a door torn open by the killer, Durkin turns to the camera and shouts: We need bigger guns, big fucking guns! Then he points his pistol at a startled security guard and says: Sorry."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/split-second-1992/durkin-we-need-bigger-guns-poster.webp" width="1280" height="720" src="/images/reviews/split-second-1992/durkin-we-need-bigger-guns.mp4" aria-label="In a smoky morgue corridor, beside a door torn open by the killer, Durkin turns to the camera and shouts: We need bigger guns, big fucking guns! Then he points his pistol at a startled security guard and says: Sorry."></video>
 
 _Alastair Duncan as Durkin, Stone's rookie partner, after the killer tears through the morgue door._

@@ -85,8 +85,12 @@
 .prose figure.frame .frame-caption {
 	contain: inline-size;
 }
+/* A picture's caption runs the picture's full width, a step under the body text, so someone
+   skimming the pictures can read what each one shows (Joe, 2026-11-30: "why is it so small?
+   ... just run the entire length of the image") */
 .prose .frame-caption {
-	@apply mt-2.5;
+	@apply mt-2.5 max-w-none;
+	font-size: 0.9em;
 }
 .prose .frame-pair-grid {
 	/* Stacked, more room between frames than under a label, so a label reads as its frame's */

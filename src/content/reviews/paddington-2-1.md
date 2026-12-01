@@ -54,7 +54,7 @@ Paddington is an immigrant who doesn't understand the customs of the country he'
 
 He stumbles through this new life, and what he refuses to do, even when the neighborhood he's trying to love sends him to prison, is stop believing it can be better.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/paddington-2-1/kind-and-polite-poster.webp" width="1280" height="534" src="/images/reviews/paddington-2-1/kind-and-polite.mp4" aria-label="In the prison kitchen, Knuckles McGinty asks Paddington why he's holding the door, and Paddington says it's polite, because Aunt Lucy said if we're kind and polite, the world will be right."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/paddington-2-1/kind-and-polite-poster.webp" width="1280" height="534" src="/images/reviews/paddington-2-1/kind-and-polite.mp4" aria-label="In the prison kitchen, Knuckles McGinty asks Paddington why he's holding the door, and Paddington says it's polite, because Aunt Lucy said if we're kind and polite, the world will be right."></video>
 
 _Paddington to Knuckles McGinty, in the prison kitchen._
 

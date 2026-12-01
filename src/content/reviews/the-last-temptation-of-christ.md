@@ -51,7 +51,7 @@ Willem Dafoe plays that man.
 
 His Jesus is frightened and unsure whether the voice in his head belongs to God or to madness, and he is still lit up by something nobody around him can see.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/the-last-temptation-of-christ/they-call-me-by-name-2026-11-28-poster.webp" width="1280" height="688" src="/images/reviews/the-last-temptation-of-christ/they-call-me-by-name-2026-11-28.mp4" aria-label="Jesus, shirtless, lashes together a wooden cross in his workshop while Dafoe says in voiceover: And the voices. They call me by name. Jesus."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/the-last-temptation-of-christ/they-call-me-by-name-2026-11-28-poster.webp" width="1280" height="688" src="/images/reviews/the-last-temptation-of-christ/they-call-me-by-name-2026-11-28.mp4" aria-label="Jesus, shirtless, lashes together a wooden cross in his workshop while Dafoe says in voiceover: And the voices. They call me by name. Jesus."></video>
 
 _Dafoe in the opening voiceover, as Jesus builds a cross for the Romans._
 

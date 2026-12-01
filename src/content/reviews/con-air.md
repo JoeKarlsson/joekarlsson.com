@@ -58,7 +58,7 @@ John Cusack just being himself, Chappelle being funny while clearly reading a sc
 
 Cage's character is one of the most admirable misunderstood men in cinematic history. I literally do not know a single person who would make the choices he makes throughout this movie - but you know what? It works out for him.
 
-<video controls playsinline preload="none" data-poster="/images/reviews/con-air/put-the-bunny-back-in-the-box-2026-11-28-poster.webp" width="1280" height="546" src="/images/reviews/con-air/put-the-bunny-back-in-the-box-2026-11-28.mp4" aria-label="Cage as Poe, crouched in the cargo hold under a danger sign, staring up at Billy Bedlam, a convict in a stolen guard's uniform who's found the stuffed bunny, and saying: I said, put the bunny back in the box."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/con-air/put-the-bunny-back-in-the-box-2026-11-28-poster.webp" width="1280" height="546" src="/images/reviews/con-air/put-the-bunny-back-in-the-box-2026-11-28.mp4" aria-label="Cage as Poe, crouched in the cargo hold under a danger sign, staring up at Billy Bedlam, a convict in a stolen guard's uniform who's found the stuffed bunny, and saying: I said, put the bunny back in the box."></video>
 
 _Poe to Billy Bedlam, who's going through the present for Poe's daughter._
 
