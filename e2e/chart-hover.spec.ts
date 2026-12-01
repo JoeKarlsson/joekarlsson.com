@@ -1,4 +1,14 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
+
+// The hover card hides on scroll (chart-tips.ts), and the scroll event from bringing a chart
+// into view arrives a frame later. On the dev server a hover sent right away landed first, so
+// the card showed and was hidden 20 ms later. Two frames on, that scroll event has fired.
+async function scrollIntoViewAndSettle(figure: Locator) {
+	await figure.scrollIntoViewIfNeeded();
+	await figure.evaluate(
+		() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+	);
+}
 
 // The Babel Strip post: the wall of 351 strips, the site's biggest hover chart. Its hover card
 // and scrubbing lens once moved with left/top, which Chrome counted as layout shift (0.23 in a
@@ -31,7 +41,7 @@ test('sweeping the pointer over the wall moves the card and lens without layout 
 		.locator('figure.diagram[data-diagram-src$="chart-wall.svg"]')
 		.filter({ visible: true })
 		.first();
-	await figure.scrollIntoViewIfNeeded();
+	await scrollIntoViewAndSettle(figure);
 	const wall = figure.locator('svg').first();
 	await expect(wall).toBeVisible();
 	await page.waitForTimeout(500);
@@ -86,7 +96,7 @@ test.describe('on a phone', () => {
 	}) => {
 		await page.goto(POST);
 		const figure = page.locator('figure.diagram[data-diagram-src$="chart-decades.svg"]').first();
-		await figure.scrollIntoViewIfNeeded();
+		await scrollIntoViewAndSettle(figure);
 		const dot = figure.locator('.diagram-phone g[data-tips-from] circle').nth(40);
 		const box = await dot.boundingBox();
 		if (!box) throw new Error('the phone dot plot is not on the page');
@@ -100,7 +110,7 @@ test.describe('on a phone', () => {
 	}) => {
 		await page.goto(POST);
 		const figure = page.locator('figure.diagram[data-diagram-src$="chart-list.svg"]').first();
-		await figure.scrollIntoViewIfNeeded();
+		await scrollIntoViewAndSettle(figure);
 		await figure.click({ position: { x: 12, y: 12 } });
 		const enlarged = page
 			.locator('dialog[open] svg')
@@ -123,7 +133,7 @@ test('a chart enlarged in the lightbox still answers on hover', async ({ page })
 		.locator('figure.diagram[data-diagram-src$="chart-list.svg"]')
 		.filter({ visible: true })
 		.first();
-	await figure.scrollIntoViewIfNeeded();
+	await scrollIntoViewAndSettle(figure);
 	// A click on the figure away from the marks opens the lightbox (ImageLightbox.astro)
 	await figure.click({ position: { x: 12, y: 12 } });
 	const enlarged = page.locator('dialog[open] svg').first();
@@ -149,7 +159,7 @@ for (const [width, rows] of [
 		test('names the film and both shares on hover', async ({ page }) => {
 			await page.goto(POST);
 			const figure = page.locator('figure.diagram[data-diagram-src$="chart-scripts.svg"]').first();
-			await figure.scrollIntoViewIfNeeded();
+			await scrollIntoViewAndSettle(figure);
 			const box = await figure.locator(rows).nth(5).boundingBox();
 			if (!box) throw new Error('the script chart has no film rows');
 			await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -175,7 +185,7 @@ for (const [page, chart] of [
 		test('show their card inline and in the lightbox', async ({ page: tab }) => {
 			await tab.goto(page);
 			const figure = tab.locator(`figure.diagram[data-diagram-src$="/${chart}"]`).first();
-			await figure.scrollIntoViewIfNeeded();
+			await scrollIntoViewAndSettle(figure);
 			const dot = figure.locator('.diagram-phone g[data-tips-from] circle').nth(5);
 			const box = await dot.boundingBox();
 			if (!box) throw new Error(`no phone chart dot on ${page}`);
@@ -206,7 +216,7 @@ for (const width of [1280, 390]) {
 		await page.setViewportSize({ width, height: 900 });
 		await page.goto(POST);
 		const figure = page.locator('figure.diagram[data-diagram-src$="diagram-how-i-counted.svg"]');
-		await figure.scrollIntoViewIfNeeded();
+		await scrollIntoViewAndSettle(figure);
 		await expect(figure.locator(':scope > div > svg').filter({ visible: true })).toHaveCount(1);
 		await page.screenshot({
 			path: `test-results/how-i-counted-${width}.png`,
