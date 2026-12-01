@@ -21,43 +21,22 @@ else
 fi
 echo ""
 
-# Step 2: Validate sitemap
-echo "--- Validating sitemap ---"
-SITEMAP=""
-if [ -f "dist/sitemap-index.xml" ]; then
-  SITEMAP="dist/sitemap-index.xml"
-elif [ -f "dist/sitemap-0.xml" ]; then
-  SITEMAP="dist/sitemap-0.xml"
+# Step 2: Validate the sitemap index and every sitemap it points at
+echo "--- Validating sitemaps ---"
+shopt -s nullglob
+SITEMAPS=(dist/sitemap-*.xml)
+if [ ${#SITEMAPS[@]} -eq 0 ]; then
+  echo "ERROR: No sitemap file found in dist/"
+  ERRORS=$((ERRORS + 1))
 fi
-
-if [ -n "$SITEMAP" ]; then
+for SITEMAP in "${SITEMAPS[@]}"; do
   if xmllint --noout "$SITEMAP" 2>/dev/null; then
     echo "OK: $SITEMAP is well-formed XML"
   else
     echo "ERROR: $SITEMAP is not valid XML"
     ERRORS=$((ERRORS + 1))
   fi
-else
-  echo "ERROR: No sitemap file found in dist/"
-  ERRORS=$((ERRORS + 1))
-fi
-echo ""
-
-# Step 3: Check sitemap URL count vs blog post count
-echo "--- Checking sitemap URL coverage ---"
-BLOG_COUNT=$(find src/content/blog -name "*.md" | wc -l | tr -d ' ')
-if [ -n "$SITEMAP" ]; then
-  SITEMAP_URLS=$(grep -c "<loc>" "$SITEMAP" 2>/dev/null || echo "0")
-  echo "Blog posts: $BLOG_COUNT"
-  echo "Sitemap URLs: $SITEMAP_URLS"
-  if [ "$SITEMAP_URLS" -lt "$BLOG_COUNT" ]; then
-    echo "WARNING: Sitemap has fewer URLs than blog posts (some may be in sub-sitemaps)"
-  else
-    echo "OK: Sitemap URL count looks reasonable"
-  fi
-else
-  echo "SKIP: No sitemap to count URLs in"
-fi
+done
 echo ""
 
 echo "=== Summary ==="
