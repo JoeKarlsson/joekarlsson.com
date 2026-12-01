@@ -167,7 +167,7 @@ ${svg}`,
 			}));
 		// Full size, then smaller marks (pickSpot's fallbacks are listed for a look)
 		const { spot: pick, note } = pickSpot(
-			[MARK_SHARE, 0.045, 0.035].map((share) => measured(spots(width * share))),
+			[MARK_SHARE, 0.045, 0.035].map((share) => () => measured(spots(width * share))),
 		);
 		if (note) busy.push(`${file} (${note})`);
 

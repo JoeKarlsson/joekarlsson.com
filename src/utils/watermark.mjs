@@ -25,7 +25,8 @@ export function jkMark(x, y, width) {
 }
 
 /**
- * Where the mark goes, given candidate spots measured at each mark size, largest size first.
+ * Where the mark goes, given a function per mark size (largest first) that measures its candidate
+ * spots. Each size is measured only when an earlier step needs it: measuring is the slow part.
  * A spot is { order, busy, near, inside }: `busy` is the share of off-background pixels in the
  * mark's box plus a margin around it, `near` how many of those sit in the margin, `inside` how
  * many sit under the mark itself. Lists are in corner-preference order.
@@ -41,11 +42,14 @@ export function jkMark(x, y, width) {
  * `note` says which fallback was used, so the run can list the file for a look.
  */
 export function pickSpot(sizes) {
-	for (const spots of sizes) {
+	const lists = [];
+	const all = () => sizes.map((measure, i) => (lists[i] ??= measure()));
+	for (const [i, measure] of sizes.entries()) {
+		const spots = (lists[i] ??= measure());
 		const clear = spots.find((s) => s.inside === 0 && s.near === 0);
 		if (clear) return { spot: clear, note: null };
 	}
-	for (const spots of sizes) {
+	for (const spots of all()) {
 		const empty = spots.filter((s) => s.inside === 0);
 		if (empty.length)
 			return {
@@ -53,11 +57,11 @@ export function pickSpot(sizes) {
 				note: 'tight spot; the mark sits close to something',
 			};
 	}
-	for (const spots of sizes) {
+	for (const spots of all()) {
 		const nearly = spots.find((s) => s.busy < 0.01);
 		if (nearly)
 			return { spot: nearly, note: 'no empty margin; the mark may sit close to something' };
 	}
-	const least = [...sizes[0]].sort((a, b) => a.busy - b.busy)[0];
+	const least = [...all()[0]].sort((a, b) => a.busy - b.busy)[0];
 	return { spot: least, note: `busy ${least.busy.toFixed(2)}; the mark covers part of the figure` };
 }
