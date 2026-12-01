@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
 	cardModel,
+	lensPlacement,
 	type Mark,
 	minuteAt,
 	nearestPoint,
@@ -119,5 +120,21 @@ describe('cardModel', () => {
 			{ kind: 'text', text: 'IMDb rating 8.1' },
 			{ kind: 'text', text: '26% of the script kept' },
 		]);
+	});
+});
+
+describe('lensPlacement', () => {
+	it('lays a tall copy over a strip row too thin to scrub', () => {
+		expect(lensPlacement({ left: 50, top: 300, width: 500, height: 2 }, 900)).toEqual({
+			left: 50,
+			top: 290,
+			width: 500,
+		});
+	});
+	it('goes above the row near the bottom of the viewport', () => {
+		expect(lensPlacement({ left: 50, top: 890, width: 500, height: 2 }, 900)?.top).toBe(864);
+	});
+	it('stays away for rows already big enough to read', () => {
+		expect(lensPlacement({ left: 50, top: 300, width: 500, height: 26 }, 900)).toBeNull();
 	});
 });

@@ -18,7 +18,7 @@ import {
 const Y0 = 1971;
 const Y1 = 2026;
 
-export const alt = `Two charts on one timeline of Oscar ceremonies, 1971 to 2026. Top: Best Picture nominees mostly in another language per ceremony, which is zero almost every year until 2019 and at least one every year since, with three in 2024. Bottom: the Academy's international share of members, ${DATA.membership.map(([y, v]) => `${pct(v)} in ${y}`).join(', ')}.`;
+export const alt = `Two charts on one timeline of Oscar ceremonies, 1971 to 2026. Top: Best Picture nominees mostly in another language per ceremony, which is zero almost every year until 2019 and at least one every year since, with three in 2024. Bottom: the Academy's international share of members, unpublished before 2016, when it started recruiting abroad: ${DATA.membership.map(([y, v]) => `${pct(v)} in ${y}`).join(', ')}.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
@@ -69,6 +69,37 @@ function chart(f, { W, H, phone }) {
 		);
 		f.text(L - 8, ym(v), pct(v), { size: 13, color: MUTED, anchor: 'end' });
 	});
+	// Before 2016 the Academy published no international share: a hatched band says so instead of
+	// leaving the years blank, and a line at 2016 marks the start of its push to recruit abroad
+	const gapEnd = x(2016) - colW / 2;
+	f.raw(
+		`<defs><pattern id="bpl-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="${COLORS.chalk}" stroke-opacity="0.22" stroke-width="2"/></pattern></defs><rect x="${n(L)}" y="${n(b0)}" width="${n(gapEnd - L)}" height="${n(b1 - b0)}" fill="url(#bpl-hatch)" stroke="${COLORS.chalk}" stroke-opacity="0.35" stroke-dasharray="4 4"/>`,
+		'groups',
+	);
+	f.text(
+		(L + gapEnd) / 2,
+		(b0 + b1) / 2,
+		phone ? 'No published figure' : 'No published figure before 2016',
+		{
+			size: 13,
+			color: MUTED,
+		},
+	);
+	f.raw(
+		`<line x1="${n(gapEnd)}" y1="${n(t0 - 6)}" x2="${n(gapEnd)}" y2="${n(b1)}" stroke="${COLORS.pink}" stroke-width="1.5" stroke-dasharray="3 3"/>`,
+		'groups',
+	);
+	f.text(
+		gapEnd - 6,
+		b0 - 8,
+		phone ? '2016: recruiting abroad' : '2016: the Academy starts recruiting abroad',
+		{
+			size: 13,
+			anchor: 'end',
+			color: COLORS.pink,
+			weight: 700,
+		},
+	);
 	[1971, 1980, 1990, 2000, 2010, 2020, 2026].forEach((yr) =>
 		f.text(x(yr), b1 + 16, String(yr), { size: 13, color: MUTED }),
 	);
@@ -109,6 +140,7 @@ function chart(f, { W, H, phone }) {
 			...DATA.membership.map(
 				([yr, v, src]) => `International members|${yr}|${pct(v)} of the Academy|Source: ${src}`,
 			),
+			'No published figure|1971-2015|The Academy published no international share before 2016|13% in 2016 is the earliest (Screen Daily, Kay 2019)',
 		],
 		[
 			...DATA.perCeremony.map(
@@ -116,6 +148,7 @@ function chart(f, { W, H, phone }) {
 					`<rect x="${n(x(yr) - colW / 2)}" y="${n(t0)}" width="${n(colW)}" height="${n(t1 - t0)}"/>`,
 			),
 			...DATA.membership.map(([yr, v]) => `<circle cx="${n(x(yr))}" cy="${n(ym(v))}" r="4.5"/>`),
+			`<rect x="${n(L)}" y="${n(b0)}" width="${n(x(2016) - colW / 2 - L)}" height="${n(b1 - b0)}"/>`,
 		],
 	);
 	source(

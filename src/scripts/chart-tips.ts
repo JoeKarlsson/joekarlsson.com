@@ -327,6 +327,68 @@ function marks(svg: SVGSVGElement): Mark[] {
 	return found;
 }
 
+const LENS_H = 22; // px: the scrubbing lens's height
+const LENS_BELOW = 8; // px: a strip row shorter than this on screen gets the lens
+
+/**
+ * Where the scrubbing lens goes for a strip row drawn `row` (screen px): over the row's middle,
+ * as wide as the row, or nothing when the row is already big enough to read. Near the bottom
+ * of the viewport it sits just above the row instead.
+ */
+export function lensPlacement(
+	row: { left: number; top: number; width: number; height: number },
+	viewportHeight: number,
+): { left: number; top: number; width: number } | null {
+	if (row.height >= LENS_BELOW) return null;
+	let top = row.top + row.height / 2 - LENS_H / 2;
+	if (top + LENS_H > viewportHeight - 4) top = row.top - LENS_H - 4;
+	return { left: row.left, top: Math.max(4, top), width: row.width };
+}
+
+/** The lens's content: the whole strip, tall, 10-minute ticks, the minute under the pointer outlined. */
+function lensCells(lens: HTMLDivElement, minutes: string, here: number): void {
+	const cells = [...minutes].map((c, i) => {
+		const cell = el('i', {
+			flex: '1',
+			background: c === '.' ? '#000000' : c === 'e' ? '#5a5a5a' : PINK,
+			borderLeft: i % 10 === 0 && i ? '1px solid #000000' : '',
+		});
+		if (i === here)
+			Object.assign(cell.style, {
+				outline: '2px solid #ededed',
+				outlineOffset: '1px',
+				position: 'relative',
+				zIndex: '1',
+			});
+		return cell;
+	});
+	lens.replaceChildren(...cells);
+}
+
+function lensElement(): HTMLDivElement {
+	const lens = el('div', {
+		position: 'fixed',
+		zIndex: '999',
+		pointerEvents: 'none',
+		display: 'none',
+		height: `${LENS_H}px`,
+		background: '#000000',
+		outline: '1px solid #ece6da',
+	});
+	lens.className = 'chart-lens';
+	return lens;
+}
+
+/** A rect mark's box on screen, through the SVG's screen matrix. */
+function rowOnScreen(
+	m: Mark,
+	matrix: DOMMatrix,
+): { left: number; top: number; width: number; height: number } {
+	const a = new DOMPoint(m.x, m.y).matrixTransform(matrix);
+	const b = new DOMPoint(m.x + m.w, m.y + m.h).matrixTransform(matrix);
+	return { left: a.x, top: a.y, width: b.x - a.x, height: b.y - a.y };
+}
+
 export function initChartTips(): void {
 	if (!document.querySelector('figure.diagram g[data-tips]')) return;
 	const { card, body } = cardElement();
@@ -337,8 +399,10 @@ export function initChartTips(): void {
 	ring.setAttribute('stroke-width', '2.5');
 	ring.setAttribute('pointer-events', 'none');
 
+	const lens = lensElement();
 	const hide = () => {
 		card.style.display = 'none';
+		lens.style.display = 'none';
 		ring.remove();
 	};
 	const show = (event: PointerEvent) => {
@@ -378,6 +442,19 @@ export function initChartTips(): void {
 			),
 		);
 		card.style.display = 'block';
+		// A strip too thin to scrub gets a tall copy laid over it (the wall of strips)
+		const place = minute && best.minutes && best.kind === 'rect' ? rowOnScreen(best, matrix) : null;
+		const spot = place && lensPlacement(place, window.innerHeight);
+		if (spot && best.minutes && minute) {
+			if (lens.parentElement !== host) host.append(lens);
+			lensCells(lens, best.minutes, minute.index);
+			Object.assign(lens.style, {
+				display: 'flex',
+				left: `${spot.left}px`,
+				top: `${spot.top}px`,
+				width: `${spot.width}px`,
+			});
+		} else lens.style.display = 'none';
 		const left = Math.min(event.clientX + 14, window.innerWidth - card.offsetWidth - 8);
 		// A thumb covers more than a cursor, so a touch gets more room under the card
 		const gap = event.pointerType === 'mouse' ? 12 : 44;
