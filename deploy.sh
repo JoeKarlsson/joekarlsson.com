@@ -188,7 +188,6 @@ purge_cloudflare_cache() {
 }
 # Checked before the apply, so the credentials are there. A failed purge exits here
 # (set -e), loudly, rather than leaving stale pages cached.
-CAN_PURGE=1
 purge_cloudflare_cache
 
 # Verify the deploy actually landed rather than just reporting success: the
@@ -221,7 +220,7 @@ for attempt in $(seq 1 12); do
     fi
     # A stale copy can be re-cached after the purge, and it then stays until
     # its TTL, so waiting alone would not clear it: purge again.
-    if [[ "$CAN_PURGE" -eq 1 && $((attempt % 3)) -eq 0 ]]; then
+    if [[ $((attempt % 3)) -eq 0 ]]; then
         [[ "$LIVE_BODY" != "$EXPECTED_BODY" ]] && echo "  desktop copy still stale after ${attempt} attempt(s)"
         [[ "$PHONE_BODY" != "$EXPECTED_BODY" ]] && echo "  phone copy still stale after ${attempt} attempt(s)"
         purge_cloudflare_cache

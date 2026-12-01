@@ -23,9 +23,9 @@ fi
 
 # Every job but Lighthouse decides the deploy. Lighthouse audits every page in .lighthouserc.json 3 times (about
 # 3 minutes across its three jobs, the last to finish) and still turns the run red if a score drops, but
-# the deploy doesn't wait for it (2026-11-14). The failure notifier only runs on a failure.
+# the deploy doesn't wait for it (2026-11-14).
 # Lighthouse runs as a matrix, so its jobs are named "Lighthouse CI (0)" and so on
-NOT_BLOCKING=$'^(Lighthouse CI( \\([0-9]+\\))?|Failure Notification)\t'
+NOT_BLOCKING=$'^Lighthouse CI( \\([0-9]+\\))?\t'
 echo "Waiting for CI run $RUN_ID on $SHORT_SHA (not for Lighthouse)..."
 # Every 10s: at 20s a deploy waited 10s on average after CI had already finished. A run takes
 # about 6 minutes, so 20 minutes means a step is stuck (as checkout was on 2026-11-17)
