@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 import { COLORS, MUTED, SANS, n } from '../sentence-length-semicolons-punctuation/_chart.mjs';
 import { escapeXml } from '../script-vs-screen/_chart.mjs';
+import { DESKTOP_WIDTH } from '../draw.mjs';
 
 export {
 	COLORS,
@@ -34,8 +35,18 @@ export const langsText = (langs) =>
  * The hover layer: invisible marks the site's hover cards read (src/scripts/chart-tips.ts),
  * one record per mark, in order. Hit areas are whole rows, columns and cells, bigger than what
  * is drawn. attrs adds group attributes such as data-langs.
+ *
+ * The phone layout (any figure narrower than the desktop's 640) carries only the marks, with a
+ * data-tips-from marker: the hover script reads the records, languages and minutes from the
+ * desktop copy in the same figure, matched by order. Repeating them made the wall's page
+ * 100 KB heavier for nothing.
  */
 export function tips(f, records, marks, attrs = '') {
+	if (f.width < DESKTOP_WIDTH) {
+		const bare = marks.map((m) => m.replace(/ data-minutes="[^"]*"/, '')).join('');
+		f.raw(`<g fill="transparent" stroke="transparent" data-tips-from="wide">${bare}</g>`, 'groups');
+		return;
+	}
 	f.raw(
 		`<g fill="transparent" stroke="transparent" data-tips="${escapeXml(records.join('\n')).replace(/\n/g, '&#10;')}"${attrs}>${marks.join('')}</g>`,
 		'groups',

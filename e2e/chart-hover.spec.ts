@@ -73,3 +73,63 @@ test('the lightbox adds its zoom buttons without a long frame during load', asyn
 	);
 	expect(frames).toEqual([]);
 });
+
+test.describe('on a phone', () => {
+	test.use({ viewport: { width: 390, height: 844 } });
+
+	test('the phone layout, which carries no records, shows the desktop copy’s card', async ({
+		page,
+	}) => {
+		await page.goto(POST);
+		const figure = page.locator('figure.diagram[data-diagram-src$="chart-decades.svg"]').first();
+		await figure.scrollIntoViewIfNeeded();
+		const dot = figure.locator('.diagram-phone g[data-tips-from] circle').nth(40);
+		const box = await dot.boundingBox();
+		if (!box) throw new Error('the phone dot plot is not on the page');
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await expect(page.locator('.chart-tip')).toBeVisible();
+		await expect(page.locator('.chart-tip')).toContainText('not in English');
+	});
+
+	test('an enlarged phone chart reads its records through the figure it came from', async ({
+		page,
+	}) => {
+		await page.goto(POST);
+		const figure = page.locator('figure.diagram[data-diagram-src$="chart-list.svg"]').first();
+		await figure.scrollIntoViewIfNeeded();
+		await figure.click({ position: { x: 12, y: 12 } });
+		const enlarged = page
+			.locator('dialog[open] svg')
+			.filter({ has: page.locator('g[data-tips-from]') })
+			.first();
+		await expect(enlarged).toBeVisible();
+		await page.waitForTimeout(800);
+		const bar = enlarged.locator('g[data-tips-from] rect').nth(53);
+		const box = await bar.boundingBox();
+		if (!box) throw new Error('the enlarged phone chart has no ceremony columns');
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await expect(page.locator('.chart-tip')).toBeVisible();
+		await expect(page.locator('.chart-tip')).toContainText('2024 Oscars');
+	});
+});
+
+test('a chart enlarged in the lightbox still answers on hover', async ({ page }) => {
+	await page.goto(POST);
+	const figure = page
+		.locator('figure.diagram[data-diagram-src$="chart-list.svg"]')
+		.filter({ visible: true })
+		.first();
+	await figure.scrollIntoViewIfNeeded();
+	// A click on the figure away from the marks opens the lightbox (ImageLightbox.astro)
+	await figure.click({ position: { x: 12, y: 12 } });
+	const enlarged = page.locator('dialog[open] svg').first();
+	await expect(enlarged).toBeVisible();
+	// The copy zooms into place; measure it once it has settled
+	await page.waitForTimeout(800);
+	const bar = enlarged.locator('g[data-tips] rect').nth(53);
+	const box = await bar.boundingBox();
+	if (!box) throw new Error('the enlarged chart has no ceremony columns');
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(page.locator('.chart-tip')).toBeVisible();
+	await expect(page.locator('.chart-tip')).toContainText('2024 Oscars');
+});

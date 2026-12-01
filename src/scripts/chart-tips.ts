@@ -289,16 +289,44 @@ function cardElement(): { card: HTMLDivElement; body: HTMLDivElement } {
 
 const num = (el: Element, attr: string) => Number(el.getAttribute(attr) ?? 0);
 
+const TIP_GROUPS = 'g[data-tips], g[data-tips-from]';
+
+/**
+ * Where an enlarged copy of a diagram came from. The lightbox (ImageLightbox.astro) clones the
+ * SVG out of its figure; a phone copy's records live in the figure's desktop SVG, so the clone
+ * needs the way back.
+ */
+export const sourceFigure = new WeakMap<SVGSVGElement, Element>();
+
+/**
+ * A tip group's records, language names and per-mark minutes. A phone layout's group carries
+ * only data-tips-from: its records are the desktop copy's group at the same position in the
+ * same figure, mark for mark (repeating them cost the wall's page 100 KB).
+ */
+function recordsFor(svg: SVGSVGElement, group: SVGGElement, index: number) {
+	let from: SVGGElement | null = group;
+	if (group.dataset.tips === undefined) {
+		const figure = svg.closest('figure.diagram') ?? sourceFigure.get(svg);
+		const wide = figure?.querySelector<SVGSVGElement>('.diagram-wide svg');
+		from = wide ? (wide.querySelectorAll<SVGGElement>(TIP_GROUPS)[index] ?? null) : null;
+	}
+	const marks = from ? [...from.querySelectorAll('circle, rect, line')] : [];
+	return {
+		records: (from?.dataset.tips ?? '').split('\n'),
+		langs: from?.dataset.langs
+			? new Map(from.dataset.langs.split(';').map((pair) => pair.split('=') as [string, string]))
+			: undefined,
+		minutes: (i: number) => marks[i]?.getAttribute('data-minutes') ?? undefined,
+	};
+}
+
 /** Every tip group's marks in an SVG, read once per SVG (a lightbox copy is a new SVG). */
 const marksOf = new WeakMap<SVGSVGElement, Mark[]>();
-function marks(svg: SVGSVGElement): Mark[] {
+export function chartMarks(svg: SVGSVGElement): Mark[] {
 	let found = marksOf.get(svg);
 	if (!found) {
-		found = [...svg.querySelectorAll<SVGGElement>('g[data-tips]')].flatMap((group) => {
-			const records = (group.dataset.tips ?? '').split('\n');
-			const langs = group.dataset.langs
-				? new Map(group.dataset.langs.split(';').map((pair) => pair.split('=') as [string, string]))
-				: undefined;
+		found = [...svg.querySelectorAll<SVGGElement>(TIP_GROUPS)].flatMap((group, g) => {
+			const { records, langs, minutes } = recordsFor(svg, group, g);
 			return [...group.querySelectorAll('circle, rect, line')].map((el, i): Mark => {
 				const tip = (records[i] ?? '').split('|');
 				if (el.tagName === 'circle')
@@ -319,7 +347,7 @@ function marks(svg: SVGSVGElement): Mark[] {
 					w: num(el, 'width'),
 					h: num(el, 'height'),
 					tip,
-					minutes: el.getAttribute('data-minutes') ?? undefined,
+					minutes: el.getAttribute('data-minutes') ?? minutes(i),
 					langs,
 				};
 			});
@@ -412,12 +440,12 @@ export function initChartTips(): void {
 	const show = (event: PointerEvent) => {
 		const svg = (event.target as Element | null)?.closest?.('svg');
 		const matrix = svg?.getScreenCTM();
-		if (!svg || !matrix || !svg.querySelector('g[data-tips]')) return hide();
+		if (!svg || !matrix || !svg.querySelector(TIP_GROUPS)) return hide();
 		const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
 		let best: Mark | null = null;
 		let bestPoint: [number, number] = [0, 0];
 		let bestDistance = REACH * REACH;
-		for (const mark of marks(svg)) {
+		for (const mark of chartMarks(svg)) {
 			const [nx, ny] = nearestPoint(mark, at.x, at.y);
 			const distance = (nx - at.x) ** 2 + (ny - at.y) ** 2;
 			if (distance < bestDistance) {
@@ -426,7 +454,8 @@ export function initChartTips(): void {
 				bestPoint = [nx, ny];
 			}
 		}
-		if (!best) return hide();
+		// A mark whose record can't be found (a copy cut off from its figure) gets no card rather than a broken one
+		if (!best || !best.tip[0]) return hide();
 		if (event.type === 'pointerdown' && event.pointerType !== 'mouse')
 			lastDotTap = performance.now();
 		ring.setAttribute('cx', String(bestPoint[0]));

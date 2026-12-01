@@ -23,7 +23,7 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 </dialog>
 
 <script>
-	import { tappedChartDot } from '../scripts/chart-tips';
+	import { sourceFigure, tappedChartDot } from '../scripts/chart-tips';
 	import { pauseSvg } from '../scripts/filter-animations';
 	import { initLightboxGestures } from '../scripts/lightbox-gestures';
 
@@ -173,6 +173,8 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 			if (!visible) return;
 			show(visible, () => {
 				const copy = visible.cloneNode(true) as SVGSVGElement;
+				// A phone chart's hover records live in the figure's desktop copy (chart-tips.ts)
+				sourceFigure.set(copy, figure);
 				const { width, height } = copy.viewBox.baseVal;
 				fileSize = { width: width || 1, height: height || 1 };
 				copy.removeAttribute('width');
