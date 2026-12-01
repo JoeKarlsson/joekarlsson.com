@@ -73,3 +73,6 @@ if (problems.length) {
 console.log(
 	`Script policy: ${PAGES.length} pages in Chromium at 2 widths, Firefox and WebKit, nothing blocked, no script errors`,
 );
+// Every browser is closed, yet on 2026-12-01 a CI run printed the line above and then never exited:
+// a handle Playwright left open kept Node alive and held the deploy for 10 minutes
+process.exit(0);
