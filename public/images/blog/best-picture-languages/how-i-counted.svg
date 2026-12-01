@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1010" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="t">How Babel Strip counts languages</title>
+  <desc id="d">Six steps. 1: take the dialogue channel of the film's audio track. 2: cut the speech into stretches of 1 to 10 seconds, skipping silence. 3: two speech models, Whisper and Qwen, each name the language of every stretch; if they agree the stretch keeps that label, if not it is marked uncertain. 4: three more models vote on each uncertain stretch, the third only when the first two disagree; if two of three agree it takes their answer, otherwise it stays uncertain and is left out of the share. 5: I listened to random samples without seeing the label, and agreed with the pipeline on English versus not for 275 of 288 clips. 6: each minute of the film becomes one column of the strip, colored by language, and the film's non-English share is its non-English seconds divided by all seconds with a language label.</desc>
+  <style>
+    :root { --bg:#fbfaf7; --ink:#1d1d1f; --muted:#6b6b70; --line:#c9c7c0; --en:#9aa5b1; --de:#d1495b; --fr:#2e86ab; --unc:#e4e2dc; --unc-ink:#8a8880; --card:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#141416; --ink:#ececee; --muted:#a2a2a8; --line:#3a3a3f; --en:#5d6875; --de:#e56b7b; --fr:#5aa9d6; --unc:#2c2c31; --unc-ink:#8d8d94; --card:#1d1d21; }
+    }
+    .bg { fill: var(--bg); }
+    .card { fill: var(--card); stroke: var(--line); }
+    .step { font-size: 15px; font-weight: 650; fill: var(--ink); }
+    .num { font-size: 13px; font-weight: 700; fill: var(--bg); }
+    .numbg { fill: var(--ink); }
+    .note { font-size: 13px; fill: var(--muted); }
+    .lab { font-size: 12px; font-weight: 650; fill: #fff; }
+    .labd { font-size: 12px; font-weight: 650; fill: var(--unc-ink); }
+    .en { fill: var(--en); } .de { fill: var(--de); } .fr { fill: var(--fr); } .unc { fill: var(--unc); stroke: var(--line); stroke-dasharray: 3 2; }
+    .wave { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+    .arrow { stroke: var(--line); stroke-width: 2; fill: none; marker-end: url(#a); }
+    .tick { stroke: var(--ink); stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--line)"/></marker>
+  </defs>
+  <rect class="bg" width="720" height="1010"/>
+
+  <!-- 1 -->
+  <rect class="card" x="20" y="20" width="680" height="120" rx="10"/>
+  <circle class="numbg" cx="46" cy="46" r="13"/><text class="num" x="46" y="51" text-anchor="middle">1</text>
+  <text class="step" x="70" y="51">Take the dialogue</text>
+  <text class="note" x="70" y="72">The film's audio track, center channel only: that's where the dialogue is mixed.</text>
+  <g transform="translate(70,88)">
+    <g class="wave">
+      <line x1="0" y1="20" x2="0" y2="20"/><line x1="8" y1="12" x2="8" y2="28"/><line x1="16" y1="6" x2="16" y2="34"/><line x1="24" y1="14" x2="24" y2="26"/><line x1="32" y1="8" x2="32" y2="32"/><line x1="40" y1="16" x2="40" y2="24"/>
+      <line x1="72" y1="19" x2="72" y2="21"/><line x1="80" y1="19" x2="80" y2="21"/>
+      <line x1="112" y1="10" x2="112" y2="30"/><line x1="120" y1="4" x2="120" y2="36"/><line x1="128" y1="12" x2="128" y2="28"/><line x1="136" y1="6" x2="136" y2="34"/><line x1="144" y1="14" x2="144" y2="26"/><line x1="152" y1="8" x2="152" y2="32"/><line x1="160" y1="16" x2="160" y2="24"/><line x1="168" y1="10" x2="168" y2="30"/>
+      <line x1="200" y1="19" x2="200" y2="21"/>
+      <line x1="232" y1="12" x2="232" y2="28"/><line x1="240" y1="6" x2="240" y2="34"/><line x1="248" y1="14" x2="248" y2="26"/><line x1="256" y1="8" x2="256" y2="32"/><line x1="264" y1="16" x2="264" y2="24"/><line x1="272" y1="10" x2="272" y2="30"/>
+      <line x1="304" y1="19" x2="304" y2="21"/><line x1="312" y1="19" x2="312" y2="21"/>
+      <line x1="344" y1="8" x2="344" y2="32"/><line x1="352" y1="14" x2="352" y2="26"/><line x1="360" y1="4" x2="360" y2="36"/><line x1="368" y1="12" x2="368" y2="28"/><line x1="376" y1="18" x2="376" y2="22"/>
+      <line x1="408" y1="19" x2="408" y2="21"/>
+      <line x1="440" y1="10" x2="440" y2="30"/><line x1="448" y1="6" x2="448" y2="34"/><line x1="456" y1="14" x2="456" y2="26"/><line x1="464" y1="8" x2="464" y2="32"/><line x1="472" y1="16" x2="472" y2="24"/><line x1="480" y1="12" x2="480" y2="28"/><line x1="488" y1="18" x2="488" y2="22"/>
+    </g>
+  </g>
+  <path class="arrow" d="M360,140 L360,162"/>
+
+  <!-- 2 -->
+  <rect class="card" x="20" y="166" width="680" height="130" rx="10"/>
+  <circle class="numbg" cx="46" cy="192" r="13"/><text class="num" x="46" y="197" text-anchor="middle">2</text>
+  <text class="step" x="70" y="197">Cut the speech into short stretches</text>
+  <text class="note" x="70" y="218">A voice detector finds where people talk and skips the silence and music.</text>
+  <text class="note" x="70" y="236">Each stretch of speech is 1 to 10 seconds long, often about one line of dialogue.</text>
+  <g transform="translate(70,250)">
+    <rect class="unc" x="0" y="0" width="44" height="30" rx="4"/>
+    <rect class="unc" x="108" y="0" width="64" height="30" rx="4"/>
+    <rect class="unc" x="228" y="0" width="48" height="30" rx="4"/>
+    <rect class="unc" x="340" y="0" width="40" height="30" rx="4"/>
+    <rect class="unc" x="436" y="0" width="56" height="30" rx="4"/>
+  </g>
+  <path class="arrow" d="M360,296 L360,318"/>
+
+  <!-- 3 -->
+  <rect class="card" x="20" y="322" width="680" height="168" rx="10"/>
+  <circle class="numbg" cx="46" cy="348" r="13"/><text class="num" x="46" y="353" text-anchor="middle">3</text>
+  <text class="step" x="70" y="353">Two speech models name each stretch's language</text>
+  <text class="note" x="70" y="374">Whisper and Qwen listen separately. If they agree, the stretch gets that language.</text>
+  <text class="note" x="70" y="392">If they don't, it's marked uncertain (?) instead of guessed.</text>
+  <g transform="translate(70,410)">
+    <rect class="en" x="0" y="0" width="44" height="30" rx="4"/><text class="lab" x="22" y="20" text-anchor="middle">EN</text>
+    <rect class="de" x="108" y="0" width="64" height="30" rx="4"/><text class="lab" x="140" y="20" text-anchor="middle">DE</text>
+    <rect class="unc" x="228" y="0" width="48" height="30" rx="4"/><text class="labd" x="252" y="20" text-anchor="middle">?</text>
+    <rect class="en" x="340" y="0" width="40" height="30" rx="4"/><text class="lab" x="360" y="20" text-anchor="middle">EN</text>
+    <rect class="unc" x="436" y="0" width="56" height="30" rx="4"/><text class="labd" x="464" y="20" text-anchor="middle">?</text>
+    <text class="note" x="0" y="56">Whisper: German · Qwen: German → DE</text>
+    <text class="note" x="300" y="56">Whisper: French · Qwen: Italian → ?</text>
+  </g>
+  <path class="arrow" d="M360,490 L360,512"/>
+
+  <!-- 4 -->
+  <rect class="card" x="20" y="516" width="680" height="170" rx="10"/>
+  <circle class="numbg" cx="46" cy="542" r="13"/><text class="num" x="46" y="547" text-anchor="middle">4</text>
+  <text class="step" x="70" y="547">Three more models vote on the uncertain ones</text>
+  <text class="note" x="70" y="568">Each judge hears only the clip, with no film title. Two of three agreeing settles it;</text>
+  <text class="note" x="70" y="586">a split vote leaves it uncertain, and it's left out of the film's share.</text>
+  <g transform="translate(70,604)">
+    <rect class="unc" x="0" y="14" width="56" height="30" rx="4"/><text class="labd" x="28" y="34" text-anchor="middle">?</text>
+    <path class="arrow" d="M64,29 L112,29"/>
+    <g>
+      <circle cx="140" cy="6" r="13" class="fr"/><text class="lab" x="140" y="10" text-anchor="middle">FR</text>
+      <circle cx="140" cy="38" r="13" class="de"/><text class="lab" x="140" y="42" text-anchor="middle">DE</text>
+      <circle cx="140" cy="70" r="13" class="fr"/><text class="lab" x="140" y="74" text-anchor="middle">FR</text>
+      <text class="note" x="164" y="10">Judge 1</text><text class="note" x="164" y="42">Judge 2</text><text class="note" x="164" y="74">Judge 3, asked only on a split</text>
+    </g>
+    <path class="arrow" d="M340,29 L388,29"/>
+    <rect class="fr" x="396" y="14" width="56" height="30" rx="4"/><text class="lab" x="424" y="34" text-anchor="middle">FR</text>
+    <text class="note" x="466" y="34">2 of 3 say French</text>
+  </g>
+  <path class="arrow" d="M360,686 L360,708"/>
+
+  <!-- 5 -->
+  <rect class="card" x="20" y="712" width="680" height="100" rx="10"/>
+  <circle class="numbg" cx="46" cy="738" r="13"/><text class="num" x="46" y="743" text-anchor="middle">5</text>
+  <text class="step" x="70" y="743">I check samples by ear</text>
+  <text class="note" x="70" y="764">I listened to random clips from every decade without seeing the label, and marked</text>
+  <text class="note" x="70" y="782">English or not English. I agreed with the pipeline on 275 of 288 clips.</text>
+  <path class="arrow" d="M360,812 L360,834"/>
+
+  <!-- 6 -->
+  <rect class="card" x="20" y="838" width="680" height="152" rx="10"/>
+  <circle class="numbg" cx="46" cy="864" r="13"/><text class="num" x="46" y="869" text-anchor="middle">6</text>
+  <text class="step" x="70" y="869">Each minute becomes one column of the strip</text>
+  <text class="note" x="70" y="890">Non-English share = seconds of non-English speech ÷ all seconds with a language label</text>
+  <g transform="translate(70,906)">
+    <rect class="en" x="0" y="0" width="22" height="56"/><rect class="en" x="24" y="0" width="22" height="56"/>
+    <rect class="en" x="48" y="0" width="22" height="30"/><rect class="de" x="48" y="30" width="22" height="26"/>
+    <rect class="de" x="72" y="0" width="22" height="56"/><rect class="de" x="96" y="0" width="22" height="56"/>
+    <rect class="en" x="120" y="0" width="22" height="56"/><rect class="en" x="144" y="0" width="22" height="56"/>
+    <rect class="en" x="168" y="0" width="22" height="40"/><rect class="fr" x="168" y="40" width="22" height="16"/>
+    <rect class="fr" x="192" y="0" width="22" height="56"/><rect class="en" x="216" y="0" width="22" height="56"/>
+    <rect class="en" x="240" y="0" width="22" height="56"/><rect class="en" x="264" y="0" width="22" height="56"/>
+    <rect class="en" x="288" y="0" width="22" height="56"/><rect class="en" x="312" y="0" width="22" height="56"/>
+    <rect x="360" y="4" width="14" height="14" class="en"/><text class="note" x="380" y="16">English</text>
+    <rect x="450" y="4" width="14" height="14" class="de"/><text class="note" x="470" y="16">German</text>
+    <rect x="360" y="30" width="14" height="14" class="fr"/><text class="note" x="380" y="42">French</text>
+    <text class="note" x="450" y="42">one column = one minute</text>
+  </g>
+</svg>
