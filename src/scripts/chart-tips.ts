@@ -219,26 +219,37 @@ function buildCard(
 	}
 	const bars = model.rows.filter((r) => r.kind === 'bar');
 	if (bars.length) {
+		// Label and value on one line, the bar under them across the card's full width: a long title
+		// in a label column would squeeze every bar to the same short length (Joe, 2026-11-30)
 		const grid = el('div', {
 			display: 'grid',
-			gridTemplateColumns: 'auto 1fr auto',
-			gap: '3px 8px',
-			alignItems: 'center',
+			gridTemplateColumns: '1fr auto',
+			gap: '2px 8px',
+			alignItems: 'baseline',
 			fontSize: '13px',
 			marginTop: '8px',
 		});
 		for (const r of bars) {
 			if (r.kind !== 'bar') continue;
-			grid.append(
-				el('span', { color: '#ededed' }, r.label),
+			const track = el('span', {
+				gridColumn: '1 / -1',
+				display: 'block',
+				height: '7px',
+				background: '#2a2a2a',
+				marginBottom: '4px',
+			});
+			track.append(
 				el('b', {
 					display: 'block',
-					height: '7px',
+					height: '100%',
 					background: PINK,
-					borderRadius: '0 2px 2px 0',
 					width: `${Math.max(2, Math.round(r.frac * 100))}%`,
 				}),
+			);
+			grid.append(
+				el('span', { color: '#ededed' }, r.label),
 				el('span', { color: MUTED, fontVariantNumeric: 'tabular-nums' }, r.value),
+				track,
 			);
 		}
 		out.push(grid);
