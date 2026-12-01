@@ -77,7 +77,7 @@ _Rat, Bean's cellar guard, striking a match against a jug of cider. Still via FI
 
 Mr. Fox has a phobia of wolves, and when he sees one standing on a far-off ridge, he yells Latin at it, tries French, and then raises a fist.
 
-![A tiny black wolf standing on a rocky ridge above a golden field, snowy pines and white mountains behind it.](/images/reviews/fantastic-mr-fox-1/the-wolf-on-the-snowy-ridge.webp)
-_The wolf alone on a far ridge in the snow, the moment before Mr. Fox raises his fist. Still via FILM-GRAB._
+![Mr. Fox's paw raised in a fist in the corner of the frame, in a corduroy sleeve, and across a golden field a black wolf on a rocky ridge raising its paw back, snowy mountains and pines behind it.](/images/reviews/fantastic-mr-fox-1/the-wolf-raises-a-fist-back.webp)
+_Mr. Fox's fist in the foreground, and the wolf answering it from the ridge._
 
 The wolf raises one back, and that's two wild animals, one in a suit and one not, saluting each other across the snow. I want what that fist means: a life I'm proud of, out of the hole, without pretending the wild animal isn't still in me, and with someone out there who raises a fist back.
