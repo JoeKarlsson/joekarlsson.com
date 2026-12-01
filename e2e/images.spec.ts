@@ -13,7 +13,6 @@ test.describe('Image Loading', () => {
 	test('images load on scroll', async ({ page }) => {
 		await page.goto('/blog');
 
-		// Scroll down
 		await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 		await expect
 			.poll(() =>

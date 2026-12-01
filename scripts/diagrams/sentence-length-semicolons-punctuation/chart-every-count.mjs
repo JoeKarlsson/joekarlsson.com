@@ -1,5 +1,5 @@
 // Every way of counting: each method's estimate slides in from 0 and settles, its interval
-// opens out, and the about-40% line is drawn last. The paper's numbers (paper/*-output.md).
+// opens out, and the about-40% line is drawn last. The paper's numbers (paper/*-output.md in JoeKarlsson/punc).
 import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, prog } from './_chart.mjs';
 
 const ROWS = DATA.every_count;

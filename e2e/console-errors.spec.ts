@@ -24,12 +24,7 @@ test.describe('Console Errors', () => {
 				() => new Promise((resolve) => requestIdleCallback(resolve, { timeout: 2000 })),
 			);
 
-			// Filter out known third-party errors
-			const realErrors = errors.filter(
-				(e) => !e.includes('third-party') && !e.includes('analytics') && !e.includes('plausible'),
-			);
-
-			expect(realErrors).toHaveLength(0);
+			expect(errors).toEqual([]);
 		});
 	}
 });

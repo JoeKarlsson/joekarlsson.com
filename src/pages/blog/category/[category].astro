@@ -10,7 +10,6 @@ import { MORE_LINK, PAGE_CONTAINER } from '../../../utils/ui';
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 
-	// Collect all unique categories
 	const categoryMap = new Map<string, typeof posts>();
 	for (const post of posts) {
 		for (const cat of post.data.categories) {
@@ -31,7 +30,6 @@ export async function getStaticPaths() {
 
 const { category, posts } = Astro.props;
 
-// Get all categories for the filter bar
 const allBlogPosts = await getCollection('blog');
 const categories = getCategoryCounts(allBlogPosts);
 const feedPosts = await getFeedPosts();

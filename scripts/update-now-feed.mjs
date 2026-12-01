@@ -112,8 +112,8 @@ const GITHUB_REQUEST_OPTIONS = {
 		Authorization: `Bearer ${execFileSync('gh', ['auth', 'token'], { encoding: 'utf8' }).trim()}`,
 	},
 };
-// deploy.sh commits the snapshot on every deploy; those aren't work worth counting.
-// The second message is the old name: drop it once it's older than the window.
+// Snapshot commits deploy.sh made before the snapshot moved into its build copy aren't work;
+// drop this once they're older than the window.
 const SNAPSHOT_REFRESH_COMMIT_MESSAGES = [
 	'chore: Refresh now-feed snapshot',
 	'chore: Refresh recently watched and listened snapshot',
@@ -241,9 +241,8 @@ const coversInUse = new Set(podcastEpisodes.map((episode) => episode.cover.split
 for (const file of readdirSync(COVER_DIR)) {
 	if (!coversInUse.has(file)) rmSync(`${COVER_DIR}/${file}`);
 }
-// Through Prettier, because deploy.sh commits this file by path, which skips the pre-commit
-// formatter, and JSON.stringify puts each number of an array on its own line: an unformatted
-// snapshot on main fails format:check in everyone's pre-push hook
+// Through Prettier: JSON.stringify puts each number of an array on its own line, and an
+// unformatted snapshot committed by hand fails format:check in everyone's pre-push hook
 writeFileSync(
 	OUTPUT_PATH,
 	await format(

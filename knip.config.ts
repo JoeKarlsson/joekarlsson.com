@@ -14,9 +14,9 @@ const config: KnipConfig = {
 		// media tests and scripts shell out to the system ffmpeg, which CI installs with apt
 		'ffmpeg',
 		'ffprobe',
-		// boiling-thumbnail.mjs, run by hand, shells out to img2webp from libwebp (brew install webp)
+		// boiling-thumbnail and generate-work-thumbnails, run by hand, shell out to img2webp from libwebp (brew install webp)
 		'img2webp',
-		// youtube-thumbnail.mjs, run by hand on a Mac, compiles its Vision cut-out helper with Xcode's swiftc
+		// Mac-only scripts run by hand (youtube-thumbnail, collage/cutout, media/find-text-images) compile Vision helpers with swiftc
 		'swiftc',
 	],
 	// Imported only from CSS (src/styles/global.css: @import 'tailwindcss'), which knip doesn't read

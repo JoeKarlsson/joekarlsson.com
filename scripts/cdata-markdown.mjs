@@ -135,7 +135,7 @@ export function toMarkdown(html, origin) {
 			.replace(/\s*—\s*/g, ' - ')
 			.replace(/[‘’]/g, "'")
 			.replace(/[“”]/g, '"')
-			.replace(/ /g, ' ')
+			.replace(/\u00a0/g, ' ')
 			// Relative CData links -> absolute
 			.replace(/\]\(\/(?!\/)/g, `](${origin}/`)
 			.replace(/\n{3,}/g, '\n\n')

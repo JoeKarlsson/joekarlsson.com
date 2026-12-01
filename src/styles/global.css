@@ -37,7 +37,7 @@
 }
 
 /* The newsletter archive is imported prose with no Tailwind classes; scanning its
-   95 issues turned ordinary words ("table", "hidden") into unused utilities. */
+   issues turned ordinary words ("table", "hidden") into unused utilities. */
 @source not '../content/newsletter';
 /* brand/ is logo files and option pages, not site markup */
 @source not '../../brand';

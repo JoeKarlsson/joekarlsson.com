@@ -50,7 +50,6 @@ describe('blog post frontmatter', () => {
 				expect(fm.slug).toBeDefined();
 				const slug = fm.slug.replace(/['"]/g, '');
 				expect(slug.length).toBeGreaterThan(0);
-				// Slug should be URL-safe
 				expect(slug).toMatch(/^[a-z0-9-]+$/);
 			});
 
@@ -86,7 +85,6 @@ describe('blog post frontmatter', () => {
 			it('has description', () => {
 				const desc = fm.description?.replace(/['"]/g, '') || '';
 				if (desc.length > 0) {
-					// If description exists, it shouldn't be too long for SEO
 					expect(desc.length).toBeLessThan(320);
 				}
 			});

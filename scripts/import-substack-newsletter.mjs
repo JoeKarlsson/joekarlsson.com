@@ -35,7 +35,7 @@ const UA =
 // Same defaults as convert-images-to-webp.mjs
 const QUALITY = 82;
 const MAX_WIDTH = 1920;
-// Not newsletter content: a launch placeholder.
+// Substack's pre-launch "Coming soon" post, not an issue
 const SKIP_TITLES = new Set(['coming soon']);
 
 const args = process.argv.slice(2);

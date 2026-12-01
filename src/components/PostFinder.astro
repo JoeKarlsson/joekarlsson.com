@@ -1,7 +1,7 @@
 ---
 // Every list of posts (the blog index, category pages, written-for pages): one panel
-// with search, the Newest/Popular sort and a filter row, then the post rows, which
-// load 12 at a time as you scroll. Search and sort run in the browser over the posts
+// with search, the Newest/Popular sort and a filter row, then the post rows, 12 at a
+// time, more on a click. Search and sort run in the browser over the posts
 // passed in.
 import type { ComponentProps } from 'astro/types';
 import BlogCard from './BlogCard.astro';
@@ -113,10 +113,8 @@ const SORT_INACTIVE =
 	<BlogFilterNav {...filter} class="mt-5 border-t border-surface-4 pt-5" />
 </div>
 
-{/* Post count display (updates with search) */}
 <p id="results-count" class="mb-4 text-sm text-muted" aria-live="polite"></p>
 
-{/* No results message */}
 <div id="no-results" class="hidden py-12">
 	<p class="font-display text-[clamp(2rem,4vw,3.5rem)] leading-none text-paper uppercase">
 		No posts match that search
@@ -245,7 +243,6 @@ const SORT_INACTIVE =
 			return score;
 		}
 
-		// Map cards to their data
 		const cardData = cards.map((card, i) => {
 			const text = normalizeForSearch(card.textContent);
 			const words = [...new Set(text.split(' '))];
@@ -281,7 +278,6 @@ const SORT_INACTIVE =
 			const total = filtered.length;
 			const showing = Math.min(visibleCount, total);
 
-			// Hide all cards first
 			cardData.forEach(({ el }) => {
 				el.style.display = 'none';
 				el.style.order = '';
@@ -300,7 +296,6 @@ const SORT_INACTIVE =
 				}
 			});
 
-			// Results count
 			if (searchQuery) {
 				// The count is a live region: update it once typing pauses, not on every key
 				clearTimeout(countTimer);
@@ -314,7 +309,6 @@ const SORT_INACTIVE =
 				resultsCount.classList.add('hidden');
 			}
 
-			// No results
 			noResults.classList.toggle('hidden', total > 0);
 			grid.classList.toggle('hidden', total === 0);
 
@@ -322,7 +316,6 @@ const SORT_INACTIVE =
 			sentinel.classList.toggle('hidden', showing >= total || searchQuery !== '');
 		}
 
-		// Search
 		let searchTimeout;
 		searchInput.addEventListener('input', (e) => {
 			searchQuery = e.target.value;
@@ -339,9 +332,8 @@ const SORT_INACTIVE =
 			}
 		});
 
-		// Sort
 		// Re-sorted rows come in 30ms apart (#posts-grid.sort-in, motion.css). The class
-		// comes off once they're in, or search and infinite scroll would replay it
+		// comes off once they're in, or search and Show more would replay it
 		const MAX_STAGGERED_ROWS = 8;
 		let sortInTimer;
 		function staggerRowsIn() {
@@ -382,7 +374,6 @@ const SORT_INACTIVE =
 			firstNew?.el.querySelector('a:not([tabindex="-1"])')?.focus();
 		});
 
-		// Initial render - hide posts beyond first page
 		render();
 	})();
 </script>

@@ -603,7 +603,6 @@ page's own scripts run. */}
 {/* Plausible Analytics (self-hosted) - with bot filtering */}
 <script is:inline>
 	(function () {
-		// Skip analytics for bots and headless browsers
 		if (
 			navigator.webdriver || // Headless Chrome, Puppeteer, Playwright
 			/bot|crawl|spider|scrape|headless/i.test(navigator.userAgent) ||

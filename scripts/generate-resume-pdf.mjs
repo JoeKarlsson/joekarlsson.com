@@ -41,7 +41,6 @@ async function generate() {
 	let server = null;
 	let ownServer = false;
 
-	// Check if a server is already running
 	const running = await waitForServer(BASE_URL, 1500);
 
 	if (!running) {

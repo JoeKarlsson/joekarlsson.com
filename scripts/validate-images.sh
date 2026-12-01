@@ -6,9 +6,9 @@ WARNINGS=0
 IMAGE_DIR="public/images"
 
 # Anything at or above this fails the build. Ratcheted down as the backlog
-# shrinks: 2048 once left room for a 1.9MB image to land silently. The worst
-# offender is now 424KB, so this sits just above it. Lower it again as those
-# come down.
+# shrinks: 2048 once left room for a 1.9MB image to land silently. It sat just
+# above the worst offender (424KB); the largest is now 362KB, so lower it as
+# those come down.
 MAX_IMAGE_KB=500
 
 # Ratchet on the PNG/JPG backlog: the count may fall but never rise. The
@@ -23,13 +23,19 @@ MAX_NON_WEBP=0
 GIF_MP4_MIN_KB=256
 
 # Video budgets. The homepage's decorative loops (public/images/home) each stay
-# at or under 3MB; the hero montage is the biggest at about 2.7MB. Every other
+# at or under 3MB; the hero montage is the biggest at about 1.2MB. Every other
 # video is a ratchet at the largest one now, the narrated PixelPane tour
 # (14.6MB, as of 2026-11-05): lower it as that shrinks, never raise it.
 # Per-page totals live in tests/bundle-size.test.ts.
 HOME_LOOP_MAX_KB=3072
 HOME_LOOP_DIR="public/images/home"
 MAX_VIDEO_KB=14600
+
+# Every find below would come back empty from the wrong directory and pass every step
+if [ ! -d "$IMAGE_DIR" ]; then
+  echo "ERROR: $IMAGE_DIR not found; run this from the repo root" >&2
+  exit 1
+fi
 
 echo "=== Image Validation ==="
 echo ""
@@ -183,17 +189,17 @@ while IFS= read -r line; do
   HERO=${HERO//\"/}
   HERO=${HERO//\'/}
   if [ -n "$HERO" ]; then
-    # Skip external URLs (https://, http://)
     case "$HERO" in
       http://*|https://*) continue ;;
     esac
     # heroImage paths are relative to public/
     HERO_PATH="public${HERO}"
     if [ ! -f "$HERO_PATH" ]; then
-      echo "WARNING: Missing heroImage in $md_file"
+      echo "ERROR: Missing heroImage in $md_file"
       echo "  Referenced: $HERO"
       echo "  Expected at: $HERO_PATH"
       MISSING_HEROES=$((MISSING_HEROES + 1))
+      ERRORS=$((ERRORS + 1))
     elif [ ! -s "$HERO_PATH" ]; then
       echo "ERROR: Empty heroImage file in $md_file"
       echo "  File is 0 bytes: $HERO_PATH"
@@ -204,8 +210,7 @@ while IFS= read -r line; do
 done < <(find src/content/blog src/content/talks -name "*.md" -exec grep -m1 -H "^heroImage:" {} + 2>/dev/null)
 
 if [ "$MISSING_HEROES" -gt 0 ]; then
-  echo "WARNING: $MISSING_HEROES heroImage reference(s) point to missing files (WebP migration in progress)"
-  WARNINGS=$((WARNINGS + 1))
+  echo "ERROR: $MISSING_HEROES heroImage reference(s) point to missing or empty files"
 else
   echo "OK: All heroImage references resolve to real files"
 fi

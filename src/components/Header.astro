@@ -179,7 +179,7 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 		}
 	}
 	/* Phones only. One rule per element, rather than a max-md: utility per property, keeps
-	   the site's CSS under its 60KB budget (tests/bundle-size.test.ts); global, because
+	   each page type's CSS under its gzipped budget (tests/bundle-size.test.ts); global, because
 	   scoping repeats a data-astro-cid attribute in every selector */
 	@media (width < 48rem) {
 		/* On a post, once its title is under the bar (reading-context.ts) */

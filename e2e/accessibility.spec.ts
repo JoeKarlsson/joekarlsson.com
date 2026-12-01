@@ -20,7 +20,6 @@ test.describe('Accessibility', () => {
 			const h1Count = await page.locator('h1').count();
 			expect(h1Count).toBeGreaterThanOrEqual(1);
 
-			// At least one h1 should be visible
 			const visibleH1 = page.locator('h1:visible').first();
 			await expect(visibleH1).toBeVisible();
 		});
@@ -61,7 +60,6 @@ test.describe('Accessibility', () => {
 				const ariaLabel = await link.getAttribute('aria-label');
 				const title = await link.getAttribute('title');
 
-				// Link should have accessible name
 				const hasAccessibleName =
 					(text?.trim().length ?? 0) > 0 || ariaLabel !== null || title !== null;
 
@@ -72,13 +70,11 @@ test.describe('Accessibility', () => {
 });
 
 test.describe('Keyboard Navigation', () => {
-	test('can tab through homepage navigation', async ({ page }) => {
-		await page.goto('/about'); // Use about page for simpler structure
+	test('Tab focuses something on /about', async ({ page }) => {
+		await page.goto('/about');
 
-		// Start at beginning
 		await page.keyboard.press('Tab');
 
-		// Should be able to focus something
 		const focusedElement = page.locator(':focus');
 		const isFocused = (await focusedElement.count()) > 0;
 		expect(isFocused).toBeTruthy();
@@ -101,16 +97,13 @@ test.describe('Keyboard Navigation', () => {
 	test('interactive elements are keyboard accessible', async ({ page }) => {
 		await page.goto('/blog');
 
-		// Tab to search input
 		const searchInput = page.getByPlaceholder(/search/i);
 		await searchInput.focus();
 		await expect(searchInput).toBeFocused();
 
-		// Type in search
 		await page.keyboard.type('test');
 		await expect(searchInput).toHaveValue('test');
 
-		// Tab to sort buttons
 		await page.keyboard.press('Tab');
 		const focusedElement = page.locator(':focus');
 		await expect(focusedElement).toBeVisible();
@@ -121,13 +114,11 @@ test.describe('Focus Visibility', () => {
 	test('focus indicators are visible', async ({ page }) => {
 		await page.goto('/');
 
-		// Tab to an element
 		await page.keyboard.press('Tab');
 		await page.keyboard.press('Tab');
 
 		const focusedElement = page.locator(':focus');
 
-		// Get computed styles for focus indicator
 		const outlineStyle = await focusedElement.evaluate((el) => {
 			const styles = window.getComputedStyle(el);
 			return {
@@ -138,7 +129,6 @@ test.describe('Focus Visibility', () => {
 			};
 		});
 
-		// Should have some visual focus indicator
 		const hasFocusIndicator =
 			outlineStyle.outlineWidth !== '0px' ||
 			outlineStyle.boxShadow !== 'none' ||
@@ -154,10 +144,8 @@ test.describe('Reduced Motion', () => {
 	test('page loads correctly with reduced motion preference', async ({ page }) => {
 		await page.goto('/about'); // Use about page for simpler structure
 
-		// Page should still load and be functional
 		await expect(page.locator('main').first()).toBeVisible();
 
-		// Navigation should work
 		await page.goto('/contact');
 		await expect(page.locator('main').first()).toBeVisible();
 	});
@@ -167,16 +155,12 @@ test.describe('ARIA Attributes', () => {
 	test('navigation landmarks are present', async ({ page }) => {
 		await page.goto('/about'); // Use about page which has simpler structure
 
-		// Should have main landmark
 		await expect(page.locator('main').first()).toBeVisible();
 
-		// Should have site header
 		await expect(page.locator('header.sticky, header:first-of-type').first()).toBeVisible();
 
-		// Should have navigation
 		await expect(page.locator('nav').first()).toBeVisible();
 
-		// Should have footer
 		await expect(page.locator('body > footer, footer').first()).toBeVisible();
 	});
 

@@ -111,15 +111,12 @@ test.describe('Individual Blog Post', () => {
 	});
 
 	test('blog post page loads correctly', async ({ page }) => {
-		// Go to blog and click first post
 		await page.goto('/blog');
 		const postLinks = page.locator('a[href*="/blog/"]').filter({ hasNotText: /category|blog$/i });
 		await postLinks.first().click();
 
-		// Should have a title (h1)
 		await expect(page.locator('h1')).toBeVisible();
 
-		// Should have prose content
 		const content = page.locator('.prose, main p').first();
 		await expect(content).toBeVisible();
 	});
@@ -129,7 +126,6 @@ test.describe('Individual Blog Post', () => {
 		const postLinks = page.locator('a[href*="/blog/"]').filter({ hasNotText: /category|blog$/i });
 		await postLinks.first().click();
 
-		// Should have substantial content
 		const mainContent = page.locator('main, article').first();
 		const textContent = await mainContent.textContent();
 		expect(textContent?.trim().length).toBeGreaterThan(200);
@@ -280,6 +276,21 @@ test.describe('Film review frame pairs', () => {
 		// Pausing one from its controls pauses both
 		await clips.first().evaluate((v: HTMLVideoElement) => v.pause());
 		await expect.poll(async () => (await state()).playing).toBe(0);
+	});
+
+	test("a clip shows its controls only on hover, so they don't cover its subtitle (Joe, 2026-11-30)", async ({
+		page,
+	}) => {
+		await page.goto('/reviews/con-air/');
+		const clip = page.locator('video[data-autoplay-in-view]').first();
+		await clip.scrollIntoViewIfNeeded();
+		await expect(clip).not.toHaveJSProperty('controls', true);
+		await clip.hover();
+		await expect(clip).toHaveJSProperty('controls', true);
+		await page.mouse.move(2, 2);
+		await expect(clip).toHaveJSProperty('controls', false);
+		await clip.focus();
+		await expect(clip).toHaveJSProperty('controls', true);
 	});
 
 	test('frames in a comparison stack, never side by side (Joe, 2026-11-27)', async ({ page }) => {

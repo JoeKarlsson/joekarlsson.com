@@ -11,7 +11,7 @@
 export const PAUSED_CLASS = 'motion-paused';
 // Read by the inline script in BaseHead, which has to run before this module loads
 export const PAUSED_STORAGE_KEY = 'motion-paused';
-// Fired on document when motion resumes, for in-view-play
+// Fired on document when motion resumes, for in-view-play and still-images
 export const MOTION_RESUMED_EVENT = 'motion-resumed';
 // Fired on document when the button pauses motion, for still-images
 export const MOTION_PAUSED_EVENT = 'motion-paused';
@@ -57,6 +57,7 @@ export function initPauseMotion(button: HTMLButtonElement): void {
 			});
 			document.dispatchEvent(new Event(MOTION_PAUSED_EVENT));
 		} else {
+			// Rejects when autoplay is blocked (iOS Low Power Mode) or a pause() cuts in; the frame stays still
 			pausedByButton.forEach((video) => video.play().catch(() => {}));
 			pausedByButton.clear();
 			document.dispatchEvent(new Event(MOTION_RESUMED_EVENT));

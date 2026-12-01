@@ -28,12 +28,13 @@ export default [
 			'.astro/',
 			'node_modules/',
 			'.lighthouseci/',
-			'scripts/',
 			'.claude/worktrees/',
 			// Third-party files copied unchanged, under their own licenses (SOURCES.md)
 			'.claude/skills/*/vendor/',
 			// Git-ignored originals and one-off render scripts (.gitignore); never shipped
 			'media-sources/',
+			// Local mockups, ignored by Joe's global gitignore; never committed
+			'.mockups/',
 		],
 	},
 	{
@@ -62,23 +63,53 @@ export default [
 	},
 	{
 		rules: {
-			// Relaxed for existing code
-			'@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-			'@typescript-eslint/no-explicit-any': 'warn',
+			'@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+			'@typescript-eslint/no-explicit-any': 'error',
 			'@typescript-eslint/ban-ts-comment': [
-				'warn',
+				'error',
 				{ 'ts-nocheck': 'allow-with-description', minimumDescriptionLength: 10 },
 			],
-			'no-console': 'warn',
+			'no-console': 'error',
 			// Response is a global in Astro endpoints
 			'no-undef': 'off',
-			// let vs const - warn only
-			'prefer-const': 'warn',
+			'prefer-const': 'error',
 		},
 	},
 	{
-		// Command-line scripts a skill runs: the console is their output
-		files: ['.claude/skills/*/scripts/**'],
+		// Command-line scripts: the console is their output
+		files: ['scripts/**', '.claude/skills/*/scripts/**'],
 		rules: { 'no-console': 'off' },
+	},
+	{
+		// Excuse comments let half-built code pass review (~/.claude/knowledge/excuse-comments.md).
+		// Finish the code; if that's too big, file an issue and link it in the comment, under an
+		// `eslint-disable-next-line no-warning-comments -- #N`. Never bulk-suppress a new hit.
+		rules: {
+			'no-warning-comments': [
+				'error',
+				{
+					location: 'anywhere',
+					terms: [
+						'todo',
+						'fixme',
+						'xxx',
+						'for now',
+						'temporary',
+						'temporarily',
+						'placeholder',
+						'stopgap',
+						'quick fix',
+						'quick hack',
+						'hack',
+						'hacky',
+						'kludge',
+						'band-aid',
+						'good enough',
+						'not implemented',
+						'not yet implemented',
+					],
+				},
+			],
+		},
 	},
 ];
