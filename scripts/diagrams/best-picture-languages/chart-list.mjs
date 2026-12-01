@@ -102,7 +102,7 @@ function chart(f, { W, H, phone }) {
 				[
 					`${yr} Oscars`,
 					`${yr - 1} releases`,
-					fs.length ? `${fs.length} mostly in another language` : 'none mostly in another language',
+					fs.length ? `${fs.length} mostly in another language` : '0 mostly in another language',
 					...fs.map(([t, lang, s]) => `${t} (${lang}, ${Math.round(s * 100)}%)`),
 				].join('|'),
 			),

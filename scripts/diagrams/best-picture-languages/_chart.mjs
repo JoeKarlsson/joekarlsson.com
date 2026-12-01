@@ -26,9 +26,9 @@ export const pct = (v) => (v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`
 /** A share as the post prints it: 0.25%, 0.1%, 53.3%, 6.8%. */
 export const share = (v) =>
 	v === 0 ? '0%' : v < 0.001 ? '<0.1%' : `${Number((v * 100).toFixed(v < 0.01 ? 2 : 1))}%`;
-/** A film's main non-English languages, for its hover card. */
+/** A film's main non-English languages, one hover-card line each (the card draws them as bars). */
 export const langsText = (langs) =>
-	langs.length ? langs.map(([name, min]) => `${name} ${min} min`).join(', ') : 'English only';
+	langs.length ? langs.map(([name, min]) => `${name} ${min} min`).join('|') : 'English only';
 
 /**
  * The hover layer: invisible marks the site's hover cards read (src/scripts/chart-tips.ts),

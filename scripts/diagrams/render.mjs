@@ -8,7 +8,8 @@
 // A figure file exports `alt` (the post's alt text), and `desktop` and `phone`,
 // each { height, draw(f) }. Fails when any text overflows its box or the canvas.
 
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -113,8 +114,8 @@ function previewPage(title, figures) {
 	const sections = figures
 		.map(
 			(fig) => `<section><h2>${fig.name}</h2><p class="alt">${fig.alt}</p><div class="views">
-<figure class="wide">${fig.desktop}<figcaption>Desktop and iPad, 640px post column</figcaption></figure>
-<figure class="phone">${fig.phone}<figcaption>Phone, 343px</figcaption></figure></div></section>`,
+<figure class="wide diagram">${fig.desktop}<figcaption>Desktop and iPad, 640px post column</figcaption></figure>
+<figure class="phone diagram">${fig.phone}<figcaption>Phone, 343px</figcaption></figure></div></section>`,
 		)
 		.join('\n');
 	return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -141,5 +142,20 @@ figcaption { font: 14px 'Hanken Grotesk', sans-serif; color: #a3a3a3; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="1" seed="11" result="w"><animate attributeName="seed" values="11;22;33" dur="0.5s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="w" scale="5"/></filter></defs></svg>
 <main><h1>${title}</h1>
 ${sections}
-</main>`;
+</main>${chartTipsScript(figures)}`;
+}
+
+/**
+ * Charts with hover cards (a g[data-tips]) get the site's own chart-tips.ts in the preview,
+ * types stripped, so hovering works there as it will in the post.
+ */
+function chartTipsScript(figures) {
+	if (!figures.some((fig) => fig.desktop.includes('data-tips'))) return '';
+	const require = createRequire(import.meta.url);
+	const ts = require('typescript');
+	const source = readFileSync(path.join(root, 'src/scripts/chart-tips.ts'), 'utf8');
+	const { outputText } = ts.transpileModule(source, {
+		compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+	});
+	return `\n<script type="module">${outputText}\ninitChartTips();</script>`;
 }

@@ -53,35 +53,14 @@ export function nearestPoint(m: Mark, px: number, py: number): [number, number] 
 	return [m.x + t * dx, m.y + t * dy];
 }
 
-/** The minute line for a pointer over a strip row, e.g. "Minute 38: German". */
-export function minuteLine(m: Mark, px: number): string | null {
+/** Which minute of a strip row the pointer is over, and the language heard most in it. */
+export function minuteAt(m: Mark, px: number): { index: number; name: string } | null {
 	if (!m.minutes || !m.langs || m.kind !== 'rect' || !m.w) return null;
-	const i = Math.min(
+	const index = Math.min(
 		m.minutes.length - 1,
 		Math.max(0, Math.floor(((px - m.x) / m.w) * m.minutes.length)),
 	);
-	const name = m.langs.get(m.minutes[i]);
-	return name ? `Minute ${i + 1}: ${name}` : `Minute ${i + 1}: no speech`;
-}
-
-function cardElement(): HTMLDivElement {
-	const card = document.createElement('div');
-	card.className = 'chart-tip';
-	Object.assign(card.style, {
-		position: 'fixed',
-		zIndex: '1000',
-		pointerEvents: 'none',
-		display: 'none',
-		maxWidth: '260px',
-		padding: '6px 10px',
-		background: '#ededed',
-		color: '#000',
-		borderRadius: '3px',
-		boxShadow: '3px 3px 0 #ff4fd8',
-		font: "13px/1.35 var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif",
-	});
-	document.body.append(card);
-	return card;
+	return { index, name: m.langs.get(m.minutes[index]) ?? 'no speech' };
 }
 
 /**
@@ -96,15 +75,203 @@ export function tipLines([, , third = '', ...rest]: string[]): string[] {
 	return lines;
 }
 
-/** The card's text, built as nodes so a title is never parsed as HTML. */
-function describe(tip: string[], extra: string | null): Node[] {
-	const [title, year] = tip;
-	const name = document.createElement('strong');
-	name.textContent = title;
-	const lines = [...tipLines(tip), ...(extra ? [extra] : [])];
-	return [name, ` (${year})`, ...lines.flatMap((line) => [document.createElement('br'), line])].map(
-		(part) => (typeof part === 'string' ? document.createTextNode(part) : part),
-	);
+/** A row of the card: a small pink bar scaled within the card, or a line of text. */
+export type Row =
+	{ kind: 'bar'; label: string; value: string; frac: number } | { kind: 'text'; text: string };
+
+export interface Card {
+	title: string;
+	meta: string;
+	big?: { value: string; label: string };
+	rows: Row[];
+}
+
+const MINUTES = /^(.+?):? (\d+(?:\.\d+)?) min$/; // "German 24.2 min", "Patton: 5.5 min"
+const SHARE = /^(.+) \((.+), (\d+)%\)$/; // "Anatomy of a Fall (French, 61%)"
+const BIG = /^(<?\d[\d.,]*%?(?: min)?)(?: (.*))?$/; // "53.3% not in English", "3 mostly ...", "9 min"
+
+/**
+ * A record read into the card: title, meta (the year field), the first line as the big number
+ * when it starts with one, then rows. Minute lines become bars scaled to the card's largest;
+ * "title (language, n%)" lines become bars of n%. Anything else stays text, so a record like
+ * the script-vs-screen chart's "title|year|rating|kept" still reads (through tipLines).
+ */
+export function cardModel(tip: string[]): Card {
+	const [title = '', meta = ''] = tip;
+	const lines = tipLines(tip);
+	const big = lines[0]?.match(BIG);
+	const rest = big ? lines.slice(1) : lines;
+	const minutes = rest.map((l) => l.match(MINUTES));
+	const most = Math.max(0, ...minutes.map((m) => (m ? Number(m[2]) : 0)));
+	const rows = rest.map((line, k): Row => {
+		const m = minutes[k];
+		if (m)
+			return {
+				kind: 'bar',
+				label: m[1],
+				value: `${m[2]} min`,
+				frac: most ? Number(m[2]) / most : 0,
+			};
+		const s = line.match(SHARE);
+		if (s) return { kind: 'bar', label: s[1], value: `${s[2]} ${s[3]}%`, frac: Number(s[3]) / 100 };
+		return { kind: 'text', text: line };
+	});
+	return { title, meta, big: big ? { value: big[1], label: big[2] ?? '' } : undefined, rows };
+}
+
+const PINK = '#ff4fd8';
+const MUTED = '#a3a3a3';
+const DISPLAY = 'var(--font-anton, Anton), Impact, sans-serif';
+const SANS = "var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif";
+// The diagrams' torn black scrap (Joe's pick A, DECISIONS 2026-11-30)
+const TORN =
+	'polygon(0 3%,6% 0,22% 2%,41% 0,63% 3%,82% 0,100% 2%,99% 30%,100% 58%,98% 86%,100% 100%,78% 98%,55% 100%,31% 97%,9% 100%,0 97%,2% 64%,0 33%)';
+
+function el<K extends keyof HTMLElementTagNameMap>(
+	tag: K,
+	style: Partial<CSSStyleDeclaration>,
+	text?: string,
+): HTMLElementTagNameMap[K] {
+	const node = document.createElement(tag);
+	Object.assign(node.style, style);
+	if (text !== undefined) node.textContent = text;
+	return node;
+}
+
+/** The miniature of a film's strip, the minute under the pointer outlined. */
+function miniStrip(minutes: string, here: number): HTMLElement {
+	const strip = el('div', {
+		display: 'flex',
+		height: '10px',
+		width: '100%',
+		gap: '0',
+		margin: '8px 0 4px',
+	});
+	[...minutes].forEach((c, i) => {
+		const cell = el('i', {
+			flex: '1',
+			background: c === '.' ? 'transparent' : c === 'e' ? '#3a3a3a' : PINK,
+		});
+		if (i === here)
+			Object.assign(cell.style, {
+				outline: '2px solid #ededed',
+				outlineOffset: '1px',
+				position: 'relative',
+				zIndex: '1',
+			});
+		strip.append(cell);
+	});
+	return strip;
+}
+
+/** The card's content, built as nodes so a title is never parsed as HTML. */
+function buildCard(
+	model: Card,
+	strip: { minutes: string; here: number; name: string } | null,
+): Node[] {
+	const out: Node[] = [
+		el(
+			'div',
+			{
+				font: `400 20px/1.05 ${DISPLAY}`,
+				textTransform: 'uppercase',
+				letterSpacing: '.4px',
+				color: PINK,
+			},
+			model.title,
+		),
+	];
+	if (model.meta)
+		out.push(
+			el(
+				'div',
+				{
+					color: MUTED,
+					fontSize: '12px',
+					fontWeight: '600',
+					letterSpacing: '.06em',
+					textTransform: 'uppercase',
+				},
+				model.meta,
+			),
+		);
+	if (model.big) {
+		const big = el(
+			'div',
+			{ font: `400 30px/1 ${DISPLAY}`, color: '#ededed', marginTop: '8px' },
+			model.big.value,
+		);
+		if (model.big.label)
+			big.append(
+				el('small', { font: `600 13px ${SANS}`, color: MUTED, marginLeft: '6px' }, model.big.label),
+			);
+		out.push(big);
+	}
+	if (strip) {
+		out.push(miniStrip(strip.minutes, strip.here));
+		const line = el(
+			'div',
+			{ fontSize: '13px', color: '#ece6da', marginTop: '6px' },
+			`Minute ${strip.here + 1}: `,
+		);
+		line.append(el('em', { color: PINK, fontStyle: 'normal', fontWeight: '800' }, strip.name));
+		out.push(line);
+	}
+	const bars = model.rows.filter((r) => r.kind === 'bar');
+	if (bars.length) {
+		const grid = el('div', {
+			display: 'grid',
+			gridTemplateColumns: 'auto 1fr auto',
+			gap: '3px 8px',
+			alignItems: 'center',
+			fontSize: '13px',
+			marginTop: '8px',
+		});
+		for (const r of bars) {
+			if (r.kind !== 'bar') continue;
+			grid.append(
+				el('span', { color: '#ededed' }, r.label),
+				el('b', {
+					display: 'block',
+					height: '7px',
+					background: PINK,
+					borderRadius: '0 2px 2px 0',
+					width: `${Math.max(2, Math.round(r.frac * 100))}%`,
+				}),
+				el('span', { color: MUTED, fontVariantNumeric: 'tabular-nums' }, r.value),
+			);
+		}
+		out.push(grid);
+	}
+	for (const r of model.rows)
+		if (r.kind === 'text')
+			out.push(el('div', { fontSize: '13px', marginTop: '6px', color: '#ededed' }, r.text));
+	return out;
+}
+
+/** The card: an outer piece that tilts and casts the hard pink shadow, around the torn scrap. */
+function cardElement(): { card: HTMLDivElement; body: HTMLDivElement } {
+	const card = document.createElement('div');
+	card.className = 'chart-tip';
+	Object.assign(card.style, {
+		position: 'fixed',
+		zIndex: '1000',
+		pointerEvents: 'none',
+		display: 'none',
+		width: 'min(290px, calc(100vw - 16px))',
+		transform: 'rotate(-1deg)',
+		filter: `drop-shadow(4px 4px 0 ${PINK})`,
+	});
+	const body = el('div', {
+		background: '#111111',
+		color: '#ededed',
+		padding: '12px 14px',
+		clipPath: TORN,
+		font: `13px/1.35 ${SANS}`,
+	});
+	card.append(body);
+	document.body.append(card);
+	return { card, body };
 }
 
 const num = (el: Element, attr: string) => Number(el.getAttribute(attr) ?? 0);
@@ -151,7 +318,7 @@ function marks(svg: SVGSVGElement): Mark[] {
 
 export function initChartTips(): void {
 	if (!document.querySelector('figure.diagram g[data-tips]')) return;
-	const card = cardElement();
+	const { card, body } = cardElement();
 	const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
 	ring.setAttribute('r', '6');
 	ring.setAttribute('fill', 'none');
@@ -190,7 +357,15 @@ export function initChartTips(): void {
 		// has to live inside it to show
 		const host = svg.closest('dialog') ?? document.body;
 		if (card.parentElement !== host) host.append(card);
-		card.replaceChildren(...describe(best.tip, minuteLine(best, at.x)));
+		const minute = minuteAt(best, at.x);
+		body.replaceChildren(
+			...buildCard(
+				cardModel(best.tip),
+				minute && best.minutes
+					? { minutes: best.minutes, here: minute.index, name: minute.name }
+					: null,
+			),
+		);
 		card.style.display = 'block';
 		const left = Math.min(event.clientX + 14, window.innerWidth - card.offsetWidth - 8);
 		// A thumb covers more than a cursor, so a touch gets more room under the card

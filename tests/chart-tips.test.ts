@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+	cardModel,
 	type Mark,
-	minuteLine,
+	minuteAt,
 	nearestPoint,
 	tappedChartDot,
 	tipLines,
@@ -53,7 +54,7 @@ describe('nearestPoint', () => {
 	});
 });
 
-describe('minuteLine', () => {
+describe('minuteAt', () => {
 	const strip: Mark = {
 		kind: 'rect',
 		x: 0,
@@ -67,14 +68,56 @@ describe('minuteLine', () => {
 			['d', 'German'],
 		]),
 	};
-	it('names the language of the minute under the pointer', () => {
-		expect(minuteLine(strip, 35)).toBe('Minute 4: German');
-		expect(minuteLine(strip, 2)).toBe('Minute 1: English');
+	it('names the minute under the pointer and its language', () => {
+		expect(minuteAt(strip, 35)).toEqual({ index: 3, name: 'German' });
+		expect(minuteAt(strip, 2)).toEqual({ index: 0, name: 'English' });
 	});
 	it('says when a minute has no speech', () => {
-		expect(minuteLine(strip, 15)).toBe('Minute 2: no speech');
+		expect(minuteAt(strip, 15)).toEqual({ index: 1, name: 'no speech' });
 	});
 	it('is nothing for a mark without minutes', () => {
-		expect(minuteLine({ ...strip, minutes: undefined }, 5)).toBeNull();
+		expect(minuteAt({ ...strip, minutes: undefined }, 5)).toBeNull();
+	});
+});
+
+describe('cardModel', () => {
+	it('puts the first number up front and turns minute lines into bars scaled to the largest', () => {
+		const card = cardModel([
+			'Inglourious Basterds',
+			'2009',
+			'53.3% not in English',
+			'German 24.2 min',
+			'French 12.1 min',
+		]);
+		expect(card.big).toEqual({ value: '53.3%', label: 'not in English' });
+		expect(card.rows).toEqual([
+			{ kind: 'bar', label: 'German', value: '24.2 min', frac: 1 },
+			{ kind: 'bar', label: 'French', value: '12.1 min', frac: 0.5 },
+		]);
+	});
+	it('turns "title (language, n%)" lines into bars of n%', () => {
+		const card = cardModel([
+			'2024 Oscars',
+			'2023 releases',
+			'3 mostly in another language',
+			'Past Lives (Korean, 63%)',
+		]);
+		expect(card.big?.value).toBe('3');
+		expect(card.rows).toEqual([
+			{ kind: 'bar', label: 'Past Lives', value: 'Korean 63%', frac: 0.63 },
+		]);
+	});
+	it('reads a number with a unit alone, and colon-separated minutes', () => {
+		const card = cardModel(['German', '1970s', '9 min', 'Patton: 5.5 min']);
+		expect(card.big).toEqual({ value: '9 min', label: '' });
+		expect(card.rows[0]).toMatchObject({ kind: 'bar', label: 'Patton', value: '5.5 min' });
+	});
+	it('keeps the script-vs-screen record readable as text, with no big number', () => {
+		const card = cardModel(['Jaws', '1975', '8.1', '26']);
+		expect(card.big).toBeUndefined();
+		expect(card.rows).toEqual([
+			{ kind: 'text', text: 'IMDb rating 8.1' },
+			{ kind: 'text', text: '26% of the script kept' },
+		]);
 	});
 });

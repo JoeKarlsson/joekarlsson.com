@@ -64,7 +64,7 @@ function chart(f, { W, H, phone }) {
 		f,
 		FILMS.map(
 			(s) =>
-				`${s.title}|${s.year}|script marks ${share(s.planned)}|film plays ${share(s.measured)}|${s.marked} marked ${s.marked === 1 ? 'line' : 'lines'}`,
+				`${s.title}|${s.year}|${share(s.measured)} in the film|script marks ${share(s.planned)}|${s.marked} marked ${s.marked === 1 ? 'line' : 'lines'}`,
 		),
 		FILMS.map(
 			(s) => `<line x1="${n(L)}" y1="${n(y(s.planned))}" x2="${n(R)}" y2="${n(y(s.measured))}"/>`,
