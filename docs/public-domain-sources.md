@@ -53,6 +53,6 @@ Post headers loop a short archival clip (DECISIONS.md 2026-11-25), cut with `scr
 
 Searching: name the post's idea and list several physical scenes for it before searching (for a smart-home post: a dollhouse, a control desk of dials, a model railroad, relays, a lit house), one search each; a literal query ("home automation") finds nothing in 1940s-60s footage.
 
-Swapping a post's still header for a clip: `grep -rn <slug> e2e tests` first. A test that uses the post as its example of a still header fails once it has a clip (the Home Assistant post's clip stopped a deploy on `halftone.spec.ts`, 2026-12-02). Then build from a cleared cache (`rm -rf .astro node_modules/.astro`), because other posts' cached link previews still point at the old picture.
+Swapping a post's still header for a clip: `grep -rn <slug> e2e tests` first. A test that uses the post as its example of a still header fails once it has a clip (the Home Assistant post's clip stopped a deploy on `halftone.spec.ts`, 2026-12-02).
 
 Pulling a shot from a Prelinger master: the `.mov` is several GB, so seek into it over HTTP instead of downloading it (`ffmpeg -ss <s> -i <master.mov url> -t 20 …`), find the time on the item's 640x480 `.mp4` first. The 2K scans show the film gate (a dark edge and a frame line), so crop to 16:9 inside the picture before running `archival-clip.sh` (e.g. `crop=1842:1036:103:<y>` on a 2048x1536 scan, with `<y>` set to keep heads in the frame).

@@ -9,6 +9,7 @@
  *
  * The card's children are deliberately not spans, so a feed can cut it out with one regex.
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
@@ -46,6 +47,26 @@ export function readPost(slug, blogDir = BLOG_DIR) {
 	}
 	postCache.set(`${blogDir}:${slug}`, post);
 	return post;
+}
+
+/**
+ * What a page can show of other pages (each one's title, date and thumbnail, as readPost reads
+ * them), as one short hash. Astro re-renders a post only when its own file changes, so a post
+ * linking to one whose header changed kept the old thumbnail in its cached preview card.
+ * astro.config.mjs passes this as an option of this plugin, and Astro clears its content cache
+ * when a plugin option changes, so the next build renders every page with the new card.
+ */
+export function previewFingerprint(contentDir = path.resolve('src/content')) {
+	const hash = createHash('sha256');
+	for (const file of fs.globSync('*/**/*.{md,mdx}', { cwd: contentDir }).sort()) {
+		const frontMatter = fs
+			.readFileSync(path.join(contentDir, file), 'utf8')
+			.match(/^---\n([\s\S]*?)\n---/);
+		// The lines themselves, not parsed YAML: parsing all ~840 files took 2.5s per build
+		const fields = frontMatter?.[1].match(/^(title|date|heroImage):.*$/gm) ?? [];
+		hash.update(`${file}\n${fields.join('\n')}\n`);
+	}
+	return hash.digest('hex').slice(0, 16);
 }
 
 const textOf = (node) =>
