@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-02: The Bechdel post's archival header is B, the close shot of teenage girls talking in a circle on a lawn (Social-Sex Attitudes in Adolescence, 1953, Prelinger 2K scan), over A (two women talking over a book) and C (the same circle, wide). Joe: "b".
 - 2026-12-02: The phone bar's JK and the favicon become Joe's hand-drawn fat-marker JK (option 1 of the sketchbook JKs, .mockups/hand-logo/), over the dry-brush and thin-pen JKs. Joe: "I like the version number one, the fat marker."
 - 2026-12-02: The logo away from the nav (the homepage hero's name) is option A, Joe's tilted hand-drawn "Joe" with KARLSSON in Anton set under it, after the Path Archive reference. The desktop nav doesn't get that lockup: its name sits horizontal and fits inside the nav sticker. Joe: "It doesn't fit in the box. It needs to be able to fit in there... It'd have to be totally horizontal text for that one to work for me."
 - 2026-11-30: The Babel Strip post's script chart is the Nightingale design, one named row per English-language film (open circle for what the script marks, a dot for what the film plays, plain 0-35% scale, Schindler's List and Life of Pi read out), drawn in the blog's pink and with hover cards; it replaces the slope chart. Joe: "I reworked this diagram, and I think it reads better than the one that we have on this site so far." A caption under it names the five films left out.
