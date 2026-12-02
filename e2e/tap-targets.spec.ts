@@ -53,6 +53,12 @@ for (const width of [320, 390]) {
 					};
 					// sr-only, or a skip link waiting for focus: not on screen to tap
 					const clipped = (el: HTMLElement) => getComputedStyle(el).clipPath === 'inset(50%)';
+					// A closed fold's content is still laid out (it animates open), clipped to nothing by
+					// ::details-content, which no ancestor check sees
+					const folded = (el: HTMLElement) => {
+						const fold = el.closest('details:not([open])');
+						return !!fold && !el.closest('summary')?.parentElement?.isSameNode(fold);
+					};
 					// The part a finger can reach: a card scrolled out of a carousel sits under other
 					// content, cut off by the scroller
 					const reachable = (el: HTMLElement) => {
@@ -74,7 +80,7 @@ for (const width of [320, 390]) {
 					]
 						.filter((el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
 						.filter((el) => !el.closest('[inert], [aria-hidden="true"]'))
-						.filter((el) => !inSentence(el) && !clipped(el))
+						.filter((el) => !inSentence(el) && !clipped(el) && !folded(el))
 						.map((el) => ({ el, box: el.getBoundingClientRect(), reach: reachable(el) }));
 
 					const small = targets
