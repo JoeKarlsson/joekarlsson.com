@@ -1,0 +1,4 @@
+# Gitignored files a new Claude Code worktree copies from the main checkout.
+# Vale's downloaded styles: without them Vale stops on "StylesPath doesn't exist" in a worktree,
+# so the writing-check hook reported Vale as not run on every post edited there (2026-12-02).
+.vale/styles/
