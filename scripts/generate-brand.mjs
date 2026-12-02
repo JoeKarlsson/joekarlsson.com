@@ -158,12 +158,13 @@ function logoSvg({
 	frame = 0,
 	square = false,
 	strokeOverride,
+	padOverride,
 }) {
 	const m = MARKS[mark]();
 	const t = THEMES[theme];
 	const s = STYLES[style];
 	const stroke = strokeOverride ?? s.stroke;
-	const pad = s.sparkles ? 26 : 14;
+	const pad = padOverride ?? (s.sparkles ? 26 : 14);
 	let w = m.width + pad * 2;
 	let h = m.height + pad * 2;
 	let ox = pad;
@@ -516,15 +517,35 @@ async function main() {
 	const icoPngs = [];
 	for (const size of icoSizes) icoPngs.push(await rasterize(favicon, size));
 	writeFileSync(join(ROOT, 'public/favicon.ico'), toIco(icoPngs, icoSizes));
+	// Maskable icons for Android's shaped masks: the whole JK and its outline inside the
+	// safe circle (radius 40% of the side). The JK's half-diagonal plus outline is ~94 units,
+	// so the side needs ~235: pad 46 around its 146-unit width.
+	const maskable = logoSvg({
+		mark: 'hand-jk',
+		theme: 'on-black',
+		square: true,
+		strokeOverride: 4.2,
+		padOverride: 46,
+	});
+	for (const size of [192, 512]) {
+		await sharp(await rasterize(maskable, size)).toFile(
+			join(ROOT, 'public', `maskable-${size}.png`),
+		);
+	}
 	// The site draws the hand marks inline: the nav (src/components/Logo.astro) and the tilted
 	// Joe over KARLSSON in the author block (src/components/AuthorBio.astro)
 	writeFileSync(
 		join(ROOT, 'src/data/hand-logo.json'),
-		`${JSON.stringify({
-			jk: MARKS['hand-jk'](),
-			signature: MARKS['hand-signature'](),
-			joe: handMark('joe.svg'),
-		})}\n`,
+		// Tab-indented, as prettier formats it, so a rerun leaves the file unchanged
+		`${JSON.stringify(
+			{
+				jk: MARKS['hand-jk'](),
+				signature: MARKS['hand-signature'](),
+				joe: handMark('joe.svg'),
+			},
+			null,
+			'\t',
+		)}\n`,
 	);
 	await writeEmailSignature();
 	await browser.close();
