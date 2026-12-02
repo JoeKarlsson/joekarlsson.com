@@ -134,6 +134,15 @@ describe('rehype-frames', () => {
 		expect(cells.every((c) => c.children[0].properties!.title === undefined)).toBe(true);
 	});
 
+	it('stacks two line clips on consecutive lines as one labeled comparison (Joe, 2026-12-02)', async () => {
+		const html = await render(
+			'<video controls data-label="Holiday Ever After · 2026" src="/a.mp4"></video>\n<video controls data-label="Inside Out · 2015" src="/b.mp4"></video>\n\n_Both moons._',
+		);
+		expect(html).toBe(
+			'<figure class="frame-pair"><div class="frame-pair-grid"><div class="frame-pair-cell"><div class="frame-clip"><video controls data-label="Holiday Ever After · 2026" src="/a.mp4"></video></div><span class="frame-label">Holiday Ever After · 2026</span></div><div class="frame-pair-cell"><div class="frame-clip"><video controls data-label="Inside Out · 2015" src="/b.mp4"></video></div><span class="frame-label">Inside Out · 2015</span></div></div><figcaption class="frame-caption">Both moons.</figcaption></figure>',
+		);
+	});
+
 	it('leaves pictures mixed with text in their paragraph', async () => {
 		expect(await render('See ![A](/a.webp) and ![B](/b.webp)')).toBe(
 			'<p>See <img src="/a.webp" alt="A"> and <img src="/b.webp" alt="B"></p>',
