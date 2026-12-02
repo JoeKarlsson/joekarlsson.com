@@ -892,11 +892,11 @@
 	}
 }
 
-/* Reduced motion under a finger: nothing moves, scales or grows, but what appears or goes
-   fades over 200ms, since a change that just happens under a thumb reads as a glitch.
-   Heights land at once while the content is transparent. With a mouse, reduced motion
-   gets instant changes (no rules), and the phone menu still closes at once. */
-@media (prefers-reduced-motion: reduce) and (pointer: coarse) {
+/* Reduced motion: nothing moves, scales or grows, but what appears or goes fades over
+   200ms, since a change that just happens reads as a glitch (the top-layer guide makes this
+   fade the reduced-motion default). Heights land at once while the content is transparent.
+   The phone menu still closes at once. */
+@media (prefers-reduced-motion: reduce) {
 	#image-lightbox,
 	#image-lightbox::backdrop,
 	.reading-context,
