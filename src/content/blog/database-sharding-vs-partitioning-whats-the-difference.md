@@ -7,8 +7,9 @@ description: 'The difference between database sharding and partitioning, when to
 categories: ['Web Dev']
 lane: 'reference'
 writtenFor: 'SingleStore'
-heroImage: '/images/blog/database-sharding-vs-partitioning-whats-the-difference/thumb-a6673408.webp'
-heroAlt: 'Slices of bread on a plate'
+heroImage: '/images/blog/database-sharding-vs-partitioning-whats-the-difference/thumb-604c8ecf.webp'
+heroAlt: 'A clerk filing papers into a wall of labeled drawers'
+heroVideo: '/images/blog/database-sharding-vs-partitioning-whats-the-difference/archival-79425b23.mp4'
 contentNotice: false
 canonicalUrl: 'https://www.singlestore.com/blog/database-sharding-vs-partitioning-whats-the-difference/'
 tldr: 'Partitioning splits a big table into smaller pieces on the same machine. Sharding spreads those pieces across multiple machines. I break down when to use each, when to combine them, and when sharding is more trouble than it is worth.'

@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-02: The sharding vs partitioning post's header is A, a looping archival clip of a clerk filing papers into a wall of labeled drawers (Fiorello LaGuardia 6, shot 18, FedFlix via destockd), over the bread-slices card: each record has one drawer it belongs in, as a shard key does. Joe: "y".
 - 2026-12-02: The tilted hand Joe over Anton KARLSSON goes in the end-of-article author block (in black on its pink, where Anton's JOE / KARLSSON sat) and on the default share card, placements A and B of .mockups/hand-logo/placements.html; not the homepage hero (one handwriting too many beside the Joe Pastel tagline). The footer's small logo becomes the fat-marker JK from the favicon. Joe: "Yeah, let's add it to A and B. And then for the footer sign-off, can we replace that footer logo with the JK that we're using with the Favicon?"
 - 2026-12-02: The Bechdel post's archival header is B, the close shot of teenage girls talking in a circle on a lawn (Social-Sex Attitudes in Adolescence, 1953, Prelinger 2K scan), over A (two women talking over a book) and C (the same circle, wide). Joe: "b".
 - 2026-12-02: The desktop nav's name is Joe's one-line hand signature "Joe Karlsson" (option 2 of round 2, .mockups/hand-logo/), sized inside the nav sticker at today's height, over hand Joe + Anton KARLSSON and keeping Anton. Joe: "Let's try a full hand signature for the desktop navbar though."
