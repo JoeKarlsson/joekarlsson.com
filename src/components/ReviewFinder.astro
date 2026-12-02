@@ -183,7 +183,19 @@ const SELECT =
 			data-genres={`|${r.data.genres.join('|')}|`}
 			data-title={r.data.title.toLowerCase().replace(/^(the|a|an) /, '')}
 		>
-			<ReviewPoster review={r} />
+			{i < 48 ? (
+				<ReviewPoster review={r} />
+			) : (
+				<>
+					{/* A folded poster is its title for find in page, with the poster itself in an inert
+					template until it's shown: 513 full posters in the page cost /reviews/ a third of
+					its load-time style and layout work and failed Lighthouse's blocking-time budget */}
+					<a href={`/reviews/${r.data.slug}/`}>{r.data.title}</a>
+					<template>
+						<ReviewPoster review={r} />
+					</template>
+				</>
+			)}
 		</li>
 	))}
 </ul>
@@ -221,12 +233,22 @@ const SELECT =
 		let matches: HTMLLIElement[] = items;
 		let limit = PAGE_SIZE;
 
+		// A folded poster is its title plus the poster in a template; swap the poster in
+		const unfold = (li: HTMLLIElement) => {
+			const poster = li.querySelector('template');
+			if (poster) li.replaceChildren(poster.content);
+		};
+		// Firefox can reveal a text-fragment match before this script runs
+		items.filter((li) => !li.hidden).forEach(unfold);
+
 		// Matches past the limit stay findable with find-in-page (hidden="until-found"), like the blog list
 		function show() {
 			items.forEach((li) => (li.hidden = true));
-			matches.forEach((li, i) =>
-				i < limit ? li.removeAttribute('hidden') : li.setAttribute('hidden', 'until-found'),
-			);
+			matches.forEach((li, i) => {
+				if (i >= limit) return li.setAttribute('hidden', 'until-found');
+				unfold(li);
+				li.removeAttribute('hidden');
+			});
 			more.classList.toggle('hidden', limit >= matches.length);
 		}
 		grid.addEventListener(
@@ -236,6 +258,8 @@ const SELECT =
 				if (!card) return;
 				limit = Math.max(limit, matches.indexOf(card as HTMLLIElement) + 1);
 				show();
+				// Unfolding replaced the title the browser was about to scroll to
+				card.scrollIntoView({ block: 'center' });
 			},
 			{ capture: true },
 		);
