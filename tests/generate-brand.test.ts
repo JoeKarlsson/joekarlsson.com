@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { glyphPath, loopSquiggle, signatureLayout, toIco } from '../scripts/generate-brand.mjs';
+import {
+	glyphPath,
+	handMark,
+	loopSquiggle,
+	signatureLayout,
+	toIco,
+} from '../scripts/generate-brand.mjs';
+
+// The hand JK's trace is 610 x 418 px; the nav and favicons need it 100 units tall, in proportion
+describe('handMark', () => {
+	it('scales every subpath of a traced mark to 100 units tall', () => {
+		const { d, width, height } = handMark('jk.svg');
+		expect([height, width]).toEqual([100, 145.93]);
+		expect(d.match(/M/g)?.length).toBeGreaterThan(1);
+		expect(d.startsWith('M19.62 96.89 ')).toBe(true);
+	});
+});
 
 // Anton's capitals are 1760 font units tall; the brand script maps them to 100 units,
 // with y flipped so the baseline sits at 100
