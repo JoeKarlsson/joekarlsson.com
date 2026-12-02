@@ -385,8 +385,9 @@ test.describe('Phone layout', () => {
 		const nav = page.locator('header nav[aria-label="Main"]');
 		const home = page.locator('header nav > a[href="/"]');
 		await expect(nav).not.toHaveAttribute('data-context-on');
-		// Phones always show the JK logo, drawn twice (fill and wobbling outline)
-		await expect(home.getByText('JK', { exact: true }).first()).toBeVisible();
+		// Phones always show the hand-drawn JK logo (the desktop signature is hidden)
+		await expect(home.locator('svg:has(use[href="#hand-jk"])')).toBeVisible();
+		await expect(home.locator('svg:has(use[href="#hand-signature"])')).toBeHidden();
 
 		await page.evaluate(() => {
 			const body = document.querySelector('article .prose')!;
