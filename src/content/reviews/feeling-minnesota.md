@@ -22,6 +22,8 @@ letterboxdAverage: 2.63
 slug: 'feeling-minnesota'
 description: 'As a Minnesotan, I wanted to like this movie. But it feels derivative of much better movies of the 90s with nothing interesting to say or add.'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/feeling-minnesota/'
+heroImage: '/images/reviews/feeling-minnesota/backdrop.webp'
+heroAlt: 'A still from Feeling Minnesota (1996)'
 poster: '/images/reviews/feeling-minnesota/poster.webp'
 ---
 

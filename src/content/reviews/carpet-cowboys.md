@@ -13,6 +13,8 @@ letterboxdAverage: 3.4
 slug: 'carpet-cowboys'
 description: 'Just guys being dudes being cowboys being carpet salesmen being victims of the American Dream being too repressed to notice.'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/carpet-cowboys/'
+heroImage: '/images/reviews/carpet-cowboys/backdrop.webp'
+heroAlt: 'A still from Carpet Cowboys (2023)'
 poster: '/images/reviews/carpet-cowboys/poster.webp'
 marginNotes:
   - type: aside

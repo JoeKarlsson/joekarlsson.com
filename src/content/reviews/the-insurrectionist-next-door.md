@@ -13,6 +13,8 @@ letterboxdAverage: 2.9
 slug: 'the-insurrectionist-next-door'
 description: 'I did not love the documentary. It really felt like it was bringing nothing new to the table and felt like a series of antagonistic conversations with Nancy…'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/the-insurrectionist-next-door/'
+heroImage: '/images/reviews/the-insurrectionist-next-door/backdrop.webp'
+heroAlt: 'A still from The Insurrectionist Next Door (2023)'
 poster: '/images/reviews/the-insurrectionist-next-door/poster.webp'
 ---
 

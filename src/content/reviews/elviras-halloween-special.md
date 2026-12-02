@@ -22,6 +22,8 @@ letterboxdAverage: 3.5
 slug: 'elviras-halloween-special'
 description: "If you love Elvira, postpunk, new wave or goth music you're gonna have a good time with this. I didn't know what to expect and it was mostly music videos…"
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/elviras-halloween-special/'
+heroImage: '/images/reviews/elviras-halloween-special/backdrop.webp'
+heroAlt: "A still from Elvira's Halloween Special (1986)"
 poster: '/images/reviews/elviras-halloween-special/poster.webp'
 ---
 

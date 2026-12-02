@@ -22,6 +22,8 @@ letterboxdAverage: 2.15
 slug: 'holiday-ever-after-a-disney-world-wish-come'
 description: "It's crazy seeing Gretchen Wieners, Kim Possible and Bing Bong in a Disney Avengers-style team-up."
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/holiday-ever-after-a-disney-world-wish-come/'
+heroImage: '/images/reviews/holiday-ever-after-a-disney-world-wish-come/backdrop.webp'
+heroAlt: 'Key art for Holiday Ever After: Travis Van Winkle and Lacey Chabert on either side of Cinderella Castle with fireworks behind it.'
 poster: '/images/reviews/holiday-ever-after-a-disney-world-wish-come/poster.webp'
 ---
 
