@@ -64,10 +64,10 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 		};
 
 		let currentMorph: ViewTransition | undefined;
-		const morph = (update: () => void, closing: boolean) => {
+		const morph = async (update: () => void, closing: boolean) => {
 			if (!canMorph()) {
 				update();
-				return Promise.resolve();
+				return;
 			}
 			const root = document.documentElement;
 			// Closed mid-open: play the grow backwards from where it is, rather than a new
@@ -84,7 +84,9 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 					// Shut the dialog as the grow lands back in the post, before that frame paints:
 					// shutting it now would drop the enlarged picture and cancel the transition.
 					// Settled, not all: a grow cut short (another transition) still shuts it
-					return Promise.allSettled(growing.map((a) => a.finished)).then(update);
+					await Promise.allSettled(growing.map((a) => a.finished));
+					update();
+					return;
 				}
 			}
 			root.classList.toggle('lightbox-closing', closing);
@@ -96,15 +98,18 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 				name(closing ? source : shown, true);
 			});
 			currentMorph = transition;
-			return transition.finished.finally(() => {
+			try {
+				await transition.finished;
+			} finally {
 				// Closed mid-open: the opening's cleanup would wipe the names the close
 				// just set, and the close would lose its morph back into the page
-				if (currentMorph !== transition) return;
-				name(source, false);
-				name(shown, false);
-				dialog.removeAttribute('data-morph');
-				root.classList.remove('lightbox-closing');
-			});
+				if (currentMorph === transition) {
+					name(source, false);
+					name(shown, false);
+					dialog.removeAttribute('data-morph');
+					root.classList.remove('lightbox-closing');
+				}
+			}
 		};
 
 		const show = (from: Element, prepare: () => void) => {
