@@ -26,13 +26,11 @@ faq:
     answer: "Yes. By bechdeltest.com readers' verdicts on 3,711 scripts, the pass rate climbed from 36% for films of the 1970s to 63% for the 2020s, and women's share of the dialogue rose from about a quarter in the 1980s through the 2000s to 37% in the 2020s."
 ---
 
-The better fans rate a movie, the more likely it is to fail the Bechdel test, at least in the 3,711 scripts I've checked. Critics' favorites don't fail more. I ran those scripts through my own parser and checked every verdict against the people who rate films by hand on [bechdeltest.com](https://bechdeltest.com/). Among the films IMDb voters rate 8 or higher, 41% pass. Among the films they rate under 6, 61% do.
+Among the films IMDb voters rate 8 or higher, 41% pass the Bechdel test. Among the films they rate under 6, 61% do. Critics' favorites go the other way. I ran the scripts through my own parser and checked every verdict against the people who rate films by hand on [bechdeltest.com](https://bechdeltest.com/).
 
 I've always wanted to point what I do as a software engineer at my other love, which is film. My sister Laurel and I built [Bechdel Script Test](https://bechdel.joekarlsson.com/) in [2015](/blog/bechdel-test-script-parser-works/), and I rebuilt it in 2026: it reads a screenplay and checks the test's [three rules](https://dykestowatchoutfor.com/the-rule/ 'cite: Alison Bechdel, Dykes to Watch Out For, 1985'), two women, who talk to each other, about something other than a man. I'm the first to admit a computer is a clumsy way to read something as subjective as the Bechdel test. I hand-checked a lot of these results, and it's hard. I still think it's worth using what technology lets us do to look at art in new ways, especially around gender, both in front of the camera and behind it.
 
 ![Dumbbell chart of five rating sites. For each, the pass rate of its lowest-rated films and its highest-rated films, by bechdeltest.com readers' verdicts. IMDb: 61% to 41%. TMDB: 59% to 47%. Letterboxd, on films I've reviewed: 65% to 43%. Metacritic: 47% to 55%. Rotten Tomatoes critics: 49% to 55%. The three fan sites slope down, the two critic sites slope up.](/images/blog/bechdel-test-movie-scripts/chart-five-sources.svg)
-
-Two things explain most of it. The fan canon leans on war and crime movies from the 1970s through the 2000s. And on the same films, the ones fans like more than critics do pass less often, which genre doesn't explain.
 
 ## How many movies pass the Bechdel test
 
