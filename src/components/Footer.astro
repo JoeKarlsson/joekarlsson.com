@@ -37,7 +37,11 @@ const { newsletter = true } = Astro.props;
 		<p style="display:flex;align-items:center;gap:12px">
 			<Logo hand="jk" style="--logo-fill:#000;font-size:24px" />
 			&copy; {year} Joe Karlsson
-			<a href="/privacy-policy/" class="text-ink underline hover:text-paper">
+			{/* Phones: padded to a 44px-tall tap target, pulled back by -my so the row doesn't grow */}
+			<a
+				href="/privacy-policy/"
+				class="-my-2.5 py-2.5 text-ink underline hover:text-paper md:my-0 md:py-0"
+			>
 				Privacy
 			</a>
 		</p>

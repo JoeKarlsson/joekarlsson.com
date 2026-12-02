@@ -132,6 +132,8 @@ test.describe('Phone layout', () => {
 			.locator('footer a[aria-label]')
 			.evaluateAll((all) => all.map((a) => a.getBoundingClientRect().toJSON()));
 		for (const icon of icons) expect(icon.height).toBeGreaterThanOrEqual(44);
+		const privacy = await page.locator('footer a[href="/privacy-policy/"]').boundingBox();
+		expect(privacy!.height).toBeGreaterThanOrEqual(44);
 	});
 
 	test('the homepage Shorts sit side by side, each taller than the review picture', async ({
