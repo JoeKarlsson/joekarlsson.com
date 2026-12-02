@@ -449,6 +449,13 @@
 .prose .mn-quote cite a {
 	@apply text-muted;
 }
+/* Phones: a 44px-tall tap target round the small source line. The link is inline, so the
+   padding doesn't move the text; most of it hangs below, so the focus ring clears the quote */
+@media (width < 48rem) {
+	.prose .mn-quote cite a {
+		padding-block: 4px 24px;
+	}
+}
 .prose .margin-note dfn {
 	@apply font-semibold text-paper not-italic;
 }
