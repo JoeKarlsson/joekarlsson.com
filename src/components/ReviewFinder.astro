@@ -41,6 +41,8 @@ const watchedYears = options(
 	true,
 );
 
+// Posters shown before Show more; the script's PAGE_SIZE must match
+const FIRST_PAGE = 48;
 const LABEL = 'mb-1.5 block text-sm text-muted';
 const SELECT =
 	'w-full cursor-pointer rounded-md border border-muted bg-ink px-3 py-2.5 text-paper transition-colors focus:border-pink';
@@ -174,7 +176,7 @@ const SELECT =
 >
 	{reviews.map((r, i) => (
 		<li
-			hidden={i >= 48 ? 'until-found' : undefined}
+			hidden={i >= FIRST_PAGE ? 'until-found' : undefined}
 			data-search={plain(`${r.data.title} ${r.data.director ?? ''}`)}
 			data-order={i}
 			data-rating={r.data.rating ?? 0}
@@ -183,7 +185,7 @@ const SELECT =
 			data-genres={`|${r.data.genres.join('|')}|`}
 			data-title={r.data.title.toLowerCase().replace(/^(the|a|an) /, '')}
 		>
-			{i < 48 ? (
+			{i < FIRST_PAGE ? (
 				<ReviewPoster review={r} />
 			) : (
 				<>
@@ -233,7 +235,6 @@ const SELECT =
 		let matches: HTMLLIElement[] = items;
 		let limit = PAGE_SIZE;
 
-		// A folded poster is its title plus the poster in a template; swap the poster in
 		const unfold = (li: HTMLLIElement) => {
 			const poster = li.querySelector('template');
 			if (poster) li.replaceChildren(poster.content);
