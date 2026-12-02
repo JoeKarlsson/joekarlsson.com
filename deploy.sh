@@ -15,6 +15,20 @@ if [[ -f "$MAIN_DIR/.env" ]]; then
 fi
 SITE_URL="https://www.joekarlsson.com"
 
+# The CI wait and the now-feed both call api.github.com. A stuck entry in the Mac's DNS cache
+# made both time out while dig still answered, and gh only said "check your internet
+# connection" (2026-12-02), so name the cause before either runs.
+if [[ "${SKIP_CI:-}" != "1" || "${SKIP_NOW_REFRESH:-}" != "1" ]] &&
+    ! curl -s --max-time 8 -o /dev/null https://api.github.com/zen; then
+    if [[ -z "$(dscacheutil -q host -a name api.github.com)" && -n "$(dig +short +time=3 +tries=1 api.github.com)" ]]; then
+        echo "ERROR: DNS servers answer for api.github.com but this Mac's DNS cache doesn't. Flush it, then deploy:" >&2
+        echo "  sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder" >&2
+    else
+        echo "ERROR: can't reach api.github.com, which the CI wait and the now-feed need. Check this network, then https://www.githubstatus.com" >&2
+    fi
+    exit 1
+fi
+
 # Every deploy ships the newest origin/main, so one deploy carries every session's
 # pushed commits. This session's own commits must be on origin first, so the live
 # site never runs ahead of it. Old local "Refresh now-feed snapshot" commits (from
