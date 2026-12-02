@@ -6,6 +6,7 @@ import { SHARE_CARD } from '../../data/coverage';
 import { projects } from '../../data/projects';
 import { DEFAULT_OG_IMAGE, ogJpegPath } from '../../utils/og-image';
 import { gradePink } from '../../../scripts/update-reviews.mjs';
+import { reviewShareImage } from '../../utils/review-share-image.mjs';
 
 // Every image a page can pass to BaseHead as its share image. A page that passes an image
 // missing here gets an og:image that 404s; tests/build-output.test.ts catches that.
@@ -14,18 +15,19 @@ export async function getStaticPaths() {
 	const newsletter = await getCollection('newsletter');
 	const talks = await getCollection('talks');
 	const reviews = await getCollection('reviews');
+	// A review's share card is graded pink and black like its poster, whether it's the
+	// backdrop or the first frame standing in for one; the frames inside the review stay
+	// natural color (DECISIONS.md, 2026-11-15)
+	const reviewCards = reviews.flatMap((entry) => reviewShareImage(entry.data, entry.body) ?? []);
+	const reviewBackdrops = new Set(reviewCards);
 	const images = new Set<string>([
 		DEFAULT_OG_IMAGE,
 		'/images/uses/desk-2026.webp',
 		SHARE_CARD,
 		...projects.map((p) => p.image),
-		...[...blog, ...talks, ...newsletter, ...reviews].flatMap(
-			(entry) => entry.data.heroImage ?? [],
-		),
+		...[...blog, ...talks, ...newsletter].flatMap((entry) => entry.data.heroImage ?? []),
+		...reviewCards,
 	]);
-	// A review's share card is its backdrop graded pink and black like its poster; the
-	// frames inside the review stay natural color (DECISIONS.md, 2026-11-15)
-	const reviewBackdrops = new Set(reviews.flatMap((entry) => entry.data.heroImage ?? []));
 	return [...images]
 		.filter((image) => !/^https?:\/\//.test(image))
 		.map((image) => ({

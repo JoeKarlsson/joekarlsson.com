@@ -35,6 +35,8 @@ interface Props {
 	/** What the last refresh changed, shown in a banner under the title */
 	updateNote?: string;
 	heroImage?: string;
+	// The link-preview card when it isn't heroImage (a review with no backdrop shares a frame)
+	shareImage?: string;
 	// What the masthead shows when it isn't heroImage (a taped card's flat copy)
 	mastheadImage?: string;
 	heroAlt?: string;
@@ -82,6 +84,7 @@ const {
 	updateNote,
 	corrections,
 	heroImage,
+	shareImage = heroImage,
 	mastheadImage = heroImage,
 	heroAlt,
 	heroCaption,
@@ -196,7 +199,7 @@ const captionText =
 <BaseLayout
 	title={`${seoTitle || title} | Joe Karlsson`}
 	description={description || tldr || title}
-	image={heroImage}
+	image={shareImage}
 	imageAlt={heroAlt}
 	type="article"
 	publishedDate={date}

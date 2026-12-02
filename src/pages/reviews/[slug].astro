@@ -16,6 +16,7 @@ import { isOwnPost } from '../../utils/posts';
 import { stars } from '../../../scripts/update-reviews.mjs';
 import { parseReviewUrl } from '../../utils/letterboxd-url.mjs';
 import { indexedReviewSlugs } from '../../utils/review-words.mjs';
+import { reviewShareImage } from '../../utils/review-share-image.mjs';
 import { SPOILER_FRAME_TITLE, SPOILER_MARK } from '../../plugins/rehype-spoilers.mjs';
 
 export async function getStaticPaths() {
@@ -115,6 +116,7 @@ const mentions =
 	corrections={corrections}
 	slug={slug}
 	heroImage={heroImage}
+	shareImage={reviewShareImage(review.data, review.body)}
 	heroAlt={heroAlt}
 	heroCaption={heroCaption}
 	readingTime={words > 250 ? Math.ceil(words / 250) : undefined}
