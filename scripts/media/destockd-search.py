@@ -12,7 +12,7 @@
 Scores under ~0.28 are weak matches. Then make the loop with scripts/media/archival-clip.sh
 <clip-url's downloaded mp4> <out-basename>; it needs a clean run of 2.9s or more.
 """
-import json, os, subprocess, sys, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, urllib.parse, urllib.request
 
 UA = {'User-Agent': 'Mozilla/5.0'}
 
@@ -31,6 +31,9 @@ def sheet(out, hits):
     tiles = []
     for i, h in enumerate(hits):
         jpg = f'{out}/{i:02d}.jpg'
+        # A crashed earlier run leaves its tiles here; never let one stand in for this hit
+        if os.path.exists(jpg):
+            os.remove(jpg)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{min(0.4, h['seconds'] / 2):.2f}", '-i', h['clip'],
                         '-frames:v', '1', '-vf', 'scale=240:135,setsar=1,format=yuvj420p', jpg])
         # ffmpeg can exit 0 without writing a frame; a black tile keeps tile i on hit i
@@ -71,8 +74,10 @@ def main(args):
         return frames(args[1], args[2:])
     if args[0] == '--around':
         url, out = args[1], args[2]
-        base, name = url.rsplit('/', 1)
-        n = int(name.split('_')[1].split('.')[0])
+        shot = re.search(r'/shot_(\d+)\.mp4$', url)
+        if not shot:
+            sys.exit(f'not a destockd shot URL (…/shot_NNN.mp4): {url}')
+        base, n = url[:shot.start()], int(shot[1])
         hits = [{'film': urllib.parse.unquote(base.rsplit('/', 1)[1]), 'shot': f'shot_{s:03d}',
                  'clip': f'{base}/shot_{s:03d}.mp4', 'score': None} for s in range(max(1, n - 8), n + 9)]
     else:
