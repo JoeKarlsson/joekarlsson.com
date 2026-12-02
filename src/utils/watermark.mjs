@@ -62,6 +62,6 @@ export function pickSpot(sizes) {
 		if (nearly)
 			return { spot: nearly, note: 'no empty margin; the mark may sit close to something' };
 	}
-	const least = [...all()[0]].sort((a, b) => a.busy - b.busy)[0];
+	const least = all()[0].toSorted((a, b) => a.busy - b.busy)[0];
 	return { spot: least, note: `busy ${least.busy.toFixed(2)}; the mark covers part of the figure` };
 }
