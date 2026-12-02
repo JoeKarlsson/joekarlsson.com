@@ -244,8 +244,9 @@ const captionText =
 		}}
 	>
 		<Fragment slot="kicker">
-			{/* Room between wrapped rows: Written for's 44px tap box would reach the row above */}
-			<MetaParts class="gap-y-3">
+			{/* Room between wrapped rows: Written for's 44px tap box would reach the row above, and on
+			phones the category's 44px box does too, so both get a 24px gap there */}
+			<MetaParts class="gap-y-3 max-md:gap-y-6">
 				<span>
 					<FormattedDate date={date} />
 					{updatedDate && (
