@@ -58,13 +58,10 @@ _Lindsey's dad and the kids come out of World of Disney with "a few other souven
 
 I have to say, though, Richard Kind's Bing Bong voice saying "Take her to the moon" made me feel feelings, which I'm ashamed to admit. That line gets the half star.
 
-<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/holiday-ever-after-a-disney-world-wish-come/richard-kind-take-her-to-the-moon-poster.webp" width="1280" height="720" src="/images/reviews/holiday-ever-after-a-disney-world-wish-come/richard-kind-take-her-to-the-moon.mp4" aria-label="Lindsey in a blue coat meets Philip in the resort lobby, then the family stands together, Richard Kind in a Mickey jacket holding a coconut drink, saying: Take her to the moon."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-label="Holiday Ever After · 2026" data-poster="/images/reviews/holiday-ever-after-a-disney-world-wish-come/richard-kind-take-her-to-the-moon-poster.webp" width="1280" height="720" src="/images/reviews/holiday-ever-after-a-disney-world-wish-come/richard-kind-take-her-to-the-moon.mp4" aria-label="Lindsey in a blue coat meets Philip in the resort lobby, then the family stands together, Richard Kind in a Mickey jacket holding a coconut drink, saying: Take her to the moon."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-label="Inside Out · 2015" data-poster="/images/reviews/holiday-ever-after-a-disney-world-wish-come/inside-out-bing-bong-take-her-to-the-moon-poster.webp" width="1084" height="610" src="/images/reviews/holiday-ever-after-a-disney-world-wish-come/inside-out-bing-bong-take-her-to-the-moon.mp4" aria-label="Bing Bong, a pink elephant-cat made of cotton candy, fading in the dark pit of forgotten memories, says: Take her to the moon for me, okay?"></video>
 
-_Richard Kind sends Lindsey and Philip off on their date._
-
-<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/holiday-ever-after-a-disney-world-wish-come/inside-out-bing-bong-take-her-to-the-moon-poster.webp" width="1084" height="610" src="/images/reviews/holiday-ever-after-a-disney-world-wish-come/inside-out-bing-bong-take-her-to-the-moon.mp4" aria-label="Bing Bong, a pink elephant-cat made of cotton candy, fading in the dark pit of forgotten memories, says: Take her to the moon for me, okay?"></video>
-
-_Bing Bong, voiced by Richard Kind, in Inside Out (2015). Clip via Disney UK._
+_Richard Kind sends Lindsey and Philip off on their date, then the line he first said as Bing Bong in Inside Out. Inside Out clip via Disney UK._
 
 Stray thoughts:
 
