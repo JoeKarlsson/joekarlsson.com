@@ -4,10 +4,12 @@
 //   node scripts/update-reviews.mjs                       new reviews from the RSS feed
 //   node scripts/update-reviews.mjs --export reviews.csv  backfill from a Letterboxd export
 //
-// A review already imported is never touched, so Joe's later edits on the site stay. Only
-// letterboxd.com is read: the RSS feed or export for the text, rating and dates, and the
-// film's own page for its poster, backdrop, director and the details /reviews/stats/ counts
-// (runtime, cast, countries, language, studios, Letterboxd's average).
+// A review already imported is never touched, so Joe's later edits on the site stay, except
+// that one missing a backdrop gets it once a source has one. letterboxd.com gives the RSS feed
+// or export for the text, rating and dates, and the film's own page for its poster, backdrop,
+// director and the details /reviews/stats/ counts (runtime, cast, countries, language,
+// studios, Letterboxd's average); TMDB and Plex's metadata service stand in for a missing
+// backdrop (findBackdrop, keys in .env).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { loadEnvFile } from 'node:process';
 import { format, resolveConfig } from 'prettier';
