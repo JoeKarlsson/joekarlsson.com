@@ -1,5 +1,5 @@
 export const SITE_TITLE = 'Joe Karlsson';
-export const DEFAULT_HERO_IMAGE = '/images/og-default-pink.webp';
+export const DEFAULT_HERO_IMAGE = '/images/og-default-pink-signed.webp';
 export const SITE_DESCRIPTION =
 	"Technology is better when it's weird and it's yours. I write about AI and homelabs, and everything I write about runs in my house.";
 export const SITE_URL = 'https://www.joekarlsson.com';

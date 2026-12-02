@@ -516,10 +516,15 @@ async function main() {
 	const icoPngs = [];
 	for (const size of icoSizes) icoPngs.push(await rasterize(favicon, size));
 	writeFileSync(join(ROOT, 'public/favicon.ico'), toIco(icoPngs, icoSizes));
-	// The nav draws the hand marks inline (src/components/Logo.astro)
+	// The site draws the hand marks inline: the nav (src/components/Logo.astro) and the tilted
+	// Joe over KARLSSON in the author block (src/components/AuthorBio.astro)
 	writeFileSync(
 		join(ROOT, 'src/data/hand-logo.json'),
-		`${JSON.stringify({ jk: MARKS['hand-jk'](), signature: MARKS['hand-signature']() })}\n`,
+		`${JSON.stringify({
+			jk: MARKS['hand-jk'](),
+			signature: MARKS['hand-signature'](),
+			joe: handMark('joe.svg'),
+		})}\n`,
 	);
 	await writeEmailSignature();
 	await browser.close();

@@ -38,7 +38,7 @@ describe('rehype-post-previews', () => {
 
 	it('gives a post without a thumbnail the default image, drawn flat pink', async () => {
 		const html = await run('[a post](/blog/old/#part-2)');
-		expect(html).toContain('src="/images/og-default-pink.webp"');
+		expect(html).toContain('src="/images/og-default-pink-signed.webp"');
 		expect(html).toContain('data-halftone="flat"');
 	});
 
