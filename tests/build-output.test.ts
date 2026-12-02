@@ -986,14 +986,17 @@ describe('every page', () => {
 		expect(missing).toEqual([]);
 	});
 
-	it('keeps indexable descriptions to 160 characters', () => {
-		const long = indexable
+	// Bing Webmaster Tools flagged descriptions of up to 97 characters as too short (2026-12-02).
+	// A film review's description is its one-line review, so reviews keep their own length.
+	it('keeps indexable descriptions between 100 and 160 characters', () => {
+		const outOfRange = indexable
 			.map(({ file, html }) => {
 				const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
 				return { file, length: description.replace(/&(#\d+|\w+);/g, 'x').length };
 			})
-			.filter(({ length }) => length > 160);
-		expect(long).toEqual([]);
+			.filter(({ file, length }) => length > 160 || (length < 100 && !/^reviews\/./.test(file)))
+			.filter(({ file }) => !canonicalElsewhere(file, readDist(file)));
+		expect(outOfRange).toEqual([]);
 	});
 
 	it('gives every indexable page its own title', () => {

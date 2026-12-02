@@ -2,7 +2,7 @@
 title: 'How to Use SingleStore and Node.js'
 date: 2021-08-23
 slug: 'how-to-use-singlestore-and-node-js'
-description: 'Do you need to get a basic SingleStore application setup quickly using Node.js?'
+description: 'Get a basic SingleStore app running in Node.js: set up a database, connect with the mysql2 package, and run create, read, update and delete queries.'
 categories: ['Web Dev']
 writtenFor: 'SingleStore'
 heroImage: '/images/blog/how-to-use-singlestore-and-node-js/thumb-dc2bdb77.webp'

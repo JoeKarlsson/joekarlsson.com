@@ -3,7 +3,7 @@ title: 'How to Add Machine Learning Predictions with SingleStore and MindsDB'
 seoTitle: 'ML Predictions with SingleStore and MindsDB'
 date: 2021-08-17
 slug: 'how-to-add-machine-learning-predictions-with-singlestore-and-mindsdb'
-description: 'Have you ever needed to set a machine learning model on your data before?'
+description: 'Connect SingleStore to MindsDB and run machine learning predictions on the tables you already have, in plain SQL, with no separate ML pipeline to build.'
 categories: ['Web Dev']
 writtenFor: 'SingleStore'
 heroImage: '/images/blog/how-to-add-machine-learning-predictions-with-singlestore-and-mindsdb/thumb-0357ce88.webp'

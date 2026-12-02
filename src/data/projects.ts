@@ -15,6 +15,9 @@ export interface ProjectClip {
 export interface ProjectPage {
 	slug: string;
 	tagline: string;
+	// The page's meta description when the card's `description` isn't 100-160 characters
+	// (Bing flags shorter ones as too short; Google cuts longer ones off)
+	metaDescription?: string;
 	intro: string[];
 	// A heading over the intro, for art pieces whose intro is an artist statement
 	introHeading?: string;
@@ -311,6 +314,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'A 32x32 LED pixel art frame on my shelf, driven by a Raspberry Pi.',
+				metaDescription:
+					'A 32x32 LED pixel art frame behind a two-way mirror, run by a Raspberry Pi. Home Assistant pushes to it: ON AIR, the doorbell, the weather.',
 				introHeading: 'Artist statement',
 				intro: [
 					"PixelPane is a dark mirror on the shelf next to my desk until its lights come on, and most of the time it just shows pixel art: a pumpkin in October, a snowman in December, tonight's moon in its real phase. It's an art project first, born from the 8-bit and 16-bit games I've been playing on emulators.",
@@ -395,6 +400,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'A used postcard rack, turned into a planter tower with 3D-printed pots.',
+				metaDescription:
+					'A used wire postcard rack, refit with 3D-printed pots I designed in Tinkercad. Each pot drains into the one below, so watering the top waters them all.',
 				download: {
 					url: 'https://www.thingiverse.com/thing:5867063',
 					label: 'Download it on Thingiverse',
@@ -542,6 +549,8 @@ export const projects: Project[] = curlEveryString(
 				],
 				tagline:
 					'A shared 32x32 canvas that everyone in the room paints at once, shown on a real LED grid.',
+				metaDescription:
+					'An art installation where the audience draws on a shared canvas and every stroke shows up live on an RGB LED grid. Since retired for PixelPane.',
 				introHeading: 'Artist statement',
 				intro: [
 					'At a tech talk, the audience mostly sits there and types questions into a chat. I wanted everyone in the room to make something together instead, so I built a wall they could all paint on at once.',
@@ -593,6 +602,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: "Two players, one keyboard, and a wave that won't hold still.",
+				metaDescription:
+					'A race for two people on one keyboard, set on an 80s sunset grid. You both ride a wave that never stops rolling, and the first through the gate scores.',
 				introHeading: 'Artist statement',
 				credit: 'with Cal Carlson, Daniel Olson and Lisa Mabley',
 				intro: [
@@ -649,6 +660,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Get a drunk tanuki home, at least for tonight.',
+				metaDescription:
+					'Fly a drunk tanuki home through the dark and grab sake on the way. The drunker he gets, the higher you score, and the faster everything comes at you.',
 				introHeading: 'Artist statement',
 				credit: 'with Kent Salcedo, Sarah Kurisu and Corina',
 				intro: [
@@ -769,6 +782,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'The DVD screensaver with the boring parts taken out.',
+				metaDescription:
+					"Nothing But Corners is the DVD screensaver with the boring parts taken out. There's nothing to wait for, because every logo hits the corner.",
 				introHeading: 'Artist statement',
 				intro: [
 					'Everybody has watched the DVD screensaver, and nobody made it for anyone to watch. It existed to keep a TV left on from burning the logo into the screen. Somehow whole rooms of people ended up watching it drift toward a corner and groaning when it missed by a few pixels, which was almost every time.',
@@ -822,6 +837,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: "Let's build something we will all regret.",
+				metaDescription:
+					'A one-day hackathon in Honolulu for projects with no value whatsoever, like a Chrome extension that turns every font to Comic Sans and a cardboard laptop.',
 				introHeading: 'Artist statement',
 				credit: 'with Ray Farias',
 				intro: [
@@ -855,6 +872,8 @@ export const projects: Project[] = curlEveryString(
 			page: {
 				slug: 'app-all-o-gizer',
 				tagline: "Never be sorry you weren't sorry again.",
+				metaDescription:
+					"App-All-O-Gizer schedules apologies to go out once a month, once a week or every day. Never be sorry you weren't sorry again.",
 				introHeading: 'Artist statement',
 				intro: [
 					"Sometimes you hurt people and don't even know it, so the pitch for App-All-O-Gizer is to apologize on a schedule, once a month, once a week or every day, and cover yourself either way.",
@@ -922,6 +941,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Two-day shipping too slow for you?',
+				metaDescription:
+					"A Chrome extension that tells you if the product you're browsing on Amazon, Walmart or Target is at a Best Buy near you for pickup today.",
 				credit: 'with Eric Moore',
 				intro: [
 					"The Best Buy Product Locator is a Chrome extension for when you're shopping on Amazon, Walmart or Target and want the thing today. It looks up the product you're browsing in Best Buy's catalog and tells you whether the Best Buy nearest you has it for pickup.",
@@ -970,6 +991,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Find, scan, win',
+				metaDescription:
+					'GAPTCHA is an augmented reality scavenger hunt. Scan a printed marker and a 3D arrow points you toward a hidden checkpoint. Find, scan, win.',
 				credit: 'with Sean Nakamura, Tony Gaskell, Brandon Baris and Joelle Torneros',
 				intro: [
 					"GAPTCHA (Geo-Augmented Place That Checks Authenticity) is an augmented reality scavenger hunt. We printed square markers and left them around for people to find. Scan one with the web app and a green 3D arrow shows up over your camera view, pointing at a hidden checkpoint. An arrow gives you a direction but not a distance, so the idea is to collect bearings from a few markers and walk to where they cross. When you think you're standing on it, you tap Did I Win.",
@@ -1188,6 +1211,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Poems for the in-between hours. Stay a while, and the words will come.',
+				metaDescription:
+					'A small collection of poems that only finish for readers who slow down. Hold still and the blanks fill in. Scroll fast and they drain away again.',
 				introHeading: 'Artist statement',
 				intro: [
 					"Almost everything on the web wants to move you along. Feeds don't end, and articles print a read time at the top so you can decide whether they're worth the minutes. I spend my working days in developer marketing, where every page I ship gets judged by where people click next. I wanted to make one page that worked the other way.",
@@ -1249,6 +1274,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'What a book looks like without words.',
+				metaDescription:
+					'Punc takes the words out of a book and leaves the punctuation where it was, so you can see what a book looks like without words. Bring your own book.',
 				introHeading: 'Artist statement',
 				intro: [
 					"A lot of what steers you through a book isn't the words. A comma tells you to take a breath, a period tells you to stop, and an exclamation point tells you someone is yelling. You follow every one of those instructions while you read, and you almost never notice them.",
@@ -1347,6 +1374,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: "Joseph Cornell's Rose Hobart, remastered for the web.",
+				metaDescription:
+					"Joseph Cornell's 1936 collage film Rose Hobart, remastered for the web, with the tint, the speed and the music back in your hands while it plays.",
 				introHeading: 'Artist statement',
 				credit: 'with Laurel Karlsson',
 				intro: [
@@ -1433,6 +1462,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Does your favorite movie pass the Bechdel Test?',
+				metaDescription:
+					'Does your favorite movie pass the Bechdel Test? Search thousands of screenplays, each checked for two women who talk about something besides a man.',
 				introHeading: 'Artist statement',
 				intro: [
 					"Most people who hear about the Bechdel Test go looking for a movie they love that fails it, and a lot of them find one. The test comes from a 1985 strip in Alison Bechdel's comic Dykes to Watch Out For. A character says she'll only see a movie if it has two women in it, they talk to each other, and they talk about something besides a man, and the joke is that the last one she saw was Alien.",
@@ -1520,6 +1551,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Doom built from live business data, where every monster is a real record.',
+				metaDescription:
+					'Ask Claude a business question and it builds a Doom level from the answer. Every monster is a live record, pulled through the CData Connect AI MCP server.',
 				introHeading: 'Artist statement',
 				intro: [
 					'Data is hard to look at. A database hands back rows, an AI agent hands back text, and the interesting parts, like which app the agent picked and where the system said no, happen in steps nobody sees.',
@@ -1624,6 +1657,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'A teleprompter that listens, running Whisper on your own machine.',
+				metaDescription:
+					'A voice-following teleprompter that runs in the browser and listens with a local whisper.cpp model. Read your script out loud and the highlight follows.',
 				intro: [
 					'Read your script out loud and the highlight follows you. Skip a sentence, flub a word, or ad-lib a little and it keeps going. Stop talking and it stops too.',
 					"The listening is a whisper.cpp model you choose, served on `127.0.0.1`, so your audio never leaves your laptop. I built it because I have the energy of a theater kid and can't memorize lines, and the prompter apps I had didn't let me pick the model or set up the screen the way I wanted.",
@@ -1699,6 +1734,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'A screen recorder that does the boring part of the edit.',
+				metaDescription:
+					'A macOS screen recorder that drafts the edit: it keeps the talking at real time, speeds up the typing, cuts dead air, zooms on clicks and adds captions.',
 				intro: [
 					"Screencast Director records your screen, mic and camera, then drafts the edit from one rule: while you're talking it plays in real time, typing without talking gets sped up, and silence gets cut. It zooms in where you click, captions what you said, and drops the retakes you mark.",
 					"It's a native Swift app for Apple silicon Macs, and transcription runs on your machine with whisper.cpp. It's open source, and you can download the app from the latest GitHub release.",
@@ -1815,6 +1852,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Downloads movie scripts by genre, as text files you can count.',
+				metaDescription:
+					"A Node CLI and npm package that downloads movie scripts by genre from the Internet Movie Script Database. Bechdel Script Test's scripts came from it.",
 				credit: 'started by Tim Kendall',
 				intro: [
 					"Movie Script Scraper downloads movie scripts by genre from the Internet Movie Script Database and saves each one as a plain text file you can search and count. It's where Bechdel Script Test got its scripts.",
@@ -1876,6 +1915,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Adult Swim-style bumpers for your Plex server.',
+				metaDescription:
+					'A CLI that renders [adult swim]-style pre-roll bumpers for your media server. Define them in YAML, add clips and music, and load the MP4s into Tunarr.',
 				introHeading: 'Artist statement',
 				intro: [
 					"Adult Swim's bumpers were a black screen and plain white text, one card at a time, then [adult swim] and you were back in the show. Sometimes they were a joke and sometimes they were weirdly sincere. I stayed up way too late watching them, and they stuck with me longer than most of the shows did. It was the first TV I watched that seemed like weirdos made it for other weirdos.",
@@ -1963,6 +2004,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Netflix-style intros for your own media server.',
+				metaDescription:
+					'A Netflix-style intro for your own Plex, Jellyfin or Emby server, made from its name. Pick a style and get a title card to play before every movie.',
 				introHeading: 'Artist statement',
 				intro: [
 					"Netflix plays its sting before every show. Plex, Jellyfin and Emby will play a short video before every movie too, but you hit play on a home server and it could be anyone's.",
@@ -2068,6 +2111,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: 'Subtitles for a whole video library, on GPUs the house is already using.',
+				metaDescription:
+					'Subtitles for a whole video library, written by Whisper on the GPUs my house already uses. Workers detect the language and translate to English.',
 				intro: [
 					'My video library has thousands of files in dozens of languages, and most had no subtitles. This writes them with faster-whisper on the two NVIDIA cards in my homelab. It detects the language, translates to English and saves a `.en.srt` next to each video, so Plex, Jellyfin and VLC find it on their own.',
 					'The same GPUs run Plex transcoding, Tdarr and my house\'s voice assistant, so the workers wait their turn: each checks for free VRAM before a file and backs off when something else needs the card. Two run from midnight to 4 PM and one in the evening, when Plex is busiest. Whisper also invents lines over silence ("Thank you for watching!"), so a filter of more than 200 patterns throws those out.',
@@ -2128,6 +2173,8 @@ export const projects: Project[] = curlEveryString(
 					},
 				],
 				tagline: "MikroTik's binary router API, in 137 lines of standard-library Python.",
+				metaDescription:
+					"A Python client for MikroTik's binary router API, written from scratch so I can change bonds, DHCP and firewall rules from scripts instead of SSH.",
 				intro: [
 					"My homelab's 10G backbone is a MikroTik CRS317 switch, and I wanted to change its bonds, DHCP and firewall rules from scripts instead of typing into SSH. RouterOS has an API on port 8728 that speaks its own binary protocol over raw TCP: sentences made of words, each word led by its length, each sentence ended by a zero byte.",
 					"I wrote the protocol myself instead of using a library. The Python ones are heavy, and I only understand a byte-level format once I've built it. The length encoding turned out to be the trick UTF-8 uses, where the first byte's high bits say how many more bytes follow. The client came out at 137 lines with no dependencies, small enough to call from a cron job.",

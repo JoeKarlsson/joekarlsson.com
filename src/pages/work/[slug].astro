@@ -137,7 +137,7 @@ const sections = [
 
 <BaseLayout
 	title={`${project.title} | Joe Karlsson`}
-	description={`${project.title}: ${page.tagline}`}
+	description={page.metaDescription ?? project.description}
 	image={project.image}
 	imageAlt={project.imageAlt}
 	schemaType="SoftwareSourceCode"

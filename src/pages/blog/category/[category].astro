@@ -3,7 +3,21 @@ import { getCollection } from 'astro:content';
 import PageTitle from '../../../components/PageTitle.astro';
 import PostFinder from '../../../components/PostFinder.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { categorySlug, getCategoryCounts } from '../../../utils/categories';
+import { categorySlug, getCategoryCounts, type BlogCategory } from '../../../utils/categories';
+
+// Each finishes "{count} ...", so the meta description lands at 120-160 characters
+const CATEGORY_DESCRIPTIONS: Record<BlogCategory, string> = {
+	Homelab:
+		'posts about my homelab: Proxmox, Home Assistant, GPU passthrough, local AI and the self-hosted services that run on hardware in my house.',
+	'Web Dev':
+		'posts on building for the web: JavaScript, Node.js and React, databases like MongoDB and ClickHouse, and the side projects I built with them.',
+	Career:
+		'posts on working in tech: developer relations, tech talks, coding interviews, hackathons, learning to code and knowing when a project is done.',
+	AI: "posts about AI coding agents and MCP: Claude Code, OpenCode, the MCP servers I've built, and what holds up when you use them every day.",
+	Cloud:
+		'posts on cloud infrastructure: asset inventories, governance, security and compliance across AWS, Azure and GCP, mostly written for CloudQuery.',
+	Life: "posts that aren't about code: music, art, creative habits and the gear I record with, from a software engineer who gave up art for a stable job.",
+};
 import { getFeedPosts } from '../../../utils/posts';
 import { MORE_LINK, PAGE_CONTAINER } from '../../../utils/ui';
 
@@ -43,7 +57,7 @@ const categoryPosts = feedPosts.filter(
 
 <BaseLayout
 	title={`${category} | Blog | Joe Karlsson`}
-	description={`Browse ${posts.length} posts about ${category.toLowerCase()} by Joe Karlsson - developer marketing engineer.`}
+	description={`${posts.length} ${CATEGORY_DESCRIPTIONS[category as BlogCategory]}`}
 	schemaType="CollectionPage"
 >
 	<div class={PAGE_CONTAINER}>
