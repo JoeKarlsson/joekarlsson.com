@@ -79,8 +79,26 @@ function scalePath(d, k, dy = 0) {
 	});
 }
 
+// Joe's hand-drawn marks, traced with potrace from his sketchbook (brand/source/hand/*.png,
+// cleaned scans). They were traced from upside-down copies, so the paths are already y-down
+// and the file's flipping transform is ignored. Scaled so the whole mark is CAP tall.
+export function handMark(file) {
+	const svg = readFileSync(join(ROOT, 'brand/source/hand', file), 'utf8');
+	const [, , w, h] = svg
+		.match(/viewBox="([^"]+)"/)[1]
+		.split(' ')
+		.map(Number);
+	const d = [...svg.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1].replace(/\s+/g, ' ')).join(' ');
+	const k = CAP / h;
+	return { d: scalePath(d, k), width: +(w * k).toFixed(2), height: CAP };
+}
+
 // The marks, each as { d, width, height }
 const MARKS = {
+	// The fat-marker JK: favicons and the phone nav (DECISIONS.md 2026-12-02)
+	'hand-jk': () => handMark('jk.svg'),
+	// The one-line "Joe Karlsson": the desktop nav (DECISIONS.md 2026-12-02)
+	'hand-signature': () => handMark('signature.svg'),
 	jk: () => {
 		const { d, width } = textPath('JK');
 		return { d, width, height: CAP };
@@ -206,8 +224,8 @@ export function toIco(pngs, sizes) {
 }
 
 // PNG widths per mark: big enough for slides and print-ish use
-const PNG_WIDTH = { jk: 1024, name: 2000, stacked: 1200 };
-const ANIMATED_WIDTH = { jk: 400, name: 900, stacked: 600 };
+const PNG_WIDTH = { jk: 1024, name: 2000, stacked: 1200, 'hand-jk': 1024, 'hand-signature': 2000 };
+const ANIMATED_WIDTH = { jk: 400, name: 900, stacked: 600, 'hand-jk': 400, 'hand-signature': 900 };
 
 let page;
 // The SVG drawn at `width` px wide in Chromium, as a PNG buffer (transparent where it has no bg)
@@ -476,8 +494,13 @@ async function main() {
 		}
 	}
 
-	// Favicons: the JK on black, edge to edge, with an outline heavy enough to survive 16px
-	const favicon = logoSvg({ mark: 'jk', theme: 'on-black', square: true, strokeOverride: 4.2 });
+	// Favicons: the hand-drawn JK on black, edge to edge, with an outline heavy enough to survive 16px
+	const favicon = logoSvg({
+		mark: 'hand-jk',
+		theme: 'on-black',
+		square: true,
+		strokeOverride: 4.2,
+	});
 	writeFileSync(join(ROOT, 'public/favicon.svg'), favicon);
 	for (const [file, size] of [
 		['favicon-16x16', 16],
@@ -493,6 +516,11 @@ async function main() {
 	const icoPngs = [];
 	for (const size of icoSizes) icoPngs.push(await rasterize(favicon, size));
 	writeFileSync(join(ROOT, 'public/favicon.ico'), toIco(icoPngs, icoSizes));
+	// The nav draws the hand marks inline (src/components/Logo.astro)
+	writeFileSync(
+		join(ROOT, 'src/data/hand-logo.json'),
+		`${JSON.stringify({ jk: MARKS['hand-jk'](), signature: MARKS['hand-signature']() })}\n`,
+	);
 	await writeEmailSignature();
 	await browser.close();
 	writeFileSync(join(ROOT, 'brand/index.html'), galleryHtml());
