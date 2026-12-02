@@ -3,7 +3,8 @@
 // (pink unless set), with an outline in currentColor knocked up and left like a misprint. The
 // outline boils through the #warble filter (.logo-outline in motion.css); #warble-still holds
 // it when motion is off. The marks come from src/data/hand-logo.json, which npm run brand
-// writes; brand/ has the same logo as files.
+// writes; BaseLayout puts each path on the page once (#hand-jk, #hand-signature) and this
+// draws it with <use>. brand/ has the same logo as files.
 import handLogo from '../data/hand-logo.json';
 
 interface Props {
@@ -28,9 +29,9 @@ const height = signature ? 1.25 : 1.4;
 	style={`${signature ? 'margin-block:-0.075em;' : ''}${style ?? ''}`}
 	aria-hidden="true"
 >
-	<path d={mark.d} fill="var(--logo-fill, #ff4fd8)" />
-	<path
-		d={mark.d}
+	<use href={`#hand-${hand}`} fill="var(--logo-fill, #ff4fd8)" />
+	<use
+		href={`#hand-${hand}`}
 		class="logo-outline"
 		filter="url(#warble-still)"
 		fill="none"
