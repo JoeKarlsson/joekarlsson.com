@@ -8,8 +8,9 @@ description: "Bechdel test results for 3,711 movie scripts: the films IMDb fans 
 categories: ['Web Dev']
 tags: ['bechdel', 'digital-humanities', 'data-analysis', 'film', 'screenplays']
 tldr: "Of 3,711 movie scripts I checked in November 2026, the films fans rate highest fail the Bechdel test (two women, talking to each other, about something other than a man) more often than the films fans rate lowest. Critics' favorites don't. Part of it is genre: the fan canon leans on war and crime films from the 1970s to the 2000s. Part of it is how fans rate: on the same films, the ones fans like more than critics do pass least. Films directed by women pass far more often, but there are too few to move the list. The gap between fans' top and bottom films closed in the 2010s."
-heroImage: '/images/blog/bechdel-test-movie-scripts/thumb-5d6d0d7a.webp'
-heroAlt: 'An 1876 engraving of a convention hall packed with men cheering and waving their hats'
+heroImage: '/images/blog/bechdel-test-movie-scripts/thumb-b87e8f15.webp'
+heroAlt: 'Teenage girls sitting in a circle on a lawn, talking with each other'
+heroVideo: '/images/blog/bechdel-test-movie-scripts/archival-a9b07147.mp4'
 faq:
   - question: 'How many movies pass the Bechdel test?'
     answer: "About half to 60%, depending on who's counting. My parser passes 62% of 3,711 screenplays. bechdeltest.com's readers pass 53% of the 2,314 of those films they've rated, and 57.5% of the 11,032 films on their site. A 2023 study of the 1,200 top-grossing films from 1980 to 2019 found 49.6%."
