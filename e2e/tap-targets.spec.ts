@@ -53,7 +53,7 @@ for (const path of PAGES) {
 			// sr-only, or a skip link waiting for focus: not on screen to tap
 			const clipped = (el: HTMLElement) => {
 				const style = getComputedStyle(el);
-				return style.clip === 'rect(0px, 0px, 0px, 0px)' || style.clipPath === 'inset(50%)';
+				return style.clipPath === 'inset(50%)';
 			};
 			return [...targets]
 				.filter((el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
