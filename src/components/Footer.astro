@@ -1,9 +1,7 @@
 ---
 import { FOOTER_LINKS, SOCIAL_LINKS } from '../consts';
-import { MARKS } from '../data/scribbles';
 import Logo from './Logo.astro';
 import NewsletterBand from './NewsletterBand.astro';
-import Scribble from './Scribble.astro';
 const year = new Date().getFullYear();
 // The homepage shows the newsletter up the page instead (NewsletterBand), so its footer
 // starts at the links
@@ -42,18 +40,6 @@ const { newsletter = true } = Astro.props;
 			<a href="/privacy-policy/" class="text-ink underline hover:text-paper">
 				Privacy
 			</a>
-			{/* Signed in his own hand lettering */}
-			<span class="relative ml-2 hidden h-[26px] w-[156px] sm:inline-block">
-				<Scribble
-					{...MARKS.signature}
-					once
-					color="#000"
-					strokeWidth={14}
-					duration="10s"
-					delay="1s"
-					class="inset-0 size-full"
-				/>
-			</span>
 		</p>
 		{/* Phones: each icon gets a 44px tap area (p-[11px] around 22px), pulled back to the edge by -mx.
 		From md up: 28px (p-[3px]), over the 24px WCAG minimum, with the same 18px visual gap */}
