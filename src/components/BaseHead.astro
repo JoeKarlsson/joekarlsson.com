@@ -80,13 +80,18 @@ const PROFILE_URLS = [
 	SOCIAL_LINKS.orcid,
 ];
 
-// Same-origin pages only, minus feeds, the Markdown copies for agents and downloads
 // The nav's sections left to right, each as the paths it covers: page changes slide by them
 const navSections = NAV_LINKS.map(({ href, also = [] }) => [href, ...also]);
+// Same-origin pages only, minus feeds, the Markdown copies for agents and downloads.
+// A trailing wildcard doesn't match the bare path, so /cdn-cgi is listed in both forms.
 const SPECULATION_TARGETS = {
 	and: [
 		{ href_matches: '/*' },
-		{ not: { href_matches: ['/*.xml', '/*.md', '/*.pdf', '/*.txt', '/cdn-cgi/*'] } },
+		{
+			not: {
+				href_matches: ['/*.xml', '/*.md', '/*.pdf', '/*.txt', '/cdn-cgi', '/cdn-cgi/*'],
+			},
+		},
 	],
 };
 const SPECULATION_RULES = {
