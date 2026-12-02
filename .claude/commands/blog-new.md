@@ -683,7 +683,7 @@ Add any new technical terms to `cspell-custom.txt` so spell check won't flag the
 
 ## Phase 7: Hero Image
 
-The hero (also the feed thumbnail and og:image) is a public-domain photo that works as a metaphor for the post, drawn in the site's pink-and-black look. Follow `.claude/rules/metaphor-thumbnails.md`: pick the metaphor from the post's one idea, search Wikimedia Commons for a Public domain or CC0 photo, add it to `scripts/work-thumbnail-plan.json`, and run `npm run thumbnails:work -- {slug}`. The script sets `heroImage` and `heroAlt`.
+The hero is a short looping archival clip that works as a metaphor for the post (DECISIONS.md 2026-11-25), and the feed card and og:image are a frame of that same clip, drawn in the site's pink-and-black look. Pick the metaphor from the post's one idea, find a public-domain shot of at least 1080p in the footage sources of `docs/public-domain-sources.md` (go easy on war footage), cut it with `scripts/media/archival-clip.sh <shot.mp4> public/images/blog/{slug}/archival-<hash>`, set `heroVideo` to the `.mp4`, add `"picture": { "video": "<that mp4>", "at": <seconds> }` for the post in `scripts/work-thumbnail-plan.json` (`.claude/rules/metaphor-thumbnails.md` for the look, mark and alt), and run `npm run thumbnails:work -- {slug}`. The script sets `heroImage` and `heroAlt`. Why: the Bechdel post (2026-11-28) shipped with a still because this phase still said "photo", and Joe asked where its video was.
 
 Show Joe the card, the metaphor in one line, and the Commons link. If he has his own photo for the hero, use it instead (`"picture": { "image": "/images/blog/{slug}/<photo>.webp" }` in the plan, same command).
 
