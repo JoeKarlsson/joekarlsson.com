@@ -2103,5 +2103,14 @@
 		"look": "taped",
 		"alt": "Teenage girls sitting in a circle on a lawn, talking with each other",
 		"mark": { "name": "star", "at": [84, 4, 12, 20], "color": "chalk" }
+	},
+	"best-home-assistant-automations": {
+		"picture": {
+			"video": "/images/blog/best-home-assistant-automations/archival-533f0d39.mp4",
+			"at": 1.5
+		},
+		"look": "taped",
+		"alt": "An operator at a 1950s control desk of dials, gauges and switches",
+		"mark": { "name": "asterisk", "at": [87, 3, 10, 17], "color": "chalk" }
 	}
 }
