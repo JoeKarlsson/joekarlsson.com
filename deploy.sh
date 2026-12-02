@@ -281,4 +281,8 @@ node scripts/smoke-burst.mjs "$SITE_URL"
 echo "Checking the site on an iPhone..."
 node scripts/smoke-phone.mjs "$SITE_URL"
 
+# Last, once the new build is verified live: Bing and the other IndexNow engines
+# recrawl the pages this deploy changed (scripts/indexnow.mjs)
+node scripts/indexnow.mjs "$PURGE_LIST" dist
+
 echo "Done! Site available at $SITE_URL"
