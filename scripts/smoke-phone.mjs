@@ -10,6 +10,7 @@
 //
 // Usage: node scripts/smoke-phone.mjs https://www.joekarlsson.com
 import { devices, webkit } from 'playwright';
+import { mapWithConcurrency } from '../src/integrations/map-with-concurrency.mjs';
 
 const site = process.argv[2];
 if (!site) {
@@ -73,27 +74,37 @@ async function checkPage(path, device) {
 	return problems;
 }
 
-const failures = [];
-try {
-	for (const [path, device] of PAGES) {
-		const label = `${path} (${device === SIDEWAYS ? 'sideways' : 'upright'})`;
-		let problems = await checkPage(path, device);
-		// One retry for a passing network blip. A 429 is never a blip, so it fails at
-		// once: retried 20s later against a warm cache it would pass and hide the limit.
-		// On 2026-11-07 Nginx Proxy Manager answered 429 to a cold-cache /work/ (a
-		// WordPress-era limit_req on proxy host 15, since removed), and the retry hid it
-		// for a day. A real crash or broken page fails again.
-		const rateLimited = problems.some((problem) => problem.startsWith(RATE_LIMITED_LABEL));
-		if (problems.length && !rateLimited) {
-			console.log(`  retrying ${label}: ${problems.join('; ')}`);
-			await new Promise((resolve) => setTimeout(resolve, 20_000));
-			problems = await checkPage(path, device);
-		}
-		if (problems.length) failures.push(`${label}: ${problems.join('; ')}`);
-		else console.log(`  ok  ${label}`);
+/** Checks one page, retrying once on a passing blip; returns its line for the report */
+async function checkWithRetry(path, device) {
+	const label = `${path} (${device === SIDEWAYS ? 'sideways' : 'upright'})`;
+	let problems = await checkPage(path, device);
+	// One retry for a passing network blip. A 429 is never a blip, so it fails at
+	// once: retried 20s later against a warm cache it would pass and hide the limit.
+	// On 2026-11-07 Nginx Proxy Manager answered 429 to a cold-cache /work/ (a
+	// WordPress-era limit_req on proxy host 15, since removed), and the retry hid it
+	// for a day. A real crash or broken page fails again.
+	const rateLimited = problems.some((problem) => problem.startsWith(RATE_LIMITED_LABEL));
+	if (problems.length && !rateLimited) {
+		console.log(`  retrying ${label}: ${problems.join('; ')}`);
+		await new Promise((resolve) => setTimeout(resolve, 20_000));
+		problems = await checkPage(path, device);
 	}
+	return { label, problems };
+}
+
+// Three pages at a time: one after another took about a minute of every deploy. Each
+// page still gets its own context, so one page's state can't leak into another's.
+let results;
+try {
+	results = await mapWithConcurrency(PAGES, 3, (entry) => checkWithRetry(...entry));
 } finally {
 	await browser.close();
+}
+
+const failures = [];
+for (const { label, problems } of results) {
+	if (problems.length) failures.push(`${label}: ${problems.join('; ')}`);
+	else console.log(`  ok  ${label}`);
 }
 
 if (failures.length) {
