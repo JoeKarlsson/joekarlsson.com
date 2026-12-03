@@ -77,7 +77,8 @@ LOCK_TAKEN=0
 git worktree add --quiet --detach "$BUILD_DIR" "$TARGET"
 # The lock is only removed once this deploy holds it: before that it's another deploy's
 cleanup() {
-    if [[ -n "$BUILD_PID" ]]; then kill "$BUILD_PID" 2>/dev/null || true; fi
+    # The whole group: killing the subshell alone left npm and Astro building on their own
+    if [[ -n "$BUILD_PID" ]]; then kill -- "-$BUILD_PID" 2>/dev/null || true; fi
     if [[ "$LOCK_TAKEN" == "1" ]]; then rm -rf "$LOCK_DIR"; fi
     cd "$MAIN_DIR" && git worktree remove --force "$BUILD_DIR"
     rm -f "$BUILD_LOG"
@@ -126,8 +127,11 @@ build_copy() {
     npm run test:caddyfile
 }
 echo "Building ${TARGET:0:8} in the background (log: $BUILD_LOG)..."
+# set -m gives the build its own process group, which cleanup kills when CI fails
+set -m
 build_copy >"$BUILD_LOG" 2>&1 &
 BUILD_PID=$!
+set +m
 
 # A red CI stops the deploy (scripts/wait-for-ci.sh). SKIP_CI=1 ships without waiting,
 # for when GitHub's runners are down. The lock comes after: holding it through the CI wait

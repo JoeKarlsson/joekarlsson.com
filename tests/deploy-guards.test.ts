@@ -58,6 +58,12 @@ describe('deploy.sh guards', () => {
 		);
 	});
 
+	// A red CI exits while the build runs: npm and Astro must go with it, not run on orphaned
+	it('kills the whole background build when it exits early', () => {
+		expect(deploy).toMatch(/set -m\nbuild_copy >"\$BUILD_LOG" 2>&1 &\nBUILD_PID=\$!\nset \+m/);
+		expect(deploy).toContain('kill -- "-$BUILD_PID"');
+	});
+
 	it('parses', () => {
 		expect(() => execFileSync('bash', ['-n', 'deploy.sh'])).not.toThrow();
 	});
