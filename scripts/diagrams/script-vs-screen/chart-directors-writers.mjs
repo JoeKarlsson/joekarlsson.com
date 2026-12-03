@@ -1,5 +1,6 @@
 // Six directors, one row each, a dot per film: the writer-directors bunch up, the directors who
-// shoot other people's scripts spread out. Each dot has a hover title; the row's median is pink.
+// shoot other people's scripts spread out, and each row says which kind it is. Each dot has a
+// hover title; the row's median is pink.
 import {
 	COLORS,
 	DATA,
@@ -19,9 +20,12 @@ const median = (xs) => {
 	const m = a.length >> 1;
 	return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
 };
+// Who wrote or co-wrote nearly all of their own films; Scorsese and Spielberg mostly shoot
+// other writers' scripts
+const WRITES_OWN = new Set(['Joel Coen', 'Billy Wilder', 'Christopher Nolan', 'Quentin Tarantino']);
 const ROWS = DATA.directors.map((d) => ({ ...d, median: median(d.films.map((film) => film[2])) }));
 
-export const alt = `Dot chart: the share of each film's script said word for word on screen, for six directors. ${ROWS.map((d) => `${d.name}, ${d.films.length} films: median ${pct(d.median)}, from ${d.films.at(-1)[0]} at ${pct(d.films.at(-1)[2])} to ${d.films[0][0]} at ${pct(d.films[0][2])}.`).join(' ')}`;
+export const alt = `Dot chart: the share of each film's script said word for word on screen, for six directors. ${ROWS.map((d) => `${d.name} (${WRITES_OWN.has(d.name) ? 'writes his own scripts' : "mostly shoots other writers' scripts"}), ${d.films.length} films: median ${pct(d.median)}, from ${d.films.at(-1)[0]} at ${pct(d.films.at(-1)[2])} to ${d.films[0][0]} at ${pct(d.films[0][2])}.`).join(' ')}`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 20 : 170;
@@ -30,17 +34,12 @@ function chart(f, { W, H, phone }) {
 	const rowH = phone ? 62 : 50;
 	const x = (v) => L + v * (R - L);
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
-	f.text(
-		phone ? 20 : 16,
-		phone ? 18 : 20,
-		phone ? 'Who sticks to the page' : 'Who sticks to the page',
-		{
-			font: 'display',
-			size: phone ? 19 : 22,
-			anchor: 'start',
-			upper: true,
-		},
-	);
+	f.text(phone ? 20 : 16, phone ? 18 : 20, 'Who sticks to the page', {
+		font: 'display',
+		size: phone ? 19 : 22,
+		anchor: 'start',
+		upper: true,
+	});
 	const bottom = top + ROWS.length * rowH - 10;
 	[0, 0.5, 1].forEach((v) => {
 		f.line(
@@ -78,6 +77,13 @@ function chart(f, { W, H, phone }) {
 					anchor: phone ? 'start' : 'end',
 					weight: 700,
 				}),
+				label(
+					el,
+					phone ? R : L - 14,
+					phone ? nameY : cy + 15,
+					WRITES_OWN.has(d.name) ? 'writes his own' : "mostly others' scripts",
+					{ size: 13, anchor: 'end', color: MUTED },
+				),
 			);
 			d.films.forEach(([, , kept], j) => {
 				// each dot drops from above its row onto its value, a few frames apart

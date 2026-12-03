@@ -34,7 +34,7 @@ How much of the script survives depends a lot on what kind of movie it is.
 
 **Comedies land in the middle, at 42%, because they keep the scripted take as insurance.** On Judd Apatow's productions, the rule is to shoot at least one take of a scene as scripted. The structure stays, and the jokes get swapped. _Bridesmaids_ kept 6% of its script, which is what happens when the alternates win.
 
-![Bar chart: median share of the script said word for word, by genre. Animation 88%, History 52%, Biography 47%, Fantasy 47%, Romance 47%, Drama 46%, Family 44%, Adventure 43%, Comedy 42%, Mystery 42%, Music 40%, Thriller 39%, Crime 39%, Sci-Fi 39%, Horror 35%, Action 33%, Sport 31%, War 31%.](/images/blog/script-vs-screen/chart-genres.svg)
+![Bar chart: median share of the script said word for word on screen, by IMDb genre (genres with 30 or more films; those under 60 films are drawn faded). Animation 88% (70 films), History 52% (82 films), Biography 47% (220 films), Fantasy 47% (170 films), Romance 47% (303 films), Drama 46% (1259 films), Family 44% (67 films), Adventure 43% (379 films), Comedy 42% (704 films), Mystery 42% (261 films), Music 40% (57 films), Thriller 39% (391 films), Crime 39% (440 films), Sci-Fi 39% (191 films), Horror 35% (265 films), Action 33% (456 films), Sport 31% (47 films), War 31% (35 films).](/images/blog/script-vs-screen/chart-genres-kept.svg)
 
 ## When rewrites sink a movie
 

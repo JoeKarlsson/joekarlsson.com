@@ -11,7 +11,7 @@ tags: ['bechdel', 'digital-humanities', 'data-analysis', 'film', 'screenplays']
 tldr: 'I lined up 2,112 screenplays, word for word, with the subtitles of the films they became. Films rated under 6 on IMDb kept 30% of their scripts, and films rated 8 or more kept 50%. Some of the best movies ever made threw their scripts out anyway. My read: going off the page is a gamble that usually loses, and the wins need a rare kind of director.'
 corrections:
   - date: 2026-12-03
-    note: 'I said the pattern holds inside every big genre. It holds in most, but in biopics and history films better-rated films kept slightly less. I also flipped the rating chart so rating is on the vertical axis, and added how I checked subtitle quality.'
+    note: "I said the pattern holds inside every big genre. It holds in most, but in biopics and history films better-rated films kept slightly less. I also flipped the rating chart so rating is on the vertical axis, added a chart of the link inside each genre, and added how I checked subtitle quality. The genre chart's title said action movies rewrite the most; sport and war films sit lower, so it now says what it shows, with film counts."
 faq:
   - question: 'How much of a movie script actually ends up in the film?'
     answer: "Less than half, word for word. Across 2,112 screenplays lined up with the English subtitles of the released films, the median film keeps 42% of its script's dialogue exactly as written. The middle half of films keep between 26% and 61%. A reworded line counts as lost, so this measures exact wording, not plot."
@@ -111,6 +111,10 @@ The study has 640 shooting scripts and 131 early drafts, and better-rated films 
 | 7 to 8      |   899 | 47% |      47% |          35% |
 | 8 and up    |   196 | 50% |      51% |          45% |
 
+How strong the link is depends on the genre. Here it is inside each genre with 60 or more films, with a 95% range around each:
+
+![Dot chart: the correlation between how much of its script a film kept and its IMDb rating, by genre, with 95% intervals. All 2,112 films: 0.26. Family 0.49 (67 films, 0.29 to 0.64), Adventure 0.38 (379 films, 0.29 to 0.46), Fantasy 0.36 (170 films, 0.22 to 0.50), Action 0.30 (456 films, 0.22 to 0.39), Comedy 0.30 (704 films, 0.23 to 0.36), Crime 0.30 (440 films, 0.21 to 0.38), Thriller 0.29 (391 films, 0.19 to 0.38), Mystery 0.29 (261 films, 0.18 to 0.39), Sci-Fi 0.28 (191 films, 0.14 to 0.41), Animation 0.25 (70 films, 0.02 to 0.45), Horror 0.22 (265 films, 0.11 to 0.34), Romance 0.20 (303 films, 0.08 to 0.30), Drama 0.16 (1259 films, 0.10 to 0.21), Biography −0.11 (220 films, −0.23 to 0.02), History −0.11 (82 films, −0.32 to 0.11). Biopics and history films are the only genres below zero, and their intervals cross it.](/images/blog/script-vs-screen/chart-rating-by-genre.svg)
+
 ## When rewrites sink a movie
 
 The flops at the bottom of the rating chart left a trail.
@@ -121,9 +125,9 @@ _Battlefield Earth_ kept 17%, and IMDb voters rate it 2.5 out of 10. The script 
 
 ## Why films leave the page
 
-How much of the script survives depends a lot on what kind of movie it is. Comedies, for all their improvising, keep 42% of their scripts, right at the average. Action and war movies keep the least, and animation keeps by far the most.
+How much of the script survives depends a lot on what kind of movie it is. Comedies, for all their improvising, keep 42% of their scripts, right at the average. Action movies keep among the least, along with sport and war films (both small groups), and animation keeps by far the most.
 
-![Bar chart: median share of the script said word for word, by genre. Animation 88%, History 52%, Biography 47%, Fantasy 47%, Romance 47%, Drama 46%, Family 44%, Adventure 43%, Comedy 42%, Mystery 42%, Music 40%, Thriller 39%, Crime 39%, Sci-Fi 39%, Horror 35%, Action 33%, Sport 31%, War 31%.](/images/blog/script-vs-screen/chart-genres.svg)
+![Bar chart: median share of the script said word for word on screen, by IMDb genre (genres with 30 or more films; those under 60 films are drawn faded). Animation 88% (70 films), History 52% (82 films), Biography 47% (220 films), Fantasy 47% (170 films), Romance 47% (303 films), Drama 46% (1259 films), Family 44% (67 films), Adventure 43% (379 films), Comedy 42% (704 films), Mystery 42% (261 films), Music 40% (57 films), Thriller 39% (391 films), Crime 39% (440 films), Sci-Fi 39% (191 films), Horror 35% (265 films), Action 33% (456 films), Sport 31% (47 films), War 31% (35 films).](/images/blog/script-vs-screen/chart-genres-kept.svg)
 
 **Animated films keep 88% of their scripts because they're made backwards.** Ken Schretzmann, who edited _Toy Story 3_, [put it this way](https://blog.frame.io/2019/07/15/animation-editing/): "In live-action, you shoot first and edit later. In animation, you edit first and shoot later." The rewriting happens in story reels: [Pete Docter has described](https://www.avclub.com/pete-docter-1798216800) filming the storyboards with temporary dialogue and music, and watching the story change again. Once a scene's real dialogue is recorded, it goes to the animators, and from then on changes are expensive, since two animators can spend months on one scene. Even [Robin Williams's famous improvising](https://www.yahoo.com/entertainment/aladdin-director-remembers-robin-williams-175618298.html) on _Aladdin_ happened in the recording booth, before anything was animated.
 
@@ -165,9 +169,9 @@ On _Jaws_, Spielberg [called the shoot](https://theasc.com/article/on-location-w
 
 https://www.youtube.com/watch?v=2DeOnb2DvdY
 
-![Dot chart: share of each film's script said word for word, for six directors. Joel Coen, 19 films: median 73%. Billy Wilder, 5 films: median 81%. Christopher Nolan, 11 films: median 67%, from Interstellar at 9% to Dunkirk at 80%. Quentin Tarantino, 9 films: median 48%. Martin Scorsese, 16 films: median 48%. Steven Spielberg, 21 films: median 37%, from The Post at 7% to War Horse at 96%.](/images/blog/script-vs-screen/chart-directors.svg)
+![Dot chart: the share of each film's script said word for word on screen, for six directors. Joel Coen (writes his own scripts), 19 films: median 73%, from Intolerable Cruelty at 27% to The Tragedy of Macbeth at 90%. Billy Wilder (writes his own scripts), 5 films: median 81%, from The Lost Weekend at 78% to The Private Life of Sherlock Holmes at 85%. Christopher Nolan (writes his own scripts), 11 films: median 67%, from Interstellar at 9% to Dunkirk at 80%. Quentin Tarantino (writes his own scripts), 9 films: median 48%, from Django Unchained at 30% to Pulp Fiction at 74%. Martin Scorsese (mostly shoots other writers' scripts), 16 films: median 48%, from Raging Bull at 21% to Casino at 77%. Steven Spielberg (mostly shoots other writers' scripts), 21 films: median 37%, from The Post at 7% to War Horse at 96%.](/images/blog/script-vs-screen/chart-directors-writers.svg)
 
-The Coens and Billy Wilder stay close to the page almost every time: 17 of the Coens' 19 films keep more than 60% of their scripts. Spielberg's range is the widest of the six.
+The Coens and Billy Wilder stay close to the page almost every time: 17 of the Coens' 19 films keep more than 60% of their scripts. Spielberg's range is the widest of the six. Four of the six write their own scripts. Across all 2,112 films, writer-directors keep 49% of their scripts and everyone else 37%. Tarantino is the exception, at the same 48% as Scorsese.
 
 Christopher McQuarrie works the same way on the _Mission: Impossible_ films. On _Rogue Nation_ he told [Film Comment](https://www.filmcomment.com/interview-christopher-mcquarrie/), "I was constantly rewriting the script and trying to find the end of the movie," and it worked. Simon Pegg [described](https://ca.news.yahoo.com/mission-impossible-star-simon-pegg-210000097.html) the later films as "a fly by the seat of your pants way of working," and the last one, _The Final Reckoning_, didn't work for me.
 

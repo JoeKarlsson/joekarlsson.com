@@ -1,14 +1,18 @@
 // Genres ranked by how much of the script survives: animation at the top, the action-adjacent
-// genres at the bottom, comedy in the middle. Bars grow in from zero, top to bottom.
+// genres at the bottom, comedy in the middle. Each genre shows its film count, and genres under
+// SOLID films are drawn faded, since a median of a few dozen films moves easily. Bars grow in
+// from zero, top to bottom.
 import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, pct, prog } from './_chart.mjs';
 
 const ROWS = DATA.genres;
 const LOUD = new Set(['Animation', 'Comedy', 'Action']);
+const SOLID = 60;
+const FADED = '#666';
 
-export const alt = `Bar chart: median share of the script said word for word on screen, by IMDb genre (genres with 30 or more films). ${ROWS.map((g) => `${g.genre} ${pct(g.kept)} (${g.n} films)`).join(', ')}.`;
+export const alt = `Bar chart: median share of the script said word for word on screen, by IMDb genre (genres with 30 or more films; those under ${SOLID} films are drawn faded). ${ROWS.map((g) => `${g.genre} ${pct(g.kept)} (${g.n} films)`).join(', ')}.`;
 
 function chart(f, { W, H, phone }) {
-	const L = phone ? 100 : 130;
+	const L = phone ? 132 : 160;
 	const R = W - (phone ? 46 : 60);
 	const top = phone ? 76 : 96;
 	const rowH = phone ? 21 : 22;
@@ -17,7 +21,7 @@ function chart(f, { W, H, phone }) {
 	f.text(
 		phone ? 20 : 16,
 		phone ? 18 : 20,
-		phone ? 'Action rewrites most' : 'Action movies rewrite the most, cartoons the least',
+		phone ? 'Animation keeps the most' : 'Animated films keep the most of their scripts',
 		{
 			font: 'display',
 			size: phone ? 19 : 22,
@@ -27,11 +31,11 @@ function chart(f, { W, H, phone }) {
 	);
 	ROWS.forEach((g, i) => {
 		const cy = top + i * rowH + rowH / 2;
-		f.text(L - 10, cy, g.genre, {
+		f.text(L - 10, cy, `${g.genre} (${g.n})`, {
 			size: 13,
 			anchor: 'end',
 			weight: LOUD.has(g.genre) ? 700 : 400,
-			color: LOUD.has(g.genre) ? COLORS.paper : MUTED,
+			color: g.n < SOLID ? FADED : LOUD.has(g.genre) ? COLORS.paper : MUTED,
 		});
 	});
 	f.text((L + R) / 2, top + ROWS.length * rowH + 18, 'Median script kept word for word (%)', {
@@ -52,6 +56,7 @@ function chart(f, { W, H, phone }) {
 						y: n(cy - 7),
 						height: 14,
 						fill: LOUD.has(g.genre) ? COLORS.pink : COLORS.chalk,
+						opacity: g.n < SOLID ? 0.35 : 1,
 					},
 					{ width: (t) => n((x(g.kept) - x(0)) * p(t)) },
 				),
