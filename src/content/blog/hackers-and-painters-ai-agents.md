@@ -90,7 +90,7 @@ Restructuring it and doing data analysis on it felt like painting, like seeing t
 
 ![A pale, finely drawn panel of a woman reading in front of a tall Gothic tower under construction, with workers around it and only the sky painted in color.](/images/blog/hackers-and-painters-ai-agents/van-eycks-unfinished-saint-barbara-1437.webp "margin: Van Eyck's unfinished Saint Barbara, 1437, still mostly underdrawing. Wikimedia Commons, CC0.")
 
-Not everyone bought the analogy. In 2005 Maciej Ceglowski, who had painted oils full time and also wrote code, answered _Hackers and Painters_ with [Dabblers and Blowhards](https://idlewords.com/2005/04/dabblers_and_blowhards.htm 'cite: Cegłowski, April 2005'): "So let me say it simply - hackers are nothing like painters." He went after the sketching story too. Fifteenth-century painting, he wrote, had "a superprecise underdrawing and underpainting that were covered with thin glazes of color." That's the opposite of sketching.
+Not everyone bought the analogy. In 2005 Maciej Ceglowski, who had painted oils full time and also wrote code, wrote [Dabblers and Blowhards](https://idlewords.com/2005/04/dabblers_and_blowhards.htm 'cite: Cegłowski, April 2005'): "So let me say it simply - hackers are nothing like painters." He went after the sketching story too. Fifteenth-century painting, he wrote, had "a superprecise underdrawing and underpainting that were covered with thin glazes of color." That's the opposite of sketching.
 
 Ceglowski is describing how fifteenth-century painters worked, and that isn't how I paint. As I wrote in [my newsletter](/newsletter/taste-matters-more-with-ai/), I paint mostly by feel, going by what feels right and looks right, and a lot of the time I keep going until I overwork a piece, just to find out where the limit is.
 
@@ -112,7 +112,7 @@ In August 2025 TypeScript became the most-used language on GitHub by monthly con
 
 With agents, code has become more of a black box to engineers, and having beautiful code is less important than it was. That's the part I miss.
 
-The _Hackers and Painters_ argument for beautiful code starts with a bush. When Leonardo painted the portrait of [Ginevra de' Benci](https://en.wikipedia.org/wiki/Ginevra_de%27_Benci), he put a juniper behind her head and painted every leaf, even though "No one will look that closely at it." The point is that great software works the same way: "If you look inside good software, you find that parts no one is ever supposed to see are beautiful too."
+When Leonardo painted the portrait of [Ginevra de' Benci](https://en.wikipedia.org/wiki/Ginevra_de%27_Benci), he put a juniper behind her head and painted every leaf, even though hardly anyone would look that closely. Good software used to work the same way, with the parts nobody was supposed to see still made beautiful.
 
 ![Leonardo da Vinci's portrait of Ginevra de' Benci: a young woman with pale skin and curled hair, in front of a dark juniper bush painted needle by needle, with a lake and autumn trees to the right](/images/blog/hackers-and-painters-ai-agents/ginevra-de-benci.webp)
 
