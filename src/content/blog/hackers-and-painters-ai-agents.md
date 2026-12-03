@@ -66,7 +66,7 @@ Working like this, I can get into an artistic flow. It's about what's being repr
 
 In code, sketching means figuring a program out while you write it, the way painters and architects work out an idea on paper.
 
-![A pencil draws a circle, rubs it out until only a faint ghost is left, draws a star over the ghost, rubs that out too, and draws a house over both ghosts. Then the page clears and it starts again.](/images/blog/hackers-and-painters-ai-agents/pencil-not-a-pen.svg)
+![A pencil draws a circle, rubs it out until only a faint ghost is left, draws a star over the ghost, rubs that out too, and draws a house over both ghosts. It holds on the house over the two faint ghosts, then the page clears and it starts again.](/images/blog/hackers-and-painters-ai-agents/pencil-not-a-pen.svg)
 
 X-rays of old paintings often show where the painter moved a limb or reworked a face. The painter changed their mind on the canvas, and the earlier version is still under there. My git log keeps the earlier versions the same way.
 
@@ -96,7 +96,7 @@ Ceglowski is describing how fifteenth-century painters worked, and that isn't ho
 
 Some painting is process art, where how it was made is the artistic expression. I don't know if code can be that in the AI era, unless the point you're making is about AI itself.
 
-![A scaffold of poles and planks appears in two quick beats. Then a pencil draws one window in a single bay, crooked, rubs it out, draws it crooked again, rubs it out, and finally draws it square with a cross in the middle. Then everything clears and it starts again.](/images/blog/hackers-and-painters-ai-agents/scaffolding-then-details.svg)
+![A scaffold of poles and planks appears in two quick beats. Then a pencil draws one window in a single bay, crooked, rubs it out, draws it crooked again, rubs it out, and finally draws it square with a cross in the middle. It holds on the scaffold with its one square window, then everything clears and it starts again.](/images/blog/hackers-and-painters-ai-agents/scaffolding-then-details.svg)
 
 I do plan when I start a new project, but usually at a high level. Scaffolding is easy, and it was before agents too. The details are the tricky part, and that's where I think agents struggle, especially with anything visual.
 
@@ -106,7 +106,7 @@ I'm using TypeScript more than I used to. It used to be kind of a pain in the as
 
 In August 2025 TypeScript became the most-used language on GitHub by monthly contributors, and [GitHub's Octoverse report](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/ 'cite: GitHub, October 2025') tied that to agents: developers are "shifting toward typed languages that make agent-assisted coding more reliable in production." In the [2026 Python typing survey](https://engineering.fb.com/2026/10/27/developer-tools/python-typing-survey-2026-ai-tools-checker-landscape/ 'cite: Meta, October 2026'), the share of respondents who said type hints make AI-generated code more accurate or reliable went from 18.5% to 38.4% in a year.
 
-![The function signature makeTape(template, film: any). A pencil scribbles out the word any and writes ShelfFilm above it, one letter at a time. Then it clears and starts again.](/images/blog/hackers-and-painters-ai-agents/any-becomes-a-type.svg)
+![The function signature makeTape(template, film: any). A pencil scribbles out the word any and writes ShelfFilm above it, one letter at a time. It holds on ShelfFilm above the scribbled-out any, then clears and starts again.](/images/blog/hackers-and-painters-ai-agents/any-becomes-a-type.svg)
 
 ## Beautiful code nobody reads
 
@@ -118,7 +118,7 @@ When Leonardo painted the portrait of [Ginevra de' Benci](https://en.wikipedia.o
 
 _Leonardo da Vinci, Ginevra de' Benci, about 1474-78, National Gallery of Art ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ginevra_de%27_Benci_-_National_Gallery_of_Art.jpg))._
 
-![Paper collage on pink: a black-and-white print of Leonardo's Ginevra de' Benci lands, and a magnifying glass slides over the juniper beside her face, its glass filling with the bush's needles in color. A printed page of JavaScript slides in beside her, a black box drops over it, and a second magnifying glass slides up over the box, where its glass shows only black. The label reads: No one will look.](/images/blog/hackers-and-painters-ai-agents/no-one-will-look.svg)
+![Paper collage on pink: a black-and-white print of Leonardo's Ginevra de' Benci lands, and a magnifying glass slides over the juniper beside her face, its glass filling with the bush's needles in color. A printed page of JavaScript slides in beside her, a black box drops over all but its top few lines, and a second magnifying glass slides up over the box, where its glass shows only black. The label reads: No one will look. It ends with both glasses side by side, the needles in color on the left and only black on the right.](/images/blog/hackers-and-painters-ai-agents/no-one-will-look.svg)
 
 I try to read as much of it as I can, but reading every line isn't feasible anymore, especially when you're working on a team or collaborating on code. I read for the big things, I rely on my agents to spot problems too, and I keep backups. What I want is to understand the flow: where things are, and how to solve a problem if something goes wrong.
 

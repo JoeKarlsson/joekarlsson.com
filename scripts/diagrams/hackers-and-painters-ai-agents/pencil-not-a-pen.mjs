@@ -19,7 +19,7 @@ import {
 } from './_sketch.mjs';
 
 export const alt =
-	'A pencil draws a circle, rubs it out until only a faint ghost is left, draws a star over the ghost, rubs that out too, and draws a house over both ghosts. Then the page clears and it starts again.';
+	'A pencil draws a circle, rubs it out until only a faint ghost is left, draws a star over the ghost, rubs that out too, and draws a house over both ghosts. It holds on the house over the two faint ghosts, then the page clears and it starts again.';
 
 const GHOST = 0.22;
 
