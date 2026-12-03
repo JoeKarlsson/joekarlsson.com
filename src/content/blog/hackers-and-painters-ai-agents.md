@@ -1,11 +1,11 @@
 ---
 title: 'Coding with AI agents feels more like painting to me'
-seoTitle: 'AI coding agents make programming feel like painting'
+seoTitle: 'Coding with AI agents feels like painting'
 date: 2026-11-10T15:53:18Z
 slug: 'hackers-and-painters-ai-agents'
 description: 'I paint and I write code, and AI coding agents made programming feel more like painting to me. What I miss is beautiful code nobody reads.'
 categories: ['AI', 'Career']
-tldr: "I paint and I write code, and since AI coding agents came along, programming feels more like painting to me, not less. I can explore ideas faster and more iteratively, and the old idea that programming is sketching (you figure a program out while you write it) fits the way I work now. What I miss is beauty in code nobody reads, though I don't think AI will kill it any more than photography killed painting."
+tldr: "I paint and I write code, and since AI coding agents came along, programming feels more like painting to me, not less. I can explore ideas faster and more iteratively, and the idea that programming is sketching (you figure a program out while you write it) fits the way I work now. What I miss is beauty in code nobody reads, though I don't think AI will kill it any more than photography killed painting."
 heroImage: '/images/blog/hackers-and-painters-ai-agents/thumb-979020b8.webp'
 interlude:
   after: 'Static types came back'
@@ -16,7 +16,7 @@ faq:
   - question: 'Do AI coding agents make programming less creative?'
     answer: "Not for me. Since AI coding agents came along, programming feels more like painting to me, not less, because it's easier to explore ideas quickly and iteratively. What I miss is beauty in code nobody reads: with agents, code has become more of a black box, and having beautiful code is less important than it was."
   - question: 'Will AI kill programming?'
-    answer: "I don't think so. Photography took away painting's best day job, since most great painters paid their bills with portraits, but it didn't kill painting. I don't think AI is going to kill programming, or the art of making beautiful code, either."
+    answer: "I don't think so. Photography took over much of the portrait work painters used to live on, but it didn't kill painting. I don't think AI is going to kill programming, or the art of making beautiful code, either."
 heroAlt: "An assistant painting Diego Rivera's Detroit Industry mural"
 marginNotes:
   - type: 'term'
@@ -43,17 +43,17 @@ That might be a hot take, because most of what I read this year went the other w
 
 Lawson even guessed at what I'm describing, and doubted it: "maybe I'll be surprised and there will be an artist-in-residence somewhere wielding agent orchestrators like a paintbrush! But I kind of doubt it."
 
-Programmers have compared their work to painting for a long time. The best-known version is [Hackers and Painters](https://www.paulgraham.com/hp.html 'cite: Graham, May 2003'), a 2003 essay by Paul Graham, so I reread it against the way I work now to see which of its ideas still hold.
+Programmers have compared their work to painting before. Paul Graham did it in 2003 in an essay called [Hackers and Painters](https://www.paulgraham.com/hp.html 'cite: Graham, May 2003'), and when I reread it, the sketching idea held up.
 
 ## Programming is sketching
 
-The essay's central idea is that programming is sketching. Instead of working a program out on paper before going near a computer, you "spew out code that was hopelessly broken, and gradually beat it into shape," the way painters and architects sketch.
+The way I work now is the one _Hackers and Painters_ argues for: "You should figure out programs as you're writing them, just as writers and painters and architects do." Graham was taught to work a program out on paper first, but he'd "spew out code that was hopelessly broken, and gradually beat it into shape." Painters and architects call that sketching.
 
 ![A pencil draws a circle, rubs it out until only a faint ghost is left, draws a star over the ghost, rubs that out too, and draws a house over both ghosts. Then the page clears and it starts again.](/images/blog/hackers-and-painters-ai-agents/pencil-not-a-pen.svg)
 
 That's where the essay's most-quoted line comes from. "A programming language is for thinking of programs, not for expressing programs you've already thought of. It should be a pencil, not a pen." It also says hacking at its best is creating the spec, "though it turns out the best way to do that is to implement it."
 
-Countless paintings, the essay points out, when you look at them in x-rays, "turn out to have limbs that have been moved or facial features that have been readjusted." The painter changed their mind on the canvas, and the earlier version is still under there.
+In x-rays, countless paintings "turn out to have limbs that have been moved or facial features that have been readjusted." The painter changed their mind on the canvas, and the earlier version is still under there.
 
 ![Bright green, yellow and blue DVD Video logos bouncing on a black screen, with confetti in the corner.](/images/blog/hackers-and-painters-ai-agents/nothing-but-corners-with-three-logos.webp 'margin: Nothing But Corners, with three logos in flight.')
 
@@ -106,7 +106,7 @@ I do plan when I start a new project, but usually at a high level. Scaffolding i
 
 ## Static types came back
 
-The essay's sketching argument came with a jab at static typing. It asked for "a language that lets us scribble and smudge and smear, not a language where you have to sit with a teacup of types balanced on your knee and make polite conversation with a strict old aunt of a compiler."
+The _Hackers and Painters_ sketching argument came with a jab at static typing. Graham wanted "a language that lets us scribble and smudge and smear, not a language where you have to sit with a teacup of types balanced on your knee and make polite conversation with a strict old aunt of a compiler."
 
 In August 2025 TypeScript became the most-used language on GitHub by monthly contributors, and [GitHub's Octoverse report](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/ 'cite: GitHub, October 2025') tied that to agents: developers are "shifting toward typed languages that make agent-assisted coding more reliable in production." In the [2026 Python typing survey](https://engineering.fb.com/2026/10/27/developer-tools/python-typing-survey-2026-ai-tools-checker-landscape/ 'cite: Meta, October 2026'), the share of respondents who said type hints make AI-generated code more accurate or reliable went from 18.5% to 38.4% in a year.
 
@@ -116,7 +116,7 @@ I'm using TypeScript more than I used to. It used to be kind of a pain in the as
 
 ## Beautiful code nobody reads
 
-The essay's argument for beautiful code starts with a bush. When Leonardo painted the portrait of [Ginevra de' Benci](https://en.wikipedia.org/wiki/Ginevra_de%27_Benci), he put a juniper behind her head and painted every leaf, even though "No one will look that closely at it." The point is that great software works the same way: "If you look inside good software, you find that parts no one is ever supposed to see are beautiful too."
+The _Hackers and Painters_ argument for beautiful code starts with a bush. When Leonardo painted the portrait of [Ginevra de' Benci](https://en.wikipedia.org/wiki/Ginevra_de%27_Benci), he put a juniper behind her head and painted every leaf, even though "No one will look that closely at it." The point is that great software works the same way: "If you look inside good software, you find that parts no one is ever supposed to see are beautiful too."
 
 ![Leonardo da Vinci's portrait of Ginevra de' Benci: a young woman with pale skin and curled hair, in front of a dark juniper bush painted needle by needle, with a lake and autumn trees to the right](/images/blog/hackers-and-painters-ai-agents/ginevra-de-benci.webp)
 
@@ -140,7 +140,7 @@ Hackers start original, and get good, and scientists start good, and get origina
 
 </div>
 
-You learn to hack the way you learn to paint, by doing it. Most hackers, the essay says, "learn to hack by writing programs of their own at age thirteen."
+You learn to hack the way you learn to paint, by doing it. Most hackers "learn to hack by writing programs of their own at age thirteen."
 
 I think people vibe coding without understanding programming are going to have a hard time. I feel lucky that I understand what's going on, so I can use agents confidently and securely.
 
@@ -148,9 +148,9 @@ I don't know how to get good besides going in deep on how things actually work, 
 
 ## Photography and painting
 
-The essay ends on a pattern in painting, theater, engraving and the novel: a new medium appears, and people explore most of what it can do in the first couple of generations. In 2003 it put hacking in that phase, and its last line is: "How cool hacking turns out to be will depend on what we can do with this new medium."
+_Hackers and Painters_ ends on a pattern in painting, theater, engraving and the novel: a new medium appears, and people explore most of what it can do in the first couple of generations. Graham thought hacking was in that phase in 2003, and the essay's last line is: "How cool hacking turns out to be will depend on what we can do with this new medium."
 
-A footnote makes a point about photography: "The greatest damage that photography has done to painting may be the fact that it killed the best day job." Most of the great painters in history paid their bills with portraits.
+The essay also has a footnote about photography: "The greatest damage that photography has done to painting may be the fact that it killed the best day job." Most of the great painters in history paid their bills with portraits.
 
 ![Robert Cornelius's 1839 self-portrait: a young man with messy hair and crossed arms, looking off to the side, on a scratched and spotted silver plate](/images/blog/hackers-and-painters-ai-agents/robert-cornelius-1839.webp)
 

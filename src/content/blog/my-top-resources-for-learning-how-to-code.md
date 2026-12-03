@@ -77,7 +77,7 @@ So use the agent as a tutor, not a ghostwriter:
 - **Read every change it makes.** Treat its code like a pull request from a confident stranger. It's right a lot, and when it's wrong it still looks right.
 - **Build something without it.** Every so often, make a small project with the AI turned off, so you know what you can actually do on your own.
 
-I wrote more about how I build with agents in [Coding with AI agents feels more like painting to me](/blog/hackers-and-painters-ai-agents/).
+I wrote more about how I build with agents in [why coding with AI agents feels like painting](/blog/hackers-and-painters-ai-agents/).
 
 ## Other ideas
 
