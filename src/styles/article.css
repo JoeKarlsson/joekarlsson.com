@@ -65,6 +65,17 @@
 		display: block;
 	}
 }
+/* Phone layouts are drawn 360 wide with 13-unit text, which drops under 12px once the
+   column is under 332 (a 320 screen leaves 288). There the figure takes the full screen
+   width and its smallest text grows half a unit; 375px and wider phones are untouched */
+@media (max-width: 363px) {
+	.prose .diagram-phone {
+		margin-inline: calc((100% - 100vw) / 2);
+	}
+	.prose .diagram-phone :is([font-size='12'], [font-size='13']) {
+		font-size: 13.5px;
+	}
+}
 /* Captioned pictures and frame pairs (rehype-frames.mjs): the caption sits tight under the
    picture, left-aligned like a magazine's, and the figure gets the picture's room */
 .prose figure:is(.frame, .frame-pair) {

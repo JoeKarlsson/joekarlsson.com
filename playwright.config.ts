@@ -30,6 +30,7 @@ export default defineConfig({
 			name: 'firefox',
 			use: { ...devices['Desktop Firefox'] },
 			testMatch: [
+				'charts.spec.ts',
 				'consistency.spec.ts',
 				'halftone.spec.ts',
 				'masthead.spec.ts',

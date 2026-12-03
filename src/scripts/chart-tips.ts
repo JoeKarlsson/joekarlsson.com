@@ -7,6 +7,11 @@
  * One listener on the document, not one per chart, so it also works on the copy of a chart the
  * lightbox (ImageLightbox.astro) shows when a reader clicks to zoom.
  *
+ * Keyboard: rehype-inline-diagrams.mjs makes a chart with data-tips one tab stop. Focusing it
+ * shows the first dot's card; the arrow keys step through the dots left to right (Home and End
+ * jump to the ends, Page Up and Page Down ten at a time), Escape closes the card. A screen reader
+ * hears each card through a polite live region, since the chart's own role="img" hides its dots.
+ *
  * Styled here rather than in article.css: only posts with such charts pay for it, and the
  * article stylesheet is near its budget (tests/bundle-size.test.ts).
  */
@@ -88,9 +93,62 @@ function dots(group: SVGGElement): Dot[] {
 	return found;
 }
 
+/** The card's text as one line, for the live region a screen reader hears. */
+export function spoken(tip: string[]): string {
+	const [title, year] = tip;
+	return [`${title} (${year})`, ...tipLines(tip)].join('. ');
+}
+
+/** Each tip group's dots in keyboard order: left to right, then top to bottom. */
+const keyOrderOf = new WeakMap<SVGGElement, Dot[]>();
+function keyOrder(group: SVGGElement): Dot[] {
+	let found = keyOrderOf.get(group);
+	if (!found) {
+		found = [...dots(group)].sort((a, b) => a.x - b.x || a.y - b.y);
+		keyOrderOf.set(group, found);
+	}
+	return found;
+}
+
+/** Where a key moves the keyboard's dot from `index` among `count`; null for other keys. */
+export function steppedIndex(key: string, index: number, count: number): number | null {
+	const step: Record<string, number> = {
+		ArrowRight: 1,
+		ArrowDown: 1,
+		ArrowLeft: -1,
+		ArrowUp: -1,
+		PageDown: 10,
+		PageUp: -10,
+	};
+	if (key === 'Home') return 0;
+	if (key === 'End') return count - 1;
+	if (!(key in step)) return null;
+	return Math.min(count - 1, Math.max(0, index + step[key]));
+}
+
+function liveRegion(): HTMLDivElement {
+	const region = document.createElement('div');
+	region.setAttribute('aria-live', 'polite');
+	// Visually hidden, still read: the usual clip pattern
+	Object.assign(region.style, {
+		position: 'absolute',
+		width: '1px',
+		height: '1px',
+		overflow: 'hidden',
+		clip: 'rect(0 0 0 0)',
+		clipPath: 'inset(50%)',
+		whiteSpace: 'nowrap',
+	});
+	document.body.append(region);
+	return region;
+}
+
 export function initChartTips(): void {
 	if (!document.querySelector('figure.diagram g[data-tips]')) return;
 	const card = cardElement();
+	const region = liveRegion();
+	// The dot the keyboard is on, per chart (a lightbox copy is a new chart and starts over)
+	const keyIndex = new WeakMap<SVGSVGElement, number>();
 	const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
 	ring.setAttribute('r', '6');
 	ring.setAttribute('fill', 'none');
@@ -101,6 +159,38 @@ export function initChartTips(): void {
 	const hide = () => {
 		card.style.display = 'none';
 		ring.remove();
+	};
+	/** Ring the dot and put its card near (clientX, clientY); `gap` is the room left above it. */
+	const showAt = (svg: SVGSVGElement, dot: Dot, clientX: number, clientY: number, gap: number) => {
+		ring.setAttribute('cx', String(dot.x));
+		ring.setAttribute('cy', String(dot.y));
+		if (ring.ownerSVGElement !== svg) svg.append(ring);
+		// An open <dialog> (the lightbox) sits in the top layer, above any z-index: the card
+		// has to live inside it to show
+		const host = svg.closest('dialog') ?? document.body;
+		if (card.parentElement !== host) host.append(card);
+		card.replaceChildren(...describe(dot.tip));
+		card.style.display = 'block';
+		const left = Math.min(clientX + 14, window.innerWidth - card.offsetWidth - 8);
+		const top = clientY - card.offsetHeight - gap;
+		card.style.left = `${left}px`;
+		card.style.top = `${top < 8 ? clientY + 18 : top}px`;
+	};
+	/** The chart's keyboard dot, carded at its place on screen and read out. */
+	const showKeyDot = (svg: SVGSVGElement, announce: boolean) => {
+		const group = svg.querySelector<SVGGElement>('g[data-tips]');
+		const matrix = svg.getScreenCTM();
+		if (!group || !matrix) return;
+		const order = keyOrder(group);
+		const dot = order[keyIndex.get(svg) ?? 0];
+		if (!dot) return;
+		const at = new DOMPoint(dot.x, dot.y).matrixTransform(matrix);
+		showAt(svg, dot, at.x, at.y, 12);
+		if (announce) region.textContent = spoken(dot.tip);
+	};
+	const focusedChart = (): SVGSVGElement | null => {
+		const active = document.activeElement;
+		return active instanceof SVGSVGElement && active.querySelector('g[data-tips]') ? active : null;
 	};
 	const show = (event: PointerEvent) => {
 		const svg = (event.target as Element | null)?.closest?.('svg');
@@ -120,24 +210,39 @@ export function initChartTips(): void {
 		if (!best) return hide();
 		if (event.type === 'pointerdown' && event.pointerType !== 'mouse')
 			lastDotTap = performance.now();
-		ring.setAttribute('cx', String(best.x));
-		ring.setAttribute('cy', String(best.y));
-		if (ring.ownerSVGElement !== svg) svg.append(ring);
-		// An open <dialog> (the lightbox) sits in the top layer, above any z-index: the card
-		// has to live inside it to show
-		const host = svg.closest('dialog') ?? document.body;
-		if (card.parentElement !== host) host.append(card);
-		card.replaceChildren(...describe(best.tip));
-		card.style.display = 'block';
-		const left = Math.min(event.clientX + 14, window.innerWidth - card.offsetWidth - 8);
 		// A thumb covers more than a cursor, so a touch gets more room under the card
-		const gap = event.pointerType === 'mouse' ? 12 : 44;
-		const top = event.clientY - card.offsetHeight - gap;
-		card.style.left = `${left}px`;
-		card.style.top = `${top < 8 ? event.clientY + 18 : top}px`;
+		showAt(svg, best, event.clientX, event.clientY, event.pointerType === 'mouse' ? 12 : 44);
 	};
 	document.addEventListener('pointermove', show, { passive: true });
 	document.addEventListener('pointerdown', show, { passive: true });
-	document.addEventListener('scroll', hide, { passive: true });
-	document.addEventListener('keydown', (event) => event.key === 'Escape' && hide());
+	// Scrolling moves a pointer's dot out from under it, but a focused chart's card follows its dot
+	document.addEventListener(
+		'scroll',
+		() => {
+			const svg = focusedChart();
+			if (svg && card.style.display === 'block') showKeyDot(svg, false);
+			else hide();
+		},
+		{ passive: true },
+	);
+	// Only a keyboard focus shows a card: a tap focuses the chart too, and picks its own dot
+	document.addEventListener('focusin', (event) => {
+		const svg = focusedChart();
+		if (svg && event.target === svg && svg.matches(':focus-visible')) showKeyDot(svg, true);
+	});
+	document.addEventListener('focusout', (event) => {
+		if (event.target instanceof SVGSVGElement && event.target.querySelector('g[data-tips]')) hide();
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') return hide();
+		const svg = focusedChart();
+		const group = svg?.querySelector<SVGGElement>('g[data-tips]');
+		if (!svg || !group || event.altKey || event.ctrlKey || event.metaKey) return;
+		const next = steppedIndex(event.key, keyIndex.get(svg) ?? 0, keyOrder(group).length);
+		if (next === null) return;
+		// The arrow keys would otherwise scroll the page
+		event.preventDefault();
+		keyIndex.set(svg, next);
+		showKeyDot(svg, true);
+	});
 }

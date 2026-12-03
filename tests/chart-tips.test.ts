@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { tappedChartDot, tipLines } from '../src/scripts/chart-tips';
+import { spoken, steppedIndex, tappedChartDot, tipLines } from '../src/scripts/chart-tips';
 
 describe('tappedChartDot', () => {
 	afterEach(() => vi.restoreAllMocks());
@@ -9,6 +9,26 @@ describe('tappedChartDot', () => {
 	it('is false before any dot was tapped, even right after the page loads', () => {
 		vi.spyOn(performance, 'now').mockReturnValue(100);
 		expect(tappedChartDot()).toBe(false);
+	});
+});
+
+describe('steppedIndex', () => {
+	it('steps one dot with the arrows and stops at the ends', () => {
+		expect(steppedIndex('ArrowRight', 0, 3)).toBe(1);
+		expect(steppedIndex('ArrowLeft', 0, 3)).toBe(0);
+		expect(steppedIndex('ArrowDown', 2, 3)).toBe(2);
+	});
+
+	it('jumps ten with Page Up and Page Down, and to the ends with Home and End', () => {
+		expect(steppedIndex('PageDown', 5, 100)).toBe(15);
+		expect(steppedIndex('PageUp', 5, 100)).toBe(0);
+		expect(steppedIndex('End', 5, 100)).toBe(99);
+		expect(steppedIndex('Home', 5, 100)).toBe(0);
+	});
+
+	it('ignores other keys, so Tab and Enter keep their usual jobs', () => {
+		expect(steppedIndex('Tab', 1, 3)).toBeNull();
+		expect(steppedIndex('Enter', 1, 3)).toBeNull();
 	});
 });
 
@@ -22,6 +42,12 @@ describe('tipLines', () => {
 
 	it('leaves out the rating when the record has none', () => {
 		expect(tipLines(['Jaws', '1975', '', '26'])).toEqual(['26% of the script kept']);
+	});
+
+	it('reads the card as one line for a screen reader', () => {
+		expect(spoken(['Jaws', '1975', '8.1', '26'])).toBe(
+			'Jaws (1975). IMDb rating 8.1. 26% of the script kept',
+		);
 	});
 
 	it('shows lines as written when the third field is not a number', () => {

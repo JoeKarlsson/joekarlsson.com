@@ -69,12 +69,19 @@ const escapeAttribute = (s) =>
 /** The SVG with the post's alt text as its label, and no XML declaration. Its photos
  * (a collage's cut-outs) load as it nears the screen: an <image href> in inline SVG
  * fetches at load like any image, and a long post's collages took the bandwidth its
- * hero needed. pause-offscreen-scribbles.ts puts href back from data-href. */
+ * hero needed. pause-offscreen-scribbles.ts puts href back from data-href. A chart with
+ * hover cards (data-tips) becomes a tab stop, so a keyboard can step through its dots
+ * (src/scripts/chart-tips.ts). */
 function withLabel(svg, alt) {
-	const markup = svg
+	let markup = svg
 		.replace(/^<\?xml[^>]*>\s*/, '')
 		.trim()
 		.replace(/<image href="\//g, '<image data-href="/');
+	if (markup.includes(' data-tips="'))
+		markup = markup.replace(
+			/<svg\b/,
+			'<svg tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End"',
+		);
 	if (!alt) return markup;
 	// A function, not a replacement string: alt text like "$105 a year" would otherwise
 	// read "$1" as the captured group and paste the <svg> attributes into the label

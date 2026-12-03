@@ -73,6 +73,22 @@ describe('rehype-inline-diagrams', () => {
 		expect(svg.match(/xmlns=/g)).toHaveLength(1);
 	});
 
+	it('makes a chart with hover cards a tab stop, and leaves other figures out of the tab order', () => {
+		const dir = publicDirWith({
+			'images/blog/post/dots.svg': SVG('x').replace(
+				'<rect/>',
+				'<g data-tips="Jaws|1975"><circle/></g>',
+			),
+			'images/blog/post/flow.svg': SVG('x'),
+		});
+		const chart = run(dir, paragraphWithImage('/images/blog/post/dots.svg', 'Dots'));
+		const flow = run(dir, paragraphWithImage('/images/blog/post/flow.svg', 'Flow'));
+		expect(chart.children![0].children![0].value).toMatch(
+			/^<svg tabindex="0" aria-keyshortcuts="[^"]+"/,
+		);
+		expect(flow.children![0].children![0].value).not.toContain('tabindex');
+	});
+
 	it('inlines only the desktop SVG when there is no phone version', () => {
 		const dir = publicDirWith({ 'images/blog/post/flow.svg': SVG('x') });
 		const figure = run(dir, paragraphWithImage('/images/blog/post/flow.svg', 'Flow'));
