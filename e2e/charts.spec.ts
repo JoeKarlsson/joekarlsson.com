@@ -25,6 +25,22 @@ test('a chart with hover cards opens them from the keyboard', async ({ page }) =
 	await expect(card).toBeHidden();
 });
 
+// The wall's rows used to step by their middles, so by running time (Tender Mercies first)
+test('the wall steps its rows top to bottom, scrolls to each, and rings no row', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 700 });
+	await page.goto(POST);
+	const slider = page.getByRole('slider', { name: /Every Best Picture nominee/ }).first();
+	await slider.focus();
+	await page.keyboard.press('Home');
+	await expect(slider).toHaveAttribute('aria-valuetext', /^Airport \(1970\)/);
+	await page.keyboard.press('End');
+	const card = page.locator('.chart-tip');
+	await expect(card).toBeInViewport();
+	await expect(page.locator('.prose svg circle[stroke-width="2.5"]')).toHaveCount(0);
+});
+
 test('the enlarged chart in the lightbox has its own slider, and Escape closes the card first', async ({
 	page,
 }) => {

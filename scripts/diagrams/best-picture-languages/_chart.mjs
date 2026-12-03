@@ -37,10 +37,12 @@ export const langsText = (langs) =>
  * one record per mark, in order. Hit areas are whole rows, columns and cells, bigger than what
  * is drawn. attrs adds group attributes such as data-langs. The render step drops the records
  * from the phone copy, which reads them from the desktop copy (scripts/diagrams/phone-tips.mjs).
+ * The keyboard steps the marks in record order (data-key-order), so write records in the order a
+ * reader would go: rows top to bottom, films by year.
  */
 export function tips(f, records, marks, attrs = '') {
 	f.raw(
-		`<g fill="transparent" stroke="transparent" data-tips="${escapeXml(records.join('\n')).replace(/\n/g, '&#10;')}"${attrs}>${marks.join('')}</g>`,
+		`<g fill="transparent" stroke="transparent" data-key-order="records" data-tips="${escapeXml(records.join('\n')).replace(/\n/g, '&#10;')}"${attrs}>${marks.join('')}</g>`,
 		'groups',
 	);
 }

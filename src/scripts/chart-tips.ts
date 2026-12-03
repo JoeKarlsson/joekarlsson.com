@@ -404,16 +404,21 @@ export function sliderName(alt: string): string {
 	return what ? `Points: ${what}` : 'Points in this chart';
 }
 
-/** A chart's marks in keyboard order: left to right, then top to bottom, skipping any without a record. */
+/** A chart's marks in keyboard order, skipping any without a record: the order its records are
+ * written in when a tip group says so (data-key-order="records": rows, years), otherwise left to
+ * right, then top to bottom (a scatter). Position alone fails rows: a strip's middle sorts by
+ * its length, and a jittered dot by its jitter. */
 const keyOrderOf = new WeakMap<SVGSVGElement, Mark[]>();
 export function keyOrder(svg: SVGSVGElement): Mark[] {
 	let found = keyOrderOf.get(svg);
 	if (!found) {
-		found = chartMarks(svg)
-			.filter((m) => m.tip[0])
-			.map((m) => ({ m, spot: markSpot(m) }))
-			.sort((a, b) => a.spot[0] - b.spot[0] || a.spot[1] - b.spot[1])
-			.map(({ m }) => m);
+		const marks = chartMarks(svg).filter((m) => m.tip[0]);
+		found = svg.querySelector('g[data-key-order="records"]')
+			? marks
+			: marks
+					.map((m) => ({ m, spot: markSpot(m) }))
+					.sort((a, b) => a.spot[0] - b.spot[0] || a.spot[1] - b.spot[1])
+					.map(({ m }) => m);
 		keyOrderOf.set(svg, found);
 	}
 	return found;
@@ -603,8 +608,16 @@ export function initChartTips(): void {
 		const mark = keyOrder(svg)[index];
 		if (!matrix || !mark) return;
 		const point = markSpot(mark);
-		const at = new DOMPoint(point[0], point[1]).matrixTransform(matrix);
-		showAt(svg, matrix, mark, point, null, at.x, at.y, 12);
+		let at = new DOMPoint(point[0], point[1]).matrixTransform(matrix);
+		// The arrow keys don't scroll the page, so a mark off screen (the wall is taller than a
+		// laptop window) is brought to the middle of it
+		if (at.y < 0 || at.y > window.innerHeight) {
+			window.scrollBy({ top: at.y - window.innerHeight / 2, behavior: 'instant' });
+			at = new DOMPoint(point[0], point[1]).matrixTransform(svg.getScreenCTM() ?? matrix);
+		}
+		showAt(svg, svg.getScreenCTM() ?? matrix, mark, point, null, at.x, at.y, 12);
+		// A ring belongs on a dot: a row's, column's or cell's middle is no value, so the card alone names it
+		if (mark.kind !== 'point') ring.remove();
 		const slider = sliderOf.get(svg);
 		slider?.setAttribute('aria-valuenow', String(index + 1));
 		slider?.setAttribute('aria-valuetext', spoken(mark.tip));
