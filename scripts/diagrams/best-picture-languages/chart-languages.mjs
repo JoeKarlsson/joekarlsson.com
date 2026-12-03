@@ -87,6 +87,7 @@ function chart(f, { W, H, phone }) {
 	// Hover: every cell, with the films that make it up
 	tips(
 		f,
+		'Minutes of each language, by decade',
 		LANGS.flatMap((l) =>
 			DEC.map((d) =>
 				[

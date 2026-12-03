@@ -65,15 +65,17 @@ function chart(f, { W, H, phone }) {
 	});
 	// The nominee slots doubled at the 2010 ceremony: a muted marker, so the count isn't read alone
 	const slotsX = x(MORE_SLOTS) - colW / 2;
+	// On a phone the note sits a line lower, so it doesn't run on from the period count above it
+	const slotsY = yc(3.4) + (phone ? 28 : 18);
 	f.raw(
-		`<line x1="${n(slotsX)}" y1="${n(yc(3.4) + 6)}" x2="${n(slotsX)}" y2="${n(t1)}" stroke="${MUTED}" stroke-dasharray="2 3"/>`,
+		`<line x1="${n(slotsX)}" y1="${n(slotsY - 12)}" x2="${n(slotsX)}" y2="${n(t1)}" stroke="${MUTED}" stroke-dasharray="2 3"/>`,
 		'groups',
 	);
 	(phone
 		? ['5 nominees a year', 'until 2009; 8-10 after']
 		: ['5 nominees a year until 2009;', 'then 8 to 10 a year']
 	).forEach((line, i) =>
-		f.text(slotsX - 6, yc(3.4) + 18 + i * 17, line, { size: 13, color: MUTED, anchor: 'end' }),
+		f.text(slotsX - 6, slotsY + i * 17, line, { size: 13, color: MUTED, anchor: 'end' }),
 	);
 	// Bottom panel: membership
 	const b0 = t1 + (phone ? 70 : 70);
@@ -147,12 +149,16 @@ function chart(f, { W, H, phone }) {
 	const filmsIn = (rows) => rows.reduce((sum, [, fs]) => sum + fs.length, 0);
 	const early = ceremonies(1971, 2018);
 	const late = ceremonies(2019, 2026);
-	f.text(L + 4, yc(3.4), `1971-2018: ${filmsIn(early)} films in ${early.length} ceremonies`, {
+	// The two periods read as a pair: the same form on each side, short enough to share a phone's line
+	const period = phone
+		? `1971-2018: ${filmsIn(early)} in ${early.length}`
+		: `1971-2018: ${filmsIn(early)} films in ${early.length} ceremonies`;
+	f.text(L + 4, yc(3.4), period, {
 		size: 13,
 		anchor: 'start',
 		color: MUTED,
 	});
-	f.text(R, yc(3.4), `${phone ? '' : '2019-2026: '}${filmsIn(late)} in ${late.length}`, {
+	f.text(R, yc(3.4), `${phone ? '2019-26' : '2019-2026'}: ${filmsIn(late)} in ${late.length}`, {
 		size: 13,
 		anchor: 'end',
 		color: COLORS.pink,
@@ -161,6 +167,7 @@ function chart(f, { W, H, phone }) {
 	// Hover: each ceremony's whole column, then the membership points
 	tips(
 		f,
+		'Nominees mostly in another language, per ceremony',
 		[
 			...DATA.perCeremony.map(([yr, fs]) =>
 				[

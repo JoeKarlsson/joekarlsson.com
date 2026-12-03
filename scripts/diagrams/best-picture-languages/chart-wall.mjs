@@ -45,6 +45,7 @@ function chart(f, { W, H, phone }) {
 	// Hover: one row per film; the card names the film and, along the row, that minute's language
 	tips(
 		f,
+		'Every Best Picture nominee, 1970 to 2025',
 		DATA.films.map(
 			([t, yr, sh, , langs]) => `${t}|${yr}|${share(sh)} not in English|${langsText(langs)}`,
 		),

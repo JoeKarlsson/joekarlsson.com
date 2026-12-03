@@ -38,11 +38,12 @@ export const langsText = (langs) =>
  * is drawn. attrs adds group attributes such as data-langs. The render step drops the records
  * from the phone copy, which reads them from the desktop copy (scripts/diagrams/phone-tips.mjs).
  * The keyboard steps the marks in record order (data-key-order), so write records in the order a
- * reader would go: rows top to bottom, films by year.
+ * reader would go: rows top to bottom, films by year. name names the chart's keyboard slider
+ * (data-slider-name), short enough to hear before its first card.
  */
-export function tips(f, records, marks, attrs = '') {
+export function tips(f, name, records, marks, attrs = '') {
 	f.raw(
-		`<g fill="transparent" stroke="transparent" data-key-order="records" data-tips="${escapeXml(records.join('\n')).replace(/\n/g, '&#10;')}"${attrs}>${marks.join('')}</g>`,
+		`<g fill="transparent" stroke="transparent" data-key-order="records" data-slider-name="${escapeXml(name)}" data-tips="${escapeXml(records.join('\n')).replace(/\n/g, '&#10;')}"${attrs}>${marks.join('')}</g>`,
 		'groups',
 	);
 }

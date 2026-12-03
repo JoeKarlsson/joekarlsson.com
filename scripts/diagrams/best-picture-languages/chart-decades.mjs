@@ -105,6 +105,7 @@ function chart(f, { W, H, phone }) {
 	// Hover: every dot, then every decade's median bar
 	tips(
 		f,
+		'Non-English share of each nominee, by decade',
 		[
 			...all.map(
 				([[t, yr, s, , langs]]) => `${t}|${yr}|${share(s)} not in English|${langsText(langs)}`,

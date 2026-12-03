@@ -393,15 +393,19 @@ export function steppedIndex(key: string, index: number, count: number): number 
 	return Math.min(count - 1, Math.max(0, index + step[key]));
 }
 
-/** A slider's name from its chart's alt text, so two charts on a page don't share one:
- * "Dot chart: the correlation between X and Y, by genre." gives "Points: the correlation
- * between X and Y". */
-export function sliderName(alt: string): string {
-	const sentence = alt.split('. ')[0] ?? '';
-	const what = (sentence.includes(': ') ? sentence.slice(sentence.indexOf(': ') + 2) : sentence)
-		.split(', ')[0]
-		.trim();
-	return what ? `Points: ${what}` : 'Points in this chart';
+/** A slider's name: the one its chart gives (data-slider-name), else what the alt text's first
+ * sentence says the chart shows, so two charts on a page don't share one. "Scatter chart of 2,312
+ * films: Metascore across, ..." gives "Scatter chart of 2,312 films"; "Dot chart: the correlation
+ * between X and Y, by genre." gives "the correlation between X and Y", since "Dot chart" alone
+ * names nothing. */
+export function sliderName(alt: string, given?: string | null): string {
+	if (given?.trim()) return given.trim();
+	const sentence = (alt.split('. ')[0] ?? '').trim();
+	const colon = sentence.indexOf(': ');
+	const head = colon < 0 ? sentence : sentence.slice(0, colon);
+	const what =
+		colon >= 0 && head.split(' ').length < 3 ? sentence.slice(colon + 2).split(', ')[0] : head;
+	return what.trim() || 'Chart';
 }
 
 /** A chart's marks in keyboard order, skipping any without a record: the order its records are
@@ -440,7 +444,13 @@ function addSlider(svg: SVGSVGElement): void {
 	slider.className = 'chart-slider';
 	slider.tabIndex = 0;
 	slider.setAttribute('role', 'slider');
-	slider.setAttribute('aria-label', sliderName(svg.getAttribute('aria-label') ?? ''));
+	slider.setAttribute(
+		'aria-label',
+		sliderName(
+			svg.getAttribute('aria-label') ?? '',
+			svg.querySelector('g[data-slider-name]')?.getAttribute('data-slider-name'),
+		),
+	);
 	slider.setAttribute('aria-valuemin', '1');
 	slider.setAttribute('aria-valuemax', String(order.length));
 	slider.setAttribute('aria-valuenow', '1');
@@ -607,6 +617,11 @@ export function initChartTips(): void {
 		const index = keyIndex.get(svg) ?? 0;
 		const mark = keyOrder(svg)[index];
 		if (!matrix || !mark) return;
+		// A chart still drawing itself in jumps to its finished frame (the still layer reduced motion
+		// shows), so the first card doesn't sit on an empty chart
+		for (const live of svg.querySelectorAll<SVGElement>('.anim-live')) live.style.display = 'none';
+		for (const still of svg.querySelectorAll<SVGElement>('.anim-still'))
+			still.style.display = 'inline';
 		const point = markSpot(mark);
 		let at = new DOMPoint(point[0], point[1]).matrixTransform(matrix);
 		// The arrow keys don't scroll the page, so a mark off screen (the wall is taller than a

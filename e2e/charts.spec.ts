@@ -10,7 +10,8 @@ test('a chart with hover cards opens them from the keyboard', async ({ page }) =
 	await slider.scrollIntoViewIfNeeded();
 	// The SVG itself stays an image, out of the tab order
 	await expect(page.locator('.prose svg[tabindex]')).toHaveCount(0);
-	await expect(slider).toHaveAttribute('aria-label', /^Points/);
+	// Named by its chart (data-slider-name), with no generic prefix
+	await expect(slider).toHaveAttribute('aria-label', /^(?!Points)[A-Z]/);
 	await slider.focus();
 	// focus() alone isn't :focus-visible in every browser; a key press is
 	await page.keyboard.press('ArrowRight');
@@ -35,6 +36,9 @@ test('the wall steps its rows top to bottom, scrolls to each, and rings no row',
 	await slider.focus();
 	await page.keyboard.press('Home');
 	await expect(slider).toHaveAttribute('aria-valuetext', /^Airport \(1970\)/);
+	// The card shows on the finished wall: the cover that wipes down to draw it in is gone
+	const wall = page.locator('.prose .diagram-wide svg:has(g[data-slider-name^="Every"])');
+	await expect(wall.locator('.anim-live')).toHaveCSS('display', 'none');
 	await page.keyboard.press('End');
 	const card = page.locator('.chart-tip');
 	await expect(card).toBeInViewport();

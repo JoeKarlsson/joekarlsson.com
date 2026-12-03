@@ -137,6 +137,7 @@ function chart(f, { W, H, phone }) {
 	// Hover: each film's whole row
 	tips(
 		f,
+		'What each script marks against what the film says',
 		ENGLISH_FILMS.map(
 			(s) =>
 				`${s.title}|${s.year}|script marks ${share(s.planned)}|${share(s.measured)} heard in the film`,
@@ -197,7 +198,8 @@ function chart(f, { W, H, phone }) {
 			const labelX = Math.max(x1, x2) + 10;
 			const done = shown(2.6);
 			out.push(
-				label(el, labelX, y(i), share(s.measured), {
+				// One decimal on every row, so 8.0% doesn't sit as "8%" next to 32.8%
+				label(el, labelX, y(i), `${(s.measured * 100).toFixed(1)}%`, {
 					size: 13,
 					anchor: 'start',
 					weight: 400,

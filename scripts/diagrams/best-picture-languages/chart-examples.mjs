@@ -47,6 +47,7 @@ function chart(f, { W, H, phone }) {
 	});
 	tips(
 		f,
+		'Four films, minute by minute',
 		FILMS.map((t) => {
 			const [, year, sh, , langs] = film(t);
 			return `${t}|${year}|${share(sh)} not in English|${langsText(langs)}`;
