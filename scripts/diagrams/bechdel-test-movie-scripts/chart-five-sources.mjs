@@ -1,16 +1,20 @@
 // Five rating sites, one row each: the pass rate of the films each site rates lowest (hollow dot)
-// and highest (solid dot). The fan sites slide left, the critic sites slide right.
+// and highest (solid dot). The fan sites slide left, the critic sites slide right. Each row says
+// its two rating bands and its film count; Letterboxd, only the films Joe reviewed, is dashed.
 import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, prog, title } from './_chart.mjs';
 
 const ROWS = DATA.sources;
+const SMALL = 'Letterboxd';
+const detail = (s) =>
+	`${s.highBand} vs ${s.lowBand} · ${s.name === SMALL ? `${s.n} I reviewed` : `${s.n.toLocaleString()} films`}`;
 
-export const alt = `Dot chart: the share of films that pass the Bechdel test by bechdeltest.com readers' verdicts, for the films each rating site rates lowest and highest. ${ROWS.map((s) => `${s.name} (${s.who}, ${s.n} films): ${s.low}% of films rated ${s.lowBand}, ${s.high}% of films rated ${s.highBand}.`).join(' ')}`;
+export const alt = `Dot chart: the share of films that pass the Bechdel test by bechdeltest.com readers' verdicts, for the films each rating site rates lowest and highest. ${ROWS.map((s) => `${s.name} (${s.who}, ${s.name === SMALL ? `only the ${s.n} films I've reviewed, drawn dashed` : `${s.n.toLocaleString()} films`}): ${s.low}% of films rated ${s.lowBand}, ${s.high}% of films rated ${s.highBand}.`).join(' ')}`;
 
 function chart(f, { W, H, phone }) {
-	const L = phone ? 24 : 190;
+	const L = phone ? 24 : 262;
 	const R = W - (phone ? 24 : 34);
-	const top = phone ? 118 : 110;
-	const rowH = phone ? 74 : 52;
+	const top = phone ? 134 : 110;
+	const rowH = phone ? 88 : 60;
 	const x = (v) => L + ((v - 35) / (70 - 35)) * (R - L);
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
 	title(
@@ -43,12 +47,12 @@ function chart(f, { W, H, phone }) {
 	});
 	ROWS.forEach((s, i) => {
 		const cy = top + i * rowH + (phone ? 22 : 0);
-		const nameY = phone ? cy - 36 : cy;
 		if (phone) {
-			f.text(L, nameY, `${s.name} (${s.who})`, { size: 14, anchor: 'start', weight: 700 });
+			f.text(L, cy - 52, `${s.name} (${s.who})`, { size: 14, anchor: 'start', weight: 700 });
+			f.text(L, cy - 34, detail(s), { size: 13, anchor: 'start', color: MUTED });
 		} else {
-			f.text(L - 16, cy - 8, s.name, { size: 14, anchor: 'end', weight: 700 });
-			f.text(L - 16, cy + 10, s.who, { size: 13, anchor: 'end', color: MUTED });
+			f.text(L - 16, cy - 9, `${s.name} (${s.who})`, { size: 14, anchor: 'end', weight: 700 });
+			f.text(L - 16, cy + 9, detail(s), { size: 13, anchor: 'end', color: MUTED });
 		}
 	});
 	layers(f, phone, (el) => {
@@ -62,7 +66,14 @@ function chart(f, { W, H, phone }) {
 			out.push(
 				el(
 					'line',
-					{ x1: n(x(s.low)), y1: n(cy), y2: n(cy), stroke: color, 'stroke-width': 3 },
+					{
+						x1: n(x(s.low)),
+						y1: n(cy),
+						y2: n(cy),
+						stroke: color,
+						'stroke-width': 3,
+						...(s.name === SMALL && { 'stroke-dasharray': '5 4' }),
+					},
 					{ x2: (t) => n(x(pos(t))) },
 				),
 				el('circle', {
@@ -86,8 +97,8 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-const H_DESK = 110 + ROWS.length * 52 + 40;
-const H_PHONE = 118 + ROWS.length * 74 + 66;
+const H_DESK = 110 + ROWS.length * 60 + 32;
+const H_PHONE = 134 + ROWS.length * 88 + 52;
 export const desktop = {
 	height: H_DESK,
 	draw: (f) => chart(f, { W: 640, H: H_DESK, phone: false }),

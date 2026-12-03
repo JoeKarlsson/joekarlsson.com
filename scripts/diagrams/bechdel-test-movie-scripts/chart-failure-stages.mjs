@@ -63,7 +63,7 @@ function chart(f, { W, H, phone }) {
 						{ width: (t) => n(w * pr(t)) },
 					),
 				);
-				if (v >= 7)
+				if (v >= 4)
 					out.push(
 						label(el, x0 + w / 2, yTop + barH / 2, `${v}%`, {
 							size: 13,

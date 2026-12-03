@@ -4,8 +4,8 @@ import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, prog, title } fr
 
 const ROWS = DATA.decades;
 const SERIES = [
-	{ key: 'parser', name: 'Pass rate, my parser', short: 'Pass, parser', color: COLORS.chalk },
-	{ key: 'readers', name: 'Pass rate, readers', short: 'Pass, readers', color: MUTED },
+	{ key: 'parser', name: 'Pass rate, my parser', short: 'Pass, parser', color: MUTED },
+	{ key: 'readers', name: 'Pass rate, readers', short: 'Pass, readers', color: COLORS.chalk },
 	{ key: 'words', name: "Women's share of words", short: "Women's words", color: COLORS.pink },
 ];
 

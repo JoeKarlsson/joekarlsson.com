@@ -46,7 +46,7 @@ function chart(f, { W, H, phone }) {
 		}
 		const barW = W - 2 * x0;
 		let acc = 0;
-		const colors = ['#5a5a5a', '#8c8c8c', COLORS.pink, '#c9c3b8'];
+		const colors = ['#5a5a5a', '#8c8c8c', '#ededed', '#c9c3b8'];
 		V.ages.forEach(([a, c], k) => {
 			const w = (c / ageTotal) * barW;
 			const xx = x0 + acc;
