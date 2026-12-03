@@ -3,11 +3,15 @@ title: 'I compared 2,112 movie scripts with what was actually said on screen. Ba
 shareTitle: 'I compared 2,112 scripts with the screen. Bad movies threw their scripts out'
 seoTitle: 'How much of a movie script ends up on screen?'
 date: 2026-11-24
+updatedDate: 2026-12-03
 slug: 'script-vs-screen'
 description: 'I lined up 2,112 screenplays with what was said on screen. The further a movie strays from its script, the worse it tends to be rated. Jaws strayed anyway.'
 categories: ['Web Dev']
 tags: ['bechdel', 'digital-humanities', 'data-analysis', 'film', 'screenplays']
 tldr: 'I lined up 2,112 screenplays, word for word, with the subtitles of the films they became. Films rated under 6 on IMDb kept 30% of their scripts, and films rated 8 or more kept 50%. Some of the best movies ever made threw their scripts out anyway. My read: going off the page is a gamble that usually loses, and the wins need a rare kind of director.'
+corrections:
+  - date: 2026-12-03
+    note: 'I said the pattern holds inside every big genre. It holds in most, but in biopics and history films better-rated films kept slightly less. I also flipped the rating chart so rating is on the vertical axis, and added how I checked subtitle quality.'
 faq:
   - question: 'How much of a movie script actually ends up in the film?'
     answer: "Less than half, word for word. Across 2,112 screenplays lined up with the English subtitles of the released films, the median film keeps 42% of its script's dialogue exactly as written. The middle half of films keep between 26% and 61%. A reworded line counts as lost, so this measures exact wording, not plot."
@@ -76,9 +80,9 @@ I lined up 2,112 movie scripts, word by word, with the English subtitles of the 
 
 Going off script is a gamble, and most of the time it loses. The famous wins, like <a href="/reviews/jaws/" target="_blank" rel="noopener"><em>Jaws</em></a> and _Blade Runner_, are why it looks like a better bet than it is.
 
-![Scatter chart of 2,112 films: IMDb rating against the share of the script's dialogue said word for word on screen. The median rises with the rating: 30% for films rated under 6, 38% for 6 to 7, 47% for 7 to 8 and 50% for 8 and up. Big exceptions both ways: Interstellar (rated 8.7, 9% kept) and Bridesmaids (6.8, 6%) near the bottom, The Princess Bride (8.0, 97%) at the top.](/images/blog/script-vs-screen/chart-rating.svg)
+![Scatter chart of 2,112 films: the share of the script's dialogue said word for word on screen, against IMDb rating. The dots form a wide cloud that tilts up a little. The median rating rises from 6.6 for films that kept under 20% of their script to 7.3 for films that kept 80% or more (6.9 for 20% to 40%, 7.0 for 40% to 60%, 7.2 for 60% to 80%). Big exceptions both ways: Interstellar kept 9% and is rated 8.7, Battlefield Earth kept 17% and is rated 2.5, and The Princess Bride kept 97% and is rated 8.0.](/images/blog/script-vs-screen/chart-rating-by-kept.svg)
 
-Movies rated under 6 on IMDb kept 30% of their scripts. Movies rated 8 or higher kept 50%. Hover over or tap a dot to find a film. It's a real pattern with plenty of exceptions.
+Movies rated under 6 on IMDb kept 30% of their scripts. Movies rated 8 or higher kept 50%. Seen the other way, the median rating climbs from 6.6 for films that kept under 20% of their script to 7.3 for films that kept 80% or more. Hover over or tap a dot to find a film. It's a real pattern, but a weak one with plenty of exceptions.
 
 ## The odds of going off script
 
@@ -98,7 +102,7 @@ So a film that kept under 20% of its script is about seven times as likely to be
 
 Famous movies might just have better scripts online: studios publish polished final versions of their prestige films, and those match the screen better than an early draft would. So I compared like with like.
 
-The study has 640 shooting scripts and 131 early drafts, and better-rated films keep more of their scripts in both. It holds for films from before 1990, from 1990 to 2009, and from 2010 on, and inside every big genre, from dramas to action movies. Here's the share of the script kept word for word, as a median:
+The study has 640 shooting scripts and 131 early drafts, and better-rated films keep more of their scripts in both. It holds for films from before 1990, from 1990 to 2009, and from 2010 on, and inside most big genres, from dramas to action movies. Biopics and history films are the exceptions: there, better-rated films kept slightly less. Here's the share of the script kept word for word, as a median:
 
 | IMDb rating | Films | All | Shooting | Early drafts |
 | ----------- | ----: | --: | -------: | -----------: |
@@ -177,7 +181,7 @@ I didn't set out to study script rewrites. I run [Bechdel Script Test](https://b
 
 ![How each film is scored, on one line from Blade Runner. The script has Pris say "I have some, but I have to find out where they are staying." The subtitles have "I have some, but I have to find them." Lined up word by word, in order, 8 of the script's 13 words are said; a word counts only if most of the film's subtitle versions have it. Blade Runner's whole script scores 19%.](/images/blog/script-vs-screen/diagram-counting.svg)
 
-For each film I took the share of the script's dialogue words that turn up in the English subtitles in the same order. A reworded line counts as lost, so this measures exact wording, not plot. Subtitles shorten speech, so I listened to 100 lines my tool called cut or reworded, in the films themselves; about nine in ten were.
+For each film I took the share of the script's dialogue words that turn up in the English subtitles in the same order. A reworded line counts as lost, so this measures exact wording, not plot. Subtitles shorten speech, so I listened to 100 lines my tool called cut or reworded, in the films themselves; about nine in ten were. Cheap films don't get sloppier subtitles here: the subtitle versions of better-rated films agree with each other slightly less, and on the 1,860 films whose versions agree 80% or more, the pattern is the same. Only dialogue counts, so cut action and description don't show up.
 
 The limits: subtitles aren't a transcript, and "not in the script" means not in the draft I had. A single film's score depends on which version of its script is online: Judd Apatow's _Knocked Up_ kept 96% of its script and his _Funny People_ 11%, and the _Knocked Up_ script online is probably a transcript, so trust the patterns more than any one dot. Scripts online skew popular, American and recent. Ratings are IMDb's, as of November 2026. I couldn't find a good explanation for why war and sport movies sit at the bottom with action. The method and every check are in [METHODS.md](https://github.com/JoeKarlsson/bechdel-test/blob/main/docs/page-vs-screen/METHODS.md).
 

@@ -12,7 +12,7 @@ heroAlt: 'Works on My Machine card for Bad Movies Threw Out Their Scripts, with 
 
 I lined up 2,112 movie scripts, word by word, with the English subtitles of the films they became, to see how much of the plan survives. The typical movie keeps 42% of its script's dialogue word for word. And the less of its script a movie kept, the worse people tend to rate it.
 
-![Scatter chart of 2,112 films: IMDb rating against the share of the script's dialogue said word for word on screen. The median rises with the rating: 30% for films rated under 6, 38% for 6 to 7, 47% for 7 to 8 and 50% for 8 and up. Big exceptions both ways: Interstellar (rated 8.7, 9% kept) and Bridesmaids (6.8, 6%) near the bottom, The Princess Bride (8.0, 97%) at the top.](/images/blog/script-vs-screen/chart-rating.svg)
+![Scatter chart of 2,112 films: the share of the script's dialogue said word for word on screen, against IMDb rating. The dots form a wide cloud that tilts up a little. The median rating rises from 6.6 for films that kept under 20% of their script to 7.3 for films that kept 80% or more (6.9 for 20% to 40%, 7.0 for 40% to 60%, 7.2 for 60% to 80%). Big exceptions both ways: Interstellar kept 9% and is rated 8.7, Battlefield Earth kept 17% and is rated 2.5, and The Princess Bride kept 97% and is rated 8.0.](/images/blog/script-vs-screen/chart-rating-by-kept.svg)
 
 Going off script is a gamble, and most of the time it loses. The famous wins, like _Jaws_ and _Blade Runner_, are why it looks like a better bet than it is.
 
