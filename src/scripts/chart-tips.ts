@@ -396,7 +396,7 @@ export function steppedIndex(key: string, index: number, count: number): number 
 /** A slider's name: the one its chart gives (data-slider-name), else what the alt text's first
  * sentence says the chart shows, so two charts on a page don't share one. "Scatter chart of 2,312
  * films: Metascore across, ..." gives "Scatter chart of 2,312 films"; "Dot chart: the correlation
- * between X and Y, by genre." gives "the correlation between X and Y", since "Dot chart" alone
+ * between X and Y, by genre." gives "The correlation between X and Y", since "Dot chart" alone
  * names nothing. */
 export function sliderName(alt: string, given?: string | null): string {
 	if (given?.trim()) return given.trim();
@@ -405,7 +405,8 @@ export function sliderName(alt: string, given?: string | null): string {
 	const head = colon < 0 ? sentence : sentence.slice(0, colon);
 	const what =
 		colon >= 0 && head.split(' ').length < 3 ? sentence.slice(colon + 2).split(', ')[0] : head;
-	return what.trim() || 'Chart';
+	const name = what.trim();
+	return name ? name[0].toUpperCase() + name.slice(1) : 'Chart';
 }
 
 /** A chart's marks in keyboard order, skipping any without a record: the order its records are

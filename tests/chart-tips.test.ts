@@ -21,7 +21,7 @@ describe('sliderName', () => {
 			),
 		).toBe('Scatter chart of 2,112 films');
 		expect(sliderName('Dot chart: the correlation between kept and rating, by genre. More.')).toBe(
-			'the correlation between kept and rating',
+			'The correlation between kept and rating',
 		);
 		expect(sliderName('')).toBe('Chart');
 	});
@@ -30,7 +30,7 @@ describe('sliderName', () => {
 		expect(sliderName('Grid of minutes of speech in eight languages.', 'Minutes by decade')).toBe(
 			'Minutes by decade',
 		);
-		expect(sliderName('Dot chart: shares, by decade.', '  ')).toBe('shares');
+		expect(sliderName('Dot chart: shares, by decade.', '  ')).toBe('Shares');
 	});
 });
 
