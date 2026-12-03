@@ -1,12 +1,17 @@
 // Pass rate by genre and IMDb rating, readers' verdicts. Brighter pink passes more. Cells with
 // fewer than 10 films stay blank; each cell prints its film count under the rate. Reading across a row shows the drop inside a single genre.
-import { COLORS, DATA, MUTED, label, layers, n, panel, prog, title } from './_chart.mjs';
+import { DATA, MUTED, label, layers, n, panel, prog, title } from './_chart.mjs';
 
 const ROWS = DATA.heatmap;
+// Between 66% and 68% neither label color reaches 4.5:1 on this ramp
+const dead = ROWS.flatMap((r) => r.cells).find((c) => c.pass >= 66 && c.pass <= 68);
+if (dead) throw new Error(`a ${dead.pass}% cell has no label color with 4.5:1 contrast`);
+const ink = (v) => (v >= 66 ? '#111' : '#fff');
 const BANDS = ['Under 6', '6 to 7', '7 to 8', '8+'];
 const shade = (v) => {
-	// #3a3a3a at 25% pass (lighter than the panel, so the lowest cells still read), the site pink at 80%
-	const t = Math.max(0, Math.min(1, (v - 25) / 55));
+	// #3a3a3a at 25% pass (lighter than the panel, so the lowest cells still read), the site pink at 85%,
+	// so every cell's label reaches 4.5:1 in white (up to 65%) or near-black (66% up)
+	const t = Math.max(0, Math.min(1, (v - 25) / 60));
 	const mix = (a, b) => Math.round(a + (b - a) * t);
 	return `rgb(${mix(58, 255)},${mix(58, 79)},${mix(58, 216)})`;
 };
@@ -50,7 +55,7 @@ function chart(f, { W, H, phone }) {
 					),
 					label(el, x0 + (cw - 4) / 2, y0 + (ch - 4) / 2 - 7, `${c.pass}%`, {
 						size: 13,
-						color: c.pass >= 55 ? '#111' : COLORS.paper,
+						color: ink(c.pass),
 						anims: { opacity: shown },
 					}),
 					label(
@@ -61,7 +66,7 @@ function chart(f, { W, H, phone }) {
 						{
 							size: 13,
 							weight: 400,
-							color: c.pass >= 55 ? '#111' : COLORS.paper,
+							color: ink(c.pass),
 							anims: { opacity: shown },
 						},
 					),
