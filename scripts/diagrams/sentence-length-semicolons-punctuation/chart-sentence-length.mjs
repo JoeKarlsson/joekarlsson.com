@@ -3,6 +3,7 @@
 // glued sentences, counted at the rate each mark actually glues (the post's 40%); the dashed
 // line is the upper bound with every semicolon and colon counted as a stop (48%).
 import {
+	span,
 	COLORS,
 	DATA,
 	MUTED,
@@ -18,8 +19,15 @@ import {
 
 const P = DATA.sentence_length_50yr;
 
-export const alt =
-	'Line chart of median sentence length in 938 dated Project Gutenberg books (duplicate copies removed), by 50-year period from 1600 to 1974. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at 31.1 words in 1700–49 and fall to 14.5 in 1900–49 and 12.5 in 1950–74. Counting each semicolon and colon as a stop only as often as it glues two clauses, the second line runs from 23.6 in 1700–49 to 13.6 in 1900–49, so about 40% of the drop is punctuation. Counting every semicolon and colon as a stop, a dashed line runs from 21.9 to 13.3. The lines meet at about 12.4 in 1950–74. The gap, the glued sentences, is widest before 1800.';
+// "1700-1749" reads as "1700–49" in the alt text
+const peak = P.reduce((top, p) => (p.between_periods > top.between_periods ? p : top));
+const modern = P.find((p) => p.period.startsWith('1900'));
+const last = P.at(-1);
+const books = P.reduce((sum, p) => sum + p.n, 0);
+// "about 40%; every weighted count in the paper 34-49%" -> "about 40%"
+const GLUED_SHARE = DATA.every_count_headline.split(';')[0];
+
+export const alt = `Line chart of median sentence length in ${books} dated Project Gutenberg books (duplicate copies removed), by 50-year period from ${P[0].period.slice(0, 4)} to ${last.period.slice(-4)}. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at ${peak.between_periods} words in ${span(peak.period)} and fall to ${modern.between_periods} in ${span(modern.period)} and ${last.between_periods} in ${span(last.period)}. Counting each semicolon and colon as a stop only as often as it glues two clauses, the second line runs from ${peak.between_weighted_stops} in ${span(peak.period)} to ${modern.between_weighted_stops} in ${span(modern.period)}, so ${GLUED_SHARE} of the drop is punctuation. Counting every semicolon and colon as a stop, a dashed line runs from ${peak.between_stops} to ${modern.between_stops}. The lines meet at about ${last.between_stops} in ${span(last.period)}. The gap, the glued sentences, is widest before 1800.`;
 
 const T_DRAW = 0.3;
 const DRAW = 1.6;

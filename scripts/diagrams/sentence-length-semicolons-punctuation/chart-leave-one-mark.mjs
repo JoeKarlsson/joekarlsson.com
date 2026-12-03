@@ -2,6 +2,7 @@
 // gets without that mark. None falls far, and the top three (period, colon, comma) sit within a
 // few books of each other, so no bar is singled out.
 import {
+	inWords,
 	COLORS,
 	DATA,
 	MUTED,
@@ -32,8 +33,15 @@ const ROWS = Object.entries(LO.without).sort((a, b) => a[1] - b[1]);
 const T0 = 0.6;
 const EACH = 0.15;
 
-export const alt =
-	'Bar chart: how often punctuation alone names the author when one of the ten tracked marks is left out of the fingerprint, against 35.5% with all ten, counting one copy of each work. Without the period: 31.2%. Without the colon: 31.6%. Without the comma: 31.8%. Without the exclamation mark: 32.7%. Without the semicolon or parentheses: 32.9%. Without the apostrophe: 33.3%. Without the question mark: 33.5%. Without the dash: 33.6%. Without the double quote: 34.1%. No single mark carries the signature.';
+// Marks that score the same share a sentence ("the semicolon or parentheses")
+const TIED = [];
+for (const [mark, share] of ROWS) {
+	const last = TIED.at(-1);
+	if (last && last.share === share) last.names.push(NAMES[mark]);
+	else TIED.push({ share, names: [NAMES[mark]] });
+}
+const MARKS = inWords(ROWS.length);
+export const alt = `Bar chart: how often punctuation alone names the author when one of the ${MARKS} tracked marks is left out of the fingerprint, against ${LO.none.toFixed(1)}% with all ${MARKS}, counting one copy of each work. ${TIED.map(({ share, names }) => `Without the ${names.join(' or ')}: ${share.toFixed(1)}%.`).join(' ')} No single mark carries the signature.`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 160 : 210;

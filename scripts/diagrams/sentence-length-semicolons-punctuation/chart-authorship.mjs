@@ -17,8 +17,7 @@ const A = DATA.authorship;
 const T0 = 0.3;
 const ROW = 0.07;
 
-export const alt =
-	'Punctuation alone names the author of 229 of 645 books (35.5%), across 122 authors with three or more works, counting one copy of each work: the books drop as dots into a pink pile named right and a larger chalk pile named wrong. Underneath, on a percent scale: with author labels shuffled, the same test gets 0.9% (chance is 1 in 122); with labels shuffled only among books of the same genre, 3.3%. Books not flagged as translations alone get 41%.';
+export const alt = `Punctuation alone names the author of ${A.right} of ${A.books} books (${A.rate}%), across ${A.authors} authors with three or more works, counting one copy of each work: the books drop as dots into a pink pile named right and a larger chalk pile named wrong. Underneath, on a percent scale: with author labels shuffled, the same test gets ${A.shuffled_mean}% (chance is 1 in ${A.authors}); with labels shuffled only among books of the same genre, ${A.genre_shuffled_mean}%. Books not flagged as translations alone get ${Math.round(A.english_only)}%.`;
 
 function chart(f, { W, H, phone }) {
 	const cols = phone ? 16 : 24;

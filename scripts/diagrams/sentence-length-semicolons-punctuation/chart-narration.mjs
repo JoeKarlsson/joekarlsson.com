@@ -1,6 +1,7 @@
 // Narration alone, dialogue removed, against all the text: both fall together, so the
 // shorter sentence isn't just dialogue.
 import {
+	span,
 	COLORS,
 	DATA,
 	MUTED,
@@ -19,8 +20,13 @@ const P = DATA.narration.filter((p) => Number(p.period.slice(0, 4)) >= 1700);
 const T0 = 0.3;
 const DRAW = 2;
 
-export const alt =
-	'Line chart of median words between stops (periods, question marks, exclamation marks, semicolons and colons), by 50-year period from 1700–49 to 1950–74, in the 883 deduplicated books that still have a full text. Narration alone, with every quoted word removed, falls from 21.9 words in 1700–49 to 14.6 in 1900–49. All the text falls from 21.9 to 13.3. The two lines fall together, so sentences got shorter outside dialogue too. 1700–49 has only 16 books and 1950–74 only 17, where narration sits at 14.9 and all the text at 13.2.';
+// "1700-1749" reads as "1700–49" in the alt text
+const at = (start) => P.find((p) => p.period.startsWith(start));
+const [first, last] = [P[0], P.at(-1)];
+const [early, modern] = [at('1700'), at('1900')];
+const books = DATA.narration.reduce((sum, p) => sum + p.n, 0);
+
+export const alt = `Line chart of median words between stops (periods, question marks, exclamation marks, semicolons and colons), by 50-year period from ${span(first.period)} to ${span(last.period)}, in the ${books} deduplicated books that still have a full text. Narration alone, with every quoted word removed, falls from ${early.narration_between_stops} words in ${span(early.period)} to ${modern.narration_between_stops} in ${span(modern.period)}. All the text falls from ${early.all_between_stops} to ${modern.all_between_stops}. The two lines fall together, so sentences got shorter outside dialogue too. ${span(first.period)} has only ${first.n} books and ${span(last.period)} only ${last.n}, where narration sits at ${last.narration_between_stops} and all the text at ${last.all_between_stops}.`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 64 : 60;

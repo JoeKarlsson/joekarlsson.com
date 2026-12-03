@@ -1,6 +1,8 @@
 // The hand-coded sample: the 82 semicolons and colons from English-original 1700s prose (the paper's
 // glue rates), each a paper slip that turns over, in coding order, to glue (pink: it joins two clauses) or not.
 import {
+	capitalized,
+	inWords,
 	COLORS,
 	DATA,
 	PANEL,
@@ -19,8 +21,18 @@ const T0 = 0.4;
 const EACH = 0.035;
 const FLIP = 4 / 12; // four drawings: edge-on at the middle two
 
-export const alt =
-	'Eighty-two paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of 100. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. 36 of 50 semicolons glue two clauses (72%), and 19 of 32 colons do (59%). Coded by Claude Opus 5.5; a second Claude pass agreed on 95 of all 100 coded marks, 18 of which came from translations and are left out here.';
+// Marks are numbered through the whole sample; the ones from translations are left out
+const SAMPLE = Math.max(...CODES.map((c) => c.n));
+const tally = (mark) => {
+	const all = CODES.filter((c) => c.mark === mark);
+	const glue = all.filter((c) => c.glue).length;
+	return `${glue} of ${all.length}`;
+};
+const rate = (mark) => {
+	const all = CODES.filter((c) => c.mark === mark);
+	return Math.round((all.filter((c) => c.glue).length / all.length) * 100);
+};
+export const alt = `${capitalized(inWords(CODES.length))} paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of ${SAMPLE}. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. ${tally(';')} semicolons glue two clauses (${rate(';')}%), and ${tally(':')} colons do (${rate(':')}%). Coded by Claude Opus 5.5; a second Claude pass agreed on 95 of all ${SAMPLE} coded marks, ${SAMPLE - CODES.length} of which came from translations and are left out here.`;
 
 function chart(f, { W, H, phone }) {
 	const cols = phone ? 10 : 20;

@@ -43,6 +43,11 @@ describe('data charts: the markdown alt is the one the chart computes', () => {
 		const uses = content.filter(({ text }) => text.includes(image));
 		if (!uses.length) continue;
 		it(`${slug}/${name}`, async () => {
+			const source = readFileSync(join(DIAGRAMS, slug, `${name}.mjs`), 'utf8');
+			// A fixed string would pass the match below while its numbers drift from the data
+			expect(source, 'build the alt from the data, not a fixed string').not.toMatch(
+				/export const alt =\s*(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`$\\]|\\.)*`);/,
+			);
 			const { alt } = await import(pathToFileURL(join(DIAGRAMS, slug, `${name}.mjs`)).href);
 			for (const { path, text } of uses) {
 				const pattern = new RegExp(
@@ -55,4 +60,20 @@ describe('data charts: the markdown alt is the one the chart computes', () => {
 			}
 		});
 	}
+});
+
+describe('inWords', () => {
+	it('spells out counts the way the alt text does', async () => {
+		const { inWords } = await import(
+			pathToFileURL(join(DIAGRAMS, 'sentence-length-semicolons-punctuation/_chart.mjs')).href
+		);
+		expect([0, 9, 13, 20, 82, 99].map(inWords)).toEqual([
+			'zero',
+			'nine',
+			'thirteen',
+			'twenty',
+			'eighty-two',
+			'ninety-nine',
+		]);
+	});
 });

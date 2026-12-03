@@ -23,6 +23,36 @@ export const PANEL = '#151515';
 export const MUTED = COLORS.muted;
 export { COLORS };
 
+const ONES = [
+	'zero',
+	'one',
+	'two',
+	'three',
+	'four',
+	'five',
+	'six',
+	'seven',
+	'eight',
+	'nine',
+	'ten',
+	'eleven',
+	'twelve',
+	'thirteen',
+	'fourteen',
+	'fifteen',
+	'sixteen',
+	'seventeen',
+	'eighteen',
+	'nineteen',
+];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+/** A count from 0 to 99 in words, for alt text that spells numbers out: 82 -> "eighty-two". */
+export const inWords = (k) =>
+	k < 20 ? ONES[k] : TENS[Math.floor(k / 10)] + (k % 10 ? `-${ONES[k % 10]}` : '');
+export const capitalized = (s) => s[0].toUpperCase() + s.slice(1);
+
+/** A data period like "1700-1749" written as the post does: 1700–49. */
+export const span = (period) => `${period.slice(0, 4)}–${period.slice(-2)}`;
 export const n = (v) => Math.round(v * 10) / 10;
 export const clamp01 = (v) => Math.max(0, Math.min(1, v));
 /** Progress of a step that starts at `start` and takes `dur` seconds. */

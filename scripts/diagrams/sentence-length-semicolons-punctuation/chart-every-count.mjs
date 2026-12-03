@@ -1,6 +1,7 @@
 // Every way of counting: each method's estimate slides in from 0 and settles, its interval
 // opens out, and the about-40% line is drawn last. The paper's numbers (paper/*-output.md in JoeKarlsson/punc).
 import {
+	inWords,
 	COLORS,
 	DATA,
 	MUTED,
@@ -32,8 +33,21 @@ if (
 )
 	throw new Error('every_count rows changed: update FULL_TEXT and UNWEIGHTED');
 
-export const alt =
-	"Dot and interval chart: the share of the 1700–49 to 1900–49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. The first ten count a semicolon or colon only as often as it glues two clauses, and all land near 40%. Measured from 1750–99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Dashes, editors' notes, the strict splitter and narration use the 883 books still on the shelf, where the main estimate is 42%. Below a rule, not weighted, every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%. The paper's full list of weighted counts runs from 34% to 49%.";
+// The alt reads the rows in the chart's wording where the data's short labels differ
+const ALT_LABEL = {
+	'Dashes count as stops too': 'Dashes counted as stops',
+	'Main estimate, all books': 'The main estimate, all books',
+	'English originals (title pages)': 'English originals, checked by title page',
+};
+const WITH_RANGE = new Set(['Main estimate, all books', 'English originals (title pages)']);
+const [, LINE, LOWEST, HIGHEST] = DATA.every_count_headline.match(
+	/^about (\d+)%; .* (\d+)-(\d+)%$/,
+);
+const altRow = (r) =>
+	`${(ALT_LABEL[r.label] ?? r.label).replace(/(\d)-(\d)/g, '$1–$2')}: ${r.est}%${WITH_RANGE.has(r.label) ? ` (${r.lo} to ${r.hi})` : ''}.`;
+const loose = ROWS[UNWEIGHTED];
+const firstTen = inWords(UNWEIGHTED);
+export const alt = `Dot and interval chart: the share of the 1700–49 to 1900–49 drop in sentence length that is punctuation, measured ${inWords(ROWS.length)} ways with 95% intervals. The first ${firstTen} count a semicolon or colon only as often as it glues two clauses, and all land near ${LINE}%. ${ROWS.slice(0, UNWEIGHTED).map(altRow).join(' ')} Dashes, editors' notes, the strict splitter and narration use the 883 books still on the shelf, where the main estimate is 42%. Below a rule, not weighted, every semicolon and colon counted as a stop: ${loose.est}% (${loose.lo} to ${loose.hi}). A line marks about ${LINE}%. The paper's full list of weighted counts runs from ${LOWEST}% to ${HIGHEST}%.`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 28 : 270;
