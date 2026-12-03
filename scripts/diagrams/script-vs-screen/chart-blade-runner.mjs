@@ -1,8 +1,29 @@
 // Blade Runner's rooftop ending: Hampton Fancher's draft (the script in the study) against the
-// film's subtitles. The draft's lines are struck out one by one; only "time to die" survives,
+// film's subtitles. The draft's dialogue is struck out line by line; only "time to die" survives,
 // and the film's speech writes in beside it. Script text from the draft, screen text from the
-// subtitles, both verbatim.
-import { COLORS, MUTED, SANS, label, layers, n, panel } from './_chart.mjs';
+// subtitles, both verbatim. Stage directions stay gray and unstruck: the score counts dialogue only.
+import {
+	COLORS,
+	MUTED,
+	SANS,
+	footnote,
+	footnoteHeight,
+	label,
+	layers,
+	n,
+	panel,
+} from './_chart.mjs';
+
+const NOTE = {
+	desktop: [
+		"Struck: draft dialogue not said on screen. Gray: stage directions, which aren't scored.",
+	],
+	phone: [
+		'Struck: draft dialogue not said on screen.',
+		"Gray: stage directions, which aren't scored.",
+	],
+};
+const footHeight = (phone) => footnoteHeight(NOTE[phone ? 'phone' : 'desktop'], phone);
 
 const SCRIPT = [
 	['BATTY', "It's time to die."],
@@ -18,7 +39,7 @@ const SCREEN = [
 	'Time to die.',
 ];
 
-export const alt = `Blade Runner's ending, script against screen. In Hampton Fancher's draft, Batty says "It's time to die," hands Deckard a nail ("Stick it in your ear and push"), and Deckard shoots him dead. In the film, Batty saves Deckard and says: ${SCREEN.join(' ')} Of the draft's lines, only "time to die" is said on screen.`;
+export const alt = `Blade Runner's ending, script against screen. In Hampton Fancher's draft, Batty says "It's time to die," hands Deckard a nail ("Stick it in your ear and push"), and Deckard shoots him dead. In the film, Batty saves Deckard and says: ${SCREEN.join(' ')} Of the draft's dialogue, only "time to die" is said on screen; its stage directions aren't scored.`;
 
 /** Words into lines of at most `max` characters. */
 function wrap(text, max) {
@@ -31,7 +52,7 @@ function wrap(text, max) {
 	return lines;
 }
 
-function chart(f, { W, H, phone }) {
+function chart(f, { W, H, phone, base }) {
 	const colW = phone ? W - 52 : (W - 64) / 2;
 	const cols = phone
 		? [
@@ -45,6 +66,8 @@ function chart(f, { W, H, phone }) {
 	const max = phone ? 40 : 36;
 	const lineH = 19;
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
+	// the notes start under the scene's last line, which ends near the base height
+	footnote(f, phone ? 20 : 16, base + (phone ? -14 : 4), NOTE[phone ? 'phone' : 'desktop'], phone);
 	f.text(
 		phone ? 20 : 16,
 		phone ? 18 : 20,
@@ -127,7 +150,7 @@ function chart(f, { W, H, phone }) {
 							{ width: (t) => (t >= strikeAt ? 24 : 0) },
 						),
 					);
-				} else {
+				} else if (speaker) {
 					out.push(
 						el(
 							'rect',
@@ -163,5 +186,13 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 345, draw: (f) => chart(f, { W: 640, H: 345, phone: false }) };
-export const phone = { height: 610, draw: (f) => chart(f, { W: 360, H: 610, phone: true }) };
+const DESKTOP_H = 345 + footHeight(false) + 18;
+const PHONE_H = 610 + footHeight(true);
+export const desktop = {
+	height: DESKTOP_H,
+	draw: (f) => chart(f, { W: 640, H: DESKTOP_H, phone: false, base: 345 }),
+};
+export const phone = {
+	height: PHONE_H,
+	draw: (f) => chart(f, { W: 360, H: PHONE_H, phone: true, base: 610 }),
+};

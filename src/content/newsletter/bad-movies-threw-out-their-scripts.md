@@ -1,22 +1,22 @@
 ---
-title: 'Bad Movies Threw Out Their Scripts'
+title: 'Off-Script Movies Rated a Bit Worse'
 date: 2027-01-07T08:00:00Z
 slug: 'bad-movies-threw-out-their-scripts'
 description: 'I built a tool that checks how much of a script makes it on screen. Movies rated under 6 on IMDb kept 30%, and movies rated 8+ kept 50%.'
 recapOf: 'script-vs-screen'
 cardPhoto: '/images/newsletter/bad-movies-threw-out-their-scripts/script-meeting.webp'
 cardPhotoAlt: 'director Arthur Berthelet and writer Mary MacLane going over a film script together at Essanay Studios in 1918'
-heroImage: '/images/newsletter/bad-movies-threw-out-their-scripts/card-b7560052.webp'
-heroAlt: 'Works on My Machine card for Bad Movies Threw Out Their Scripts, with director Arthur Berthelet and writer Mary MacLane going over a film script together at Essanay Studios in 1918 framed in a pink crayon box'
+heroImage: '/images/newsletter/bad-movies-threw-out-their-scripts/card-686d17da.webp'
+heroAlt: 'Works on My Machine card for Off-Script Movies Rated a Bit Worse, with director Arthur Berthelet and writer Mary MacLane going over a film script together at Essanay Studios in 1918 framed in a pink crayon box'
 ---
 
-I lined up 2,112 movie scripts, word by word, with the English subtitles of the films they became, to see how much of the plan survives. The typical movie keeps 42% of its script's dialogue word for word. And the less of its script a movie kept, the worse people tend to rate it.
+I lined up 2,112 movie scripts, word by word, with the English subtitles of the films they became, to see how much of the plan survives. The typical movie keeps 42% of its script's dialogue word for word. And the less of its script a movie kept, the worse people tend to rate it, though only by a little.
 
-![Scatter chart of 2,112 films: the share of the script's dialogue said word for word on screen, against IMDb rating. The dots form a wide cloud that tilts up a little. The median rating rises from 6.6 for films that kept under 20% of their script to 7.3 for films that kept 80% or more (6.9 for 20% to 40%, 7.0 for 40% to 60%, 7.2 for 60% to 80%). Big exceptions both ways: Interstellar kept 9% and is rated 8.7, Battlefield Earth kept 17% and is rated 2.5, and The Princess Bride kept 97% and is rated 8.0.](/images/blog/script-vs-screen/chart-rating-by-kept.svg)
+![Scatter chart of 2,112 films: the share of the script's dialogue said word for word on screen, against IMDb rating, one dot per film. The dots form a wide cloud that tilts up a little. The median rating rises from 6.6 for films that kept under 20% of their script (352 films) to 7.3 for films that kept 80% or more (217 films), with 6.9 for 20% to 40%, 7.0 for 40% to 60% and 7.2 for 60% to 80%, but the middle half of every group spans 0.8 to 1.1 points of rating, and script kept explains about 7% of the spread in ratings. Big exceptions both ways: Interstellar kept 9% of an early 2008 draft and is rated 8.7, Battlefield Earth kept 17% and is rated 2.5, and The Princess Bride kept 97% and is rated 8.0.](/images/blog/script-vs-screen/chart-rating-by-kept.svg)
 
-Going off script is a gamble, and most of the time it loses. The famous wins, like _Jaws_ and _Blade Runner_, are why it looks like a better bet than it is.
+Going off script is a gamble with slightly worse odds. The famous wins, like _Jaws_ and _Blade Runner_, are why it looks like a better bet than it is.
 
-A film that kept under 20% of its script is about seven times as likely to be a flop (under 6 on IMDb) as one that kept 80% or more, and about a third as likely to be a classic (8 or higher). It's a real pattern with plenty of exceptions.
+A film that kept under 20% of its script is about seven times as likely to be a flop (under 6 on IMDb) as one that kept 80% or more, and about a third as likely to be a classic (8 or higher). It's a real pattern, but a weak one: how much of its script a film kept explains about 7% of the spread in ratings, and most films in every group land between 6 and 8.
 
 I run [Bechdel Script Test](https://bechdel.joekarlsson.com/), which scores 3,711 movies against the Bechdel test by parsing their scripts, and the first thing anyone says about it is that the script isn't the movie. This was my way of checking: [a tool](https://github.com/JoeKarlsson/bechdel-test) that lines up each script with the released film's subtitles, the way `diff` lines up two versions of a file. And I accidentally made some discoveries about how films get made!
 
@@ -26,15 +26,15 @@ I run [Bechdel Script Test](https://bechdel.joekarlsson.com/), which scores 3,71
 
 How much of the script survives depends a lot on what kind of movie it is.
 
-**Animated films keep 88% of their scripts because they're made backwards.** Ken Schretzmann, who edited _Toy Story 3_, [put it this way](https://blog.frame.io/2019/07/15/animation-editing/): "In live-action, you shoot first and edit later. In animation, you edit first and shoot later." Once a scene's dialogue is recorded, it goes to the animators, and from then on changes are expensive.
-
 ![Two pipelines. Live action: script, then the shoot, then the edit, and the dialogue changes during the shoot and the edit. Animation: script, then story reels with temporary voices, where the rewriting happens; then the real voices are recorded; then the scenes are animated, and by then changing a line means animating the scene again.](/images/blog/script-vs-screen/diagram-animation.svg)
+
+**The animated scripts online keep 88% of their dialogue on screen, because animation is made backwards.** Ken Schretzmann, who edited _Toy Story 3_, [put it this way](https://blog.frame.io/2019/07/15/animation-editing/): "In live-action, you shoot first and edit later. In animation, you edit first and shoot later." Once a scene's dialogue is recorded, it goes to the animators, and from then on changes are expensive. Most animated scripts online date from after the story-reel rewrites, which is why they match so well: the 13 animated shooting scripts keep 90%, and the 4 early drafts keep 19%.
 
 **Action films keep 33% because the script often isn't finished when shooting starts.** Christopher McQuarrie, who directed _Mission: Impossible - Fallout_, [said](https://collider.com/christopher-mcquarrie-interview-mission-impossible-fallout-top-gun-2/): "I'm not going to start writing until I know where I'm shooting."
 
 **Comedies land in the middle, at 42%, because they keep the scripted take as insurance.** On Judd Apatow's productions, the rule is to shoot at least one take of a scene as scripted. The structure stays, and the jokes get swapped. _Bridesmaids_ kept 6% of its script, which is what happens when the alternates win.
 
-![Bar chart: median share of the script said word for word on screen, by IMDb genre (genres with 30 or more films; those under 60 films are drawn faded). Animation 88% (70 films), History 52% (82 films), Biography 47% (220 films), Fantasy 47% (170 films), Romance 47% (303 films), Drama 46% (1259 films), Family 44% (67 films), Adventure 43% (379 films), Comedy 42% (704 films), Mystery 42% (261 films), Music 40% (57 films), Thriller 39% (391 films), Crime 39% (440 films), Sci-Fi 39% (191 films), Horror 35% (265 films), Action 33% (456 films), Sport 31% (47 films), War 31% (35 films).](/images/blog/script-vs-screen/chart-genres-kept.svg)
+![Bar chart: median share of the script said word for word on screen, by IMDb genre (genres with 30 or more films; those under 60 films are drawn faded), against 42% for all films. Animation 88% (70 films), History 52% (82 films), Biography 47% (220 films), Fantasy 47% (170 films), Romance 47% (303 films), Drama 46% (1259 films), Family 44% (67 films), Adventure 43% (379 films), Comedy 42% (704 films), Mystery 42% (261 films), Music 40% (57 films), Thriller 39% (391 films), Crime 39% (440 films), Sci-Fi 39% (191 films), Horror 35% (265 films), Action 33% (456 films), Sport 31% (47 films), War 31% (35 films).](/images/blog/script-vs-screen/chart-genres-kept.svg)
 
 ## When rewrites sink a movie
 
@@ -54,11 +54,11 @@ _Taxi Driver. Frame from Movieclips' official clip._
 
 _Blade Runner_ is the clearest case. It kept 19% of its script.
 
-![Blade Runner's ending, script against screen. In Hampton Fancher's draft, Batty says "It's time to die," hands Deckard a nail ("Stick it in your ear and push"), and Deckard shoots him dead. In the film, Batty saves Deckard and says: I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time like tears in the rain. Time to die. Of the draft's lines, only "time to die" is said on screen.](/images/blog/script-vs-screen/chart-blade-runner.svg)
+![Blade Runner's ending, script against screen. In Hampton Fancher's draft, Batty says "It's time to die," hands Deckard a nail ("Stick it in your ear and push"), and Deckard shoots him dead. In the film, Batty saves Deckard and says: I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time like tears in the rain. Time to die. Of the draft's dialogue, only "time to die" is said on screen; its stage directions aren't scored.](/images/blog/script-vs-screen/chart-blade-runner.svg)
 
 Three words made it: "time to die." David Peoples rewrote Fancher's script and gave Batty a speech. Then Rutger Hauer called the scripted speech opera talk, cut it down the night before they filmed, and added the line about tears in rain.
 
-I've [reviewed](/reviews/) 127 of these films on my site, and my favorites are full of these exceptions: _Jaws_, _The Truman Show_, _Alien_ and _Interstellar_ all kept less than a third of their scripts, and I gave _Jaws_ and _The Truman Show_ five stars.
+I've [reviewed](/reviews/) 127 of these films on my site, and my favorites are full of these exceptions: _Jaws_, _The Truman Show_ and _Alien_ all kept less than a third of their scripts, and I gave _Jaws_ and _The Truman Show_ five stars.
 
 ## The directors who can wrangle it
 
@@ -74,7 +74,7 @@ On _Jaws_, Spielberg [called the shoot](https://theasc.com/article/on-location-w
 
 ## Where I land
 
-What subtitles can't tell me is which way it runs: whether rewriting sinks films, or troubled productions both rewrite and turn out badly. Either way, when you hear that a movie was "found on set" or rewritten through the shoot, the odds are against it.
+What subtitles can't tell me is which way it runs: whether rewriting sinks films, or troubled productions both rewrite and turn out badly. Either way, when you hear that a movie was "found on set" or rewritten through the shoot, the odds are a little against it.
 
 ## How I built the script diff
 
@@ -94,7 +94,7 @@ The diff normalizes both sides first (gonna becomes going to, numbers become wor
 
 I checked it two ways. First, five lines known to be improvised or rewritten, like "You're gonna need a bigger boat" and "tears in rain," have to come out as not in the script. When a famous line matched anyway (The Shining's script had "Here's Johnny!"), the script was a post-production transcript of the finished film, which is how I spotted transcripts.
 
-Second, I listened to 100 lines the tool called cut or reworded, in the films themselves. About nine in ten really were; the rest were subtitles shortening speech.
+Second, I listened to 100 lines the tool called cut or reworded, in the films themselves. About nine in ten were; the rest were subtitles shortening speech.
 
 ### Limits
 

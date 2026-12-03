@@ -33,7 +33,7 @@ if (
 	throw new Error('every_count rows changed: update FULL_TEXT and UNWEIGHTED');
 
 export const alt =
-	"Dot and interval chart: the share of the 1700-49 to 1900-49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. The first ten count a semicolon or colon only as often as it glues two clauses, and all land near 40%. Measured from 1750-99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Dashes, editors' notes, the strict splitter and narration use the 883 books still on the shelf, where the main estimate is 42%. Below a rule, not weighted, every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%. The paper's full list of weighted counts runs from 34% to 49%.";
+	"Dot and interval chart: the share of the 1700–49 to 1900–49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. The first ten count a semicolon or colon only as often as it glues two clauses, and all land near 40%. Measured from 1750–99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Dashes, editors' notes, the strict splitter and narration use the 883 books still on the shelf, where the main estimate is 42%. Below a rule, not weighted, every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%. The paper's full list of weighted counts runs from 34% to 49%.";
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 28 : 270;
@@ -55,7 +55,7 @@ function chart(f, { W, H, phone }) {
 		phone ? 37 : 62,
 		phone
 			? 'Share of the drop that is punctuation'
-			: 'Share of the 1700-49 to 1900-49 drop that is punctuation, with 95% intervals',
+			: 'Share of the 1700–49 to 1900–49 drop that is punctuation, with 95% intervals',
 		{
 			size: phone ? 14 : 13.5,
 			anchor: 'start',

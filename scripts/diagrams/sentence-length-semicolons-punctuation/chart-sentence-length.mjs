@@ -19,7 +19,7 @@ import {
 const P = DATA.sentence_length_50yr;
 
 export const alt =
-	'Line chart of median sentence length in 938 dated Project Gutenberg books (duplicate copies removed), by 50-year period from 1600 to 1974. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at 31.1 words in 1700-49 and fall to 14.5 in 1900-49 and 12.5 in 1950-74. Counting each semicolon and colon as a stop only as often as it glues two clauses, the second line runs from 23.6 in 1700-49 to 13.6 in 1900-49, so about 40% of the drop is punctuation. Counting every semicolon and colon as a stop, a dashed line runs from 21.9 to 13.3. The lines meet at about 12.4 in 1950-74. The gap, the glued sentences, is widest before 1800.';
+	'Line chart of median sentence length in 938 dated Project Gutenberg books (duplicate copies removed), by 50-year period from 1600 to 1974. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at 31.1 words in 1700–49 and fall to 14.5 in 1900–49 and 12.5 in 1950–74. Counting each semicolon and colon as a stop only as often as it glues two clauses, the second line runs from 23.6 in 1700–49 to 13.6 in 1900–49, so about 40% of the drop is punctuation. Counting every semicolon and colon as a stop, a dashed line runs from 21.9 to 13.3. The lines meet at about 12.4 in 1950–74. The gap, the glued sentences, is widest before 1800.';
 
 const T_DRAW = 0.3;
 const DRAW = 1.6;
@@ -75,7 +75,7 @@ function chart(f, { W, H, phone }) {
 		phone ? 20 : 14,
 		B + 58,
 		phone
-			? 'Median words per sentence, by book. Last: 1950-74'
+			? 'Median words per sentence, by book. Last: 1950–74'
 			: 'Median words per sentence, by book. 938 books, duplicate copies removed.',
 		{
 			size,
@@ -206,7 +206,7 @@ function chart(f, { W, H, phone }) {
 				color: COLORS.pink,
 				anims: { opacity: shown(T_DRAW + DRAW * 0.3) },
 			}),
-			// Raised on a phone, where the climb in from 1850-99 runs close under it
+			// Raised on a phone, where the climb in from 1850–99 runs close under it
 			label(
 				el,
 				px(6),
@@ -218,7 +218,7 @@ function chart(f, { W, H, phone }) {
 					anims: { opacity: shown(T_DRAW + DRAW * 0.9) },
 				},
 			),
-			// 1700-49: the weighted value left of its dot, above the climbing lines. The every-mark
+			// 1700–49: the weighted value left of its dot, above the climbing lines. The every-mark
 			// value (21.9) isn't labelled: any spot near its dot sits on a line; the alt and prose give it
 			label(
 				el,

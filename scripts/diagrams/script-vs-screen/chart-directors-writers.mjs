@@ -7,6 +7,8 @@ import {
 	MUTED,
 	easeOut,
 	escapeXml,
+	footnote,
+	footnoteHeight,
 	label,
 	layers,
 	n,
@@ -20,16 +22,43 @@ const median = (xs) => {
 	const m = a.length >> 1;
 	return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
 };
-// Who wrote or co-wrote nearly all of their own films; Scorsese and Spielberg mostly shoot
-// other writers' scripts
-const WRITES_OWN = new Set(['Joel Coen', 'Billy Wilder', 'Christopher Nolan', 'Quentin Tarantino']);
+// Who wrote or co-wrote their own films; Scorsese and Spielberg mostly shoot other writers'
+// scripts. Nolan didn't write Insomnia (Hillary Seitz did)
+const WRITES = {
+	'Joel Coen': 'writes his own',
+	'Billy Wilder': 'writes his own',
+	'Christopher Nolan': 'wrote 10 of these 11',
+	'Quentin Tarantino': 'writes his own',
+	'Martin Scorsese': "mostly others' scripts",
+	'Steven Spielberg': "mostly others' scripts",
+};
+const NOTE = {
+	desktop: [
+		'Six well-known directors I picked. Each dot is a film; pink: his median.',
+		"Dashed: all films. Interstellar's script online is an early 2008 draft.",
+	],
+	phone: [
+		'Six well-known directors I picked.',
+		'Each dot is a film; pink: his median;',
+		"dashed: all films. Interstellar's script",
+		'online is an early 2008 draft.',
+	],
+};
+const footHeight = (phone) => footnoteHeight(NOTE[phone ? 'phone' : 'desktop'], phone);
 const ROWS = DATA.directors.map((d) => ({ ...d, median: median(d.films.map((film) => film[2])) }));
 
-export const alt = `Dot chart: the share of each film's script said word for word on screen, for six directors. ${ROWS.map((d) => `${d.name} (${WRITES_OWN.has(d.name) ? 'writes his own scripts' : "mostly shoots other writers' scripts"}), ${d.films.length} films: median ${pct(d.median)}, from ${d.films.at(-1)[0]} at ${pct(d.films.at(-1)[2])} to ${d.films[0][0]} at ${pct(d.films[0][2])}.`).join(' ')}`;
+// The chart's short labels, spelled out for the alt text
+const WRITES_IN_FULL = {
+	'writes his own': 'writes his own scripts',
+	"mostly others' scripts": "mostly shoots other writers' scripts",
+};
+const DRAFT_NOTE = { Interstellar: ' (an early 2008 draft)' };
+const at = ([title, , kept]) => `${title} at ${pct(kept)}${DRAFT_NOTE[title] ?? ''}`;
+export const alt = `Dot chart: the share of each film's script said word for word on screen, for six well-known directors I picked. ${ROWS.map((d) => `${d.name} (${WRITES_IN_FULL[WRITES[d.name]] ?? WRITES[d.name]}), ${d.films.length} films: median ${pct(d.median)}, from ${at(d.films.at(-1))} to ${at(d.films[0])}.`).join(' ')} A dashed line marks all films, at ${pct(DATA.median)}.`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 20 : 170;
-	const R = W - (phone ? 20 : 30);
+	const R = W - (phone ? 28 : 30);
 	const top = phone ? 96 : 96;
 	const rowH = phone ? 62 : 50;
 	const x = (v) => L + v * (R - L);
@@ -52,6 +81,24 @@ function chart(f, { W, H, phone }) {
 		f.text(x(v), bottom + 16, pct(v), { size: 13, color: MUTED });
 	});
 	f.text((L + R) / 2, bottom + 34, 'Script kept word for word (%)', { size: 13, color: MUTED });
+	// The all-films line runs only through the dot rows, clear of the names above them on phones
+	ROWS.forEach((_, i) => {
+		const cy = top + i * rowH + (phone ? 22 : 10);
+		f.raw(
+			`<path d="M${n(x(DATA.median))},${n(cy - 14)} L${n(x(DATA.median))},${n(cy + 14)}" stroke="${MUTED}" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>`,
+		);
+	});
+	footnote(f, phone ? 20 : 16, bottom + 60, NOTE[phone ? 'phone' : 'desktop'], phone);
+	// Interstellar's low dot is an early draft: say so where it sits
+	const nolan = ROWS.findIndex((d) => d.name === 'Christopher Nolan');
+	const [, , interstellar] = DATA.directors[nolan].films.find(
+		([title]) => title === 'Interstellar',
+	);
+	f.text(x(interstellar) - 6, top + nolan * rowH + (phone ? 22 : 10) + 17, '2008 draft', {
+		size: 13,
+		color: MUTED,
+		anchor: 'start',
+	});
 
 	// Every dot at its resting place, invisible, for the hover card (src/scripts/chart-tips.ts):
 	// the drawn dots move during the build-in and exist twice (live and still layers)
@@ -77,13 +124,11 @@ function chart(f, { W, H, phone }) {
 					anchor: phone ? 'start' : 'end',
 					weight: 700,
 				}),
-				label(
-					el,
-					phone ? R : L - 14,
-					phone ? nameY : cy + 15,
-					WRITES_OWN.has(d.name) ? 'writes his own' : "mostly others' scripts",
-					{ size: 13, anchor: 'end', color: MUTED },
-				),
+				label(el, phone ? R : L - 14, phone ? nameY : cy + 15, WRITES[d.name], {
+					size: 13,
+					anchor: 'end',
+					color: MUTED,
+				}),
 			);
 			d.films.forEach(([, , kept], j) => {
 				// each dot drops from above its row onto its value, a few frames apart
@@ -109,5 +154,13 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 440, draw: (f) => chart(f, { W: 640, H: 440, phone: false }) };
-export const phone = { height: 520, draw: (f) => chart(f, { W: 360, H: 520, phone: true }) };
+const DESKTOP_H = 440 + footHeight(false);
+const PHONE_H = 520 + footHeight(true);
+export const desktop = {
+	height: DESKTOP_H,
+	draw: (f) => chart(f, { W: 640, H: DESKTOP_H, phone: false }),
+};
+export const phone = {
+	height: PHONE_H,
+	draw: (f) => chart(f, { W: 360, H: PHONE_H, phone: true }),
+};

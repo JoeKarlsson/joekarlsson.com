@@ -8,7 +8,10 @@ const menOf20 = Math.round((V.men / total) * 20);
 const ageTotal = V.ages.reduce((s, [, c]) => s + c, 0);
 const pct = (c, t) => Math.round((c / t) * 100);
 
-export const alt = `Pictogram: who rated 12 Angry Men on IMDb, from IMDb's ratings page archived on September 12, 2022. Of voters who gave a gender, ${V.men.toLocaleString()} were men and ${V.women.toLocaleString()} women, ${pct(V.men, total)}% men, drawn as ${menOf20} of 20 figures. By age: ${V.ages.map(([a, c]) => `${a} ${pct(c, ageTotal)}%`).join(', ')}.`;
+export const alt = `Pictogram: who rated 12 Angry Men on IMDb, from IMDb's ratings page archived on September 12, 2022. Of voters who gave a gender, ${V.men.toLocaleString()} were men and ${V.women.toLocaleString()} women, ${pct(V.men, total)}% men, drawn as ${menOf20} of 20 figures. By age: ${V.ages
+	.filter(([, c]) => pct(c, ageTotal) > 0)
+	.map(([a, c]) => `${a} ${pct(c, ageTotal)}%`)
+	.join(', ')}.`;
 
 const person = (cx, cy, s, fill) =>
 	`<circle cx="${n(cx)}" cy="${n(cy - s * 0.62)}" r="${n(s * 0.22)}" fill="${fill}"/><path d="M${n(cx - s * 0.32)},${n(cy + s * 0.42)} Q${n(cx - s * 0.32)},${n(cy - s * 0.3)} ${n(cx)},${n(cy - s * 0.3)} Q${n(cx + s * 0.32)},${n(cy - s * 0.3)} ${n(cx + s * 0.32)},${n(cy + s * 0.42)} Z" fill="${fill}"/>`;
