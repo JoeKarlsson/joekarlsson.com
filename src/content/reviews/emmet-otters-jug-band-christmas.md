@@ -28,7 +28,7 @@ heroAlt: "A still from Emmet Otter's Jug-Band Christmas (1977)"
 
 I'm going to be honest, I would join the Riverbottom Nightmare Band so fast.
 
-![The Riverbottom Nightmare Band on the talent show stage under colored spotlights: a singer at the mic, a snake on bass, a keyboard player in a cape and a fish swimming in a glowing tank.](/images/reviews/emmet-otters-jug-band-christmas/riverbottom-nightmare-band.webp)
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/emmet-otters-jug-band-christmas/riverbottom-nightmare-band-poster.webp" width="1280" height="962" src="/images/reviews/emmet-otters-jug-band-christmas/riverbottom-nightmare-band.mp4" aria-label="The Riverbottom Nightmare Band plays the talent show under colored spotlights: a singer at the mic, a snake on bass, a keyboard player in a cape and a fish swimming in a glowing tank."></video>
 _The Riverbottom Nightmare Band plays the Waterville talent show, about 40 minutes in._
 
 This is a movie I would have watched on VHS at my grandma and grandpa's house as a kid, and honestly, I wish I had. It feels like a cozy Christmas morning in front of the fireplace surrounded by loved ones. It felt like home in Minnesota. There's so much heart and warmth just exploding out of these cute little otter puppets.
