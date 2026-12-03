@@ -80,7 +80,7 @@ function withLabel(svg, alt) {
 	if (markup.includes(' data-tips="'))
 		markup = markup.replace(
 			/<svg\b/,
-			'<svg tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End"',
+			'<svg tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight PageUp PageDown Home End"',
 		);
 	if (!alt) return markup;
 	// A function, not a replacement string: alt text like "$105 a year" would otherwise
