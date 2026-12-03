@@ -43,6 +43,9 @@ The whole look (colors, type, motion, what Joe has turned down) is on one page: 
 6. **Check the built page**: `rm -rf .astro node_modules/.astro` (the plugin reads public/
    from disk, which Astro's cache doesn't track), `npx astro build`, serve `dist/`
    on a free port, and look at the figure at 1280px, at 390px and in the lightbox.
+   For social posts, `npm run diagrams:social -- <slug> --out <dir> [--only name,name]`
+   exports each desktop figure as `<name>.jpg` (about 2400px, on black) at the frame
+   where its animations end; a plain screenshot of an animated chart is its empty first frame.
 7. **Data review**: any chart, table or figure that shows numbers or a process gets the
    `dataviz-reviewer` agent on the built page (post URL, figure names, the
    `scripts/diagrams/<slug>/` folder and its data files). Fix its High and Medium findings

@@ -5,27 +5,45 @@
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
-// The site's own faces, so text measures and looks as it does in a post.
-const FONTS =
+/** The site's faces as a stylesheet URL, so text measures and looks as it does in a post. */
+export const FONTS =
 	'https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=block';
 
 /**
  * Timeline of an SVG's SMIL animations, read from its markup.
- * `end` is when the last one finishes its first run; `loops` says whether any
- * animation other than a filter boil repeats forever, so the figure starts over.
+ * `end` is when the last one finishes its first run (a counted repeatCount or a
+ * repeatDur runs to its end; an indefinite repeat counts one run); `loops` says whether
+ * any animation other than a filter boil repeats forever, so the figure starts over.
+ * Throws on a begin or dur that isn't a plain offset (a click, another animation's end),
+ * since the markup alone can't say when that runs.
  */
 export function timeline(markup) {
 	let end = 0;
 	let loops = false;
 	for (const [tag] of markup.matchAll(/<(?:animate|animateTransform|animateMotion|set)\b[^>]*>/g)) {
 		const attr = (name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
-		const seconds = (v) => (v?.endsWith('ms') ? parseFloat(v) / 1000 : parseFloat(v ?? '0') || 0);
-		const begin = seconds(attr('begin'));
-		const dur = seconds(attr('dur'));
-		end = Math.max(end, begin + dur);
+		const seconds = (name) => {
+			const value = attr(name)?.trim();
+			// No dur, or dur="indefinite" on a <set>, holds its value from begin on
+			if (value === undefined || value === 'indefinite') return 0;
+			const match = value.match(/^(\d*\.?\d+)(ms|s)?$/);
+			if (!match) throw new Error(`Can't time ${name}="${value}" in ${tag}`);
+			return parseFloat(match[1]) / (match[2] === 'ms' ? 1000 : 1);
+		};
+		const begin = seconds('begin');
+		const dur = seconds('dur');
+		const repeatCount = attr('repeatCount');
+		const run =
+			attr('repeatDur') && attr('repeatDur') !== 'indefinite'
+				? seconds('repeatDur')
+				: repeatCount && repeatCount !== 'indefinite'
+					? dur * parseFloat(repeatCount)
+					: dur;
+		end = Math.max(end, begin + run);
 		// A boil re-seeds a filter forever; it never moves text, so it doesn't make the figure loop
 		const boil = /attributeName="(seed|baseFrequency|scale)"/.test(tag);
-		if (attr('repeatCount') === 'indefinite' && !boil) loops = true;
+		const forever = repeatCount === 'indefinite' || attr('repeatDur') === 'indefinite';
+		if (forever && !boil) loops = true;
 	}
 	return { end, loops };
 }
