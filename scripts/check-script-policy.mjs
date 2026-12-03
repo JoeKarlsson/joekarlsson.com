@@ -27,14 +27,8 @@ const PAGES = [
 ];
 
 const problems = [];
-// Every engine: bundled modules run by hash through an import map's integrity, which each
-// engine checks on its own (script-csp.mjs)
-for (const [engine, viewport] of [
-	[chromium, { width: 1440, height: 900 }],
-	[chromium, { width: 390, height: 844 }],
-	[firefox, { width: 1440, height: 900 }],
-	[webkit, { width: 390, height: 844 }],
-]) {
+/** Loads every page in one engine at one width, adding what the policy blocked to problems */
+async function checkEngine(engine, viewport) {
 	const browser = await engine.launch();
 	const context = await browser.newContext({ viewport });
 	await context.addInitScript(() => {
@@ -65,6 +59,16 @@ for (const [engine, viewport] of [
 	await context.close();
 	await browser.close();
 }
+
+// Every engine: bundled modules run by hash through an import map's integrity, which each
+// engine checks on its own (script-csp.mjs). All four at once: one after another took
+// 106 seconds on the deploy's critical path, and CI's runner has a core for each.
+await Promise.all([
+	checkEngine(chromium, { width: 1440, height: 900 }),
+	checkEngine(chromium, { width: 390, height: 844 }),
+	checkEngine(firefox, { width: 1440, height: 900 }),
+	checkEngine(webkit, { width: 390, height: 844 }),
+]);
 
 if (problems.length) {
 	console.error(problems.join('\n'));
