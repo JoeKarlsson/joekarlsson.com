@@ -624,7 +624,7 @@ Launch these agents simultaneously with the final draft file path, and tell each
 
 **Agent: `blog-positioning-reviewer`** in **DRAFT mode** - checks that the post delivered its thesis and that the analytical stance is consistent.
 
-**Agent: `dataviz-reviewer`** - when the post has any chart, data table, diagram or animated figure: checks each one against `docs/dataviz-sources.md`, checks its numbers against the data and the prose, and reads it the way a skeptical reader on Threads or Hacker News would. Its High and Medium findings are must-fix.
+**Agent: `dataviz-reviewer`** - when the post has any chart, data table, diagram or animated figure: checks each one against `~/.claude/knowledge/dataviz-sources.md`, checks its numbers against the data and the prose, and reads it the way a skeptical reader on Threads or Hacker News would. Its High and Medium findings are must-fix.
 
 ### 6b. Apply findings
 
