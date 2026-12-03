@@ -49,20 +49,28 @@ if (
 		`chart-scripts: expected 23 of 24 English-language films above their scripts (Life of Pi below) out of 29, all under ${TOP * 100}%; got ${MORE.length} of ${ENGLISH_FILMS.length} out of ${DATA.scripts.length}`,
 	);
 
+// A tagged line no subtitle was aligned to adds no time, so the note says how many there are and
+// what counting script lines instead of time gives (rq6.json marked_lines_unmatched, planned_share_lines)
+const TAGGED = ENGLISH_FILMS.reduce((sum, s) => sum + s.marked, 0);
+const UNMATCHED = ENGLISH_FILMS.reduce((sum, s) => sum + s.unmatched, 0);
+const MORE_BY_LINES = ENGLISH_FILMS.filter((s) => s.measured > s.plannedLines).length;
 // What "the script marks" counts, from babel-strip-data analysis/rq6/rq6.json: tagged lines only.
 // Counting stage directions and carrying a speaker's tag through the scene (planned_share_generous)
 // puts Julia and A Serious Man above what they play, so 21 of 24. Drafts are from each script's
 // title page as Bechdel Script Test labels them (bechdel-test data/screen/<imdb>.json "draft").
 const METHOD = {
 	desktop: [
-		'Script share: lines tagged "(in German)" or SUBTITLED, by subtitle time. Counting',
-		'stage directions too, 21 of 24. Drafts: 6 shooting scripts, 1 early, 17 unlabeled.',
+		`Script share: lines tagged "(in German)" or SUBTITLED, by subtitle time; ${UNMATCHED} of the`,
+		`${TAGGED} tagged lines match no subtitle. Counting lines instead, ${MORE_BY_LINES} of ${ENGLISH_FILMS.length} films have more;`,
+		'with stage directions too, 21 of 24. Drafts: 6 shooting scripts, 1 early, 17 unlabeled.',
 	],
 	phone: [
 		'Script share: lines tagged "(in German)"',
-		'or SUBTITLED. With stage directions',
-		'too, 21 of 24. Drafts: 6 shooting',
-		'scripts, 1 early, 17 unlabeled.',
+		`or SUBTITLED, by subtitle time; ${UNMATCHED} of`,
+		`${TAGGED} match no subtitle. Counting lines`,
+		`instead, ${MORE_BY_LINES} of ${ENGLISH_FILMS.length}; with stage directions,`,
+		'21 of 24. Drafts: 6 shooting scripts,',
+		'1 early, 17 unlabeled.',
 	],
 };
 
@@ -77,7 +85,7 @@ const NOTES = {
 	},
 };
 
-export const alt = `Dot chart of the ${ENGLISH_FILMS.length} English-language Best Picture nominees with a minute or more of foreign speech, one row per film: the share of dialogue the script marks as foreign, against the share heard in the film. In ${MORE.length} of ${ENGLISH_FILMS.length} the film has more. Every script but Life of Pi's marks under 1%, while most of the films run 2-10% and Lion reaches 33%. The script for Schindler's List marks none of its German. Life of Pi is the one film with less than its script marks: ${share(LESS[0].planned)} marked, ${share(LESS[0].measured)} heard. The five films made in other languages are left out, because their scripts are written in English translation. The script share counts only lines tagged as foreign; counting stage directions too, 21 of 24 films have more than their scripts.`;
+export const alt = `Dot chart of the ${ENGLISH_FILMS.length} English-language Best Picture nominees with a minute or more of foreign speech, one row per film: the share of dialogue the script marks as foreign, against the share heard in the film. In ${MORE.length} of ${ENGLISH_FILMS.length} the film has more. Every script but Life of Pi's marks under 1%, while most of the films run 2-10% and Lion reaches 33%. The script for Schindler's List marks none of its German. Life of Pi is the one film with less than its script marks: ${share(LESS[0].planned)} marked, ${share(LESS[0].measured)} heard. The five films made in other languages are left out, because their scripts are written in English translation. The script share counts only lines tagged as foreign, by subtitle time; ${UNMATCHED} of the ${TAGGED} tagged lines match no subtitle, so they add no time. Counting script lines instead, ${MORE_BY_LINES} of ${ENGLISH_FILMS.length} films have more; counting stage directions too, 21 of 24 films have more than their scripts.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
