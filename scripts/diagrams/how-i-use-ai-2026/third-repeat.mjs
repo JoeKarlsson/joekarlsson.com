@@ -1,11 +1,13 @@
 // The third-repeat rule, animated: an agent's action runs at my repo three times. The first
 // time I say no in chat, the second time it's a line in CLAUDE.md, and both times the mistake
 // gets through. The third time it's a hook, and the action stops at it. SMIL stepped at 12 fps,
-// like doom-mcp-server/go-to-walk.mjs; .anim-still is the finished frame for reduced motion.
+// like doom-mcp-server/go-to-walk.mjs; .anim-still is the finished frame for reduced motion,
+// where a tally of all three attempts replaces the "3rd time" heading, since the comparison
+// is the point and the still is all a paused or reduced-motion reader sees.
 import { COLORS } from '../draw.mjs';
 
 export const alt =
-	'Animation: an agent sends the same wrong action at my repo three times. The first time, a chat bubble says "no, not like that" and the action gets through anyway. The second time, the rule is a line in CLAUDE.md and it still gets through. The third time, the rule is a hook: a pink gate drops across the path and the action stops at it.';
+	'Animation: an agent sends the same wrong action at my repo three times. The first time, a chat bubble says "No, not like that" and the action gets through anyway. The second time, the rule is a line in CLAUDE.md and it still gets through. The third time, the rule is a hook: a pink gate drops across the path and the action stops at it. It ends on a tally: chat shipped, CLAUDE.md shipped, hook blocked.';
 
 const FPS = 12;
 const ROUND = 4.2; // seconds per attempt: "the mistake ships" stays up 2.5 s, long enough to read
@@ -53,15 +55,20 @@ const mono = "var(--font-jetbrains-mono, 'JetBrains Mono'), Menlo, monospace";
 const anton = 'var(--font-anton, Anton), Impact, sans-serif';
 
 /** The moving pieces at one state; `a` holds each piece's animation for the live layer. */
-function pieces(L, s, a = {}) {
+function pieces(L, s, a = {}, { tally = false } = {}) {
 	const vis = (on) => `visibility="${on ? 'visible' : 'hidden'}"`;
 	const cx = L.gate;
 	const ordinal = ['1st time', '2nd time', '3rd time'];
+	const heading = tally
+		? [
+				`<text x="${cx}" y="${L.tallyY}" font-family="${sans}" font-size="${L.size}" font-weight="700" fill="${COLORS.paper}" text-anchor="middle" dominant-baseline="central">${L.tally}<tspan fill="${COLORS.pink}">Hook: blocked</tspan></text>`,
+			]
+		: ordinal.map(
+				(label, i) =>
+					`<text x="${cx}" y="${L.tallyY}" font-family="${sans}" font-size="${L.size}" font-weight="700" fill="${COLORS.paper}" text-anchor="middle" dominant-baseline="central" ${vis(s.round === i)}>${a.round?.[i] ?? ''}${label}</text>`,
+			);
 	return [
-		...ordinal.map(
-			(label, i) =>
-				`<text x="${cx}" y="${L.tallyY}" font-family="${sans}" font-size="${L.size}" font-weight="700" fill="${COLORS.paper}" text-anchor="middle" dominant-baseline="central" ${vis(s.round === i)}>${a.round?.[i] ?? ''}${label}</text>`,
-		),
+		...heading,
 		// 1: said in chat
 		`<g ${vis(s.round === 0)}>${a.round?.[3] ?? ''}<rect x="${cx - L.cardW / 2}" y="${L.cardY}" width="${L.cardW}" height="${L.cardH}" rx="14" fill="none" stroke="${COLORS.chalk}" stroke-width="2"/><path d="M${cx - 10} ${L.cardY + L.cardH} l-8 12 l20 -12" fill="${COLORS.ink}" stroke="${COLORS.chalk}" stroke-width="2" stroke-linejoin="round"/><text x="${cx}" y="${L.cardY + L.cardH / 2}" font-family="${sans}" font-size="${L.size}" fill="${COLORS.paper}" text-anchor="middle" dominant-baseline="central">“No, not like that.”</text></g>`,
 		// 2: a line in CLAUDE.md
@@ -104,7 +111,7 @@ function draw(f, L) {
 	};
 	f.raw(`<g class="anim-live">${pieces(L, frames[0], anim)}</g>`);
 	f.raw(
-		`<g class="anim-still" display="none">${pieces(L, stateAt(3 * ROUND + HOLD - 0.01, L))}</g>`,
+		`<g class="anim-still" display="none">${pieces(L, stateAt(3 * ROUND + HOLD - 0.01, L), {}, { tally: true })}</g>`,
 	);
 }
 
@@ -125,6 +132,7 @@ export const desktop = {
 			cardH: 52,
 			noteY: 220,
 			size: 16,
+			tally: 'Chat: shipped · CLAUDE.md: shipped · ',
 		});
 	},
 };
@@ -147,6 +155,7 @@ export const phone = {
 			cardH: 52,
 			noteY: 226,
 			size: 15,
+			tally: 'Chat, CLAUDE.md: shipped · ',
 		});
 	},
 };

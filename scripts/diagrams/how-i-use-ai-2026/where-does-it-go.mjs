@@ -4,7 +4,7 @@ export const alt =
 const STEPS = [
 	{ q: ["Can't undo it, or", 'said it three times?'], a: 'Hook', kind: 'pink' },
 	{ q: ['Every session, every', 'repo needs it?'], a: ['Global', 'CLAUDE.md'], kind: 'chalk' },
-	{ q: ['A judgment call', 'with a reason?'], a: 'Memory', kind: 'chalk' },
+	{ q: ['A judgment call', 'with a reason?'], a: ['Memory /', 'DECISIONS.md'], kind: 'chalk' },
 	{ q: ["Steps I'd explain", 'again next time?'], a: 'Skill', kind: 'chalk' },
 	{ q: ['Needs eyes that', "haven't seen the work?"], a: 'Subagent', kind: 'chalk' },
 	{ q: ['Only matters for', 'one kind of task?'], a: ['Knowledge', 'file'], kind: 'chalk' },
@@ -42,8 +42,8 @@ export const desktop = {
 export const phone = {
 	height: 700,
 	draw(f) {
-		flow(f, { qx: 8, qw: 210, ax: 244, aw: 108, top: 36, rowH: 72, gap: 30, size: 14 });
-		f.note(220, 62, 'yes', { size: 13 });
-		f.note(122, 124, 'no', { size: 13 });
+		flow(f, { qx: 8, qw: 192, ax: 230, aw: 122, top: 36, rowH: 72, gap: 30, size: 14 });
+		f.note(204, 52, 'yes', { size: 13 });
+		f.note(110, 124, 'no', { size: 13 });
 	},
 };

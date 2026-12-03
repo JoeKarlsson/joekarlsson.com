@@ -27,7 +27,8 @@
 </g>
 <g transform="rotate(0.6 525 255)">
 <path class="d-paper" d="M429,223.9 L446.8,224.6 L460.7,224.9 L478.1,222.7 L494.2,224.1 L508.8,223.2 L525.8,222.8 L541.1,222.9 L557.5,223.5 L573.3,224.4 L589.6,223.5 L605.7,222.9 L620.2,223.2 L620.4,241 L619.5,257.2 L619.7,273.2 L619.6,285.4 L604.9,284.7 L588,285.8 L570.6,286.7 L554.8,286 L541.3,286 L524.9,286.4 L509,287.1 L492.3,285.7 L474.9,284.9 L460.3,285.3 L443.2,285.9 L430.7,286 L431,271.1 L429.1,253.3 L431.1,236.6 Z" fill="#ece6da"/>
-<text x="525" y="255" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="19" fill="#000000" text-anchor="middle" dominant-baseline="central">MEMORY</text>
+<text x="525" y="242.7" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="19" fill="#000000" text-anchor="middle" dominant-baseline="central">MEMORY /</text>
+<text x="525" y="267.4" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="19" fill="#000000" text-anchor="middle" dominant-baseline="central">DECISIONS.MD</text>
 </g>
 <g transform="rotate(-1 181 347)">
 <path class="d-paper" d="M16.8,316.4 L33.1,315.8 L46.8,316.5 L62.7,317.2 L80.6,316.2 L95.6,314.5 L113.2,317.3 L127,315.4 L144.3,317.1 L159,315 L175.9,316.4 L193.3,316.6 L207,317.3 L224.5,315.1 L240.3,314.8 L256,317.1 L273.1,316.8 L288.6,315.3 L305.3,317.4 L318.5,316.9 L335.2,315.5 L347.4,315.5 L344.6,333.6 L345,348.9 L344.7,362.7 L346.5,379.1 L330,378.2 L314.3,378.2 L299.4,379.5 L280.5,376.8 L266.6,377 L250.5,379.5 L235.3,378.4 L216.7,378 L201.1,377.4 L184.9,379 L170.9,379.5 L153,378.7 L139.5,378.7 L120.6,376.9 L106.9,376.6 L88.9,377.8 L73.3,378.9 L57.3,379.2 L42.8,377.3 L26.8,377.1 L15.8,378.5 L16.9,361.7 L14.9,347 L17.3,331 Z" fill="#000000" stroke="#ededed" stroke-width="2"/>

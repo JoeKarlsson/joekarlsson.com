@@ -1,5 +1,5 @@
 export const alt =
-	'My AI setup as a stack of six layers, from the top: always-on rules ("Don\'t hide failures"), knowledge read on demand (design rules, read before building a page), skills (the health check, decommissioning a service), subagents (reviewers who never compare notes), memory and decisions ("Never swap the site font unasked") and, at the bottom in pink, hooks (no writes inside an immutable container). An arrow down the side says a rule that keeps failing moves down a layer.';
+	'My AI setup as a stack of six layers, from the top: always-on rules ("Don\'t hide failures"), knowledge read on demand (design rules, read before building a page), skills (the health check, decommissioning a service), subagents (reviewers who never compare notes), memory and decisions ("Never swap the site font unasked") and, at the bottom in pink, hooks (no writes inside an immutable container). An arrow down the side says a rule that keeps failing ends up a hook.';
 
 // sub is one line on desktop; the phone box is too narrow, so it gets two
 const LAYERS = [
@@ -55,13 +55,16 @@ export const desktop = {
 	height: 520,
 	draw(f) {
 		stack(f, { x: 24, w: 470, top: 24, rowH: 66, gap: 12, arrowX: 524 });
-		['Keeps', 'failing?', 'Move it', 'down.'].forEach((line, i) => f.note(540, 230 + i * 20, line));
+		['Keeps', 'failing?', 'It ends', 'up a', 'hook.'].forEach((line, i) =>
+			f.note(540, 220 + i * 20, line),
+		);
 	},
 };
 
 export const phone = {
-	height: 640,
+	height: 670,
 	draw(f) {
 		stack(f, { x: 8, w: 316, top: 16, rowH: 92, gap: 10, arrowX: 342, phone: true });
+		f.note(342, 648, 'Keeps failing? It ends up a hook.', { anchor: 'end' });
 	},
 };
