@@ -132,13 +132,34 @@ jobs:
     name: RSS & Sitemap Validation
     needs: build
     runs-on: ubuntu-latest
+    # Normally under 2 minutes; without a limit a stalled install holds the deploy for 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: dist
           path: dist/
-      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      # Packages come from GitHub's cache, not Ubuntu's mirror, which stalled installs for 13
+      # minutes (2026-12-02) and again (2026-12-03), holding every deploy. The cached .debs
+      # match the runner image's own package lists, so no apt-get update: the key follows the
+      # image. A miss (a new image) downloads once; the mirror is only asked again if the
+      # image's versions are gone from it.
+      - id: runner-image
+        run: echo "version=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/apt-archives
+          key: apt-feeds-${{ steps.runner-image.outputs.version }}
+      - name: Install libxml2-utils
+        run: |
+          mkdir -p ~/apt-archives/partial
+          apt_install() { sudo apt-get install -y -o Dir::Cache::Archives="$HOME/apt-archives" "$@" libxml2-utils; }
+          apt_install --no-download ||
+            { echo "::notice::apt cache miss for this runner image: downloading once"; apt_install; } ||
+            { echo "::warning::this runner image's package versions are gone from the mirror: updating"; sudo apt-get update && apt_install; }
+          # apt leaves its lock root-only, and the cache can't save what it can't read
+          sudo chown -R "$USER" ~/apt-archives
       - run: chmod +x scripts/validate-feeds.sh && bash scripts/validate-feeds.sh
 
   accessibility:
@@ -285,6 +306,8 @@ jobs:
     name: Unit Tests (Vitest)
     needs: build
     runs-on: ubuntu-latest
+    # Normally under 2 minutes; without a limit a stalled install holds the deploy for 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -298,9 +321,30 @@ jobs:
           path: dist/
       # tests/media-dither, media-flash and archival-clip run the scripts in scripts/media (cwebp: webp)
       - run: pip install pillow
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg webp
+      # Packages come from GitHub's cache, not Ubuntu's mirror, which stalled installs for 13
+      # minutes (2026-12-02) and again (2026-12-03), holding every deploy. The cached .debs
+      # match the runner image's own package lists, so no apt-get update: the key follows the
+      # image. A miss (a new image) downloads once; the mirror is only asked again if the
+      # image's versions are gone from it.
+      - id: runner-image
+        run: echo "version=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/apt-archives
+          key: apt-unit-${{ steps.runner-image.outputs.version }}
+      - name: Install ffmpeg webp
+        run: |
+          mkdir -p ~/apt-archives/partial
+          apt_install() { sudo apt-get install -y -o Dir::Cache::Archives="$HOME/apt-archives" "$@" ffmpeg webp; }
+          apt_install --no-download ||
+            { echo "::notice::apt cache miss for this runner image: downloading once"; apt_install; } ||
+            { echo "::warning::this runner image's package versions are gone from the mirror: updating"; sudo apt-get update && apt_install; }
+          # apt leaves its lock root-only, and the cache can't save what it can't read
+          sudo chown -R "$USER" ~/apt-archives
       # tests/animated-svg-readcheck steps an SVG's animations in headless Chromium
-      - run: npx playwright install --with-deps --only-shell chromium
+      # No --with-deps: on this image it only adds CJK and Thai fonts, after its own apt-get
+      # update against the mirror. A missing library fails Chromium's launch, loudly.
+      - run: npx playwright install --only-shell chromium
       - run: npx vitest run
 
   unused:
