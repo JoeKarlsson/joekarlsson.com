@@ -3,11 +3,69 @@ import {
 	cardModel,
 	lensPlacement,
 	type Mark,
+	markSpot,
 	minuteAt,
 	nearestPoint,
+	sliderName,
+	spoken,
+	steppedIndex,
 	tappedChartDot,
 	tipLines,
 } from '../src/scripts/chart-tips';
+
+describe('sliderName', () => {
+	it('names each chart slider from its own alt text, so two on a page differ', () => {
+		expect(
+			sliderName(
+				"Scatter chart of 2,112 films: the share of the script's dialogue said word for word on screen, against IMDb rating.",
+			),
+		).toBe("Points: the share of the script's dialogue said word for word on screen");
+		expect(sliderName('Dot chart: the correlation between kept and rating, by genre. More.')).toBe(
+			'Points: the correlation between kept and rating',
+		);
+		expect(sliderName('')).toBe('Points in this chart');
+	});
+});
+
+describe('steppedIndex', () => {
+	it('steps one mark with the arrows, Right and Up forward, and stops at the ends', () => {
+		expect(steppedIndex('ArrowRight', 0, 3)).toBe(1);
+		expect(steppedIndex('ArrowLeft', 0, 3)).toBe(0);
+		expect(steppedIndex('ArrowUp', 2, 3)).toBe(2);
+		expect(steppedIndex('ArrowDown', 1, 3)).toBe(0);
+	});
+
+	it('jumps ten with Page Up and Page Down, and to the ends with Home and End', () => {
+		expect(steppedIndex('PageUp', 5, 100)).toBe(15);
+		expect(steppedIndex('PageDown', 5, 100)).toBe(0);
+		expect(steppedIndex('End', 5, 100)).toBe(99);
+		expect(steppedIndex('Home', 5, 100)).toBe(0);
+	});
+
+	it('ignores other keys, so Tab and Enter keep their usual jobs', () => {
+		expect(steppedIndex('Tab', 1, 3)).toBeNull();
+		expect(steppedIndex('Enter', 1, 3)).toBeNull();
+	});
+});
+
+describe('spoken', () => {
+	it('reads the card as one line for a screen reader', () => {
+		expect(spoken(['Jaws', '1975', '8.1', '26'])).toBe(
+			'Jaws (1975). IMDb rating 8.1. 26% of the script kept',
+		);
+	});
+	it('leaves out empty brackets when a record has no year', () => {
+		expect(spoken(['English', '', '53.3% of minutes'])).toBe('English. 53.3% of minutes');
+	});
+});
+
+describe('markSpot', () => {
+	it('rings a rect at its middle and a line at its midpoint', () => {
+		expect(markSpot({ kind: 'rect', x: 10, y: 10, w: 20, h: 4, tip: [] })).toEqual([20, 12]);
+		expect(markSpot({ kind: 'line', x: 0, y: 0, w: 10, h: 6, tip: [] })).toEqual([5, 3]);
+		expect(markSpot({ kind: 'point', x: 3, y: 4, w: 0, h: 0, tip: [] })).toEqual([3, 4]);
+	});
+});
 
 describe('tappedChartDot', () => {
 	afterEach(() => vi.restoreAllMocks());

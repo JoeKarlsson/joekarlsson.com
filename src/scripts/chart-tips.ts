@@ -8,6 +8,13 @@
  * One listener on the document, not one per chart, so it also works on the copy of a chart the
  * lightbox (ImageLightbox.astro) shows when a reader clicks to zoom.
  *
+ * Keyboard: each chart with tip groups gets a role="slider" laid over it, one tab stop (the SVG
+ * stays role="img" with its alt text; a focusable image keeps screen readers out of focus mode).
+ * Focusing it shows the first mark's card; the arrow keys step through the marks left to right
+ * (Right and Up step forward, as a slider does; Home and End jump to the ends, Page Up and Page
+ * Down ten at a time), Escape closes the card. The slider's aria-valuetext carries the card, so
+ * a screen reader reads each step natively.
+ *
  * Styled here rather than in article.css: only posts with such charts pay for it, and the
  * article stylesheet is near its budget (tests/bundle-size.test.ts).
  */
@@ -357,6 +364,98 @@ export function chartMarks(svg: SVGSVGElement): Mark[] {
 	return found;
 }
 
+/** Where the keyboard rings a mark: a dot's centre, a rect's middle, a line's midpoint. */
+export function markSpot(m: Mark): [number, number] {
+	if (m.kind === 'point') return [m.x, m.y];
+	if (m.kind === 'rect') return [m.x + m.w / 2, m.y + m.h / 2];
+	return [(m.x + m.w) / 2, (m.y + m.h) / 2];
+}
+
+/** The card's text as one line, for the slider's aria-valuetext. */
+export function spoken(tip: string[]): string {
+	const [title = '', meta = ''] = tip;
+	return [meta ? `${title} (${meta})` : title, ...tipLines(tip)].join('. ');
+}
+
+/** Where a key moves the keyboard's mark from `index` among `count`; null for other keys. */
+export function steppedIndex(key: string, index: number, count: number): number | null {
+	const step: Record<string, number> = {
+		ArrowRight: 1,
+		ArrowUp: 1,
+		ArrowLeft: -1,
+		ArrowDown: -1,
+		PageUp: 10,
+		PageDown: -10,
+	};
+	if (key === 'Home') return 0;
+	if (key === 'End') return count - 1;
+	if (!(key in step)) return null;
+	return Math.min(count - 1, Math.max(0, index + step[key]));
+}
+
+/** A slider's name from its chart's alt text, so two charts on a page don't share one:
+ * "Dot chart: the correlation between X and Y, by genre." gives "Points: the correlation
+ * between X and Y". */
+export function sliderName(alt: string): string {
+	const sentence = alt.split('. ')[0] ?? '';
+	const what = (sentence.includes(': ') ? sentence.slice(sentence.indexOf(': ') + 2) : sentence)
+		.split(', ')[0]
+		.trim();
+	return what ? `Points: ${what}` : 'Points in this chart';
+}
+
+/** A chart's marks in keyboard order: left to right, then top to bottom, skipping any without a record. */
+const keyOrderOf = new WeakMap<SVGSVGElement, Mark[]>();
+export function keyOrder(svg: SVGSVGElement): Mark[] {
+	let found = keyOrderOf.get(svg);
+	if (!found) {
+		found = chartMarks(svg)
+			.filter((m) => m.tip[0])
+			.map((m) => ({ m, spot: markSpot(m) }))
+			.sort((a, b) => a.spot[0] - b.spot[0] || a.spot[1] - b.spot[1])
+			.map(({ m }) => m);
+		keyOrderOf.set(svg, found);
+	}
+	return found;
+}
+
+/** The slider laid over a chart, and the chart a slider stands for. */
+const sliderOf = new WeakMap<SVGSVGElement, HTMLDivElement>();
+const chartOf = new WeakMap<Element, SVGSVGElement>();
+
+/** Give a chart with hover cards its slider: built here, so no script means no dead tab stop. */
+function addSlider(svg: SVGSVGElement): void {
+	const host = svg.parentElement;
+	if (sliderOf.has(svg) || !host) return;
+	const order = keyOrder(svg);
+	// A copy cut off from its figure has no records to step through
+	if (!order[0]) return;
+	if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+	const slider = document.createElement('div');
+	slider.className = 'chart-slider';
+	slider.tabIndex = 0;
+	slider.setAttribute('role', 'slider');
+	slider.setAttribute('aria-label', sliderName(svg.getAttribute('aria-label') ?? ''));
+	slider.setAttribute('aria-valuemin', '1');
+	slider.setAttribute('aria-valuemax', String(order.length));
+	slider.setAttribute('aria-valuenow', '1');
+	slider.setAttribute('aria-valuetext', spoken(order[0].tip));
+	// Over the chart, so the focus ring outlines it; clicks and taps still reach the chart
+	Object.assign(slider.style, { position: 'absolute', inset: '0', pointerEvents: 'none' });
+	svg.after(slider);
+	sliderOf.set(svg, slider);
+	chartOf.set(slider, svg);
+}
+
+function addSliders(root: ParentNode): void {
+	const svgs = new Set<SVGSVGElement>();
+	for (const group of root.querySelectorAll(TIP_GROUPS)) {
+		const svg = group.closest('svg');
+		if (svg) svgs.add(svg);
+	}
+	svgs.forEach(addSlider);
+}
+
 const LENS_H = 22; // px: the scrubbing lens's height
 const LENS_BELOW = 8; // px: a strip row shorter than this on screen gets the lens
 
@@ -425,6 +524,15 @@ export function initChartTips(): void {
 	// A later diagram is an <img> until lazy-diagrams.ts inlines it, so any diagram counts
 	if (!document.querySelector('figure.diagram')) return;
 	const { card, body } = cardElement();
+	addSliders(document);
+	// Lazy diagrams arrive later, and the lightbox (ImageLightbox.astro) shows a fresh copy of a
+	// chart: give each its slider too
+	new MutationObserver((records) => {
+		for (const record of records)
+			for (const node of record.addedNodes) if (node instanceof Element) addSliders(node);
+	}).observe(document.body, { childList: true, subtree: true });
+	// The mark the keyboard is on, per chart (a lightbox copy is a new chart and starts over)
+	const keyIndex = new WeakMap<SVGSVGElement, number>();
 	const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
 	ring.setAttribute('r', '6');
 	ring.setAttribute('fill', 'none');
@@ -438,6 +546,71 @@ export function initChartTips(): void {
 		lens.style.display = 'none';
 		ring.remove();
 	};
+	/**
+	 * Ring `point` on `mark` and put its card near (clientX, clientY); `gap` is the room left
+	 * above it. `scrubX` is the pointer's x in SVG units, for a strip row's minute (null from
+	 * the keyboard, which steps whole marks).
+	 */
+	const showAt = (
+		svg: SVGSVGElement,
+		matrix: DOMMatrix,
+		mark: Mark,
+		point: [number, number],
+		scrubX: number | null,
+		clientX: number,
+		clientY: number,
+		gap: number,
+	) => {
+		ring.setAttribute('cx', String(point[0]));
+		ring.setAttribute('cy', String(point[1]));
+		if (ring.ownerSVGElement !== svg) svg.append(ring);
+		// An open <dialog> (the lightbox) sits in the top layer, above any z-index: the card
+		// has to live inside it to show
+		const host = svg.closest('dialog') ?? document.body;
+		if (card.parentElement !== host) host.append(card);
+		const minute = scrubX === null ? null : minuteAt(mark, scrubX);
+		body.replaceChildren(
+			...buildCard(
+				cardModel(mark.tip),
+				minute && mark.minutes
+					? { minutes: mark.minutes, here: minute.index, name: minute.name }
+					: null,
+			),
+		);
+		card.style.display = 'block';
+		// A strip too thin to scrub gets a tall copy laid over it (the wall of strips)
+		const place = minute && mark.minutes && mark.kind === 'rect' ? rowOnScreen(mark, matrix) : null;
+		const spot = place && lensPlacement(place, window.innerHeight);
+		if (spot && mark.minutes && minute) {
+			if (lens.parentElement !== host) host.append(lens);
+			lensCells(lens, mark.minutes, minute.index);
+			Object.assign(lens.style, {
+				display: 'flex',
+				// Moved with transform, not left/top, which Chrome counts as layout shift
+				transform: `translate(${spot.left}px, ${spot.top}px)`,
+				width: `${spot.width}px`,
+			});
+		} else lens.style.display = 'none';
+		const left = Math.min(clientX + 14, window.innerWidth - card.offsetWidth - 8);
+		const top = clientY - card.offsetHeight - gap;
+		// Moved with transform, not left/top, which Chrome counts as layout shift on every move
+		card.style.transform = `translate(${left}px, ${top < 8 ? clientY + 18 : top}px) rotate(-1deg)`;
+	};
+	/** The chart's keyboard mark, carded at its place on screen; the slider reports it. */
+	const showKeyMark = (svg: SVGSVGElement) => {
+		const matrix = svg.getScreenCTM();
+		const index = keyIndex.get(svg) ?? 0;
+		const mark = keyOrder(svg)[index];
+		if (!matrix || !mark) return;
+		const point = markSpot(mark);
+		const at = new DOMPoint(point[0], point[1]).matrixTransform(matrix);
+		showAt(svg, matrix, mark, point, null, at.x, at.y, 12);
+		const slider = sliderOf.get(svg);
+		slider?.setAttribute('aria-valuenow', String(index + 1));
+		slider?.setAttribute('aria-valuetext', spoken(mark.tip));
+	};
+	const focusedChart = (): SVGSVGElement | null =>
+		(document.activeElement && chartOf.get(document.activeElement)) ?? null;
 	const show = (event: PointerEvent) => {
 		const svg = (event.target as Element | null)?.closest?.('svg');
 		const matrix = svg?.getScreenCTM();
@@ -459,45 +632,42 @@ export function initChartTips(): void {
 		if (!best || !best.tip[0]) return hide();
 		if (event.type === 'pointerdown' && event.pointerType !== 'mouse')
 			lastDotTap = performance.now();
-		ring.setAttribute('cx', String(bestPoint[0]));
-		ring.setAttribute('cy', String(bestPoint[1]));
-		if (ring.ownerSVGElement !== svg) svg.append(ring);
-		// An open <dialog> (the lightbox) sits in the top layer, above any z-index: the card
-		// has to live inside it to show
-		const host = svg.closest('dialog') ?? document.body;
-		if (card.parentElement !== host) host.append(card);
-		const minute = minuteAt(best, at.x);
-		body.replaceChildren(
-			...buildCard(
-				cardModel(best.tip),
-				minute && best.minutes
-					? { minutes: best.minutes, here: minute.index, name: minute.name }
-					: null,
-			),
-		);
-		card.style.display = 'block';
-		// A strip too thin to scrub gets a tall copy laid over it (the wall of strips)
-		const place = minute && best.minutes && best.kind === 'rect' ? rowOnScreen(best, matrix) : null;
-		const spot = place && lensPlacement(place, window.innerHeight);
-		if (spot && best.minutes && minute) {
-			if (lens.parentElement !== host) host.append(lens);
-			lensCells(lens, best.minutes, minute.index);
-			Object.assign(lens.style, {
-				display: 'flex',
-				// Moved with transform, not left/top, which Chrome counts as layout shift
-				transform: `translate(${spot.left}px, ${spot.top}px)`,
-				width: `${spot.width}px`,
-			});
-		} else lens.style.display = 'none';
-		const left = Math.min(event.clientX + 14, window.innerWidth - card.offsetWidth - 8);
 		// A thumb covers more than a cursor, so a touch gets more room under the card
 		const gap = event.pointerType === 'mouse' ? 12 : 44;
-		const top = event.clientY - card.offsetHeight - gap;
-		// Moved with transform, not left/top, which Chrome counts as layout shift on every move
-		card.style.transform = `translate(${left}px, ${top < 8 ? event.clientY + 18 : top}px) rotate(-1deg)`;
+		showAt(svg, matrix, best, bestPoint, at.x, event.clientX, event.clientY, gap);
 	};
 	document.addEventListener('pointermove', show, { passive: true });
 	document.addEventListener('pointerdown', show, { passive: true });
-	document.addEventListener('scroll', hide, { passive: true });
-	document.addEventListener('keydown', (event) => event.key === 'Escape' && hide());
+	// Scrolling moves a pointer's mark out from under it, but a focused chart's card follows its mark
+	document.addEventListener(
+		'scroll',
+		() => {
+			const svg = focusedChart();
+			if (svg && card.style.display === 'block') showKeyMark(svg);
+			else hide();
+		},
+		{ passive: true },
+	);
+	document.addEventListener('focusin', (event) => {
+		const svg = event.target instanceof Element ? chartOf.get(event.target) : undefined;
+		if (svg && (event.target as Element).matches(':focus-visible')) showKeyMark(svg);
+	});
+	document.addEventListener('focusout', (event) => {
+		if (event.target instanceof Element && chartOf.has(event.target)) hide();
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			// The first Escape on a chart's open card closes only the card, not the lightbox
+			if (focusedChart() && card.style.display === 'block') event.preventDefault();
+			return hide();
+		}
+		const svg = focusedChart();
+		if (!svg || event.altKey || event.ctrlKey || event.metaKey) return;
+		const next = steppedIndex(event.key, keyIndex.get(svg) ?? 0, keyOrder(svg).length);
+		if (next === null) return;
+		// The arrow keys would otherwise scroll the page
+		event.preventDefault();
+		keyIndex.set(svg, next);
+		showKeyMark(svg);
+	});
 }

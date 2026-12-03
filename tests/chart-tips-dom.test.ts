@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { chartMarks, sourceFigure } from '../src/scripts/chart-tips';
+import { chartMarks, keyOrder, sourceFigure } from '../src/scripts/chart-tips';
 
 // A diagram figure as rehype-inline-diagrams writes it: the desktop SVG with the records, and a
 // phone SVG whose tip group carries only its marks and a data-tips-from marker
@@ -36,6 +36,16 @@ describe('chartMarks', () => {
 			tip: ['Spotlight', '2015', '0% not in English'],
 			minutes: 'eee',
 		});
+	});
+
+	it('steps the keyboard through marks with records, left to right then top to bottom', () => {
+		const f = figure();
+		const wide = f.querySelector<SVGSVGElement>('.diagram-wide svg')!;
+		expect(keyOrder(wide).map((m) => m.tip[0])).toEqual(['Parasite', 'Spotlight']);
+		const copy = f
+			.querySelector<SVGSVGElement>('.diagram-phone svg')!
+			.cloneNode(true) as SVGSVGElement;
+		expect(keyOrder(copy)).toEqual([]); // cut off from its records: nothing to step through
 	});
 
 	it('finds the records for a lightbox copy through the figure it was cloned from', () => {
