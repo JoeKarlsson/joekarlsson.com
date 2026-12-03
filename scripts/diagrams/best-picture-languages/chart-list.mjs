@@ -17,8 +17,21 @@ import {
 
 const Y0 = 1971;
 const Y1 = 2026;
+// Nominees per ceremony (release year + 1): the slots doubled at the 2010 ceremony, so the count
+// in the top panel has a bigger pool behind it from there on
+const NOMINEES = {};
+for (const [, yr] of DATA.films) NOMINEES[yr + 1] = (NOMINEES[yr + 1] ?? 0) + 1;
+const MORE_SLOTS = 2010;
+const slots = (a, b) =>
+	Object.entries(NOMINEES)
+		.filter(([yr]) => yr >= a && yr <= b)
+		.map(([, c]) => c);
+const before = slots(Y0, MORE_SLOTS - 1);
+const after = slots(MORE_SLOTS, Y1);
+if (before.some((c) => c !== 5) || Math.min(...after) !== 8 || Math.max(...after) !== 10)
+	throw new Error('chart-list: expected 5 nominees a ceremony before 2010 and 8 to 10 after');
 
-export const alt = `Two charts on one timeline of Oscar ceremonies, 1971 to 2026. Top: Best Picture nominees mostly in another language per ceremony, which is zero almost every year until 2019 and at least one every year since, with three in 2024. Bottom: the Academy's international share of members, unpublished before 2016, when it started recruiting abroad: ${DATA.membership.map(([y, v]) => `${pct(v)} in ${y}`).join(', ')}.`;
+export const alt = `Two charts on one timeline of Oscar ceremonies, 1971 to 2026. Top: Best Picture nominees mostly in another language per ceremony, which is zero almost every year until 2019 and at least one every year since, with three in 2024; a marker shows the nominees going from 5 a year to 8 to 10 from 2010. Bottom: the Academy's international share of members, unpublished before 2016, when it started recruiting abroad: ${DATA.membership.map(([y, v]) => `${pct(v)} in ${y}`).join(', ')}. A note says the timing isn't proof.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
@@ -50,9 +63,21 @@ function chart(f, { W, H, phone }) {
 		);
 		f.text(L - 8, yc(v), String(v), { size: 13, color: MUTED, anchor: 'end' });
 	});
+	// The nominee slots doubled at the 2010 ceremony: a muted marker, so the count isn't read alone
+	const slotsX = x(MORE_SLOTS) - colW / 2;
+	f.raw(
+		`<line x1="${n(slotsX)}" y1="${n(yc(3.4) + 6)}" x2="${n(slotsX)}" y2="${n(t1)}" stroke="${MUTED}" stroke-dasharray="2 3"/>`,
+		'groups',
+	);
+	(phone
+		? ['5 nominees a year', 'until 2009; 8-10 after']
+		: ['5 nominees a year until 2009;', 'then 8 to 10 a year']
+	).forEach((line, i) =>
+		f.text(slotsX - 6, yc(3.4) + 18 + i * 17, line, { size: 13, color: MUTED, anchor: 'end' }),
+	);
 	// Bottom panel: membership
 	const b0 = t1 + (phone ? 70 : 70);
-	const b1 = H - 78;
+	const b1 = H - 96;
 	f.text(L, b0 - 22, 'Academy members from outside the US', {
 		size: 13,
 		anchor: 'start',
@@ -104,6 +129,14 @@ function chart(f, { W, H, phone }) {
 		f.text(x(yr), b1 + 16, String(yr), { size: 13, color: MUTED }),
 	);
 	f.text((L + R) / 2, b1 + 34, 'Oscar ceremony year', { size: 13, color: MUTED });
+	f.text(
+		phone ? 20 : 16,
+		H - 34,
+		phone
+			? 'Timing, not proof: other causes fit too'
+			: "Timing, not proof: Parasite's win, campaigns and streaming fit it too",
+		{ size: 13, color: MUTED, anchor: 'start' },
+	);
 	// Every ceremony with none gets a small zero mark on the baseline, so the long run of zeros reads
 	const zeros = DATA.perCeremony.filter(([, fs]) => !fs.length);
 	f.raw(
@@ -134,7 +167,7 @@ function chart(f, { W, H, phone }) {
 					`${yr} Oscars`,
 					`${yr - 1} releases`,
 					fs.length ? `${fs.length} mostly in another language` : '0 mostly in another language',
-					...fs.map(([t, lang, s]) => `${t} (${lang}, ${Math.round(s * 100)}%)`),
+					...fs.map(([t, lang, s]) => `${t} (${lang}, ${pct(s)})`),
 				].join('|'),
 			),
 			...DATA.membership.map(
@@ -197,5 +230,5 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 520, draw: (f) => chart(f, { W: 640, H: 520, phone: false }) };
-export const phone = { height: 500, draw: (f) => chart(f, { W: 360, H: 500, phone: true }) };
+export const desktop = { height: 538, draw: (f) => chart(f, { W: 640, H: 538, phone: false }) };
+export const phone = { height: 518, draw: (f) => chart(f, { W: 360, H: 518, phone: true }) };

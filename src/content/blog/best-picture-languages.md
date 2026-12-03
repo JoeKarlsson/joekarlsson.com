@@ -112,7 +112,7 @@ _Young Vito Corleone's New York in The Godfather Part II is mostly in Italian. V
 
 _Ki-woo and Ki-jung hunt for a free Wi-Fi signal in the opening minutes of Parasite. Via [FILM-GRAB](https://film-grab.com/)._
 
-![Four films as language strips, one column per minute, pink where another language is spoken most. The Godfather Part II (1974): 25% not in English; Inglourious Basterds (2009): 53% not in English; Parasite (2019): 100% not in English; Spotlight (2015): 0% not in English.](/images/blog/best-picture-languages/chart-examples.svg)
+![Four films as language strips, one column per minute, pink where another language is spoken most. The Godfather Part II (1974): 25% not in English; Inglourious Basterds (2009): 53% not in English; Parasite (2019): >99% not in English; Spotlight (2015): 0% not in English.](/images/blog/best-picture-languages/chart-examples.svg)
 
 So how much of an Oscar movie is in another language? For the typical nominee, a few seconds. Across all 351 films, about 17 of the 298 hours of dialogue are in a language other than English. Italian, French, Portuguese, Korean and German lead, and 21 languages the models can name turn up for at least a minute somewhere. Two languages no model knows, Lakota in _Dances with Wolves_ and the Māori in _The Piano_ (which the models heard as English), come from the AI models I used to settle hard cases and from my own ear.
 
@@ -133,17 +133,17 @@ I was wrong. The typical nominee, the film in the middle, is about 0.1% non-Engl
 | 1990s   |    50 |          0.0% |               8% |
 | 2000s   |    55 |          0.1% |              15% |
 | 2010s   |    88 |          0.1% |               7% |
-| 2020-25 |    58 |         0.25% |              24% |
+| 2020-25 |    58 |      0.2-0.3% |              24% |
 
 ![Two reporters work at cluttered desks in a newspaper office, one standing with papers, the other seated.](/images/blog/best-picture-languages/media-6-spotlight-newsroom.webp)
 
 _Spotlight (2015), a typical nominee: by the audio, 0% of its dialogue is in another language._
 
-The 0.25% for 2020-2025 is about seven seconds of a typical film's dialogue, and its range overlaps the 1970s.
+The 0.2-0.3% for 2020-2025 is about seven seconds of a typical film's dialogue, and its range overlaps the 1970s.
 
-![Dot plot of the non-English share of every Best Picture nominee, by decade. In every decade most films sit in a pile at zero, and the median stays near zero: 1970s 0.1%, 1980s 0.2%, 1990s 0%, 2000s 0.1%, 2010s 0.1%, 2020-25 0.25%. The change is in the tail of films with a lot of foreign speech, which is biggest in 2020-25.](/images/blog/best-picture-languages/chart-decades.svg)
+![Dot plot of the non-English share of every Best Picture nominee, by decade. In every decade most films sit in a pile at or near zero, under 1%, and the median stays near zero: 1970s 0.1%, 1980s 0.2%, 1990s 0%, 2000s 0.1%, 2010s 0.1%, 2020-25 0.2-0.3%. The change is in the tail of films with a lot of foreign speech, which is biggest in 2020-25, where 14 of 58 films are over 10%.](/images/blog/best-picture-languages/chart-decades.svg)
 
-Call it **the pile and the tail**. In every decade, most nominees sit in a pile at zero foreign speech, and all the change happens in a thin tail of films with a lot of it. In 2020-2025 a quarter of the nominees are more than 10% non-English, the most of any decade. The 2000s and the 1970s come next, at about one in seven, the 1970s with _The Godfather Part II_, _The Emigrants_ and _Cries and Whispers_.
+Call it **the pile and the tail**. In every decade, most nominees sit in a pile at or near zero foreign speech, under 1%, and all the change happens in a thin tail of films with a lot of it. In 2020-2025 a quarter of the nominees are more than 10% non-English, the most of any decade. The 2000s and the 1970s come next, at about one in seven, the 1970s with _The Godfather Part II_, _The Emigrants_ and _Cries and Whispers_.
 
 ### More foreign-language films get nominated
 
@@ -157,35 +157,35 @@ _Auditions for Kafuku's Uncle Vanya in Drive My Car, where each actor plays in t
 
 _Cleo and Adela, who talk to each other in Mixtec, at the kitchen sink in Roma. Via [FILM-GRAB](https://film-grab.com/)._
 
-| Film                           | Released | Oscars | Main language             | Non-English |
-| ------------------------------ | -------: | -----: | ------------------------- | ----------: |
-| The Emigrants                  |     1972 |   1973 | Swedish                   |         91% |
-| Cries and Whispers             |     1973 |   1974 | Swedish                   |        100% |
-| Il Postino: The Postman        |     1995 |   1996 | Italian                   |         99% |
-| Life Is Beautiful              |     1998 |   1999 | Italian                   |         99% |
-| Crouching Tiger, Hidden Dragon |     2000 |   2001 | Mandarin                  |         99% |
-| Babel                          |     2006 |   2007 | Arabic, Spanish, Japanese |         55% |
-| Letters from Iwo Jima          |     2006 |   2007 | Japanese                  |         92% |
-| Inglourious Basterds           |     2009 |   2010 | German                    |         53% |
-| Amour                          |     2012 |   2013 | French                    |         99% |
-| Roma                           |     2018 |   2019 | Spanish                   |         96% |
-| Parasite                       |     2019 |   2020 | Korean                    |        100% |
-| Minari                         |     2020 |   2021 | Korean                    |         68% |
-| Drive My Car                   |     2021 |   2022 | Japanese                  |         98% |
-| All Quiet on the Western Front |     2022 |   2023 | German                    |         98% |
-| Anatomy of a Fall              |     2023 |   2024 | French                    |         61% |
-| Past Lives                     |     2023 |   2024 | Korean                    |         63% |
-| The Zone of Interest           |     2023 |   2024 | German                    |         97% |
-| Emilia Pérez                   |     2024 |   2025 | Spanish                   |         85% |
-| I'm Still Here                 |     2024 |   2025 | Portuguese                |        100% |
-| Sentimental Value              |     2025 |   2026 | Norwegian                 |         69% |
-| The Secret Agent               |     2025 |   2026 | Portuguese                |         98% |
+| Film                           | Released | Non-English | Main language             |
+| ------------------------------ | -------: | ----------: | ------------------------- |
+| The Emigrants                  |     1972 |         91% | Swedish                   |
+| Cries and Whispers             |     1973 |        >99% | Swedish                   |
+| Il Postino: The Postman        |     1995 |         99% | Italian                   |
+| Life Is Beautiful              |     1998 |         99% | Italian                   |
+| Crouching Tiger, Hidden Dragon |     2000 |        >99% | Mandarin                  |
+| Babel                          |     2006 |         55% | Arabic, Spanish, Japanese |
+| Letters from Iwo Jima          |     2006 |         92% | Japanese                  |
+| Inglourious Basterds           |     2009 |         53% | German                    |
+| Amour                          |     2012 |         99% | French                    |
+| Roma                           |     2018 |         96% | Spanish                   |
+| Parasite                       |     2019 |        >99% | Korean                    |
+| Minari                         |     2020 |         68% | Korean                    |
+| Drive My Car                   |     2021 |         98% | Japanese                  |
+| All Quiet on the Western Front |     2022 |         98% | German                    |
+| Anatomy of a Fall              |     2023 |         61% | French                    |
+| Past Lives                     |     2023 |         63% | Korean                    |
+| The Zone of Interest           |     2023 |         97% | German                    |
+| Emilia Pérez                   |     2024 |         85% | Spanish                   |
+| I'm Still Here                 |     2024 |        >99% | Portuguese                |
+| Sentimental Value              |     2025 |         69% | Norwegian                 |
+| The Secret Agent               |     2025 |         98% | Portuguese                |
 
 That's 9 of 258 nominees before 2016 and 12 of 93 since.[^years] The jump from five nominees to ten in 2009 doesn't explain it [[Wikipedia 2026a]](https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture): 2009 to 2015 still had only two such films.
 
 [^years]: The years are release years; each film's ceremony is the year after, which is how most coverage counts them. Wikipedia's list of foreign-language nominees [[Wikipedia 2026b]](https://en.wikipedia.org/wiki/List_of_foreign-language_films_nominated_for_Academy_Awards) has 8 before 2016. My count also includes _Inglourious Basterds_, which is more than half foreign speech by the audio.
 
-![Two charts on one timeline of Oscar ceremonies, 1971 to 2026. Top: Best Picture nominees mostly in another language per ceremony, which is zero almost every year until 2019 and at least one every year since, with three in 2024. Bottom: the Academy's international share of members, unpublished before 2016, when it started recruiting abroad: 13% in 2016, 20% in 2019, 22% in 2020, 21% in 2025, 22% in 2026.](/images/blog/best-picture-languages/chart-list.svg)
+![Two charts on one timeline of Oscar ceremonies, 1971 to 2026. Top: Best Picture nominees mostly in another language per ceremony, which is zero almost every year until 2019 and at least one every year since, with three in 2024; a marker shows the nominees going from 5 a year to 8 to 10 from 2010. Bottom: the Academy's international share of members, unpublished before 2016, when it started recruiting abroad: 13% in 2016, 20% in 2019, 22% in 2020, 21% in 2025, 22% in 2026. A note says the timing isn't proof.](/images/blog/best-picture-languages/chart-list.svg)
 
 The timing does line up with a change in who picks the nominees. Every voting member of the Academy can vote for Best Picture [[Wikipedia 2026a]](https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture), and in 2016 the Academy started a diversity push that brought in far more members from outside the US. International members went from 13% of the Academy in 2016 to 22% in 2020 [[Kay 2019]](https://www.screendaily.com/news/why-the-academy-has-increased-its-international-membership-to-20-in-2019/5140952.article) [[Kay 2020]](https://www.screendaily.com/news/academy-claims-success-with-membership-diversity-goals/5151208.article). The Academy's head of membership, Lorenza Muñoz, said the point was a more global Academy [[Kay 2019]](https://www.screendaily.com/news/why-the-academy-has-increased-its-international-membership-to-20-in-2019/5140952.article). Kerry Hegarty made this argument in The Conversation in 2024 [[Hegarty 2024]](https://theconversation.com/how-non-english-language-cinema-is-reshaping-the-oscars-landscape-222484); this is the first count of the dialogue behind it.
 
@@ -219,7 +219,7 @@ IMDb overcounts foreign languages, scripts undercount them, and the audio sits i
 
 ### What IMDb's language list counts
 
-I guessed that at least 30% of the foreign languages IMDb lists for these films would barely be heard. It's far more. IMDb lists six languages for _Patton_: English, German, French, Russian, Arabic and Italian. You'd hear two of them for more than a minute, English and German. That's typical: of the 408 foreign languages IMDb lists for these films, 321 (79%) add up to less than a minute of speech.
+I guessed that at least 30% of the foreign languages IMDb lists for these films would barely be heard. It's far more. IMDb lists six languages for _Patton_: English, German, French, Russian, Arabic and Italian. You'd hear two of them for more than a minute, English and German. That's typical: of the 408 foreign languages IMDb lists for these films, 321 (79%) add up to less than a minute of speech. Those 408 are the languages the models can name. IMDb lists 43 more that no model here can name, such as Mixtec and American Sign Language, and I left those out.
 
 ![IMDb's Details section for Patton, listing its languages as English, German, French, Russian, Arabic and Italian.](/images/blog/best-picture-languages/media-12-patton-imdb-languages.webp)
 
@@ -247,7 +247,7 @@ _Rachel, Samuel and Eli at the Amish funeral that opens Witness, where they spea
 
 _Spoiler, the ending: the two Japanese investigators question Pi in English at the end of Life of Pi, in lines the script marks as Japanese._
 
-![Dot chart of the 24 English-language Best Picture nominees with a minute or more of foreign speech, one row per film: the share of dialogue the script marks as foreign, against the share heard in the film. In 23 of 24 the film has more. Every script but Life of Pi's marks under 1%, while most of the films run 2-10% and Lion reaches 33%. The script for Schindler's List marks none of its German. Life of Pi is the one film with less than its script marks: 6.8% marked, 4% heard. The five films made in other languages are left out, because their scripts are written in English translation.](/images/blog/best-picture-languages/chart-scripts.svg)
+![Dot chart of the 24 English-language Best Picture nominees with a minute or more of foreign speech, one row per film: the share of dialogue the script marks as foreign, against the share heard in the film. In 23 of 24 the film has more. Every script but Life of Pi's marks under 1%, while most of the films run 2-10% and Lion reaches 33%. The script for Schindler's List marks none of its German. Life of Pi is the one film with less than its script marks: 6.8% marked, 4% heard. The five films made in other languages are left out, because their scripts are written in English translation. The script share counts only lines tagged as foreign; counting stage directions too, 21 of 24 films have more than their scripts.](/images/blog/best-picture-languages/chart-scripts.svg)
 
 _The five nominees with a minute or more of foreign speech that were made mostly in another language are left out: Crouching Tiger, Hidden Dragon, Amour, Parasite, All Quiet on the Western Front and The Zone of Interest. Their scripts are written in English translation, so they read as 0% marked._
 
@@ -287,7 +287,7 @@ Computational film studies measures films at scale, but mostly the picture, the 
 
 ## How I counted
 
-![How Babel Strip counts languages, in six steps: take the dialogue channel of a film's audio track; cut the speech into stretches of 1 to 10 seconds; two speech models, Whisper and Qwen, name each stretch's language and mark it uncertain when they disagree; three more models vote on the uncertain ones, with two of three settling it; I check random samples by ear; each minute becomes one column of the film's strip. Handwritten notes say that only the uncertain stretches go on to the judges, that the third judge votes only on a split, and that a film's share is its non-English seconds over all the seconds with a language.](/images/blog/best-picture-languages/diagram-how-i-counted.svg)
+![How Babel Strip counts languages, in six steps: take the dialogue channel of a film's audio track; cut the speech into stretches of 1 to 10 seconds; two speech models, Whisper and Qwen, name each stretch's language and mark it uncertain when they disagree; three more models vote on the uncertain ones, with two of three settling it; I check random samples by ear, and 275 of 288 agree with the pipeline on English vs not; each minute becomes one column of the film's strip. Handwritten notes say that only the uncertain stretches go on to the judges, that the third judge votes only on a split, and that a film's share is its non-English seconds over all the seconds with a language.](/images/blog/best-picture-languages/diagram-how-i-counted.svg)
 
 **Films.** Every Best Picture nominee for films released 1970-2025, 351 in all, from Wikipedia's nominee tables with IMDb IDs from Wikidata. Each was measured from one home-video release, then the video was deleted and only the research data kept: the dialogue audio, subtitle tracks and one frame every 10 seconds. Eight films were measured from a cut other than the nominated one: _The Godfather Part III_ (170 minutes), _Gladiator_ (171, extended), _The Emigrants_ (192, the Swedish original), _JFK_ (206, director's cut), _Tess_ (165), _The Last Picture Show_ (127, director's cut), _Beauty and the Beast_ (92, special edition) and _Star Wars_ (the 1997 Special Edition, the only cut on Blu-ray). Leaving them out changes neither the decade comparison nor where in the film foreign speech falls, the two results I reran without them. Measuring all 351 took about two weeks of the GPU running around the clock. The written plan also listed Lukas Bleichenbacher's 28 films and the films awards bodies sorted by how much English they had; I didn't measure those, so this post covers the nominees only.
 
@@ -338,7 +338,7 @@ For anyone who wants to check the work.
 - _Decades:_ the typical nominee is 0.1% non-English in 1970-1989 (range 0-0.2%) and 2010-2025 (0-0.3%). Counting every unsettled stretch as foreign, the decade medians run 0.3-1.2%, so the typical nominee is still 98.8% English or more. The verdict holds in every version, for English-original films alone, and without the 8 films measured from another cut. English-original films over 10% non-English, by decade: 10%, 2%, 4%, 13%, 4%, 14%. _Letters from Iwo Jima_ is another TMDB "English original" in the 2000s.
 - _Short scenes:_ the ranges for the three rows are 67-79%, 50-66% and 18-38%. The minute-or-more row is 27% with unsettled stretches as English, 23% as foreign, 39% with the local models alone.
 - _Where in the film:_ a median 20% of foreign speech in the first fifth (range 16-24%), 18% before 2000 and 23% after. It stays at 19-23% with unsettled stretches as foreign, with the local models alone, and without the other cuts. The first-third vs last-third pattern is 75% and 73% in the two halves of the exploratory analysis.
-- _Script comparison:_ 28 of 29 is 97% (range 90-100%). Foreign-language films' scripts are written in English translation, so they read as 0% planned; English-original films alone go 24 of 25 by TMDB's original language; the chart instead drops every film that is mostly in another language by the audio, which also drops The Zone of Interest (British, 97% German), so it shows 23 of 24. Counting stage directions like "She answers in German" and carrying a speaker's marker through the scene, 26 of 29. Without the one-minute cutoff, every aligned film with any foreign speech: 101 of 110. The 16 films with a script that couldn't be aligned, compared by line count instead, go 16 for 16. The planned share is measured in subtitle time, which misses foreign lines subtitled in the picture, while the measured share is audio time. My plan also promised to use marked script lines as a third label for stretches the audio models left uncertain; I didn't build that. _Slumdog Millionaire_ measured 18-32% Hindi in the first run, depending on how unsettled stretches are counted.
+- _Script comparison:_ 28 of 29 is 97% (range 90-100%). Foreign-language films' scripts are written in English translation, so they read as 0% planned; English-original films alone go 24 of 25 by TMDB's original language; the chart instead drops every film that is mostly in another language by the audio, which also drops The Zone of Interest (British, 97% German), so it shows 23 of 24. Counting stage directions like "She answers in German" and carrying a speaker's marker through the scene, 26 of 29; on the chart that's 21 of 24, since _Julia_ and _A Serious Man_ flip, and _Schindler's List_'s script still marks no German. The chart's script share counts only the tagged lines, because those are the ones a writer marked on purpose. Of the 24 scripts on the chart, 6 say on the title page that they're shooting scripts, _Braveheart_'s says it's an early draft, and the other 17 don't say. Without the one-minute cutoff, every aligned film with any foreign speech: 101 of 110. The 16 films with a script that couldn't be aligned, compared by line count instead, go 16 for 16. The planned share is measured in subtitle time, which misses foreign lines subtitled in the picture, while the measured share is audio time. My plan also promised to use marked script lines as a third label for stretches the audio models left uncertain; I didn't build that. _Slumdog Millionaire_ measured 18-32% Hindi in the first run, depending on how unsettled stretches are counted.
 - _Subtitles:_ the median share of foreign speech under a translating subtitle is 6% before 2000 (range 0-100%) and 37% after; the share under a cue that only names the language falls from 14% to 4%, and films with any such tag from 80% to 60%.
 - _Four findings that weren't among my five guesses._ I found them in half the films and checked them on the other half; the short-scenes counts in the post are one of them. Explored half / held-out half: set abroad, 70% / 62% under a minute; winners, +20 / +16 points (30 and 24 winners); top tenth of films, 89% / 85% of foreign speech; scenes, a median 12.5 / 16 per film, biggest scene 29% / 27%; war films +38 / +33 points (7 and 11 films); box office rank correlations −0.04 / −0.15. About 12% of foreign speech comes from voices also heard speaking English (voice clusters are approximate).
 

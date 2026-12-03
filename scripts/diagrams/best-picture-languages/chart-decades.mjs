@@ -35,7 +35,21 @@ const NAMED = [
 ];
 const spread = (i) => (((i * 2654435761) >>> 0) / 4294967296 - 0.5) * 0.7;
 
-export const alt = `Dot plot of the non-English share of every Best Picture nominee, by decade. In every decade most films sit in a pile at zero, and the median stays near zero: ${DATA.decades.map((d) => `${d} ${share(median(BY[d].map(([, , s]) => s)))}`).join(', ')}. The change is in the tail of films with a lot of foreign speech, which is biggest in 2020-25.`;
+/**
+ * A median as the post prints it. With an even count whose two middle films differ (2020-25:
+ * 0.2% and 0.3%, already rounded), their average would be false precision, so it's a range.
+ */
+const medianText = (xs) => {
+	const s = [...xs].sort((a, b) => a - b);
+	const [a, b] = [s[Math.floor((s.length - 1) / 2)], s[Math.floor(s.length / 2)]];
+	return a === b ? share(a) : `${share(a).replace('%', '')}-${share(b)}`;
+};
+const shares = (d) => BY[d].map(([, , s]) => s);
+const OVER = 0.1;
+const over = (d) => shares(d).filter((s) => s > OVER).length;
+const LAST = DATA.decades.at(-1);
+
+export const alt = `Dot plot of the non-English share of every Best Picture nominee, by decade. In every decade most films sit in a pile at or near zero, under 1%, and the median stays near zero: ${DATA.decades.map((d) => `${d} ${medianText(shares(d))}`).join(', ')}. The change is in the tail of films with a lot of foreign speech, which is biggest in 2020-25, where ${over(LAST)} of ${BY[LAST].length} films are over 10%.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
@@ -43,27 +57,42 @@ function chart(f, { W, H, phone }) {
 	const L = phone ? 62 : 80;
 	const R = W - (phone ? 16 : 24);
 	const top = phone ? 80 : 80;
-	const bottom = H - 70;
+	const bottom = H - 86;
 	const y = (s) => bottom - Math.sqrt(s) * (bottom - top);
 	const band = (R - L) / DATA.decades.length;
-	const GRID = [0, 0.01, 0.05, 0.25, 0.5, 1];
+	const GRID = [0, 0.01, 0.05, OVER, 0.25, 0.5, 1];
 	GRID.forEach((v) => {
-		f.line(
-			[
-				[L, y(v)],
-				[R, y(v)],
-			],
-			{ color: v ? '#2c2c2c' : MUTED, width: v ? 1 : 1.5 },
-		);
+		if (v === OVER)
+			f.raw(
+				`<line x1="${n(L)}" y1="${n(y(v))}" x2="${n(R)}" y2="${n(y(v))}" stroke="${MUTED}" stroke-dasharray="4 4"/>`,
+				'groups',
+			);
+		else
+			f.line(
+				[
+					[L, y(v)],
+					[R, y(v)],
+				],
+				{ color: v ? '#2c2c2c' : MUTED, width: v ? 1 : 1.5 },
+			);
 		f.text(L - 8, y(v), pct(v), { size: 13, color: MUTED, anchor: 'end' });
 	});
-	DATA.decades.forEach((d, i) =>
-		f.text(L + band * (i + 0.5), bottom + 16, phone ? d.replace('2020-25', '2020s') : d, {
-			size: 13,
-			color: MUTED,
-		}),
+	DATA.decades.forEach((d, i) => {
+		const cx = L + band * (i + 0.5);
+		f.text(cx, bottom + 16, phone ? d.replace('2020-25', '2020s') : d, { size: 13, color: MUTED });
+		f.text(cx, bottom + 32, String(BY[d].length), { size: 13, color: MUTED });
+	});
+	f.text((L + R) / 2, bottom + 50, 'Release decade (number of films)', { size: 13, color: MUTED });
+	// The tail the prose counts: films over 10% in the latest decade, above the dashed line
+	// above the 100% line, where nothing is plotted; a label at the line sat on dots
+	f.text(
+		L + 4,
+		top - 20,
+		phone
+			? `2020s: ${over(LAST)} of ${BY[LAST].length} over 10%`
+			: `Dashed line, 10%: ${over(LAST)} of ${BY[LAST].length} films are over it in 2020-25`,
+		{ size: 13, color: MUTED, anchor: 'start' },
 	);
-	f.text((L + R) / 2, bottom + 34, 'Release decade', { size: 13, color: MUTED });
 	f.raw(yAxisLabel(phone ? 18 : 22, (top + bottom) / 2, 'Not in English (% of speech)'), 'groups');
 	const r = phone ? 2 : 2.6;
 	const all = DATA.decades.flatMap((d, i) =>
@@ -82,7 +111,7 @@ function chart(f, { W, H, phone }) {
 			),
 			...DATA.decades.map(
 				(d) =>
-					`${d} median|${BY[d].length} nominees|${share(median(BY[d].map(([, , s]) => s)))} not in English`,
+					`${d} median|${BY[d].length} nominees|${medianText(shares(d))} not in English|${over(d)} over 10%`,
 			),
 		],
 		[
@@ -166,5 +195,5 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) };
-export const phone = { height: 430, draw: (f) => chart(f, { W: 360, H: 430, phone: true }) };
+export const desktop = { height: 486, draw: (f) => chart(f, { W: 640, H: 486, phone: false }) };
+export const phone = { height: 446, draw: (f) => chart(f, { W: 360, H: 446, phone: true }) };

@@ -4,7 +4,7 @@
 // agreeing with Joe's ear, one column per minute.
 
 export const alt =
-	"How Babel Strip counts languages, in six steps. The dialogue channel of a film's audio track is cut into stretches of speech of 1 to 10 seconds. Two speech models, Whisper and Qwen, name each stretch's language; when they disagree it's marked uncertain. Three more models vote on the uncertain ones, and two of three agreeing settles it (the third is asked only on a split). Joe checked random samples by ear, and 275 of 288 agreed with the pipeline on English versus not. Each minute becomes one column of the film's strip, and a film's non-English share is its non-English seconds over all the seconds with a language.";
+	"How Babel Strip counts languages, in six steps: take the dialogue channel of a film's audio track; cut the speech into stretches of 1 to 10 seconds; two speech models, Whisper and Qwen, name each stretch's language and mark it uncertain when they disagree; three more models vote on the uncertain ones, with two of three settling it; I check random samples by ear, and 275 of 288 agree with the pipeline on English vs not; each minute becomes one column of the film's strip. Handwritten notes say that only the uncertain stretches go on to the judges, that the third judge votes only on a split, and that a film's share is its non-English seconds over all the seconds with a language.";
 
 export const desktop = {
 	height: 470,
@@ -19,7 +19,7 @@ export const desktop = {
 		box(230, row1, 'chalk', 'Stretches', ['1 to 10 seconds', 'of speech each'], 'split');
 		box(440, row1, 'chalk', 'Two models', ['Whisper + Qwen:', 'agree, or "?"'], 'bot');
 		box(440, row2, 'chalk', 'Three judges', ['2 of 3 agreeing', 'settles a "?"'], 'scale');
-		box(230, row2, 'ink', 'My ear', ['random samples:', '275 of 288 agree'], 'user');
+		box(230, row2, 'ink', 'My ear', ['275 of 288 agree', 'English or not'], 'user');
 		box(20, row2, 'pink', 'The strip', ['one column', 'per minute'], 'film');
 		f.arrow([
 			[204, row1 + h / 2],
@@ -64,7 +64,7 @@ export const phone = {
 			['chalk', 'Stretches', '1 to 10 seconds each', 'split'],
 			['chalk', 'Two models', 'Whisper + Qwen: agree, or "?"', 'bot'],
 			['chalk', 'Three judges', '2 of 3 agreeing settles a "?"', 'scale'],
-			['ink', 'My ear', '275 of 288 samples agree', 'user'],
+			['ink', 'My ear', ['275 of 288 agree', 'on English vs not'], 'user'],
 			['pink', 'The strip', 'one column per minute', 'film'],
 		];
 		steps.forEach(([kind, label, sub, icon], i) =>

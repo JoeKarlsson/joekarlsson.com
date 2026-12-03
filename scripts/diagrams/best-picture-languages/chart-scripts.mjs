@@ -43,6 +43,23 @@ if (
 		`chart-scripts: expected 23 of 24 English-language films above their scripts (Life of Pi below) out of 29, all under ${TOP * 100}%; got ${MORE.length} of ${ENGLISH_FILMS.length} out of ${DATA.scripts.length}`,
 	);
 
+// What "the script marks" counts, from babel-strip-data analysis/rq6/rq6.json: tagged lines only.
+// Counting stage directions and carrying a speaker's tag through the scene (planned_share_generous)
+// puts Julia and A Serious Man above what they play, so 21 of 24. Drafts are from each script's
+// title page as Bechdel Script Test labels them (bechdel-test data/screen/<imdb>.json "draft").
+const METHOD = {
+	desktop: [
+		'Script share: lines tagged "(in German)" or SUBTITLED, by subtitle time. Counting',
+		'stage directions too, 21 of 24. Drafts: 6 shooting scripts, 1 early, 17 unlabeled.',
+	],
+	phone: [
+		'Script share: lines tagged "(in German)"',
+		'or SUBTITLED. With stage directions',
+		'too, 21 of 24. Drafts: 6 shooting',
+		'scripts, 1 early, 17 unlabeled.',
+	],
+};
+
 const NOTES = {
 	"Schindler's List": {
 		desktop: ['← the script marks none of its German'],
@@ -54,7 +71,7 @@ const NOTES = {
 	},
 };
 
-export const alt = `Dot chart of the ${ENGLISH_FILMS.length} English-language Best Picture nominees with a minute or more of foreign speech, one row per film: the share of dialogue the script marks as foreign, against the share heard in the film. In ${MORE.length} of ${ENGLISH_FILMS.length} the film has more. Every script but Life of Pi's marks under 1%, while most of the films run 2-10% and Lion reaches 33%. The script for Schindler's List marks none of its German. Life of Pi is the one film with less than its script marks: ${share(LESS[0].planned)} marked, ${share(LESS[0].measured)} heard. The five films made in other languages are left out, because their scripts are written in English translation.`;
+export const alt = `Dot chart of the ${ENGLISH_FILMS.length} English-language Best Picture nominees with a minute or more of foreign speech, one row per film: the share of dialogue the script marks as foreign, against the share heard in the film. In ${MORE.length} of ${ENGLISH_FILMS.length} the film has more. Every script but Life of Pi's marks under 1%, while most of the films run 2-10% and Lion reaches 33%. The script for Schindler's List marks none of its German. Life of Pi is the one film with less than its script marks: ${share(LESS[0].planned)} marked, ${share(LESS[0].measured)} heard. The five films made in other languages are left out, because their scripts are written in English translation. The script share counts only lines tagged as foreign; counting stage directions too, 21 of 24 films have more than their scripts.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
@@ -129,6 +146,14 @@ function chart(f, { W, H, phone }) {
 				`<rect x="${phone ? 12 : 10}" y="${n(y(i) - ROW / 2)}" width="${n(R + 8 - (phone ? 12 : 10))}" height="${ROW}"/>`,
 		),
 	);
+	const method = phone ? METHOD.phone : METHOD.desktop;
+	method.forEach((line, i) =>
+		f.text(phone ? 20 : 16, H - 34 - (method.length - 1 - i) * 17, line, {
+			size: 13,
+			color: MUTED,
+			anchor: 'start',
+		}),
+	);
 	source(
 		f,
 		phone ? 20 : 16,
@@ -198,11 +223,13 @@ function chart(f, { W, H, phone }) {
 }
 
 const ROWS_H = (ROW) => ENGLISH_FILMS.length * ROW;
+const FOOT = (lines) => 66 + lines * 17;
 export const desktop = {
-	height: 130 + ROWS_H(18) + 66,
-	draw: (f) => chart(f, { W: 640, H: 130 + ROWS_H(18) + 66, phone: false }),
+	height: 130 + ROWS_H(18) + FOOT(METHOD.desktop.length),
+	draw: (f) =>
+		chart(f, { W: 640, H: 130 + ROWS_H(18) + FOOT(METHOD.desktop.length), phone: false }),
 };
 export const phone = {
-	height: 146 + ROWS_H(20) + 66,
-	draw: (f) => chart(f, { W: 360, H: 146 + ROWS_H(20) + 66, phone: true }),
+	height: 146 + ROWS_H(20) + FOOT(METHOD.phone.length),
+	draw: (f) => chart(f, { W: 360, H: 146 + ROWS_H(20) + FOOT(METHOD.phone.length), phone: true }),
 };

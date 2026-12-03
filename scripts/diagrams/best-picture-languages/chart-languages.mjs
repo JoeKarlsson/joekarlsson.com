@@ -4,10 +4,51 @@ import { DATA, MUTED, label, layers, n, panel, source, tips, title } from './_ch
 
 const LANGS = DATA.languages;
 const DEC = DATA.decades;
-const shade = (v) => {
+const cellRgb = (v) => {
 	const t = Math.max(0, Math.min(1, Math.sqrt(v / 110)));
-	const mix = (a, b) => Math.round(a + (b - a) * t);
-	return `rgb(${mix(34, 255)},${mix(34, 79)},${mix(34, 216)})`;
+	return [34, 34, 34].map((a, i) => Math.round(a + ([255, 79, 216][i] - a) * t));
+};
+const shade = (v) => `rgb(${cellRgb(v).join(',')})`;
+// WCAG relative luminance and contrast ratio
+const luminance = (rgb) =>
+	rgb
+		.map((c) => c / 255)
+		.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+		.reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+/** Black or white, whichever reads better on the cell: between them every shade passes 4.5:1. */
+export function cellLabel(v) {
+	const bg = luminance(cellRgb(v));
+	const onBlack = contrast(bg, 0);
+	const onWhite = contrast(bg, 1);
+	return onBlack >= onWhite
+		? { color: '#000000', ratio: onBlack }
+		: { color: '#ffffff', ratio: onWhite };
+}
+for (const l of DATA.languages)
+	for (const [d, v] of Object.entries(l.minutes))
+		if (cellLabel(v).ratio < 4.5)
+			throw new Error(`chart-languages: ${l.name} ${d} label is under 4.5:1`);
+
+// The subtitle's claim: every cell over 40 minutes is mostly (over half) one or two films
+const BRIGHT = 40;
+for (const l of LANGS)
+	for (const d of DEC) {
+		const top2 = l.films[d].slice(0, 2).reduce((sum, [, m]) => sum + m, 0);
+		if (l.minutes[d] > BRIGHT && top2 <= l.minutes[d] / 2)
+			throw new Error(`chart-languages: ${l.name} ${d} isn't mostly one or two films`);
+	}
+const SUBTITLE = {
+	desktop: [
+		`Every cell over ${BRIGHT} minutes is mostly one or two films, such as`,
+		"Il Postino and Life Is Beautiful, or I'm Still Here and The Secret Agent",
+	],
+	phone: [
+		`Every cell over ${BRIGHT} minutes is mostly`,
+		'one or two films, such as Il Postino',
+		"and Life Is Beautiful, or I'm Still Here",
+		'and The Secret Agent',
+	],
 };
 
 export const alt = `Grid of minutes of speech in the eight most-heard non-English languages across all Best Picture nominees, by release decade. ${LANGS.map((l) => `${l.name}: ${DEC.map((d) => `${Math.round(l.minutes[d])} min in the ${d}`).join(', ')}`).join('. ')}. Swedish and Italian peak early, with The Emigrants, Cries and Whispers, Il Postino and Life Is Beautiful; Korean, Portuguese and French peak since 2010.`;
@@ -17,7 +58,11 @@ function chart(f, { W, H, phone }) {
 	title(f, phone, phone ? 'Which languages, when' : 'Which languages, and when (minutes)');
 	const L = phone ? 92 : 130;
 	const R = W - (phone ? 16 : 40);
-	const top = 100;
+	const sub = phone ? SUBTITLE.phone : SUBTITLE.desktop;
+	sub.forEach((line, i) =>
+		f.text(phone ? 20 : 16, 66 + i * 18, line, { size: 13, color: MUTED, anchor: 'start' }),
+	);
+	const top = 66 + sub.length * 18 + 34;
 	const cw = (R - L) / DEC.length;
 	const ch = phone ? 34 : 36;
 	DEC.forEach((d, i) =>
@@ -84,7 +129,7 @@ function chart(f, { W, H, phone }) {
 						L + cw * (i + 0.5),
 						top + ch * (j + 0.5),
 						v < 0.5 ? '0' : String(Math.round(v)),
-						{ size: 13, color: v > 40 ? '#000000' : '#ededed', anims: { opacity: shown } },
+						{ size: 13, color: cellLabel(v).color, anims: { opacity: shown } },
 					),
 				);
 			}),
@@ -93,5 +138,5 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) };
-export const phone = { height: 470, draw: (f) => chart(f, { W: 360, H: 470, phone: true }) };
+export const desktop = { height: 488, draw: (f) => chart(f, { W: 640, H: 488, phone: false }) };
+export const phone = { height: 524, draw: (f) => chart(f, { W: 360, H: 524, phone: true }) };

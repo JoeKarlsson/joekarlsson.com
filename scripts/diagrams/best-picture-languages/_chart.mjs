@@ -22,7 +22,9 @@ export { escapeXml, yAxisLabel } from '../script-vs-screen/_chart.mjs';
 
 export const DATA = JSON.parse(readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
-export const pct = (v) => (v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
+// Parasite measures 99.5% and says a few English words on screen, so it never rounds to 100%
+export const pct = (v) =>
+	v > 0 && v < 0.01 ? '<1%' : v > 0.99 && v < 1 ? '>99%' : `${Math.round(v * 100)}%`;
 /** A share as the post prints it: 0.25%, 0.1%, 53.3%, 6.8%. */
 export const share = (v) =>
 	v === 0 ? '0%' : v < 0.001 ? '<0.1%' : `${Number((v * 100).toFixed(v < 0.01 ? 2 : 1))}%`;
@@ -50,9 +52,10 @@ export const langsAttr = () =>
 			.map(([c, name]) => `${c}=${name}`)
 			.join(';'),
 	)}"`;
-// English minutes are dimmed chalk so the pink (another language) carries the eye
+// English minutes are dimmed chalk so the pink (another language) carries the eye. At 0.35 the
+// two stay apart in lightness under protanopia, where pink turns light blue (at 0.5 it was 1.16:1)
 export const ENGLISH = COLORS.chalk;
-export const ENGLISH_OPACITY = 0.5;
+export const ENGLISH_OPACITY = 0.35;
 
 /** A film as found in DATA.films: [title, year, share, strip, langs]. */
 export function film(title) {
@@ -97,12 +100,16 @@ export function source(f, x, y, text) {
 	f.text(x, y, text, { size: 13, color: MUTED, anchor: 'start' });
 }
 
-/** The legend-free key: a pink and a chalk swatch with words, read left to right. */
+/**
+ * The key: pink, chalk and an outlined black swatch with words, read left to right. The black
+ * one names the gaps inside the strips, minutes with no speech.
+ */
 export function key(f, x, y) {
 	f.raw(
-		`<rect x="${n(x)}" y="${n(y - 6)}" width="12" height="12" fill="${COLORS.pink}"/><rect x="${n(x + 160)}" y="${n(y - 6)}" width="12" height="12" fill="${ENGLISH}" fill-opacity="${ENGLISH_OPACITY}"/>`,
+		`<rect x="${n(x)}" y="${n(y - 6)}" width="12" height="12" fill="${COLORS.pink}"/><rect x="${n(x + 126)}" y="${n(y - 6)}" width="12" height="12" fill="${ENGLISH}" fill-opacity="${ENGLISH_OPACITY}"/><rect x="${n(x + 196.5)}" y="${n(y - 5.5)}" width="11" height="11" fill="#151515" stroke="${MUTED}"/>`,
 		'groups',
 	);
 	f.text(x + 18, y, 'another language', { size: 13, anchor: 'start' });
-	f.text(x + 178, y, 'English', { size: 13, anchor: 'start' });
+	f.text(x + 144, y, 'English', { size: 13, anchor: 'start' });
+	f.text(x + 214, y, 'no speech', { size: 13, anchor: 'start' });
 }
