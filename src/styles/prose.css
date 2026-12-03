@@ -377,7 +377,12 @@ pre.astro-code {
 			linear-gradient(var(--color-ink), var(--color-ink)) right / 12px 100% no-repeat local,
 			linear-gradient(var(--color-pink), var(--color-pink)) right / 3px 100% no-repeat scroll;
 	}
-	/* The first column names each row, so it stays put while the numbers scroll under it */
+	/* The first column names each row, so it stays put while the numbers scroll under it.
+	   Separate borders, since a collapsed table's borders don't move with a sticky cell */
+	.prose .table-scroll table {
+		border-collapse: separate;
+		border-spacing: 0;
+	}
 	.prose .table-scroll :is(th, td):first-child {
 		position: sticky;
 		left: 0;
@@ -385,9 +390,8 @@ pre.astro-code {
 		background: var(--color-ink);
 		/* Short row names ("1600–49") stay on one line; long ones still wrap */
 		min-width: 5em;
-		/* An edge, so the columns scrolling under it don't read as part of the row name.
-		   design-ok: a 1px hard rule, not a glow; a border wouldn't stay with a sticky cell in a collapsed table */
-		box-shadow: 1px 0 0 var(--color-muted);
+		/* An edge, so the columns scrolling under it don't read as part of the row name */
+		border-right: 1px solid var(--color-muted);
 	}
 }
 .prose table {

@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { spoken, steppedIndex, tappedChartDot, tipLines } from '../src/scripts/chart-tips';
+import {
+	sliderName,
+	spoken,
+	steppedIndex,
+	tappedChartDot,
+	tipLines,
+} from '../src/scripts/chart-tips';
 
 describe('tappedChartDot', () => {
 	afterEach(() => vi.restoreAllMocks());
@@ -12,16 +18,31 @@ describe('tappedChartDot', () => {
 	});
 });
 
+describe('sliderName', () => {
+	it('names each chart slider from its own alt text, so two on a page differ', () => {
+		expect(
+			sliderName(
+				"Scatter chart of 2,112 films: the share of the script's dialogue said word for word on screen, against IMDb rating.",
+			),
+		).toBe("Points: the share of the script's dialogue said word for word on screen");
+		expect(sliderName('Dot chart: the correlation between kept and rating, by genre. More.')).toBe(
+			'Points: the correlation between kept and rating',
+		);
+		expect(sliderName('')).toBe('Points in this chart');
+	});
+});
+
 describe('steppedIndex', () => {
 	it('steps one dot with the arrows and stops at the ends', () => {
 		expect(steppedIndex('ArrowRight', 0, 3)).toBe(1);
 		expect(steppedIndex('ArrowLeft', 0, 3)).toBe(0);
-		expect(steppedIndex('ArrowDown', 2, 3)).toBe(2);
+		expect(steppedIndex('ArrowUp', 2, 3)).toBe(2);
+		expect(steppedIndex('ArrowDown', 1, 3)).toBe(0);
 	});
 
 	it('jumps ten with Page Up and Page Down, and to the ends with Home and End', () => {
-		expect(steppedIndex('PageDown', 5, 100)).toBe(15);
-		expect(steppedIndex('PageUp', 5, 100)).toBe(0);
+		expect(steppedIndex('PageUp', 5, 100)).toBe(15);
+		expect(steppedIndex('PageDown', 5, 100)).toBe(0);
 		expect(steppedIndex('End', 5, 100)).toBe(99);
 		expect(steppedIndex('Home', 5, 100)).toBe(0);
 	});

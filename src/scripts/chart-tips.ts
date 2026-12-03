@@ -10,7 +10,7 @@
  * Keyboard: each chart with data-tips gets a role="slider" laid over it, one tab stop (the SVG
  * stays role="img" with its alt text; a focusable image keeps screen readers out of focus mode).
  * Focusing it shows the first dot's card; the arrow keys step through the dots left to right
- * (Home and End jump to the ends, Page Up and Page Down ten at a time), Escape closes the card.
+ * (Right and Up step forward, as a slider does; Home and End jump to the ends, Page Up and Page Down ten at a time), Escape closes the card.
  * The slider's aria-valuetext carries the card, so a screen reader reads each step natively.
  *
  * Styled here rather than in article.css: only posts with such charts pay for it, and the
@@ -115,11 +115,11 @@ function keyOrder(group: SVGGElement): Dot[] {
 export function steppedIndex(key: string, index: number, count: number): number | null {
 	const step: Record<string, number> = {
 		ArrowRight: 1,
-		ArrowDown: 1,
+		ArrowUp: 1,
 		ArrowLeft: -1,
-		ArrowUp: -1,
-		PageDown: 10,
-		PageUp: -10,
+		ArrowDown: -1,
+		PageUp: 10,
+		PageDown: -10,
 	};
 	if (key === 'Home') return 0;
 	if (key === 'End') return count - 1;
@@ -132,6 +132,17 @@ const sliderOf = new WeakMap<SVGSVGElement, HTMLDivElement>();
 const chartOf = new WeakMap<Element, SVGSVGElement>();
 
 /** Give a chart with hover cards its slider: built here, so no script means no dead tab stop. */
+/** A slider's name from its chart's alt text, so two charts on a page don't share one:
+ * "Dot chart: the correlation between X and Y, by genre." gives "Points: the correlation
+ * between X and Y". */
+export function sliderName(alt: string): string {
+	const sentence = alt.split('. ')[0] ?? '';
+	const what = (sentence.includes(': ') ? sentence.slice(sentence.indexOf(': ') + 2) : sentence)
+		.split(', ')[0]
+		.trim();
+	return what ? `Points: ${what}` : 'Points in this chart';
+}
+
 function addSlider(svg: SVGSVGElement): void {
 	const group = svg.querySelector<SVGGElement>('g[data-tips]');
 	const host = svg.parentElement;
@@ -142,7 +153,7 @@ function addSlider(svg: SVGSVGElement): void {
 	slider.className = 'chart-slider';
 	slider.tabIndex = 0;
 	slider.setAttribute('role', 'slider');
-	slider.setAttribute('aria-label', 'Films in this chart');
+	slider.setAttribute('aria-label', sliderName(svg.getAttribute('aria-label') ?? ''));
 	slider.setAttribute('aria-valuemin', '1');
 	slider.setAttribute('aria-valuemax', String(order.length));
 	slider.setAttribute('aria-valuenow', '1');

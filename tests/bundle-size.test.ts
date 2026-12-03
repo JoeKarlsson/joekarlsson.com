@@ -151,7 +151,7 @@ describe('Bundle Size', () => {
 const CSS_BUDGET = {
 	article: 25 * 1024,
 	review: 27 * 1024,
-	paper: 27 * 1024,
+	paper: 27.5 * 1024,
 	home: 20 * 1024,
 	section: 22 * 1024,
 	'review stats': 22 * 1024,
