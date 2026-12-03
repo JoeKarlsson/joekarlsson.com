@@ -16,12 +16,15 @@ import {
 	mkdirSync,
 	readFileSync,
 	readdirSync,
+	renameSync,
 	writeFileSync,
 } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { availableParallelism } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { mapWithConcurrency } from './map-with-concurrency.mjs';
 
 // 100 for the stats page's poster wall tiles (22px wide); 1200 for full-width photos on
 // a phone: 390px at 2.6x needs about 1000px
@@ -106,6 +109,21 @@ export function cacheIsFresh(cached, sourceHash) {
 	);
 }
 
+/**
+ * Makes a cache entry: `write(path)` writes the copy, then the sidecar records its source.
+ * Each is written under a scratch name and renamed into place, because two builds (two
+ * deploys, or a deploy beside a session's build) share this cache, and a reader must never
+ * copy a half-written file whose sidecar already says it's fresh.
+ */
+export async function writeCacheEntry(cached, sourceHash, write) {
+	mkdirSync(dirname(cached), { recursive: true });
+	const scratch = `${cached}.${process.pid}.tmp.webp`;
+	await write(scratch);
+	renameSync(scratch, cached);
+	writeFileSync(`${cached}.${process.pid}.tmp`, sourceHash);
+	renameSync(`${cached}.${process.pid}.tmp`, `${cached}.src`);
+}
+
 export function hashFile(file) {
 	return createHash('sha1').update(readFileSync(file)).digest('hex');
 }
@@ -141,7 +159,9 @@ export default function responsiveImages() {
 						return undefined;
 					});
 				}
-				for (const src of wanted) {
+				// A core each: one image after another took most of this pass
+				const atOnce = availableParallelism();
+				await mapWithConcurrency(wanted, atOnce, async (src) => {
 					const original = join(distDir, src);
 					if (!existsSync(original)) throw new Error(`responsive-images: ${src} is not in dist`);
 					const { width } = await sharp(original).metadata();
@@ -149,18 +169,18 @@ export default function responsiveImages() {
 					for (const w of VARIANT_WIDTHS.filter((w) => w < width)) {
 						const cached = join(cacheDir, variantPath(src, w));
 						if (!cacheIsFresh(cached, sourceHash(src))) {
-							mkdirSync(dirname(cached), { recursive: true });
 							// animated: an animated WebP (a boiling diagram thumbnail) keeps every frame;
 							// without it sharp reads only the first and the card freezes
-							await sharp(original, { animated: true })
-								.resize({ width: w })
-								.webp({ quality: 80 })
-								.toFile(cached);
-							writeFileSync(`${cached}.src`, sourceHash(src));
+							await writeCacheEntry(cached, sourceHash(src), (file) =>
+								sharp(original, { animated: true })
+									.resize({ width: w })
+									.webp({ quality: 80 })
+									.toFile(file),
+							);
 						}
 						copyFileSync(cached, join(distDir, variantPath(src, w)));
 					}
-				}
+				});
 
 				// Stills: the last frame of every animated thumbnail, where an animation ends on
 				// its finished state (the solved Sudoku, every script saved)
@@ -172,31 +192,32 @@ export default function responsiveImages() {
 						return undefined;
 					});
 				}
-				for (const src of candidates) {
+				await mapWithConcurrency(candidates, atOnce, async (src) => {
 					const original = join(distDir, src);
 					if (!existsSync(original)) throw new Error(`responsive-images: ${src} is not in dist`);
 					const { pages: frames = 1 } = await sharp(original).metadata();
-					if (frames < 2) continue;
+					if (frames < 2) return;
 					const cached = join(cacheDir, stillPath(src));
 					if (!cacheIsFresh(cached, sourceHash(src))) {
-						mkdirSync(dirname(cached), { recursive: true });
-						await sharp(original, { page: frames - 1 })
-							.webp({ quality: 80 })
-							.toFile(cached);
-						writeFileSync(`${cached}.src`, sourceHash(src));
+						await writeCacheEntry(cached, sourceHash(src), (file) =>
+							sharp(original, { page: frames - 1 })
+								.webp({ quality: 80 })
+								.toFile(file),
+						);
 					}
 					copyFileSync(cached, join(distDir, stillPath(src)));
 					// The still's own smaller copies, for data-still-srcset (addStills)
 					for (const w of VARIANT_WIDTHS.filter((w) => w < (widths.get(src) ?? 0))) {
 						const variant = join(cacheDir, variantPath(stillPath(src), w));
 						if (!cacheIsFresh(variant, sourceHash(src))) {
-							await sharp(cached).resize({ width: w }).webp({ quality: 80 }).toFile(variant);
-							writeFileSync(`${variant}.src`, sourceHash(src));
+							await writeCacheEntry(variant, sourceHash(src), (file) =>
+								sharp(cached).resize({ width: w }).webp({ quality: 80 }).toFile(file),
+							);
 						}
 						copyFileSync(variant, join(distDir, variantPath(stillPath(src), w)));
 					}
 					stills.set(src, stillPath(src));
-				}
+				});
 
 				for (const { file, html } of pages) {
 					const updated = addStills(addSrcsets(html, widthOf), (src) => stills.get(src));
