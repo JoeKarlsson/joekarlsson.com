@@ -35,6 +35,29 @@ describe('deploy.sh guards', () => {
 		expect(deploy).toContain('ln -s "$entry" "$BUILD_DIR/node_modules/"');
 	});
 
+	it('builds while CI runs, and ships only after both pass', () => {
+		const build = deploy.indexOf('build_copy >"$BUILD_LOG" 2>&1 &');
+		const ci = deploy.indexOf('scripts/wait-for-ci.sh" "$TARGET"');
+		const buildChecked = deploy.indexOf('if ! wait "$BUILD_PID"; then');
+		const lock = deploy.indexOf('take_deploy_lock "$LOCK_DIR"');
+		const apply = deploy.indexOf('tofu -chdir="$TOFU_DIR" apply');
+		expect(build).toBeGreaterThan(0);
+		expect(build).toBeLessThan(ci);
+		expect(ci).toBeLessThan(buildChecked);
+		expect(buildChecked).toBeLessThan(lock);
+		expect(lock).toBeLessThan(apply);
+	});
+
+	// The build copy now exists before the lock is taken: exiting then must not delete
+	// another deploy's lock
+	it('removes the deploy lock only once it holds it', () => {
+		expect(deploy).toContain('if [[ "$LOCK_TAKEN" == "1" ]]; then rm -rf "$LOCK_DIR"; fi');
+		expect(deploy).not.toMatch(/trap '[^']*rm -rf "\$LOCK_DIR"/);
+		expect(deploy.indexOf('LOCK_TAKEN=1')).toBeGreaterThan(
+			deploy.indexOf('take_deploy_lock "$LOCK_DIR"'),
+		);
+	});
+
 	it('parses', () => {
 		expect(() => execFileSync('bash', ['-n', 'deploy.sh'])).not.toThrow();
 	});

@@ -7,6 +7,8 @@ export NVM_DIR="$HOME/.nvm"
 
 # The main checkout, even when this runs from a worktree: .env and node_modules live there
 MAIN_DIR=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+# This checkout's scripts, absolute so they still resolve after a cd
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 
 if [[ -f "$MAIN_DIR/.env" ]]; then
     set -a
@@ -48,38 +50,39 @@ if [[ -n "$UNPUSHED" ]]; then
     exit 1
 fi
 TARGET=$(git rev-parse origin/main)
-
-# Wait for CI before taking the deploy lock: holding the lock through the CI wait
-# made every other session's deploy fail for ten minutes at a time (2026-11-14).
-# A red CI stops the deploy (scripts/wait-for-ci.sh). SKIP_CI=1 ships without
-# waiting, for when GitHub's runners are down.
-if [[ "${SKIP_CI:-}" == "1" ]]; then
-    echo "SKIP_CI=1: deploying without waiting for GitHub CI"
-else
-    bash "$(dirname "$0")/scripts/wait-for-ci.sh" "$TARGET"
-fi
-
-# One deploy at a time; a second one waits its turn (scripts/deploy-lock.sh)
 LOCK_DIR="$(git rev-parse --path-format=absolute --git-common-dir)/deploy.lock"
-source "$(dirname "$0")/scripts/deploy-lock.sh"
-take_deploy_lock "$LOCK_DIR"
 
 # Already live: a deploy that ran while this one waited shipped this commit or a newer
 # one. Deploying it again would only redo the work, and an older commit would undo theirs.
-# FORCE_DEPLOY=1 deploys anyway, for a fresh now-feed with nothing new to ship.
-LIVE=$(curl -sf --max-time 20 "$SITE_URL/deployed-commit.txt?deploy=$(date +%s)" | tr -dc '0-9a-f' || true)
-if [[ "${FORCE_DEPLOY:-}" != "1" && -n "$LIVE" ]] && git cat-file -e "$LIVE^{commit}" 2>/dev/null &&
-    git merge-base --is-ancestor "$TARGET" "$LIVE"; then
-    echo "Already live: $SITE_URL runs ${LIVE:0:8}, which includes ${TARGET:0:8}. Nothing to deploy (FORCE_DEPLOY=1 to deploy anyway)."
-    exit 0
-fi
+# FORCE_DEPLOY=1 deploys anyway, for a fresh now-feed with nothing new to ship. Checked
+# before building, so a deploy with nothing to ship skips the build, and again under the lock.
+exit_if_already_live() {
+    local live
+    live=$(curl -sf --max-time 20 "$SITE_URL/deployed-commit.txt?deploy=$(date +%s)" | tr -dc '0-9a-f' || true)
+    if [[ "${FORCE_DEPLOY:-}" != "1" && -n "$live" ]] && git cat-file -e "$live^{commit}" 2>/dev/null &&
+        git merge-base --is-ancestor "$TARGET" "$live"; then
+        echo "Already live: $SITE_URL runs ${live:0:8}, which includes ${TARGET:0:8}. Nothing to deploy (FORCE_DEPLOY=1 to deploy anyway)."
+        exit 0
+    fi
+}
+exit_if_already_live
 
 # Build from a clean copy of that commit, never from the working tree. Other sessions
 # share this checkout, and building it shipped whatever they had half-finished on disk
 # (2026-11-07). Anything not committed and pushed doesn't ship.
 BUILD_DIR=$(mktemp -d "${TMPDIR:-/tmp}/joekarlsson-deploy.XXXXXX")
+BUILD_LOG="$BUILD_DIR.build.log"
+BUILD_PID=""
+LOCK_TAKEN=0
 git worktree add --quiet --detach "$BUILD_DIR" "$TARGET"
-trap 'rm -rf "$LOCK_DIR"; cd "$MAIN_DIR" && git worktree remove --force "$BUILD_DIR"' EXIT
+# The lock is only removed once this deploy holds it: before that it's another deploy's
+cleanup() {
+    if [[ -n "$BUILD_PID" ]]; then kill "$BUILD_PID" 2>/dev/null || true; fi
+    if [[ "$LOCK_TAKEN" == "1" ]]; then rm -rf "$LOCK_DIR"; fi
+    cd "$MAIN_DIR" && git worktree remove --force "$BUILD_DIR"
+    rm -f "$BUILD_LOG"
+}
+trap cleanup EXIT
 # The build borrows the main checkout's node_modules, so it must have been installed
 # from the lockfile being built, not one another session changed (security audit run-1)
 if ! cmp -s "$MAIN_DIR/package-lock.json" "$BUILD_DIR/package-lock.json"; then
@@ -89,36 +92,69 @@ if ! cmp -s "$MAIN_DIR/package-lock.json" "$BUILD_DIR/package-lock.json"; then
 fi
 # Link each package, not the whole folder, so the build's Astro and Vite caches (.astro,
 # .vite) start empty in the build copy and never touch the ones other sessions are using in
-# the main checkout. .cache holds the image variants, each checked against its source's bytes.
+# the main checkout. .cache holds the image variants, each checked against its source's bytes
+# and written atomically, so two builds can share it (src/integrations/responsive-images.mjs).
 mkdir -p "$MAIN_DIR/node_modules/.cache" "$BUILD_DIR/node_modules"
 for entry in "$MAIN_DIR"/node_modules/* "$MAIN_DIR"/node_modules/.bin "$MAIN_DIR"/node_modules/.cache; do
     ln -s "$entry" "$BUILD_DIR/node_modules/"
 done
 if [[ -f "$MAIN_DIR/.env" ]]; then cp "$MAIN_DIR/.env" "$BUILD_DIR/.env"; fi
 
-# Audiobookshelf and Prometheus are only reachable on the LAN, so the now-feed snapshot
-# is taken here, in the build copy, and baked into the build (it used to be committed in
-# the session's checkout, where it collided with every rebase). A failure stops the
-# deploy rather than shipping stale data. SKIP_NOW_REFRESH=1 builds with the committed
-# snapshot instead, for when a source is down or you're off the home network.
-if [[ "${SKIP_NOW_REFRESH:-}" == "1" ]]; then
-    echo "SKIP_NOW_REFRESH=1: deploying with the committed now-feed snapshot"
-else
-    echo "Refreshing now-feed snapshot..."
-    (cd "$BUILD_DIR" && npm run update:now)
-fi
-# Astro caches rendered markdown without tracking the diagram SVGs it inlines, so a
-# warm cache can ship old diagrams: the build copy's own .astro starts empty, so this builds cold
-cd "$BUILD_DIR"
-echo "Building a clean copy of $(git rev-parse --short HEAD)..."
-npm run build
+# The build runs while CI does: both take about three and a half minutes, and one after
+# the other they were most of a deploy. Nothing ships until CI passes and the build checks out.
+build_copy() {
+    cd "$BUILD_DIR"
+    # Audiobookshelf and Prometheus are only reachable on the LAN, so the now-feed snapshot
+    # is taken here, in the build copy, and baked into the build (it used to be committed in
+    # the session's checkout, where it collided with every rebase). A failure stops the
+    # deploy rather than shipping stale data. SKIP_NOW_REFRESH=1 builds with the committed
+    # snapshot instead, for when a source is down or you're off the home network.
+    if [[ "${SKIP_NOW_REFRESH:-}" == "1" ]]; then
+        echo "SKIP_NOW_REFRESH=1: deploying with the committed now-feed snapshot"
+    else
+        echo "Refreshing now-feed snapshot..."
+        npm run update:now
+    fi
+    # Astro caches rendered markdown without tracking the diagram SVGs it inlines, so a
+    # warm cache can ship old diagrams: the build copy's own .astro starts empty, so this builds cold
+    echo "Building a clean copy of $(git rev-parse --short HEAD)..."
+    npm run build
+    # The pre-push hook doesn't build, and a warm Astro cache can render a converted image
+    # as an <img> pointing at a file that no longer exists. Validate what is about to ship.
+    echo "Validating build output..."
+    npm run test:images
+    npm run test:caddyfile
+}
+echo "Building ${TARGET:0:8} in the background (log: $BUILD_LOG)..."
+build_copy >"$BUILD_LOG" 2>&1 &
+BUILD_PID=$!
 
-# The pre-push hook doesn't build, and deploying does not have to go
-# through a push - and a warm Astro cache can render a converted image as an
-# <img> pointing at a file that no longer exists. Validate what is about to ship.
-echo "Validating build output..."
-npm run test:images
-npm run test:caddyfile
+# A red CI stops the deploy (scripts/wait-for-ci.sh). SKIP_CI=1 ships without waiting,
+# for when GitHub's runners are down. The lock comes after: holding it through the CI wait
+# made every other session's deploy fail for ten minutes at a time (2026-11-14).
+if [[ "${SKIP_CI:-}" == "1" ]]; then
+    echo "SKIP_CI=1: deploying without waiting for GitHub CI"
+else
+    bash "$SCRIPT_DIR/scripts/wait-for-ci.sh" "$TARGET"
+fi
+
+if ! wait "$BUILD_PID"; then
+    BUILD_PID=""
+    echo "ERROR: the build of ${TARGET:0:8} failed. The end of its log:" >&2
+    tail -40 "$BUILD_LOG" >&2
+    exit 1
+fi
+BUILD_PID=""
+grep -E '^(Refreshing|Building|Validating|SKIP_NOW_REFRESH)|page\(s\) built in' "$BUILD_LOG" || true
+
+# One deploy at a time; a second one waits its turn (scripts/deploy-lock.sh)
+source "$SCRIPT_DIR/scripts/deploy-lock.sh"
+take_deploy_lock "$LOCK_DIR"
+LOCK_TAKEN=1
+# take_deploy_lock sets its own EXIT trap; this one also removes the build copy
+trap cleanup EXIT
+exit_if_already_live
+cd "$BUILD_DIR"
 
 # The serving container is immutable — managed by OpenTofu.
 # Direct SSH/rsync/scp to the container is forbidden.
