@@ -16,7 +16,7 @@ import { parseArgs } from 'node:util';
 import { firefox } from 'playwright';
 import sharp from 'sharp';
 
-import { FONTS, timeline } from '../animated-svg/page.mjs';
+import { FONTS, finishedAt, seek } from '../animated-svg/page.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -50,18 +50,6 @@ if (out.startsWith(path.join(root, 'public') + path.sep))
 	throw new Error('--out must be outside public/');
 mkdirSync(out, { recursive: true });
 
-/**
- * Where to stop the clock: the end of the last animation. A one-shot freezes on its final
- * value there; a figure that loops would wrap to its first frame, so it stops a hair before.
- */
-function finishedAt(markup, name) {
-	const { end, loops } = timeline(markup);
-	const animated = /<(?:animate|animateTransform|animateMotion|set)\b/.test(markup);
-	if (animated && end <= 0)
-		throw new Error(`${name}: animated, but its animations have no measurable end`);
-	return loops ? end - 0.01 : end;
-}
-
 const browser = await firefox.launch();
 try {
 	const page = await browser.newPage({
@@ -79,16 +67,8 @@ try {
 			</style></head><body><div id="frame">${markup}</div></body></html>`,
 			{ waitUntil: 'networkidle' },
 		);
-		await page.evaluate(async (t) => {
-			await document.fonts.ready;
-			const svg = document.querySelector('#frame svg');
-			svg.pauseAnimations();
-			svg.setCurrentTime(t);
-		}, time);
-		// A seek shows on the next paint, so let two frames go by before the screenshot
-		await page.evaluate(
-			() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-		);
+		await page.evaluate(() => document.fonts.ready);
+		await seek(page, time, '#frame svg');
 		const file = path.join(out, `${name}.jpg`);
 		const jpeg = await page.locator('#frame').screenshot({ type: 'jpeg', quality: 88 });
 		const { channels } = await sharp(jpeg).stats();

@@ -71,7 +71,32 @@ export async function openSvg(file, { scale = 1 } = {}) {
 	return { browser, page, markup, size, ...timeline(markup) };
 }
 
-/** Step the paused SVG to second t. */
-export async function seek(page, t) {
-	await page.evaluate((time) => document.querySelector('svg').setCurrentTime(time), t);
+/**
+ * Where to stop the clock to show an SVG's finished frame: the end of its last animation.
+ * A one-shot freezes on its final value there; a figure that loops would wrap to its first
+ * frame, so it stops a hair before. `name` labels the error for a figure it can't time.
+ */
+export function finishedAt(markup, name) {
+	const { end, loops } = timeline(markup);
+	const animated = /<(?:animate|animateTransform|animateMotion|set)\b/.test(markup);
+	if (animated && end <= 0)
+		throw new Error(`${name}: animated, but its animations have no measurable end`);
+	return loops ? end - 0.01 : end;
+}
+
+/**
+ * Pause the page's first SVG matching `selector` at second t, and resolve once that frame
+ * has painted: a seek shows on the next paint, so two animation frames go by first.
+ */
+export async function seek(page, t, selector = 'svg') {
+	await page.evaluate(
+		([time, query]) =>
+			new Promise((painted) => {
+				const svg = document.querySelector(query);
+				svg.pauseAnimations();
+				svg.setCurrentTime(time);
+				requestAnimationFrame(() => requestAnimationFrame(painted));
+			}),
+		[t, selector],
+	);
 }

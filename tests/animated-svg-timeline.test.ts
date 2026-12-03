@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { timeline } from '../scripts/animated-svg/page.mjs';
+import { finishedAt, timeline } from '../scripts/animated-svg/page.mjs';
 
 describe('timeline of an animated SVG', () => {
 	it('ends at the last begin + run, counting repeats and one run of a forever loop', () => {
@@ -22,5 +22,18 @@ describe('timeline of an animated SVG', () => {
 		expect(() =>
 			timeline('<svg><animate attributeName="x" begin="click" dur="1s"/></svg>'),
 		).toThrow(/Can't time begin="click"/);
+	});
+
+	it('finishes a one-shot at its end, a loop a hair before it wraps, and refuses an untimed animation', () => {
+		expect(
+			finishedAt('<svg><animate attributeName="width" dur="10s" fill="freeze"/></svg>', 'a'),
+		).toBe(10);
+		expect(
+			finishedAt('<svg><animate attributeName="x" dur="4s" repeatCount="indefinite"/></svg>', 'b'),
+		).toBeCloseTo(3.99);
+		expect(finishedAt('<svg><rect/></svg>', 'c')).toBe(0);
+		expect(() => finishedAt('<svg><set attributeName="x" to="1"/></svg>', 'd.svg')).toThrow(
+			/d\.svg: animated, but its animations have no measurable end/,
+		);
 	});
 });
