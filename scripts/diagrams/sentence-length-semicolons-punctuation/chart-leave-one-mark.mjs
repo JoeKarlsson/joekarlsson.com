@@ -1,6 +1,19 @@
-// Leave one mark out: every bar starts at the full fingerprint's 34% and dips to what the test
-// gets without that mark. None falls far; the period costs the most.
-import { COLORS, DATA, MUTED, SANS, easeOut, label, layers, n, panel, prog } from './_chart.mjs';
+// Leave one mark out: every bar starts at the full fingerprint's 35.5% and dips to what the test
+// gets without that mark. None falls far, and the top three (period, colon, comma) sit within a
+// few books of each other, so no bar is singled out.
+import {
+	COLORS,
+	DATA,
+	MUTED,
+	SANS,
+	easeOut,
+	label,
+	layers,
+	n,
+	panel,
+	prog,
+	withSource,
+} from './_chart.mjs';
 
 const LO = DATA.leave_one_mark_out;
 const NAMES = {
@@ -69,7 +82,7 @@ function chart(f, { W, H, phone }) {
 			size: 13,
 			anchor: 'end',
 			weight: 600,
-			color: mark === '.' ? COLORS.pink : COLORS.paper,
+			color: COLORS.paper,
 		});
 	});
 
@@ -81,11 +94,7 @@ function chart(f, { W, H, phone }) {
 			const p = (t) => easeOut(prog(t, at, 0.5));
 			const w = (t) => n(x(LO.none + (v - LO.none) * p(t)) - x(0));
 			out.push(
-				el(
-					'rect',
-					{ x: n(x(0)), y: n(cy - 8), height: 16, fill: mark === '.' ? COLORS.pink : COLORS.chalk },
-					{ width: w },
-				),
+				el('rect', { x: n(x(0)), y: n(cy - 8), height: 16, fill: COLORS.chalk }, { width: w }),
 				el(
 					'text',
 					{
@@ -100,7 +109,7 @@ function chart(f, { W, H, phone }) {
 					{},
 					mark === '"' ? '&quot;' : mark,
 				),
-				// inside the bar's end, so it never sits on the dashed 34% line
+				// inside the bar's end, so it never sits on the dashed all-ten line
 				label(el, x(v) - 6, cy, `${v}%`, {
 					size: 13,
 					anchor: 'end',
@@ -122,12 +131,14 @@ function chart(f, { W, H, phone }) {
 			}),
 			label(
 				el,
-				x(LO.none),
+				// a phone has no room right of the line, so the label ends at it
+				x(LO.none) + (phone ? 6 : 0),
 				top - 24,
 				phone ? `all ten: ${LO.none}%` : `all ten marks: ${LO.none}%`,
 				{
 					size: 13,
 					color: COLORS.pink,
+					anchor: phone ? 'end' : 'middle',
 				},
 			),
 		);
@@ -135,5 +146,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 466, draw: (f) => chart(f, { W: 640, H: 466, phone: false }) };
-export const phone = { height: 436, draw: (f) => chart(f, { W: 360, H: 436, phone: true }) };
+export const desktop = withSource(
+	{ height: 466, draw: (f) => chart(f, { W: 640, H: 466, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 436, draw: (f) => chart(f, { W: 360, H: 436, phone: true }) },
+	true,
+);

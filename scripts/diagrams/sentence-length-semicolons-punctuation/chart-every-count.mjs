@@ -1,13 +1,24 @@
 // Every way of counting: each method's estimate slides in from 0 and settles, its interval
 // opens out, and the about-40% line is drawn last. The paper's numbers (paper/*-output.md in JoeKarlsson/punc).
-import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, prog } from './_chart.mjs';
+import {
+	COLORS,
+	DATA,
+	MUTED,
+	easeOut,
+	label,
+	layers,
+	n,
+	panel,
+	prog,
+	withSource,
+} from './_chart.mjs';
 
 const ROWS = DATA.every_count;
 const MAX = 70;
 const T_LINE = 3.3;
 
 export const alt =
-	"Dot and interval chart: the share of the 1700-49 to 1900-49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. Each way counts a semicolon or colon only as often as it glues two clauses, except the last. Dashes counted as stops: 39%. Measured from 1750-99: 39%. The second coder's rates: 39%. The main estimate, all books: 40% (24 to 51). Each era's own glue rates: 41%. Plays and poetry removed: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. Narration only: 45%. English originals, checked by title page: 45% (29 to 53). Every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%.";
+	"Dot and interval chart: the share of the 1700-49 to 1900-49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. Each way counts a semicolon or colon only as often as it glues two clauses, except the last, so the ten weighted counts land between 39% and 45%. Measured from 1750-99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%.";
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 28 : 270;
@@ -20,7 +31,7 @@ function chart(f, { W, H, phone }) {
 	f.text(
 		phone ? 20 : 16,
 		phone ? 18 : 20,
-		phone ? 'Every way of counting' : 'Every way of counting lands between 39% and 48%',
+		phone ? 'Ten weighted counts: 39-45%' : 'Ten weighted counts land between 39% and 45%',
 		{
 			font: 'display',
 			size: phone ? 19 : 22,
@@ -128,5 +139,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) };
-export const phone = { height: 660, draw: (f) => chart(f, { W: 360, H: 660, phone: true }) };
+export const desktop = withSource(
+	{ height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 660, draw: (f) => chart(f, { W: 360, H: 660, phone: true }) },
+	true,
+);

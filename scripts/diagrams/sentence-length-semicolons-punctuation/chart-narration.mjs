@@ -12,6 +12,7 @@ import {
 	panel,
 	pathOf,
 	prog,
+	withSource,
 } from './_chart.mjs';
 
 const P = DATA.narration.filter((p) => Number(p.period.slice(0, 4)) >= 1700);
@@ -24,10 +25,10 @@ export const alt =
 function chart(f, { W, H, phone }) {
 	const L = phone ? 64 : 60;
 	const R = W - (phone ? 22 : 40);
-	const T = phone ? 112 : 100;
+	const T = phone ? 112 : 116;
 	const B = H - (phone ? 62 : 64);
 	const px = (i) => L + (i * (R - L)) / (P.length - 1);
-	const py = (v) => B - ((v - 10) / 14) * (B - T);
+	const py = (v) => B - (v / 24) * (B - T);
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
 	f.text(
 		phone ? 20 : 16,
@@ -40,19 +41,21 @@ function chart(f, { W, H, phone }) {
 			upper: true,
 		},
 	);
-	if (phone)
-		f.text(12, 37, 'Words between stops, dialogue removed', {
-			size: 13,
-			anchor: 'start',
-			color: MUTED,
-		});
-	[10, 15, 20].forEach((v) => {
+	f.text(
+		phone ? 12 : 16,
+		phone ? 37 : 62,
+		phone
+			? 'Median words between stops, per book'
+			: 'Median words between stops (. ? ! ; :) per book, narration only against all the text',
+		{ size: 13, anchor: 'start', color: MUTED },
+	);
+	[0, 10, 20].forEach((v) => {
 		f.line(
 			[
 				[L, py(v)],
 				[R, py(v)],
 			],
-			{ color: v === 10 ? MUTED : '#303030', width: v === 10 ? 1.5 : 1 },
+			{ color: v === 0 ? MUTED : '#303030', width: v === 0 ? 1.5 : 1 },
 		);
 		f.text(L - 10, py(v), String(v), { size: 13, anchor: 'end', color: MUTED });
 	});
@@ -77,7 +80,7 @@ function chart(f, { W, H, phone }) {
 		{ key: 'all_between_stops', color: COLORS.chalk, below: true },
 		{ key: 'narration_between_stops', color: COLORS.pink, below: false },
 	];
-	const keyY = phone ? 70 : 72;
+	const keyY = phone ? 70 : 88;
 
 	layers(f, phone, (el) => {
 		const out = [];
@@ -157,5 +160,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 380, draw: (f) => chart(f, { W: 640, H: 380, phone: false }) };
-export const phone = { height: 400, draw: (f) => chart(f, { W: 360, H: 400, phone: true }) };
+export const desktop = withSource(
+	{ height: 380, draw: (f) => chart(f, { W: 640, H: 380, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 400, draw: (f) => chart(f, { W: 360, H: 400, phone: true }) },
+	true,
+);

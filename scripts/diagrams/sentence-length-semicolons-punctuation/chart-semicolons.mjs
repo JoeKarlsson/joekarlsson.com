@@ -12,6 +12,7 @@ import {
 	panel,
 	pathOf,
 	prog,
+	withSource,
 } from './_chart.mjs';
 
 const P = DATA.by_25yr;
@@ -30,9 +31,9 @@ function chart(f, { W, H, phone }) {
 			name: 'Commas',
 			top: phone ? 92 : 86,
 			h: phone ? 92 : 104,
-			min: 50,
+			min: 0,
 			max: 100,
-			ticks: [50, 75, 100],
+			ticks: [0, 50, 100],
 			color: COLORS.chalk,
 			quote: [7, 14],
 		},
@@ -161,5 +162,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 450, draw: (f) => chart(f, { W: 640, H: 450, phone: false }) };
-export const phone = { height: 440, draw: (f) => chart(f, { W: 360, H: 440, phone: true }) };
+export const desktop = withSource(
+	{ height: 450, draw: (f) => chart(f, { W: 640, H: 450, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 440, draw: (f) => chart(f, { W: 360, H: 440, phone: true }) },
+	true,
+);
