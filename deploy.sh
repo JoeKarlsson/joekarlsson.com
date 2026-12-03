@@ -169,7 +169,7 @@ LOCK_TAKEN=1
 trap cleanup EXIT
 exit_if_already_live
 cd "$BUILD_DIR"
-start_phase "manifest, purge list and plan" 60
+start_phase "manifest, purge list and plan" 30
 
 # The serving container is immutable — managed by OpenTofu.
 # Direct SSH/rsync/scp to the container is forbidden.
