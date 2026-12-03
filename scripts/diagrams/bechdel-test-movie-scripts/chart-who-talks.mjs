@@ -12,7 +12,7 @@ const SOURCES = [
 	{ key: 'meta', name: 'Metacritic (critics)', color: COLORS.pink },
 ];
 
-export const alt = `Slope chart, two panels, from each site's lowest-rated films to its highest-rated (IMDb: under 6, 6 to 7, 7 to 8, 8 and up; Metacritic: under 50, 50 to 65, 65 to 80, 80 and up). ${PANELS.map((p) => `${p.name}: IMDb ${S[p.key].imdb.join('%, ')}%; Metacritic ${S[p.key].meta.join('%, ')}%.`).join(' ')}`;
+export const alt = `Slope chart, two panels, from each site's lowest-rated films to its highest-rated. ${PANELS.map((p) => `${p.name}: IMDb ${S[p.key].imdb.join('%, ')}%; Metacritic ${S[p.key].meta.join('%, ')}%.`).join(' ')}`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));

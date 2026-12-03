@@ -9,7 +9,12 @@ const SERIES = [
 	{ key: 'words', name: "Women's share of words", short: "Women's words", color: COLORS.pink },
 ];
 
-export const alt = `Line chart by release decade, 1970s to 2020s. ${SERIES.map((s) => `${s.name}: ${ROWS.map((r) => `${r[s.key]}%`).join(', ')}.`).join(' ')} Films per decade: ${ROWS.map((r) => `${r.decade} ${r.n}`).join(', ')}.`;
+const ALT_NAMES = {
+	parser: 'Pass rate by my parser',
+	readers: 'Pass rate by bechdeltest.com readers',
+	words: "Women's share of the words in the median script",
+};
+export const alt = `Line chart by release decade, 1970s to 2020s. ${SERIES.map((s) => `${ALT_NAMES[s.key]}: ${ROWS.map((r) => `${r[s.key]}%`).join(', ')}.`).join(' ')}`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));

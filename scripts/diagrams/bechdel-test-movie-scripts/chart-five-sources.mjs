@@ -4,7 +4,11 @@ import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, prog, title } fr
 
 const ROWS = DATA.sources;
 
-export const alt = `Dot chart: the share of films that pass the Bechdel test by bechdeltest.com readers' verdicts, for the films each rating site rates lowest and highest. ${ROWS.map((s) => `${s.name} (${s.who}, ${s.n} films): ${s.low}% of films rated ${s.lowBand}, ${s.high}% of films rated ${s.highBand}.`).join(' ')}`;
+const ALT_NAMES = {
+	Letterboxd: "Letterboxd, on films I've reviewed",
+	'Rotten Tomatoes': 'Rotten Tomatoes critics',
+};
+export const alt = `Dumbbell chart of five rating sites. For each, the pass rate of its lowest-rated films and its highest-rated films, by bechdeltest.com readers' verdicts. ${ROWS.map((s) => `${ALT_NAMES[s.name] ?? s.name}: ${s.low}% to ${s.high}%.`).join(' ')} The three fan sites slope down, the two critic sites slope up.`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 24 : 190;

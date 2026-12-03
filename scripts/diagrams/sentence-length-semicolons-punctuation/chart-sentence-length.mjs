@@ -6,7 +6,7 @@ import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, pathOf, prog } f
 const P = DATA.sentence_length_50yr;
 
 export const alt =
-	'Line chart of median sentence length in 938 dated Project Gutenberg books (duplicate copies removed), by 50-year period from 1600 to 1974. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at 31.1 words in 1700-49 and fall to 14.5 in 1900-49 and 12.5 in 1950-74. Counting semicolons and colons as stops too, the second line runs from 21.9 in 1700-49 to 13.3 in 1900-49, and the two lines meet at 12.4 in 1950-74. The gap between them, the glued sentences, is widest before 1800.';
+	'Line chart of median sentence length in 938 dated Project Gutenberg books (duplicate copies removed), by 50-year period from 1600 to 1974. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at 31.1 words in 1700–49 and fall to 14.5 in 1900–49 and 12.5 in 1950–74. Counting semicolons and colons as stops too, the second line runs from 21.9 in 1700–49 to 13.3 in 1900–49, and the two lines meet at 12.4 in 1950–74. The gap between them, the glued sentences, is widest before 1800.';
 
 const T_DRAW = 0.3;
 const DRAW = 1.6;

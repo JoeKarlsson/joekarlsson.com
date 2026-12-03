@@ -30,9 +30,15 @@ const NAMED = {
 	],
 };
 const spread = (i) => (((i * 2654435761) >>> 0) / 4294967296 - 0.5) * 0.09;
-const pass = PTS.filter((p) => p[4]).length;
 
-export const alt = `Scatter chart of ${PTS.length.toLocaleString()} films: Metascore across, IMDb rating up, each dot colored by whether bechdeltest.com readers say it passes the Bechdel test (${pass.toLocaleString()} pass). A diagonal marks where fans and critics agree. Films above it, which fans like more than critics, pass less often (44% of the quarter furthest above) than films below it (59% of the quarter furthest below). Named: Fight Club and The Prestige above the line, WALL·E and Parasite below it.`;
+// Pass rate of the quarter of films furthest above and below the diagonal (IMDb = Metascore / 10)
+const byFanLead = [...PTS].sort((a, b) => b[2] - b[3] / 10 - (a[2] - a[3] / 10));
+const quarter = Math.floor(PTS.length / 4);
+const passRate = (films) => Math.round((films.filter((p) => p[4]).length / films.length) * 100);
+const furthestAbove = passRate(byFanLead.slice(0, quarter));
+const furthestBelow = passRate(byFanLead.slice(-quarter));
+
+export const alt = `Scatter chart of ${PTS.length.toLocaleString()} films: Metascore across, IMDb rating up, each dot pink if bechdeltest.com readers say it passes and gray if it fails. A dashed diagonal marks where fans and critics agree. Films above it, which fans like more, pass less often (${furthestAbove}% of the quarter furthest above) than films below it (${furthestBelow}% of the quarter furthest below).`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 52 : 70;

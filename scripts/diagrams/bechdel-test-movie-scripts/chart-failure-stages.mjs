@@ -10,7 +10,14 @@ const STAGES = [
 	{ name: 'Passes', short: 'Passes', color: COLORS.pink },
 ];
 
-export const alt = `Stacked bar chart: which Bechdel test rule films fail on, by IMDb rating, by bechdeltest.com readers' verdicts. ${ROWS.map((r) => `${r.band} (${r.n} films): ${STAGES.map((s, i) => `${s.name.toLowerCase()} ${r.stages[i]}%`).join(', ')}.`).join(' ')} The last row is bechdeltest.com's own list of the IMDb Top 250, as of August 2026.`;
+const ALT_BANDS = { '8+': '8 and up', 'IMDb Top 250': "bechdeltest.com's IMDb Top 250 list" };
+const ALT_STAGES = [
+	'fewer than two named women',
+	"women don't talk to each other",
+	'only about a man',
+	'passes',
+];
+export const alt = `Stacked bar chart: which Bechdel test rule films fail on, by IMDb rating, by bechdeltest.com readers' verdicts. ${ROWS.map((r, row) => `${ALT_BANDS[r.band] ?? r.band}: ${r.stages.map((v, i) => (row ? `${v}%` : `${ALT_STAGES[i]} ${v}%`)).join(', ')}.`).join(' ')}`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));

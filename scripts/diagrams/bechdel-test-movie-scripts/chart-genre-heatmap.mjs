@@ -11,7 +11,21 @@ const shade = (v) => {
 	return `rgb(${mix(42, 255)},${mix(42, 79)},${mix(42, 216)})`;
 };
 
-export const alt = `Heatmap: share of films that pass the Bechdel test by bechdeltest.com readers' verdicts, by genre and IMDb rating. ${ROWS.map((r) => `${r.genre}: ${r.cells.map((c, i) => `${BANDS[i]} ${c.pass === null ? 'too few films' : `${c.pass}%`}`).join(', ')}.`).join(' ')}`;
+const ALT_BANDS = ['under 6', '6 to 7', '7 to 8', '8 and up'];
+const altRow = ({ genre, cells }) => {
+	const first = cells.findIndex((c) => c.pass !== null);
+	const shown = cells
+		.slice(first)
+		.map((c, i) =>
+			c.pass === null
+				? `too few at ${ALT_BANDS[first + i]}`
+				: first
+					? `${c.pass}% at ${ALT_BANDS[first + i]}`
+					: `${c.pass}%`,
+		);
+	return `${genre}: ${shown.join(', ')}.`;
+};
+export const alt = `Heatmap of pass rates by genre and IMDb rating, by bechdeltest.com readers' verdicts. ${ROWS.map(altRow).join(' ')}`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));

@@ -37,7 +37,10 @@ The whole look (colors, type, motion, what Joe has turned down) is on one page: 
    `tests/watermark.test.ts` fails on any diagram missing it.
 5. **Swap the post's images** for `![alt](/images/blog/<slug>/<name>.svg)`, one per
    figure, alt text written for the post. Delete the old image files in the same
-   change once nothing else references them.
+   change once nothing else references them. A chart drawn from a data file (it reads
+   JSON or imports a sibling `_chart.mjs`) computes its alt from the data: the markdown
+   alt must be that string exactly, and edits to the wording go in the module
+   (`tests/chart-alt-sync.test.ts`).
 6. **Check the built page**: `rm -rf .astro node_modules/.astro` (the plugin reads public/
    from disk, which Astro's cache doesn't track), `npx astro build`, serve `dist/`
    on a free port, and look at the figure at 1280px, at 390px and in the lightbox.
