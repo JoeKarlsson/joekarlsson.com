@@ -9,6 +9,8 @@ export NVM_DIR="$HOME/.nvm"
 MAIN_DIR=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 # This checkout's scripts, absolute so they still resolve after a cd
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+# Each phase's time against its budget, printed at the end (scripts/deploy-phases.sh)
+source "$SCRIPT_DIR/scripts/deploy-phases.sh"
 
 if [[ -f "$MAIN_DIR/.env" ]]; then
     set -a
@@ -77,6 +79,8 @@ LOCK_TAKEN=0
 git worktree add --quiet --detach "$BUILD_DIR" "$TARGET"
 # The lock is only removed once this deploy holds it: before that it's another deploy's
 cleanup() {
+    # A deploy that stopped shows how far it got and how long each step took
+    if [[ -z "${DEPLOY_PHASES_PRINTED:-}" ]]; then print_phases; fi
     # The whole group: killing the subshell alone left npm and Astro building on their own
     if [[ -n "$BUILD_PID" ]]; then kill -- "-$BUILD_PID" 2>/dev/null || true; fi
     if [[ "$LOCK_TAKEN" == "1" ]]; then rm -rf "$LOCK_DIR"; fi
@@ -104,6 +108,7 @@ if [[ -f "$MAIN_DIR/.env" ]]; then cp "$MAIN_DIR/.env" "$BUILD_DIR/.env"; fi
 # The build runs while CI does: both take about three and a half minutes, and one after
 # the other they were most of a deploy. Nothing ships until CI passes and the build checks out.
 build_copy() {
+    local started=$SECONDS
     cd "$BUILD_DIR"
     # Audiobookshelf and Prometheus are only reachable on the LAN, so the now-feed snapshot
     # is taken here, in the build copy, and baked into the build (it used to be committed in
@@ -125,6 +130,7 @@ build_copy() {
     echo "Validating build output..."
     npm run test:images
     npm run test:caddyfile
+    echo "Build copy ready in $((SECONDS - started))s"
 }
 echo "Building ${TARGET:0:8} in the background (log: $BUILD_LOG)..."
 # set -m gives the build its own process group, which cleanup kills when CI fails
@@ -132,6 +138,7 @@ set -m
 build_copy >"$BUILD_LOG" 2>&1 &
 BUILD_PID=$!
 set +m
+start_phase "CI wait (the build runs alongside)" 480
 
 # A red CI stops the deploy (scripts/wait-for-ci.sh). SKIP_CI=1 ships without waiting,
 # for when GitHub's runners are down. The lock comes after: holding it through the CI wait
@@ -151,7 +158,10 @@ fi
 BUILD_PID=""
 grep -E '^(Refreshing|Building|Validating|SKIP_NOW_REFRESH)|page\(s\) built in' "$BUILD_LOG" || true
 
+add_phase "build (during the CI wait)" "$(sed -n 's/^Build copy ready in \([0-9]*\)s$/\1/p' "$BUILD_LOG")" 300
+
 # One deploy at a time; a second one waits its turn (scripts/deploy-lock.sh)
+start_phase "waiting for another deploy" 0
 source "$SCRIPT_DIR/scripts/deploy-lock.sh"
 take_deploy_lock "$LOCK_DIR"
 LOCK_TAKEN=1
@@ -159,6 +169,7 @@ LOCK_TAKEN=1
 trap cleanup EXIT
 exit_if_already_live
 cd "$BUILD_DIR"
+start_phase "manifest, purge list and plan" 60
 
 # The serving container is immutable — managed by OpenTofu.
 # Direct SSH/rsync/scp to the container is forbidden.
@@ -232,10 +243,12 @@ if [[ -n "$INFRA_CHANGES" ]]; then
     echo "re-runs an unchanged provision.sh.tpl, which is safe to apply with -target=null_resource.provision)" >&2
     exit 1
 fi
+start_phase "content push" 60
 # terraform.tfvars loads again at apply time, so pass the same dist path the plan used
 tofu -chdir="$TOFU_DIR" apply -input=false -var-file=terraform.tfvars -var "site_dist_path=$BUILD_DIR/dist" "$TOFU_PLAN"
 
 echo "Deployed to origin server"
+start_phase "purge and verify live" 90
 
 # Purge what this deploy changed from Cloudflare, so HTML and CSS stay in sync
 # while unchanged images keep their cache (scripts/purge-urls.mjs)
@@ -315,6 +328,7 @@ echo "  all smoke checks passed"
 # script errors and desktop-only games loading on a phone (scripts/smoke-phone.mjs)
 # A burst of simultaneous origin requests, as a cold-cache /work/ makes: fails if a
 # rate limit in front of the site comes back (scripts/smoke-burst.mjs)
+start_phase "smoke checks" 90
 echo "Checking the site takes a burst of requests..."
 node scripts/smoke-burst.mjs "$SITE_URL"
 
@@ -323,6 +337,10 @@ node scripts/smoke-phone.mjs "$SITE_URL"
 
 # Last, once the new build is verified live: Bing and the other IndexNow engines
 # recrawl the pages this deploy added, changed or removed (scripts/indexnow.mjs)
+start_phase "IndexNow" 30
 node scripts/indexnow.mjs dist "$LIVE_MANIFEST"
 
 echo "Done! Site available at $SITE_URL"
+print_phases
+DEPLOY_PHASES_PRINTED=1
+report_deploy_speed "${TARGET:0:8}"
