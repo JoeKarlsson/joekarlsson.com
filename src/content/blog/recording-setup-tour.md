@@ -175,7 +175,7 @@ The laptop side is one cable. An [Anker Prime TB5 dock](https://www.amazon.com/d
 
 The power side is one switch. Everything on the desk plugs into a single [Sengled smart plug](https://www.amazon.com/dp/B092DBFFBY), an energy-monitoring plug that Home Assistant controls. With everything on, the plug has never read more than about 112W, well under its 1800W rating.
 
-![How the recording desk is wired: my laptop connects to an Anker Prime TB5 dock with one Thunderbolt 5 cable. The Cam Link 4K and the Wave:3 MK.2 send video and audio into the dock, and the dock drives the Elgato Prompter. The Sony ZV-E10 feeds the Cam Link over HDMI. The dock, the camera, the softbox and the spotlight all sit on one smart plug that Home Assistant switches.](/images/blog/recording-setup-tour/one-cable-one-plug.svg)
+![How the recording desk is wired. My laptop connects to an Anker Prime TB5 dock with one Thunderbolt 5 cable, both ways. The Cam Link 4K and the Wave:3 MK.2 send video and audio into the dock, and the dock drives the Elgato Prompter screen. The Sony ZV-E10 feeds the Cam Link over HDMI. The dock, the camera on its dummy battery, the softbox and the spotlight all sit on one Sengled smart plug that Home Assistant switches, and it has never read more than about 112W.](/images/blog/recording-setup-tour/one-cable-one-plug.svg)
 
 ## Recording mode in Home Assistant
 
@@ -212,24 +212,24 @@ With the voice assistant muted, I don't turn it off by voice. My Home Assistant 
 
 These are prices as of November 2026.
 
-| Gear                                   | Price      |
-| -------------------------------------- | ---------- |
-| Sony ZV-E10 with 16-50mm lens (bundle) | $865       |
-| Kimaru NP-FW50 dummy battery           | $26        |
-| Elgato Cam Link 4K                     | $86        |
-| Elgato Prompter                        | $300       |
-| Elgato Wave Low Profile arm (x2)       | $200       |
-| Elgato Wave:3 MK.2                     | $170       |
-| Elgato shock mount                     | $40        |
-| Anker Prime TB5 dock                   | $350       |
-| NEEWER NS4S softbox                    | $36        |
-| SMALLRIG light stand                   | $35        |
-| NEEWER FL20 spotlight                  | $39        |
-| FlexiSpot E6 MAX 48x24 + W1 casters    | $515       |
-| Sengled smart plug (4-pack, I use one) | $45        |
-| **Total**                              | **$2,707** |
+| Gear                                    |      Price |
+| --------------------------------------- | ---------: |
+| Sony ZV-E10 with 16-50mm lens (bundle)  |       $865 |
+| Kimaru NP-FW50 dummy battery            |        $26 |
+| Elgato Cam Link 4K                      |        $86 |
+| Elgato Prompter                         |       $300 |
+| Elgato Wave Low Profile arm (2 at $100) |       $200 |
+| Elgato Wave:3 MK.2                      |       $170 |
+| Elgato shock mount                      |        $40 |
+| Anker Prime TB5 dock                    |       $350 |
+| NEEWER NS4S softbox                     |        $36 |
+| SMALLRIG light stand                    |        $35 |
+| NEEWER FL20 spotlight                   |        $39 |
+| FlexiSpot E6 MAX 48x24 + W1 casters     |       $515 |
+| Sengled smart plug (4-pack, I use one)  |        $45 |
+| **Total**                               | **$2,707** |
 
-The dock and the desk are the two costs most people could skip. A desk you already own and a cable per device work fine, as long as you don't mind plugging in four things and leaving the rig where it is.
+The dock and the desk are the two costs most people could skip, and together they come to $865 of that $2,707. A desk you already own and a cable per device work fine, as long as you don't mind plugging in four things and leaving the rig where it is.
 
 ## What I'd change
 

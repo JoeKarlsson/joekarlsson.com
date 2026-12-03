@@ -59,9 +59,12 @@ export const desktop = {
 			label: 'Softbox + spotlight',
 			icon: 'lamp',
 		});
+		// Power feeds the whole group, so the arrow enters between the boxes, not under the camera
 		f.arrow([
 			[110, 520],
-			[110, 494],
+			[110, 504],
+			[305, 504],
+			[305, 482],
 		]);
 		f.box({
 			x: 20,
@@ -92,21 +95,22 @@ export const phone = {
 		f.note(194, 118, 'cable');
 		f.group({ x: 6, y: 126, w: 348, h: 530, label: 'On one smart plug' });
 		f.box({ x: 30, y: 140, w: 300, h: 56, kind: 'pink', label: 'Prime TB5 dock', logo: 'anker' });
-		// The three devices share one container and one arrow to the dock
-		f.arrow(
-			[
-				[180, 198],
-				[180, 246],
-			],
-			{ heads: 'both' },
-		);
-		f.group({ x: 20, y: 240, w: 320, h: 214, label: 'Into the dock' });
-		f.box({ x: 40, y: 272, w: 280, h: 48, kind: 'chalk', label: 'Prompter', logo: 'elgato' });
-		f.box({ x: 40, y: 332, w: 280, h: 48, kind: 'chalk', label: 'Wave:3 MK.2', logo: 'elgato' });
-		f.box({ x: 40, y: 392, w: 280, h: 48, kind: 'chalk', label: 'Cam Link 4K', logo: 'elgato' });
+		// The dock drives the Prompter screen; the mic and the capture card feed the dock
+		f.arrow([
+			[265, 198],
+			[265, 226],
+		]);
+		f.box({ x: 190, y: 230, w: 150, h: 48, kind: 'chalk', label: 'Prompter', logo: 'elgato' });
+		f.arrow([
+			[140, 312],
+			[140, 200],
+		]);
+		f.group({ x: 20, y: 308, w: 320, h: 152, label: 'Into the dock' });
+		f.box({ x: 40, y: 338, w: 280, h: 48, kind: 'chalk', label: 'Wave:3 MK.2', logo: 'elgato' });
+		f.box({ x: 40, y: 396, w: 280, h: 48, kind: 'chalk', label: 'Cam Link 4K', logo: 'elgato' });
 		f.arrow([
 			[180, 496],
-			[180, 444],
+			[180, 448],
 		]);
 		f.note(166, 474, 'HDMI', { anchor: 'end' });
 		f.box({
