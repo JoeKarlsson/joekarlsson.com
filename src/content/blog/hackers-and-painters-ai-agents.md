@@ -64,13 +64,11 @@ feat: After the tour, the giant swells into a leviathan that drifts into two cor
 
 Working like this, I can get into an artistic flow. It's about what's being represented and what the impact is, as opposed to the process. It's the same thing I wrote about in [The Cognitive Case for Play](/blog/cognitive-case-for-play-in-technical-work/): the best work happens where mistakes are cheap, and agents make a bad sketch cheap.
 
-That's what _Hackers and Painters_ calls sketching: "You should figure out programs as you're writing them, just as writers and painters and architects do." Graham was taught to work a program out on paper first, but he'd "spew out code that was hopelessly broken, and gradually beat it into shape."
+In code, sketching means figuring a program out while you write it, the way painters and architects work out an idea on paper.
 
 ![A pencil draws a circle, rubs it out until only a faint ghost is left, draws a star over the ghost, rubs that out too, and draws a house over both ghosts. Then the page clears and it starts again.](/images/blog/hackers-and-painters-ai-agents/pencil-not-a-pen.svg)
 
-That's where the essay's most-quoted line comes from. "A programming language is for thinking of programs, not for expressing programs you've already thought of. It should be a pencil, not a pen." It also says hacking at its best is creating the spec, "though it turns out the best way to do that is to implement it."
-
-In x-rays, countless paintings "turn out to have limbs that have been moved or facial features that have been readjusted." The painter changed their mind on the canvas, and the earlier version is still under there. My git log keeps the earlier versions the same way.
+X-rays of old paintings often show where the painter moved a limb or reworked a face. The painter changed their mind on the canvas, and the earlier version is still under there. My git log keeps the earlier versions the same way.
 
 [linger](/work/linger/) is a sketch where the code was only there for the poems. It's seven poems that only finish if you scroll slowly. Each line starts as a few words floating in white space, and the rest fills in while you hold still. It's plain HTML, CSS and about a hundred lines of JavaScript.
 
@@ -84,8 +82,6 @@ This year I started it over. In one day it became a static site, and I deleted t
 
 Restructuring it and doing data analysis on it felt like painting, like seeing the project in a new light. Getting new data to play with was easier than ever, too, after the small set of films the original covered.
 
-Painters leave a trail of work behind them, and each painting builds on the ones before it. The essay suggests hackers try the same: "Maybe it would be good for hackers to act more like painters, and regularly start over from scratch, instead of continuing to work for years on one project, and trying to incorporate all their later ideas as revisions."
-
 ![A black page with the title Alice's Adventures in Wonderland in big white letters, a pink book cover, and counts of 26,777 words removed and 8,076 marks left.](/images/blog/hackers-and-painters-ai-agents/punc-on-alices-adventures-in-wonderland.webp "margin: Punc on Alice's Adventures in Wonderland.")
 
 [Punc](/work/punc/), my 2016 art project that strips the words out of books, got the same treatment. I filled its shelf with 1,959 Project Gutenberg books and used it to [test whether English sentences got shorter](/blog/sentence-length-semicolons-punctuation/).
@@ -94,7 +90,7 @@ Painters leave a trail of work behind them, and each painting builds on the ones
 
 ![A pale, finely drawn panel of a woman reading in front of a tall Gothic tower under construction, with workers around it and only the sky painted in color.](/images/blog/hackers-and-painters-ai-agents/van-eycks-unfinished-saint-barbara-1437.webp "margin: Van Eyck's unfinished Saint Barbara, 1437, still mostly underdrawing. Wikimedia Commons, CC0.")
 
-Not everyone bought the analogy. In 2005 Maciej Ceglowski, who had painted oils full time and also wrote code, answered the essay with [Dabblers and Blowhards](https://idlewords.com/2005/04/dabblers_and_blowhards.htm 'cite: Cegłowski, April 2005'): "So let me say it simply - hackers are nothing like painters." He went after the sketching story too. Fifteenth-century painting, he wrote, had "a superprecise underdrawing and underpainting that were covered with thin glazes of color." That's not spewing broken code and beating it into shape.
+Not everyone bought the analogy. In 2005 Maciej Ceglowski, who had painted oils full time and also wrote code, answered _Hackers and Painters_ with [Dabblers and Blowhards](https://idlewords.com/2005/04/dabblers_and_blowhards.htm 'cite: Cegłowski, April 2005'): "So let me say it simply - hackers are nothing like painters." He went after the sketching story too. Fifteenth-century painting, he wrote, had "a superprecise underdrawing and underpainting that were covered with thin glazes of color." That's the opposite of sketching.
 
 Ceglowski is describing how fifteenth-century painters worked, and that isn't how I paint. As I wrote in [my newsletter](/newsletter/taste-matters-more-with-ai/), I paint mostly by feel, going by what feels right and looks right, and a lot of the time I keep going until I overwork a piece, just to find out where the limit is.
 
@@ -107,8 +103,6 @@ I do plan when I start a new project, but usually at a high level. Scaffolding i
 ## Static types came back
 
 I'm using TypeScript more than I used to. It used to be kind of a pain in the ass, even after it got popular, but now it's an easy way to enforce a higher standard.
-
-_Hackers and Painters_ went the other way. Its sketching argument came with a jab at static typing. Graham wanted "a language that lets us scribble and smudge and smear, not a language where you have to sit with a teacup of types balanced on your knee and make polite conversation with a strict old aunt of a compiler."
 
 In August 2025 TypeScript became the most-used language on GitHub by monthly contributors, and [GitHub's Octoverse report](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/ 'cite: GitHub, October 2025') tied that to agents: developers are "shifting toward typed languages that make agent-assisted coding more reliable in production." In the [2026 Python typing survey](https://engineering.fb.com/2026/10/27/developer-tools/python-typing-survey-2026-ai-tools-checker-landscape/ 'cite: Meta, October 2026'), the share of respondents who said type hints make AI-generated code more accurate or reliable went from 18.5% to 38.4% in a year.
 
@@ -134,23 +128,11 @@ Clean code still pays off in a practical way. It isn't always shorter, but my co
 
 I think people vibe coding without understanding programming are going to have a hard time. I feel lucky that I understand what's going on, so I can use agents confidently and securely.
 
-_Hackers and Painters_ has a line on this:
-
-<div class="pull-quote">
-
-Hackers start original, and get good, and scientists start good, and get original.
-
-</div>
-
-You learn to hack the way you learn to paint, by doing it. Most hackers "learn to hack by writing programs of their own at age thirteen."
-
 I don't know how to get good besides going in deep on how things actually work, and I don't think that's changed. It's the argument I made in [Ship the Ugly Pot](/blog/ship-the-ugly-pot/): the way to good work runs through a pile of bad work. But I also don't know if I would be able to resist having an instant cheat button always available to me.
 
 ## Photography and painting
 
-_Hackers and Painters_ ends on a pattern in painting, theater, engraving and the novel: a new medium appears, and people explore most of what it can do in the first couple of generations. Graham thought hacking was in that phase in 2003, and the essay's last line is: "How cool hacking turns out to be will depend on what we can do with this new medium."
-
-The essay also has a footnote about photography: "The greatest damage that photography has done to painting may be the fact that it killed the best day job." Most of the great painters in history paid their bills with portraits.
+Most of the great painters in history paid their bills with portraits, and photography took over much of that work.
 
 ![Robert Cornelius's 1839 self-portrait: a young man with messy hair and crossed arms, looking off to the side, on a scratched and spotted silver plate](/images/blog/hackers-and-painters-ai-agents/robert-cornelius-1839.webp)
 
