@@ -96,6 +96,11 @@ try {
 			scene.label?.text ?? path.basename(values.post),
 		);
 		console.log(`post -> ${written.join(', ')}`);
+		// A fresh render has no JK mark, and tests/watermark.test.ts fails any diagram without one
+		const svgs = written.filter((file) => file.endsWith('.svg'));
+		execFileSync(process.execPath, ['scripts/watermark-diagrams.mjs', ...svgs], {
+			stdio: 'inherit',
+		});
 	}
 } finally {
 	fs.rmSync(pagePath, { force: true });
