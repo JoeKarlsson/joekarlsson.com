@@ -616,7 +616,7 @@ Run final review agents in parallel, then apply findings.
 
 ### 6a. Launch review agents (run in parallel)
 
-Launch these three agents simultaneously with the final draft file path, and tell each one the post's lane (reference or story, from Phase 1a); a reference post gets their **Reference lane** checks:
+Launch these agents simultaneously with the final draft file path, and tell each one the post's lane (reference or story, from Phase 1a); a reference post gets their **Reference lane** checks:
 
 **Agent: `blog-eeat-reviewer`** - checks originality, first-hand experience, expertise signal, sourcing, and trustworthiness. A post that passes fact-check but has zero original insight gets a REVISE verdict here.
 
@@ -624,9 +624,11 @@ Launch these three agents simultaneously with the final draft file path, and tel
 
 **Agent: `blog-positioning-reviewer`** in **DRAFT mode** - checks that the post delivered its thesis and that the analytical stance is consistent.
 
+**Agent: `dataviz-reviewer`** - when the post has any chart, data table, diagram or animated figure: checks each one against `docs/dataviz-sources.md`, checks its numbers against the data and the prose, and reads it the way a skeptical reader on Threads or Hacker News would. Its High and Medium findings are must-fix.
+
 ### 6b. Apply findings
 
-For each **must-fix** item across all three reports:
+For each **must-fix** item across all the reports:
 - Apply immediately (EEAT: add original beat or caveat; SEO: fix meta or keyword; Positioning: sharpen intro or hedged claim)
 
 For **should-fix** items: apply where they strengthen the post. Then run the cut pass again (`.claude/blog-core/length.md`): review fixes add words.

@@ -142,7 +142,7 @@ text (`![alt](/images/blog/<slug>/<name>.svg)`), under the paragraph it shows. C
 playing in the built post in Chromium and WebKit at 390px, and with reduced motion on. For a
 video, `--out` at full size; a vertical cut is the
 same scene with a 1080x1920 canvas and new positions. Build the post, run the
-`motion-reviewer` and `design-reviewer` agents on it, and fix High and Medium findings.
+`motion-reviewer`, `design-reviewer` and `dataviz-reviewer` agents on it, and fix High and Medium findings.
 
 ## Not built yet
 

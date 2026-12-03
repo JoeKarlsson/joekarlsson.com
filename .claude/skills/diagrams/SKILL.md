@@ -41,6 +41,12 @@ The whole look (colors, type, motion, what Joe has turned down) is on one page: 
 6. **Check the built page**: `rm -rf .astro node_modules/.astro` (the plugin reads public/
    from disk, which Astro's cache doesn't track), `npx astro build`, serve `dist/`
    on a free port, and look at the figure at 1280px, at 390px and in the lightbox.
+7. **Data review**: any chart, table or figure that shows numbers or a process gets the
+   `dataviz-reviewer` agent on the built page (post URL, figure names, the
+   `scripts/diagrams/<slug>/` folder and its data files). Fix its High and Medium findings
+   before Joe sees the figure, and run it again before the post ships if the figure changed.
+   The Stop hook holds the session until it has run. Why: readers on Threads picked apart
+   the script-vs-screen charts after they shipped (2026-12-03).
 
 ## Style rules
 
