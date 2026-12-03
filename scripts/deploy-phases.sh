@@ -15,6 +15,11 @@ DEPLOY_PHASE_START=0
 
 add_phase() {
     local name=$1 seconds=$2 budget=$3 flag=""
+    # Timing never stops a deploy: a missing time is said out loud and left out of the table
+    if [[ ! "$seconds" =~ ^[0-9]+$ ]]; then
+        echo "WARNING: no time recorded for \"$name\", so the timing table leaves it out" >&2
+        return 0
+    fi
     if ((budget > 0 && seconds > budget)); then
         flag="  SLOW (budget ${budget}s)"
         DEPLOY_SLOW_PHASES+="$name: ${seconds}s, budget ${budget}s"$'\n'

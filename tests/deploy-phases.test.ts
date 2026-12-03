@@ -58,6 +58,17 @@ function reportSpeed(slow: boolean, openIssue: string, listFails = false) {
 	}
 }
 
+describe('add_phase', () => {
+	// The build's time comes from a line in its log: if that line goes missing, the deploy
+	// must go on (2026-12-02: an empty time failed printf, and set -e stopped the deploy)
+	it('leaves out a phase with no time instead of stopping the deploy', () => {
+		const run = phases('add_phase "build" "" 300; echo "went on"');
+		expect(run.status).toBe(0);
+		expect(run.stdout).toBe('went on\n');
+		expect(run.stderr).toContain('no time recorded for "build"');
+	});
+});
+
 describe('report_deploy_speed', () => {
 	it('opens the issue for a slow deploy when none is open', () => {
 		const run = reportSpeed(true, '');
