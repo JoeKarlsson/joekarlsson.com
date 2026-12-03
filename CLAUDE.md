@@ -39,7 +39,7 @@ Every head tag, manifest field and well-known file, who reads it, and how to tes
 
 ## Checks
 
-**CSS lives with the page type that uses it.** `src/styles/global.css` (every page) holds only site-wide rules; reading text goes in `prose.css`, the article frame in `article.css` (ArticleFrame imports it, and it pulls in `prose.css`), reviews in `reviews.css`, papers in `papers.css`. `tests/bundle-size.test.ts` budgets the gzipped CSS each page type loads; when one trips, it's Joe's trade-off to record in DECISIONS.md, never a quiet raise.
+**CSS lives with the page type that uses it.** `src/styles/global.css` (every page) holds only site-wide rules; reading text goes in `prose.css`, the article frame in `article.css` (ArticleFrame imports it, and it pulls in `prose.css`), reviews in `reviews.css`, papers in `papers.css`. `tests/bundle-size.test.ts` caps every page at 35 KB of gzipped CSS, where it starts to cost a phone real time, and names each page type's heaviest size in its tests (DECISIONS.md 2026-12-03); Lighthouse's mobile LCP check is the speed gate. If the ceiling trips, it's Joe's trade-off to record in DECISIONS.md, never a quiet raise.
 
 The pre-commit hook formats and lints staged files; the pre-push hook runs `npm run test:prepush` (about a minute): `npm test` without the build, and the unit tests that don't read `dist/`.
 
