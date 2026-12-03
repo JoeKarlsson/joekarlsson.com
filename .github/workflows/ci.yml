@@ -256,6 +256,13 @@ jobs:
         with:
           name: dist
           path: dist/
+      # A fresh runner's disk serves Chrome's 460 MB install slowly the first time, so the first
+      # Chrome start sometimes ran past chrome-launcher's 25 s wait for its port ("waiting for
+      # dynamic debugging port", 3 of 60 runs). Measured on 48 runners (2026-12-03): cold first
+      # starts averaged 6.5 s with one at 42 s; after this read, 1.5 s at most 5 s. The read
+      # itself has no deadline to miss.
+      - name: Read Chrome's files from disk before Lighthouse starts it
+        run: find "$(dirname "$(readlink -f "$(which google-chrome)")")" -type f -exec cat {} + > /dev/null
       - run: |
           mkdir -p .lighthouseci
           # Runners come in two speeds; scale the CPU slowdown so each simulates the same phone
