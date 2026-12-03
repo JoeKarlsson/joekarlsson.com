@@ -1,5 +1,5 @@
 ---
-title: 'Coding with AI agents feels more like painting to me'
+title: 'I paint, and AI agents made coding feel more like painting'
 seoTitle: 'Coding with AI agents feels like painting'
 date: 2026-11-10T15:53:18Z
 slug: 'hackers-and-painters-ai-agents'
@@ -47,17 +47,9 @@ Programmers have compared their work to painting before. Paul Graham did it in 2
 
 ## Programming is sketching
 
-The way I work now is the one _Hackers and Painters_ argues for: "You should figure out programs as you're writing them, just as writers and painters and architects do." Graham was taught to work a program out on paper first, but he'd "spew out code that was hopelessly broken, and gradually beat it into shape." Painters and architects call that sketching.
-
-![A pencil draws a circle, rubs it out until only a faint ghost is left, draws a star over the ghost, rubs that out too, and draws a house over both ghosts. Then the page clears and it starts again.](/images/blog/hackers-and-painters-ai-agents/pencil-not-a-pen.svg)
-
-That's where the essay's most-quoted line comes from. "A programming language is for thinking of programs, not for expressing programs you've already thought of. It should be a pencil, not a pen." It also says hacking at its best is creating the spec, "though it turns out the best way to do that is to implement it."
-
-In x-rays, countless paintings "turn out to have limbs that have been moved or facial features that have been readjusted." The painter changed their mind on the canvas, and the earlier version is still under there.
-
 ![Bright green, yellow and blue DVD Video logos bouncing on a black screen, with confetti in the corner.](/images/blog/hackers-and-painters-ai-agents/nothing-but-corners-with-three-logos.webp 'margin: Nothing But Corners, with three logos in flight.')
 
-My git logs look like that now. On November 5, 2026 I built [Nothing But Corners](/work/nothing-but-corners/), a DVD screensaver where the logo hits a corner every single time. Here are 8 of that day's 15 commits, in order:
+On November 5, 2026 I built [Nothing But Corners](/work/nothing-but-corners/), a DVD screensaver where the logo hits a corner every single time. Here are 8 of that day's 15 commits, in order:
 
 ```text
 feat: DVD logo that only hits corners
@@ -72,11 +64,17 @@ feat: After the tour, the giant swells into a leviathan that drifts into two cor
 
 Working like this, I can get into an artistic flow. It's about what's being represented and what the impact is, as opposed to the process. It's the same thing I wrote about in [The Cognitive Case for Play](/blog/cognitive-case-for-play-in-technical-work/): the best work happens where mistakes are cheap, and agents make a bad sketch cheap.
 
+That's what _Hackers and Painters_ calls sketching: "You should figure out programs as you're writing them, just as writers and painters and architects do." Graham was taught to work a program out on paper first, but he'd "spew out code that was hopelessly broken, and gradually beat it into shape."
+
+![A pencil draws a circle, rubs it out until only a faint ghost is left, draws a star over the ghost, rubs that out too, and draws a house over both ghosts. Then the page clears and it starts again.](/images/blog/hackers-and-painters-ai-agents/pencil-not-a-pen.svg)
+
+That's where the essay's most-quoted line comes from. "A programming language is for thinking of programs, not for expressing programs you've already thought of. It should be a pencil, not a pen." It also says hacking at its best is creating the spec, "though it turns out the best way to do that is to implement it."
+
+In x-rays, countless paintings "turn out to have limbs that have been moved or facial features that have been readjusted." The painter changed their mind on the canvas, and the earlier version is still under there. My git log keeps the earlier versions the same way.
+
 [linger](/work/linger/) is a sketch where the code was only there for the poems. It's seven poems that only finish if you scroll slowly. Each line starts as a few words floating in white space, and the rest fills in while you hold still. It's plain HTML, CSS and about a hundred lines of JavaScript.
 
 ## Starting over: Bechdel Script Test
-
-Painters leave a trail of work behind them, and each painting builds on the ones before it. The essay suggests hackers try the same: "Maybe it would be good for hackers to act more like painters, and regularly start over from scratch, instead of continuing to work for years on one project, and trying to incorporate all their later ideas as revisions."
 
 In 2015 my sister and I built [Bechdel.io, now Bechdel Script Test](/work/bechdel-script-test/), which [reads a movie's screenplay](/blog/bechdel-test-script-parser-works/) and checks it against the Bechdel Test. My commit messages from that December include "editted procfile3", "editted procfile4" and "editted procfile5", which tells you how deploying to Heroku was going. Eventually it died there, like a lot of my old apps (RIP).
 
@@ -85,6 +83,8 @@ In 2015 my sister and I built [Bechdel.io, now Bechdel Script Test](/work/bechde
 This year I started it over. In one day it became a static site, and I deleted the server, MongoDB, the old React app and Docker. One script, `npm run analyze`, turns screenplays into the site's film data, and that's the whole backend now.
 
 Restructuring it and doing data analysis on it felt like painting, like seeing the project in a new light. Getting new data to play with was easier than ever, too, after the small set of films the original covered.
+
+Painters leave a trail of work behind them, and each painting builds on the ones before it. The essay suggests hackers try the same: "Maybe it would be good for hackers to act more like painters, and regularly start over from scratch, instead of continuing to work for years on one project, and trying to incorporate all their later ideas as revisions."
 
 ![A black page with the title Alice's Adventures in Wonderland in big white letters, a pink book cover, and counts of 26,777 words removed and 8,076 marks left.](/images/blog/hackers-and-painters-ai-agents/punc-on-alices-adventures-in-wonderland.webp "margin: Punc on Alice's Adventures in Wonderland.")
 
@@ -106,23 +106,23 @@ I do plan when I start a new project, but usually at a high level. Scaffolding i
 
 ## Static types came back
 
-The _Hackers and Painters_ sketching argument came with a jab at static typing. Graham wanted "a language that lets us scribble and smudge and smear, not a language where you have to sit with a teacup of types balanced on your knee and make polite conversation with a strict old aunt of a compiler."
+I'm using TypeScript more than I used to. It used to be kind of a pain in the ass, even after it got popular, but now it's an easy way to enforce a higher standard.
+
+_Hackers and Painters_ went the other way. Its sketching argument came with a jab at static typing. Graham wanted "a language that lets us scribble and smudge and smear, not a language where you have to sit with a teacup of types balanced on your knee and make polite conversation with a strict old aunt of a compiler."
 
 In August 2025 TypeScript became the most-used language on GitHub by monthly contributors, and [GitHub's Octoverse report](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/ 'cite: GitHub, October 2025') tied that to agents: developers are "shifting toward typed languages that make agent-assisted coding more reliable in production." In the [2026 Python typing survey](https://engineering.fb.com/2026/10/27/developer-tools/python-typing-survey-2026-ai-tools-checker-landscape/ 'cite: Meta, October 2026'), the share of respondents who said type hints make AI-generated code more accurate or reliable went from 18.5% to 38.4% in a year.
 
 ![The function signature makeTape(template, film: any). A pencil scribbles out the word any and writes ShelfFilm above it, one letter at a time. Then it clears and starts again.](/images/blog/hackers-and-painters-ai-agents/any-becomes-a-type.svg)
 
-I'm using TypeScript more than I used to. It used to be kind of a pain in the ass, even after it got popular, but now it's an easy way to enforce a higher standard.
-
 ## Beautiful code nobody reads
+
+With agents, code has become more of a black box to engineers, and having beautiful code is less important than it was. That's the part I miss.
 
 The _Hackers and Painters_ argument for beautiful code starts with a bush. When Leonardo painted the portrait of [Ginevra de' Benci](https://en.wikipedia.org/wiki/Ginevra_de%27_Benci), he put a juniper behind her head and painted every leaf, even though "No one will look that closely at it." The point is that great software works the same way: "If you look inside good software, you find that parts no one is ever supposed to see are beautiful too."
 
 ![Leonardo da Vinci's portrait of Ginevra de' Benci: a young woman with pale skin and curled hair, in front of a dark juniper bush painted needle by needle, with a lake and autumn trees to the right](/images/blog/hackers-and-painters-ai-agents/ginevra-de-benci.webp)
 
 _Leonardo da Vinci, Ginevra de' Benci, about 1474-78, National Gallery of Art ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ginevra_de%27_Benci_-_National_Gallery_of_Art.jpg))._
-
-That's the part I miss. With agents, code has become more of a black box to engineers, and having beautiful code is less important than it was.
 
 ![Paper collage on pink: a black-and-white print of Leonardo's Ginevra de' Benci lands, and a magnifying glass slides over the juniper beside her face, its glass filling with the bush's needles in color. A printed page of JavaScript slides in beside her, a black box drops over it, and a second magnifying glass slides up over the box, where its glass shows only black. The label reads: No one will look.](/images/blog/hackers-and-painters-ai-agents/no-one-will-look.svg)
 
@@ -132,7 +132,9 @@ Clean code still pays off in a practical way. It isn't always shorter, but my co
 
 ## How beginners get good
 
-The essay's line on learning:
+I think people vibe coding without understanding programming are going to have a hard time. I feel lucky that I understand what's going on, so I can use agents confidently and securely.
+
+_Hackers and Painters_ has a line on this:
 
 <div class="pull-quote">
 
@@ -141,8 +143,6 @@ Hackers start original, and get good, and scientists start good, and get origina
 </div>
 
 You learn to hack the way you learn to paint, by doing it. Most hackers "learn to hack by writing programs of their own at age thirteen."
-
-I think people vibe coding without understanding programming are going to have a hard time. I feel lucky that I understand what's going on, so I can use agents confidently and securely.
 
 I don't know how to get good besides going in deep on how things actually work, and I don't think that's changed. It's the argument I made in [Ship the Ugly Pot](/blog/ship-the-ugly-pot/): the way to good work runs through a pile of bad work. But I also don't know if I would be able to resist having an instant cheat button always available to me.
 
