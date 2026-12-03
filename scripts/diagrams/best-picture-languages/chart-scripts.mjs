@@ -27,6 +27,12 @@ const TICKS = [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35];
 const ENGLISH_FILMS = DATA.scripts
 	.filter((s) => s.measured <= 0.5)
 	.sort((a, b) => b.measured - a.measured);
+// The share is by subtitle time, so a script whose tagged lines match no subtitle reads 0%:
+// the card says how many lines it tags (Braveheart's 11)
+const scriptCard = (s) =>
+	s.planned === 0 && s.marked
+		? `0% (${s.marked} tagged ${s.marked === 1 ? 'line' : 'lines'}, none matched to a subtitle)`
+		: share(s.planned);
 const MORE = ENGLISH_FILMS.filter((s) => s.measured > s.planned);
 const LESS = ENGLISH_FILMS.filter((s) => s.measured < s.planned);
 // The counts the title, subtitle, alt text and the post's prose rely on
@@ -140,7 +146,7 @@ function chart(f, { W, H, phone }) {
 		'What each script marks against what the film says',
 		ENGLISH_FILMS.map(
 			(s) =>
-				`${s.title}|${s.year}|script marks ${share(s.planned)}|${share(s.measured)} heard in the film`,
+				`${s.title}|${s.year}|script marks ${scriptCard(s)}|${share(s.measured)} heard in the film`,
 		),
 		ENGLISH_FILMS.map(
 			(_, i) =>

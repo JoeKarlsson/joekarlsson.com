@@ -13,6 +13,17 @@ describe('pct', () => {
 	});
 });
 
+describe('script chart hover cards', () => {
+	// The share is by subtitle time, so Braveheart's 11 tagged lines read as 0% without the count
+	it('say how many lines a 0% script tags', () => {
+		const svg = readFileSync('public/images/blog/best-picture-languages/chart-scripts.svg', 'utf8');
+		expect(svg).toContain(
+			'Braveheart|1995|script marks 0% (11 tagged lines, none matched to a subtitle)',
+		);
+		expect(svg).toContain('Witness|1985|script marks 0%|');
+	});
+});
+
 describe('best-picture-languages alt text', () => {
 	// The page shows the markdown alt; the figure's exported alt drifted from it once
 	it("matches each figure's exported alt", async () => {
