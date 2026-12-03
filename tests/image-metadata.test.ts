@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, openSync, readSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -8,6 +8,19 @@ import { describe, expect, it } from 'vitest';
 // BodySerialNumber 0xA431. Looked up in the image's Exif block, either byte order.
 const PRIVATE_TAGS = [0x010f, 0x0110, 0x8825, 0xa431];
 
+// Exif sits near the start of a file, so only its first megabyte (plus one block) is read
+const HEAD_BYTES = (1 << 20) + 6 + 65536;
+
+function head(file: string): Buffer {
+	const fd = openSync(file, 'r');
+	try {
+		const bytes = Buffer.alloc(HEAD_BYTES);
+		return bytes.subarray(0, readSync(fd, bytes, 0, HEAD_BYTES, 0));
+	} finally {
+		closeSync(fd);
+	}
+}
+
 function exifBlock(bytes: Buffer): Buffer | null {
 	const at = bytes.indexOf('Exif\0\0', 0, 'latin1');
 	if (at < 0 || at > 1 << 20) return null;
@@ -15,7 +28,7 @@ function exifBlock(bytes: Buffer): Buffer | null {
 }
 
 function privateTags(file: string): number[] {
-	const tiff = exifBlock(readFileSync(file));
+	const tiff = exifBlock(head(file));
 	if (!tiff || tiff.length < 8) return [];
 	const little = tiff.toString('latin1', 0, 2) === 'II';
 	const u16 = (o: number) => (little ? tiff.readUInt16LE(o) : tiff.readUInt16BE(o));
