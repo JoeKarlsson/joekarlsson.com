@@ -78,7 +78,7 @@ function chart(f, { W, H, phone }) {
 			if (speaker) {
 				out.push(
 					label(el, cols[0][0], y, speaker, {
-						size: 12,
+						size: 13,
 						anchor: 'start',
 						color: MUTED,
 						weight: 700,

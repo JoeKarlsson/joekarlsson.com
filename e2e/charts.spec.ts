@@ -4,35 +4,70 @@ import { expect, test } from '@playwright/test';
 // readable on the narrowest phones, and hover cards work from the keyboard.
 const POST = '/blog/bechdel-test-movie-scripts/';
 
-test('phone charts render no text under 12px on a 320px screen', async ({ page }) => {
-	await page.setViewportSize({ width: 320, height: 800 });
-	await page.goto(POST);
-	const smallest = await page.evaluate(() => {
-		let min = Infinity;
-		for (const svg of document.querySelectorAll<SVGSVGElement>('.prose .diagram-phone svg')) {
-			const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-			for (const text of svg.querySelectorAll('text'))
-				min = Math.min(min, parseFloat(getComputedStyle(text).fontSize) * scale);
-		}
-		return min;
-	});
-	expect(smallest).toBeGreaterThanOrEqual(11.99);
-	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-});
+for (const post of [POST, '/blog/script-vs-screen/'])
+	for (const width of [320, 375])
+		test(`phone charts in ${post} render no text under 12px on a ${width}px screen`, async ({
+			page,
+		}) => {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto(post);
+			const smallest = await page.evaluate(() => {
+				let min = Infinity;
+				for (const svg of document.querySelectorAll<SVGSVGElement>('.prose .diagram-phone svg')) {
+					const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+					for (const text of svg.querySelectorAll('text'))
+						min = Math.min(min, parseFloat(getComputedStyle(text).fontSize) * scale);
+				}
+				return min;
+			});
+			expect(smallest).toBeGreaterThanOrEqual(11.99);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+		});
 
 test('a chart with hover cards opens them from the keyboard', async ({ page }) => {
 	await page.goto(POST);
-	const chart = page.locator('.prose .diagram-wide svg[tabindex="0"]').first();
-	await chart.scrollIntoViewIfNeeded();
-	await chart.focus();
+	const slider = page.locator('.prose .diagram-wide [role="slider"]').first();
+	await slider.scrollIntoViewIfNeeded();
+	// The SVG itself stays an image, out of the tab order
+	await expect(page.locator('.prose svg[tabindex]')).toHaveCount(0);
+	await slider.focus();
 	// focus() alone isn't :focus-visible in every browser; a key press is
 	await page.keyboard.press('ArrowRight');
 	const card = page.locator('.chart-tip');
 	await expect(card).toBeVisible();
+	await expect(slider).toHaveAttribute('aria-valuenow', '2');
+	await expect(slider).toHaveAttribute('aria-valuetext', /\(\d{4}\)/);
 	const first = await card.textContent();
 	await page.keyboard.press('ArrowRight');
 	await expect(card).not.toHaveText(first ?? '');
-	await expect(page.locator('[aria-live="polite"]').last()).toHaveText(/\(\d{4}\)/);
+	await expect(slider).toHaveAttribute('aria-valuenow', '3');
 	await page.keyboard.press('Escape');
 	await expect(card).toBeHidden();
+});
+
+test('the enlarged chart in the lightbox has its own slider, and Escape closes the card first', async ({
+	page,
+}) => {
+	await page.goto(POST);
+	const figure = page.locator('.prose .diagram:has([role="slider"])').first();
+	await figure.scrollIntoViewIfNeeded();
+	await figure.getByRole('button', { name: 'Enlarge diagram' }).focus();
+	await page.keyboard.press('Enter');
+	const dialog = page.locator('#image-lightbox');
+	const slider = dialog.locator('.diagram-enlarged [role="slider"]');
+	await expect(slider).toHaveCount(1);
+	await slider.focus();
+	await page.keyboard.press('ArrowRight');
+	const card = dialog.locator('.chart-tip');
+	await expect(card).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(card).toBeHidden();
+	// The lightbox closes with a morph, so `open` stays true for a moment either way: the chart
+	// answering its keys again proves the first Escape left the lightbox open
+	await page.keyboard.press('ArrowRight');
+	await expect(card).toBeVisible();
+	await expect(slider).toBeFocused();
+	await page.keyboard.press('Escape');
+	await page.keyboard.press('Escape');
+	await expect(dialog).toHaveJSProperty('open', false);
 });

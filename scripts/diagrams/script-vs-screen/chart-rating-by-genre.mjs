@@ -78,6 +78,8 @@ function chart(f, { W, H, phone }) {
 			const cy = top + i * rowH + rowH / 2;
 			const p = (t) => easeOut(prog(t, 0.4 + i * 0.06, 0.6));
 			const color = g.rho < 0 ? COLORS.pink : COLORS.chalk;
+			// The value goes after its interval, unless that would run off the frame
+			const after = x(g.hi) + 40 <= W - 12;
 			out.push(
 				el(
 					'rect',
@@ -88,9 +90,10 @@ function chart(f, { W, H, phone }) {
 					},
 				),
 				el('circle', { cx: n(x(g.rho)), cy: n(cy), r: 5, fill: color }, {}),
-				label(el, x(g.hi) + 6, cy, fmt(g.rho), {
-					size: 12,
-					anchor: 'start',
+				// A label that won't fit right of its interval goes above the dot, clear of the "All films" line
+				label(el, after ? x(g.hi) + 6 : x(g.rho), after ? cy : cy - 12, fmt(g.rho), {
+					anchor: after ? 'start' : 'middle',
+					size: 13,
 					color: MUTED,
 					anims: { opacity: (t) => (p(t) >= 1 ? 1 : 0) },
 				}),

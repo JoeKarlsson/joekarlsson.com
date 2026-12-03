@@ -20,7 +20,7 @@ const EACH = 0.035;
 const FLIP = 4 / 12; // four drawings: edge-on at the middle two
 
 export const alt =
-	'Eighty-two paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of 100. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. 36 of 50 semicolons glue two clauses (72%), and 19 of 32 colons do (59%). Coded by Claude Opus 5.5; a second Claude pass agreed on 95 of the 100 marks.';
+	'Eighty-two paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of 100. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. 36 of 50 semicolons glue two clauses (72%), and 19 of 32 colons do (59%). Coded by Claude Opus 5.5; a second Claude pass agreed on 95 of all 100 coded marks, 18 of which came from translations and are left out here.';
 
 function chart(f, { W, H, phone }) {
 	const cols = phone ? 10 : 20;
@@ -82,9 +82,17 @@ function chart(f, { W, H, phone }) {
 		],
 	];
 	// Who did the coding, so a cropped chart doesn't read as a linguist's count
+	// The agreement is on all 100 coded marks; the 18 from translations aren't among the 82 shown
 	const coderLines = phone
-		? ['Coded by Claude Opus 5.5. A second', 'Claude pass agreed on 95 of 100.']
-		: ['Coded by Claude Opus 5.5. A second Claude pass agreed on 95 of the 100 marks.'];
+		? [
+				'Coded by Claude Opus 5.5. A second Claude',
+				'pass agreed on 95 of all 100 coded marks',
+				'(18 were from translations).',
+			]
+		: [
+				'Coded by Claude Opus 5.5. A second Claude pass agreed on 95 of all 100 coded',
+				'marks (18 were from translations, so they are left out here).',
+			];
 	coderLines.forEach((line, i) =>
 		f.text(x0, keyY + (phone ? 56 : 28) + i * 18, line, {
 			size: 13,
@@ -172,10 +180,10 @@ function chart(f, { W, H, phone }) {
 }
 
 export const desktop = withSource(
-	{ height: 356, draw: (f) => chart(f, { W: 640, H: 356, phone: false }) },
+	{ height: 374, draw: (f) => chart(f, { W: 640, H: 374, phone: false }) },
 	false,
 );
 export const phone = withSource(
-	{ height: 548, draw: (f) => chart(f, { W: 360, H: 548, phone: true }) },
+	{ height: 566, draw: (f) => chart(f, { W: 360, H: 566, phone: true }) },
 	true,
 );

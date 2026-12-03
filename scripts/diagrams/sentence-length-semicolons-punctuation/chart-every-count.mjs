@@ -16,29 +16,40 @@ import {
 const ROWS = DATA.every_count;
 const MAX = 70;
 const T_LINE = 3.3;
+// The full-text checks run on the 883 books still on Punc's shelf (paper Table 4), where the
+// main count is 42%, not 40%, so they get a star and a note
+const FULL_TEXT = new Set([
+	'Dashes count as stops too',
+	"Editors' notes removed",
+	'Strict sentence splitter',
+	'Narration only',
+]);
+// The last row counts every mark, unweighted; it sits apart, below a rule
+const UNWEIGHTED = ROWS.length - 1;
+if (
+	!/counted as a stop/.test(ROWS[UNWEIGHTED].label) ||
+	[...FULL_TEXT].some((name) => !ROWS.some((r) => r.label === name))
+)
+	throw new Error('every_count rows changed: update FULL_TEXT and UNWEIGHTED');
 
 export const alt =
-	"Dot and interval chart: the share of the 1700-49 to 1900-49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. Each way counts a semicolon or colon only as often as it glues two clauses, except the last, so the ten weighted counts land between 39% and 45%. Measured from 1750-99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%.";
+	"Dot and interval chart: the share of the 1700-49 to 1900-49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. The first ten count a semicolon or colon only as often as it glues two clauses, and all land near 40%. Measured from 1750-99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Dashes, editors' notes, the strict splitter and narration use the 883 books still on the shelf, where the main estimate is 42%. Below a rule, not weighted, every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%. The paper's full list of weighted counts runs from 34% to 49%.";
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 28 : 270;
 	const R = phone ? W - 62 : W - 60;
-	const top = phone ? 92 : 84;
+	const top = phone ? 134 : 118;
 	const rowH = phone ? 46 : 30;
+	const gap = phone ? 22 : 20;
 	const x = (v) => L + (v / MAX) * (R - L);
-	const bottom = top + ROWS.length * rowH;
+	const bottom = top + ROWS.length * rowH + gap;
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
-	f.text(
-		phone ? 20 : 16,
-		phone ? 18 : 20,
-		phone ? 'Ten weighted counts: 39-45%' : 'Ten weighted counts land between 39% and 45%',
-		{
-			font: 'display',
-			size: phone ? 19 : 22,
-			anchor: 'start',
-			upper: true,
-		},
-	);
+	f.text(phone ? 20 : 16, phone ? 18 : 20, 'Weighted counts cluster near 40%', {
+		font: 'display',
+		size: phone ? 19 : 22,
+		anchor: 'start',
+		upper: true,
+	});
 	f.text(
 		phone ? 20 : 16,
 		phone ? 37 : 62,
@@ -51,6 +62,31 @@ function chart(f, { W, H, phone }) {
 			color: MUTED,
 		},
 	);
+	const notes = phone
+		? [
+				'* on the 883 books still on the shelf,',
+				'where the main count is 42%',
+				"The paper's full weighted list: 34% to 49%",
+			]
+		: [
+				'* on the 883 books still on the shelf, where the main count is 42%',
+				"The paper's full list of weighted counts runs from 34% to 49%",
+			];
+	notes.forEach((line, i) =>
+		f.text(phone ? 20 : 16, (phone ? 70 : 84) + i * 17, line, {
+			size: 13,
+			anchor: 'start',
+			color: MUTED,
+		}),
+	);
+	const ruleY = top + UNWEIGHTED * rowH + gap / 2 + (phone ? 6 : 0);
+	f.line(
+		[
+			[phone ? 16 : 24, ruleY],
+			[W - 24, ruleY],
+		],
+		{ color: '#3a3a3a', width: 1 },
+	);
 	[0, 20, 40, 60].forEach((v) => {
 		f.line(
 			[
@@ -62,9 +98,15 @@ function chart(f, { W, H, phone }) {
 		f.text(x(v), bottom + 16, `${v}%`, { size: 13, color: MUTED });
 	});
 	ROWS.forEach((r, k) => {
-		const cy = top + k * rowH + (phone ? 30 : rowH / 2);
-		if (phone) f.text(16, cy - 18, r.label, { size: 13, anchor: 'start', weight: 600 });
-		else f.text(L - 14, cy, r.label, { size: 13, anchor: 'end', weight: 600 });
+		const cy = top + k * rowH + (phone ? 30 : rowH / 2) + (k === UNWEIGHTED ? gap : 0);
+		const text =
+			k === UNWEIGHTED
+				? 'Not weighted: every ; and :'
+				: FULL_TEXT.has(r.label)
+					? `${r.label} *`
+					: r.label;
+		if (phone) f.text(16, cy - 18, text, { size: 13, anchor: 'start', weight: 600 });
+		else f.text(L - 14, cy, text, { size: 13, anchor: 'end', weight: 600 });
 		r.cy = cy;
 	});
 
@@ -140,10 +182,10 @@ function chart(f, { W, H, phone }) {
 }
 
 export const desktop = withSource(
-	{ height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) },
+	{ height: 524, draw: (f) => chart(f, { W: 640, H: 524, phone: false }) },
 	false,
 );
 export const phone = withSource(
-	{ height: 660, draw: (f) => chart(f, { W: 360, H: 660, phone: true }) },
+	{ height: 724, draw: (f) => chart(f, { W: 360, H: 724, phone: true }) },
 	true,
 );

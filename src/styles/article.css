@@ -75,6 +75,10 @@
 	.prose .diagram-phone :is([font-size='12'], [font-size='13']) {
 		font-size: 13.5px;
 	}
+	/* The chart runs edge to edge here, so the focus ring goes inside it or loses its sides */
+	.prose .diagram-phone [role='slider']:focus-visible {
+		outline-offset: -2px;
+	}
 }
 /* Captioned pictures and frame pairs (rehype-frames.mjs): the caption sits tight under the
    picture, left-aligned like a magazine's, and the figure gets the picture's room */

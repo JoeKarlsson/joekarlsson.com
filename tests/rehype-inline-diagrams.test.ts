@@ -73,20 +73,17 @@ describe('rehype-inline-diagrams', () => {
 		expect(svg.match(/xmlns=/g)).toHaveLength(1);
 	});
 
-	it('makes a chart with hover cards a tab stop, and leaves other figures out of the tab order', () => {
+	// A focusable role="img" breaks screen readers' focus mode; chart-tips.ts adds a slider
+	// next to the chart instead, so a page without the script has no dead tab stop
+	it('leaves a chart with hover cards out of the tab order', () => {
 		const dir = publicDirWith({
 			'images/blog/post/dots.svg': SVG('x').replace(
 				'<rect/>',
 				'<g data-tips="Jaws|1975"><circle/></g>',
 			),
-			'images/blog/post/flow.svg': SVG('x'),
 		});
 		const chart = run(dir, paragraphWithImage('/images/blog/post/dots.svg', 'Dots'));
-		const flow = run(dir, paragraphWithImage('/images/blog/post/flow.svg', 'Flow'));
-		expect(chart.children![0].children![0].value).toMatch(
-			/^<svg tabindex="0" aria-keyshortcuts="[^"]+"/,
-		);
-		expect(flow.children![0].children![0].value).not.toContain('tabindex');
+		expect(chart.children![0].children![0].value).not.toMatch(/tabindex|aria-keyshortcuts/);
 	});
 
 	it('inlines only the desktop SVG when there is no phone version', () => {

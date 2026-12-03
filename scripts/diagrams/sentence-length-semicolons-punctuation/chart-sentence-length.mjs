@@ -103,7 +103,7 @@ function chart(f, { W, H, phone }) {
 		{ color: COLORS.pink, text: 'words between periods (. ? !)', at: 0 },
 		{
 			color: COLORS.chalk,
-			text: phone ? 'stops: ; and : when they glue' : 'stops: ; and : counted when they glue',
+			text: 'stops: ; and : weighted by glue rate',
 			at: T_DROP,
 		},
 		{
@@ -206,12 +206,20 @@ function chart(f, { W, H, phone }) {
 				color: COLORS.pink,
 				anims: { opacity: shown(T_DRAW + DRAW * 0.3) },
 			}),
-			label(el, px(6), py(P[6].between_periods) - 15, P[6].between_periods.toFixed(1), {
-				size: phone ? 14 : 16,
-				color: COLORS.pink,
-				anims: { opacity: shown(T_DRAW + DRAW * 0.9) },
-			}),
-			// 1700-49: the weighted value left of its dot, above the climbing lines; every-mark below
+			// Raised on a phone, where the climb in from 1850-99 runs close under it
+			label(
+				el,
+				px(6),
+				py(P[6].between_periods) - (phone ? 21 : 15),
+				P[6].between_periods.toFixed(1),
+				{
+					size: phone ? 14 : 16,
+					color: COLORS.pink,
+					anims: { opacity: shown(T_DRAW + DRAW * 0.9) },
+				},
+			),
+			// 1700-49: the weighted value left of its dot, above the climbing lines. The every-mark
+			// value (21.9) isn't labelled: any spot near its dot sits on a line; the alt and prose give it
 			label(
 				el,
 				px(2) - 10,
@@ -224,11 +232,6 @@ function chart(f, { W, H, phone }) {
 					anims: { opacity: shown(T_LABELS) },
 				},
 			),
-			label(el, px(2), py(P[2].between_stops) + 17, P[2].between_stops.toFixed(1), {
-				size: phone ? 13 : 14,
-				color: MUTED,
-				anims: { opacity: shown(T_LABELS) },
-			}),
 			label(
 				el,
 				px(6),

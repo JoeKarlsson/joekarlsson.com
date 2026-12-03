@@ -7,7 +7,7 @@
 import { COLORS } from '../draw.mjs';
 
 export const alt =
-	'Animation: an agent sends the same wrong action at my repo three times. The first time, a chat bubble says "No, not like that" and the action gets through anyway. The second time, the rule is a line in CLAUDE.md and it still gets through. The third time, the rule is a hook: a pink gate drops across the path and the action stops at it. It ends on a tally: chat shipped, CLAUDE.md shipped, hook blocked.';
+	'Animation: an agent sends the same wrong action at my repo three times. The first time, a chat bubble says "No, not like that" and the action gets through anyway. The second time, the rule is a line in CLAUDE.md and it still gets through. The third time, the rule is a hook: a pink gate drops across the path and the action stops at it. Paused or with motion reduced, it shows a tally: chat shipped, CLAUDE.md shipped, hook blocked.';
 
 const FPS = 12;
 const ROUND = 4.2; // seconds per attempt: "the mistake ships" stays up 2.5 s, long enough to read

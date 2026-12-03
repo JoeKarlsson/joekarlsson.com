@@ -229,7 +229,7 @@ These are prices as of November 2026.
 | Sengled smart plug (4-pack, I use one)  |        $45 |
 | **Total**                               | **$2,707** |
 
-The dock and the desk are the two costs most people could skip, and together they come to $865 of that $2,707. A desk you already own and a cable per device work fine, as long as you don't mind plugging in four things and leaving the rig where it is.
+The dock and the desk are the two costs most people could skip, and the dock ($350) and the desk ($515) come to $865 of that $2,707. A desk you already own and a cable per device work fine, as long as you don't mind plugging in four things and leaving the rig where it is.
 
 ## What I'd change
 

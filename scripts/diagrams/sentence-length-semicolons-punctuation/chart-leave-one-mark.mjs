@@ -58,7 +58,7 @@ function chart(f, { W, H, phone }) {
 		phone ? 20 : 16,
 		phone ? 37 : 62,
 		phone
-			? 'Authors named, with one mark left out'
+			? 'Books matched, one mark left out'
 			: 'Share of books matched to the right author, with one mark left out of the fingerprint',
 		{
 			size: 13,

@@ -43,7 +43,7 @@ export const phone = {
 	height: 700,
 	draw(f) {
 		flow(f, { qx: 8, qw: 192, ax: 230, aw: 122, top: 36, rowH: 72, gap: 30, size: 14 });
-		f.note(204, 52, 'yes', { size: 13 });
+		f.note(205.5, 48, 'yes', { size: 13 });
 		f.note(110, 124, 'no', { size: 13 });
 	},
 };

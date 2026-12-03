@@ -55,7 +55,7 @@ function chart(f, { W, H, phone }) {
 		f.text(
 			W / 2,
 			130 + 170 + 36,
-			'Lowest-rated: IMDb under 6, Metacritic under 50. Highest-rated: IMDb 8+, Metacritic 80+',
+			'Bands: IMDb under 6, 6-7, 7-8, 8+ · Metacritic under 50, 50-65, 65-80, 80+',
 			{ size: 13, color: MUTED },
 		);
 	layers(f, phone, (el) => {

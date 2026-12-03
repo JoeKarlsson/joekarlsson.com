@@ -40,7 +40,7 @@ function chart(f, { W, H, phone }) {
 		(L + R) / 2,
 		H - (phone ? 28 : 22),
 		phone
-			? "Share of films (readers' verdicts)"
+			? "Readers' verdicts. Top 250: bechdeltest.com"
 			: "Share of films (readers' verdicts). Top 250: bechdeltest.com's list",
 		{ size: 13, color: MUTED },
 	);
@@ -63,7 +63,7 @@ function chart(f, { W, H, phone }) {
 						{ width: (t) => n(w * pr(t)) },
 					),
 				);
-				if (v >= 4)
+				if (v >= 4 && w >= (v >= 10 ? 30 : 22))
 					out.push(
 						label(el, x0 + w / 2, yTop + barH / 2, `${v}%`, {
 							size: 13,

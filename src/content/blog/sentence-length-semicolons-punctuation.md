@@ -103,7 +103,7 @@ I'll use two measures for the rest of the post:
 
 ## About 40% of the sentence length drop is punctuation
 
-That's what the data shows, across the 938 books with a first-publication date between 1600 and 1974, after dropping 16 copies of works the shelf held twice (the other dated books are older or newer, and about 45% of the shelf has no date I could pin down). Words between periods rise to 31.1 in 1700–49 (just 17 books) and fall to 14.5 by 1900–49 (445 books). Words between stops fall from 21.9 to 13.3 over the same span. That's a drop of 16.6 words counting periods and 8.6 counting stops, so taken at face value, 8.0 of the 16.6 words, or 48% of the drop, disappear once semicolons and colons count. By 1950–74 the two lines meet at 12.5 and 12.4, because modern books barely use either mark, which matches Westin's result.
+That's what the data shows, across the 938 books with a first-publication date between 1600 and 1974, after dropping 16 copies of works the shelf held twice (the other dated books are older or newer, and about 45% of the shelf has no date I could pin down). Words between periods rise to 31.1 in 1700–49 (just 17 books) and fall to 14.5 by 1900–49 (445 books). Words between stops fall from 21.9 to 13.3 over the same span. That's a drop of 16.6 words counting periods and 8.6 counting stops, so taken at face value, 8.0 of the 16.6 words, or 48% of the drop, disappear once semicolons and colons count. By 1950–74 the two lines meet at 12.5 and 12.4, because modern books barely use either mark, which matches Westin's result. The solid white line in the chart is the fairer count: it counts each semicolon and colon only as often as the hand-coded sample a few paragraphs down says it glues two clauses (72% of semicolons, 59% of colons), and that brings 48% down to about 40%.
 
 I measure from 1700–49, the peak, not from Lewis's Elizabethans. Nine of the shelf's 20 books from 1600–49 are plays, which run about 8 words a sentence and drag that period's median down. The 10 prose books from those years have a median of about 38 words, not far from Sherman's 41 for Hooker, but 10 books is too few to measure from.
 
@@ -125,11 +125,11 @@ So I pulled 100 random semicolons and colons out of 1700s English prose and had 
 
 A second, separate Claude agent that saw only the passages and the rule coded the same 100 and agreed on 95 (Cohen's kappa 0.89). With its codes in place of the first pass, the share is 39%. That's one model agreeing with itself, not two linguists, so treat the 40% as a careful estimate. It also coded 100 marks from 1900–49 books, to check whether the marks changed jobs. The semicolons mostly hadn't (62% still glue two clauses), but the colons had: only 18% did, because by then a colon mostly introduced a list or a quotation.
 
-![Eighty-two paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of 100. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. 36 of 50 semicolons glue two clauses (72%), and 19 of 32 colons do (59%). Coded by Claude Opus 5.5; a second Claude pass agreed on 95 of the 100 marks.](/images/blog/sentence-length-semicolons-punctuation/chart-hand-coded.svg)
+![Eighty-two paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of 100. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. 36 of 50 semicolons glue two clauses (72%), and 19 of 32 colons do (59%). Coded by Claude Opus 5.5; a second Claude pass agreed on 95 of all 100 coded marks, 18 of which came from translations and are left out here.](/images/blog/sentence-length-semicolons-punctuation/chart-hand-coded.svg)
 
 Other ways of counting move the number around. With each mark weighted by how often it glues, taking out plays and poetry gives 41%, measuring from 1750 instead of 1700 gives 39%, and dropping the books Gutenberg flags as translations gives 47%, though that flag misses some translations and catches some English originals. Without the weighting, the same counts run from 48% to 59%. I also reran the checks that need the full texts (a stricter sentence splitter that skips "Mr.", initials, ellipses and dialogue tags like `"Help!" he cried`, dashes counted as stops, narration only), weighted and without the duplicates. They land between 35% and 49%, on the 883 books Punc still has full texts for, where the plain weighted count is 42%. Weighting takes 8 to 15 points off every count where I've run both ways, because the unweighted count treats marks that glue nothing as sentence ends.
 
-![Dot and interval chart: the share of the 1700–49 to 1900–49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. Each way counts a semicolon or colon only as often as it glues two clauses, except the last, so the ten weighted counts land between 39% and 45%. Measured from 1750–99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%.](/images/blog/sentence-length-semicolons-punctuation/chart-every-count.svg)
+![Dot and interval chart: the share of the 1700–49 to 1900–49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. The first ten count a semicolon or colon only as often as it glues two clauses, and all land near 40%. Measured from 1750–99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Dashes, editors' notes, the strict splitter and narration use the 883 books still on the shelf, where the main estimate is 42%. Below a rule, not weighted, every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%. The paper's full list of weighted counts runs from 34% to 49%.](/images/blog/sentence-length-semicolons-punctuation/chart-every-count.svg)
 
 I'm calling it about 40%. It's the estimate that counts a semicolon or colon only as often as it actually ends a thought, which is the version I can defend against someone who knows what a semicolon does.
 
@@ -209,18 +209,18 @@ Genres do have fingerprints of their own. Mystery and crime has the most dialogu
 
 **Hand-coding.** 100 marks drawn at random (seed 42) from 49 prose books dated 1700–1799 that Gutenberg's catalog doesn't list as translations (18 of the marks came from translations anyway and are left out of the rates), and 100 from 382 books dated 1900–1949, coded with Claude Opus 5.5 as described in the main results. The prompt and the codes are in the repo.
 
-The table behind the main result. Each column is the median number of words between periods, between stops, and between weighted stops, which count each semicolon and colon at the rate it glued two clauses in the hand-coded sample (72% and 59%).
+The table behind the main result. Each column is the median number of words between periods, between stops, and between weighted stops ("Weighted"), which count each semicolon and colon at the rate it glued two clauses in the hand-coded sample (72% and 59%).
 
-| Period  | Books | Periods | Stops | Weighted stops |
-| ------- | ----: | ------: | ----: | -------------: |
-| 1600–49 |    20 |    16.2 |  11.8 |           13.4 |
-| 1650–99 |    12 |    25.4 |  16.4 |           19.7 |
-| 1700–49 |    17 |    31.1 |  21.9 |           23.6 |
-| 1750–99 |    44 |    26.7 |  19.3 |           21.1 |
-| 1800–49 |    91 |    21.2 |  16.3 |           17.6 |
-| 1850–99 |   284 |    17.9 |  15.0 |           15.8 |
-| 1900–49 |   445 |    14.5 |  13.3 |           13.6 |
-| 1950–74 |    25 |    12.5 |  12.4 |           12.4 |
+| Period  | Books | Periods | Stops | Weighted |
+| ------- | ----: | ------: | ----: | -------: |
+| 1600–49 |    20 |    16.2 |  11.8 |     13.4 |
+| 1650–99 |    12 |    25.4 |  16.4 |     19.7 |
+| 1700–49 |    17 |    31.1 |  21.9 |     23.6 |
+| 1750–99 |    44 |    26.7 |  19.3 |     21.1 |
+| 1800–49 |    91 |    21.2 |  16.3 |     17.6 |
+| 1850–99 |   284 |    17.9 |  15.0 |     15.8 |
+| 1900–49 |   445 |    14.5 |  13.3 |     13.6 |
+| 1950–74 |    25 |    12.5 |  12.4 |     12.4 |
 
 Punc's counting code is the same TypeScript the site runs, [on GitHub](https://github.com/JoeKarlsson/punc). The Python scripts behind the new analyses, the hand-coded sample and a ledger of every number in this post are in the repo's [`analysis/` folder](https://github.com/JoeKarlsson/punc/tree/1ac6cf4/analysis), pinned to the commit this post used. I wrote those scripts with Claude Code. Before adding anything new, they reproduce Punc's own numbers: the same period medians and the same 241 of 708 authors. The corrected numbers in this post, with duplicate copies and translations taken out, come from the [`paper/` folder](https://github.com/JoeKarlsson/punc/tree/main/paper).
 

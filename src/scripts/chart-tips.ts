@@ -7,10 +7,11 @@
  * One listener on the document, not one per chart, so it also works on the copy of a chart the
  * lightbox (ImageLightbox.astro) shows when a reader clicks to zoom.
  *
- * Keyboard: rehype-inline-diagrams.mjs makes a chart with data-tips one tab stop. Focusing it
- * shows the first dot's card; the arrow keys step through the dots left to right (Home and End
- * jump to the ends, Page Up and Page Down ten at a time), Escape closes the card. A screen reader
- * hears each card through a polite live region, since the chart's own role="img" hides its dots.
+ * Keyboard: each chart with data-tips gets a role="slider" laid over it, one tab stop (the SVG
+ * stays role="img" with its alt text; a focusable image keeps screen readers out of focus mode).
+ * Focusing it shows the first dot's card; the arrow keys step through the dots left to right
+ * (Home and End jump to the ends, Page Up and Page Down ten at a time), Escape closes the card.
+ * The slider's aria-valuetext carries the card, so a screen reader reads each step natively.
  *
  * Styled here rather than in article.css: only posts with such charts pay for it, and the
  * article stylesheet is near its budget (tests/bundle-size.test.ts).
@@ -93,7 +94,7 @@ function dots(group: SVGGElement): Dot[] {
 	return found;
 }
 
-/** The card's text as one line, for the live region a screen reader hears. */
+/** The card's text as one line, for the slider's aria-valuetext. */
 export function spoken(tip: string[]): string {
 	const [title, year] = tip;
 	return [`${title} (${year})`, ...tipLines(tip)].join('. ');
@@ -126,27 +127,49 @@ export function steppedIndex(key: string, index: number, count: number): number 
 	return Math.min(count - 1, Math.max(0, index + step[key]));
 }
 
-function liveRegion(): HTMLDivElement {
-	const region = document.createElement('div');
-	region.setAttribute('aria-live', 'polite');
-	// Visually hidden, still read: the usual clip pattern
-	Object.assign(region.style, {
-		position: 'absolute',
-		width: '1px',
-		height: '1px',
-		overflow: 'hidden',
-		clip: 'rect(0 0 0 0)',
-		clipPath: 'inset(50%)',
-		whiteSpace: 'nowrap',
-	});
-	document.body.append(region);
-	return region;
+/** The slider laid over a chart, and the chart a slider stands for. */
+const sliderOf = new WeakMap<SVGSVGElement, HTMLDivElement>();
+const chartOf = new WeakMap<Element, SVGSVGElement>();
+
+/** Give a chart with hover cards its slider: built here, so no script means no dead tab stop. */
+function addSlider(svg: SVGSVGElement): void {
+	const group = svg.querySelector<SVGGElement>('g[data-tips]');
+	const host = svg.parentElement;
+	if (sliderOf.has(svg) || !group || !host) return;
+	if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+	const order = keyOrder(group);
+	const slider = document.createElement('div');
+	slider.className = 'chart-slider';
+	slider.tabIndex = 0;
+	slider.setAttribute('role', 'slider');
+	slider.setAttribute('aria-label', 'Films in this chart');
+	slider.setAttribute('aria-valuemin', '1');
+	slider.setAttribute('aria-valuemax', String(order.length));
+	slider.setAttribute('aria-valuenow', '1');
+	if (order[0]) slider.setAttribute('aria-valuetext', spoken(order[0].tip));
+	// Over the chart, so the focus ring outlines it; clicks and taps still reach the chart
+	Object.assign(slider.style, { position: 'absolute', inset: '0', pointerEvents: 'none' });
+	svg.after(slider);
+	sliderOf.set(svg, slider);
+	chartOf.set(slider, svg);
 }
+
+const addSliders = (root: ParentNode) => {
+	for (const group of root.querySelectorAll('g[data-tips]')) {
+		const svg = group.closest('svg');
+		if (svg) addSlider(svg);
+	}
+};
 
 export function initChartTips(): void {
 	if (!document.querySelector('figure.diagram g[data-tips]')) return;
 	const card = cardElement();
-	const region = liveRegion();
+	addSliders(document);
+	// The lightbox (ImageLightbox.astro) shows a fresh copy of a chart: give it a slider too
+	new MutationObserver((records) => {
+		for (const record of records)
+			for (const node of record.addedNodes) if (node instanceof Element) addSliders(node);
+	}).observe(document.body, { childList: true, subtree: true });
 	// The dot the keyboard is on, per chart (a lightbox copy is a new chart and starts over)
 	const keyIndex = new WeakMap<SVGSVGElement, number>();
 	const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -176,8 +199,8 @@ export function initChartTips(): void {
 		card.style.left = `${left}px`;
 		card.style.top = `${top < 8 ? clientY + 18 : top}px`;
 	};
-	/** The chart's keyboard dot, carded at its place on screen and read out. */
-	const showKeyDot = (svg: SVGSVGElement, announce: boolean) => {
+	/** The chart's keyboard dot, carded at its place on screen; the slider reports it. */
+	const showKeyDot = (svg: SVGSVGElement) => {
 		const group = svg.querySelector<SVGGElement>('g[data-tips]');
 		const matrix = svg.getScreenCTM();
 		if (!group || !matrix) return;
@@ -186,12 +209,12 @@ export function initChartTips(): void {
 		if (!dot) return;
 		const at = new DOMPoint(dot.x, dot.y).matrixTransform(matrix);
 		showAt(svg, dot, at.x, at.y, 12);
-		if (announce) region.textContent = spoken(dot.tip);
+		const slider = sliderOf.get(svg);
+		slider?.setAttribute('aria-valuenow', String((keyIndex.get(svg) ?? 0) + 1));
+		slider?.setAttribute('aria-valuetext', spoken(dot.tip));
 	};
-	const focusedChart = (): SVGSVGElement | null => {
-		const active = document.activeElement;
-		return active instanceof SVGSVGElement && active.querySelector('g[data-tips]') ? active : null;
-	};
+	const focusedChart = (): SVGSVGElement | null =>
+		(document.activeElement && chartOf.get(document.activeElement)) ?? null;
 	const show = (event: PointerEvent) => {
 		const svg = (event.target as Element | null)?.closest?.('svg');
 		const group = svg?.querySelector<SVGGElement>('g[data-tips]');
@@ -220,21 +243,24 @@ export function initChartTips(): void {
 		'scroll',
 		() => {
 			const svg = focusedChart();
-			if (svg && card.style.display === 'block') showKeyDot(svg, false);
+			if (svg && card.style.display === 'block') showKeyDot(svg);
 			else hide();
 		},
 		{ passive: true },
 	);
-	// Only a keyboard focus shows a card: a tap focuses the chart too, and picks its own dot
 	document.addEventListener('focusin', (event) => {
-		const svg = focusedChart();
-		if (svg && event.target === svg && svg.matches(':focus-visible')) showKeyDot(svg, true);
+		const svg = event.target instanceof Element ? chartOf.get(event.target) : undefined;
+		if (svg && (event.target as Element).matches(':focus-visible')) showKeyDot(svg);
 	});
 	document.addEventListener('focusout', (event) => {
-		if (event.target instanceof SVGSVGElement && event.target.querySelector('g[data-tips]')) hide();
+		if (event.target instanceof Element && chartOf.has(event.target)) hide();
 	});
 	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape') return hide();
+		if (event.key === 'Escape') {
+			// The first Escape on a chart's open card closes only the card, not the lightbox
+			if (focusedChart() && card.style.display === 'block') event.preventDefault();
+			return hide();
+		}
 		const svg = focusedChart();
 		const group = svg?.querySelector<SVGGElement>('g[data-tips]');
 		if (!svg || !group || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -243,6 +269,6 @@ export function initChartTips(): void {
 		// The arrow keys would otherwise scroll the page
 		event.preventDefault();
 		keyIndex.set(svg, next);
-		showKeyDot(svg, true);
+		showKeyDot(svg);
 	});
 }
