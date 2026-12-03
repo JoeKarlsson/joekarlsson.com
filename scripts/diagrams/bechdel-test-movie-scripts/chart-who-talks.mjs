@@ -20,7 +20,7 @@ function chart(f, { W, H, phone }) {
 	const pw = phone ? W - 100 : (W - 190) / 2;
 	const ph = 170;
 	const spots = PANELS.map((_, k) =>
-		phone ? { x: 52, y: 128 + k * (ph + 84) } : { x: 54 + k * (pw + 88), y: 130 },
+		phone ? { x: 52, y: 128 + k * (ph + 100) } : { x: 54 + k * (pw + 88), y: 130 },
 	);
 	const yy = (v, y0) => y0 + ph - (v / 40) * ph;
 	SOURCES.forEach((s, i) => {
@@ -46,7 +46,18 @@ function chart(f, { W, H, phone }) {
 		});
 		f.text(x, y + ph + 16, 'Lowest-rated', { size: 13, anchor: 'start', color: MUTED });
 		f.text(x + pw, y + ph + 16, 'Highest-rated', { size: 13, anchor: 'end', color: MUTED });
+		if (phone) {
+			f.text(x, y + ph + 33, 'IMDb <6, Meta <50', { size: 13, anchor: 'start', color: MUTED });
+			f.text(x + pw, y + ph + 33, 'IMDb 8+, Meta 80+', { size: 13, anchor: 'end', color: MUTED });
+		}
 	});
+	if (!phone)
+		f.text(
+			W / 2,
+			130 + 170 + 36,
+			'Lowest-rated: IMDb under 6, Metacritic under 50. Highest-rated: IMDb 8+, Metacritic 80+',
+			{ size: 13, color: MUTED },
+		);
 	layers(f, phone, (el) => {
 		const out = [];
 		PANELS.forEach((p, k) => {
@@ -92,8 +103,8 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-const H_DESK = 130 + 170 + 50;
-const H_PHONE = 128 + 2 * (170 + 84);
+const H_DESK = 130 + 170 + 66;
+const H_PHONE = 128 + 2 * (170 + 100);
 export const desktop = {
 	height: H_DESK,
 	draw: (f) => chart(f, { W: 640, H: H_DESK, phone: false }),

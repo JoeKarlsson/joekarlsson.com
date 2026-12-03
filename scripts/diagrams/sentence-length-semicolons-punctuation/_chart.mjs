@@ -125,6 +125,32 @@ export function panel(f, x, y, w, h, tilt = -0.4) {
 	);
 }
 
+/**
+ * A layout with the data source under its panel, so a cropped chart can be traced back.
+ * The canvas grows by one line; the chart itself draws at its old height.
+ */
+export function withSource(layout, phone) {
+	const H = layout.height + 22;
+	return {
+		height: H,
+		draw: (f) => {
+			layout.draw(f);
+			f.text(
+				phone ? 12 : 10,
+				H - 9,
+				phone
+					? 'Data: Project Gutenberg, counted with Punc'
+					: 'Data: Project Gutenberg books, counted with Punc (punc.joekarlsson.com)',
+				{
+					size: 13,
+					anchor: 'start',
+					color: MUTED,
+				},
+			);
+		},
+	};
+}
+
 /** The moving pieces: on desktop a live layer plus its still, on a phone the still alone. */
 export function layers(f, phone, draw) {
 	if (phone) {

@@ -4,49 +4,57 @@
 			"period": "1600-1649",
 			"n": 20,
 			"between_periods": 16.2,
-			"between_stops": 11.8
+			"between_stops": 11.8,
+			"between_weighted_stops": 13.4
 		},
 		{
 			"period": "1650-1699",
 			"n": 12,
 			"between_periods": 25.4,
-			"between_stops": 16.4
+			"between_stops": 16.4,
+			"between_weighted_stops": 19.7
 		},
 		{
 			"period": "1700-1749",
 			"n": 17,
 			"between_periods": 31.1,
-			"between_stops": 21.9
+			"between_stops": 21.9,
+			"between_weighted_stops": 23.6
 		},
 		{
 			"period": "1750-1799",
 			"n": 44,
 			"between_periods": 26.7,
-			"between_stops": 19.3
+			"between_stops": 19.3,
+			"between_weighted_stops": 21.1
 		},
 		{
 			"period": "1800-1849",
 			"n": 91,
 			"between_periods": 21.2,
-			"between_stops": 16.3
+			"between_stops": 16.3,
+			"between_weighted_stops": 17.6
 		},
 		{
 			"period": "1850-1899",
 			"n": 284,
 			"between_periods": 17.9,
-			"between_stops": 15.0
+			"between_stops": 15.0,
+			"between_weighted_stops": 15.8
 		},
 		{
 			"period": "1900-1949",
 			"n": 445,
 			"between_periods": 14.5,
-			"between_stops": 13.3
+			"between_stops": 13.3,
+			"between_weighted_stops": 13.6
 		},
 		{
 			"period": "1950-1974",
 			"n": 25,
 			"between_periods": 12.5,
-			"between_stops": 12.4
+			"between_stops": 12.4,
+			"between_weighted_stops": 12.4
 		}
 	],
 	"hand_coded": {
@@ -865,5 +873,6 @@
 			"!": 32.7,
 			"(": 32.9
 		}
-	}
+	},
+	"weighted_stops_note": "between_weighted_stops: each semicolon counted at 72% and each colon at 59%, their glue rates in the hand-coded sample (paper Table 2, paper/reanalysis.py)"
 }

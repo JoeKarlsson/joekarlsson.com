@@ -111,13 +111,16 @@ print_of(Image.new('RGB', (PAGE_W + 50, PAGE_H + 50), (12, 12, 12))).save(OUT / 
 
 # Layout (x, y are centres)
 PRINT_C = (620, 440)
-PAGE_C = (1310, 440)
+# The box stops short of the page's top, so the still (phones, reduced motion) keeps a few
+# lines of code showing above it: without them the right panel reads as a plain black square
+PAGE_C = (1310, 360)
+BOX_C = (1310, 480)
 top_left = (PRINT_C[0] - print_img.width / 2, PRINT_C[1] - print_img.height / 2)
 juniper = (top_left[0] + KEY + (NEEDLES[0] + NEEDLES[2]) / 2 * scale,
            top_left[1] + KEY + (NEEDLES[1] + NEEDLES[3]) / 2 * scale)
 glass_to_centre = lens.height / 2 - GLASS[1]
 over_juniper = (round(juniper[0]), round(juniper[1] + glass_to_centre))
-over_box = (PAGE_C[0], round(PAGE_C[1] - 40 + glass_to_centre))
+over_box = (BOX_C[0], round(BOX_C[1] - 80 + glass_to_centre))
 HIDE = 2600
 LOW = {'dx': 6, 'dy': 7, 'blur': 9, 'opacity': 0.28}
 HIGH = {'dx': 12, 'dy': 14, 'blur': 16, 'opacity': 0.3}
@@ -145,10 +148,10 @@ scene = {
     'elements': [
         piece('ginevra.png', PRINT_C, 0.3, 'left', 0.7, LOW, rotation=-1.5),
         piece('code.png', PAGE_C, 3.1, 'right', 0.6, LOW, rotation=1.2),
-        # Heavy: it falls and slams (ease in, no bounce that would show the page again), after the
+        # Heavy: it falls and slams (ease in, no bounce that would show more of the page), after the
         # page has had a moment to be read. Starts above the canvas, rotated corners included.
-        piece('box.png', (PAGE_C[0], -380), 4.6, 'none', 0.01, LOW, rotation=1.2,
-              moves=[{'at': 4.6, 'y': PAGE_C[1], 'duration': 0.5, 'ease': 'in'}]),
+        piece('box.png', (BOX_C[0], -380), 4.6, 'none', 0.01, LOW, rotation=1.2,
+              moves=[{'at': 4.6, 'y': BOX_C[1], 'duration': 0.5, 'ease': 'in'}]),
         # The plain glass lands and gives way to the needles, which stay: the still (phones,
         # reduced motion) has to show the colour next to the black
         piece('lens-glass.png', over_juniper, 1.2, 'bottom', 0.6, HIGH, rotation=-8, moves=[hide(SWAP)]),

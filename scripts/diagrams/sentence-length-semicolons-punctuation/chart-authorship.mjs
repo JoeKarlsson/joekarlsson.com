@@ -1,6 +1,17 @@
 // Authorship from punctuation alone, one copy of each work: the 645 books drop, a row at a time, into "named right"
 // and "named wrong" piles. Then the two shuffled baselines land on a scale under them.
-import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, prog } from './_chart.mjs';
+import {
+	COLORS,
+	DATA,
+	MUTED,
+	easeOut,
+	label,
+	layers,
+	n,
+	panel,
+	prog,
+	withSource,
+} from './_chart.mjs';
 
 const A = DATA.authorship;
 const T0 = 0.3;
@@ -85,8 +96,8 @@ function chart(f, { W, H, phone }) {
 		phone ? 20 : 16,
 		sTop + (phone ? 84 : 76),
 		phone
-			? `English originals alone: ${Math.round(A.english_only)}%`
-			: `English originals alone, no translations: ${Math.round(A.english_only)}%`,
+			? `Without flagged translations: ${Math.round(A.english_only)}%`
+			: `Without the books flagged as translations: ${Math.round(A.english_only)}%`,
 		{
 			size: 13,
 			anchor: 'start',
@@ -189,5 +200,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 520, draw: (f) => chart(f, { W: 640, H: 520, phone: false }) };
-export const phone = { height: 560, draw: (f) => chart(f, { W: 360, H: 560, phone: true }) };
+export const desktop = withSource(
+	{ height: 520, draw: (f) => chart(f, { W: 640, H: 520, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 560, draw: (f) => chart(f, { W: 360, H: 560, phone: true }) },
+	true,
+);

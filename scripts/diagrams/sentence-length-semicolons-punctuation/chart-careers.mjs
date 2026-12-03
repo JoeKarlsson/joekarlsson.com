@@ -13,6 +13,7 @@ import {
 	panel,
 	pathOf,
 	prog,
+	withSource,
 } from './_chart.mjs';
 
 const C = [...DATA.careers].sort((a, b) => a.first - b.first);
@@ -44,7 +45,7 @@ function chart(f, { W, H, phone }) {
 	f.text(
 		phone ? 20 : 16,
 		phone ? 18 : 20,
-		phone ? "Writers don't drop them" : "Writers don't drop semicolons over a career",
+		phone ? 'Thirteen careers' : 'Thirteen careers: 7 fall, 6 rise',
 		{
 			font: 'display',
 			size: phone ? 19 : 22,
@@ -117,8 +118,8 @@ function chart(f, { W, H, phone }) {
 		phone ? 20 : 16,
 		iTop - 16,
 		phone
-			? 'One model, both at once (per century)'
-			: 'Both in one model: change per century, 748 English-original books, 1750-1974',
+			? 'One model, per century, 95% intervals'
+			: 'Both in one model: change per century, 95% intervals, 748 books, 1750-1974',
 		{
 			size: 13,
 			anchor: 'start',
@@ -329,8 +330,14 @@ function chart(f, { W, H, phone }) {
 	}
 }
 
-export const desktop = { height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) };
-export const phone = {
-	height: PHONE_B + 150,
-	draw: (f) => chart(f, { W: 360, H: PHONE_B + 150, phone: true }),
-};
+export const desktop = withSource(
+	{ height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{
+		height: PHONE_B + 150,
+		draw: (f) => chart(f, { W: 360, H: PHONE_B + 150, phone: true }),
+	},
+	true,
+);
