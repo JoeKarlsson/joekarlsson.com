@@ -1,7 +1,10 @@
 // Every film as a dot: how much of its script was said on screen (across) against its IMDb
 // rating (up), so the rating reads as the outcome. The dots are drawn once, outside the motion
 // layers (2,112 of them twice would double the page); the build-in is a cover that wipes off
-// left to right, then the pink median rating of each band of script kept lands.
+// left to right, then the pink median rating of each band of script kept lands, over a pink
+// box spanning the middle half of that band's ratings, so the steps don't look like the whole story.
+import { readFileSync } from 'node:fs';
+
 import {
 	COLORS,
 	DATA,
@@ -9,6 +12,8 @@ import {
 	easeOut,
 	escapeXml,
 	film,
+	footnote,
+	footnoteHeight,
 	label,
 	layers,
 	n,
@@ -18,6 +23,10 @@ import {
 	yAxisLabel,
 } from './_chart.mjs';
 
+// Spearman's rho for all films, from the same export as the genre chart
+const { rho: RHO } = JSON.parse(
+	readFileSync(new URL('./genre-rating.json', import.meta.url), 'utf8'),
+).all;
 const LO = 2;
 const HI = 9.5;
 // Films named on the chart: [title, dx, dy, anchor] for the label's offset from its dot
@@ -25,7 +34,7 @@ const NAMED = {
 	desktop: [
 		['Battlefield Earth', 8, 0, 'start'],
 		['Inspector Gadget', 8, 0, 'start'],
-		['Bridesmaids', 4, 14, 'start'],
+		['Bridesmaids', 8, -12, 'start'],
 		['Interstellar', 8, -6, 'start'],
 		['Apocalypse Now', 8, 8, 'start'],
 		['The Princess Bride', -8, -10, 'end'],
@@ -34,24 +43,33 @@ const NAMED = {
 	],
 	phone: [
 		['Battlefield Earth', 8, 0, 'start'],
-		['Bridesmaids', 4, 14, 'start'],
 		['Interstellar', 8, -6, 'start'],
 		['The Princess Bride', -8, -10, 'end'],
 	],
 };
+// Interstellar's script online is Jonathan Nolan's 2008 draft, rewritten before the shoot
+const SHOWN_AS = { Interstellar: 'Interstellar (2008 draft)' };
 // Bands of script kept, as in the post's odds table; each gets its median rating
 const KEPT_BANDS = [0, 0.2, 0.4, 0.6, 0.8, 1];
-const median = (values) => {
+const quantile = (values, q) => {
 	const sorted = [...values].sort((a, b) => a - b);
-	const mid = sorted.length >> 1;
-	return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+	const at = (sorted.length - 1) * q;
+	const lo = Math.floor(at);
+	return sorted[lo] + (sorted[Math.ceil(at)] - sorted[lo]) * (at - lo);
 };
 const RATING_BY_KEPT = KEPT_BANDS.slice(0, -1).map((lo, i) => {
 	const hi = KEPT_BANDS[i + 1];
 	const ratings = DATA.films
 		.filter(([, , , kept]) => kept >= lo && (hi === 1 ? kept <= 1 : kept < hi))
 		.map(([, , rating]) => rating);
-	return { lo, hi, rating: median(ratings) };
+	return {
+		lo,
+		hi,
+		n: ratings.length,
+		rating: quantile(ratings, 0.5),
+		q1: quantile(ratings, 0.25),
+		q3: quantile(ratings, 0.75),
+	};
 });
 // IMDb ratings come in tenths, which stacks the dots in rows; a fixed spread within the
 // tenth breaks them up without moving any film out of its rating
@@ -59,20 +77,43 @@ const spread = (i) => (((i * 2654435761) >>> 0) / 4294967296 - 0.5) * 0.09;
 
 const band = ({ lo, hi }) =>
 	lo === 0 ? `under ${pct(hi)}` : hi === 1 ? `${pct(lo)} or more` : `${pct(lo)} to ${pct(hi)}`;
-export const alt = `Scatter chart of ${DATA.films.length.toLocaleString()} films: the share of the script's dialogue said word for word on screen, against IMDb rating. The dots form a wide cloud that tilts up a little. The median rating rises from ${RATING_BY_KEPT[0].rating.toFixed(1)} for films that kept ${band(RATING_BY_KEPT[0])} of their script to ${RATING_BY_KEPT.at(-1).rating.toFixed(1)} for films that kept ${band(RATING_BY_KEPT.at(-1))} (${RATING_BY_KEPT.slice(
-	1,
-	-1,
-)
+// Share of the spread in ratings that script kept accounts for: Spearman's rho, squared
+const EXPLAINED = `about ${Math.round(RHO ** 2 * 100)}%`;
+const spans = RATING_BY_KEPT.map((b) => b.q3 - b.q1);
+const SPAN = `${Math.min(...spans).toFixed(1)} to ${Math.max(...spans).toFixed(1)}`;
+const exception = (title, note = '') => {
+	const [, , rating, kept] = film(title);
+	return `${title} kept ${pct(kept)}${note} and is rated ${rating.toFixed(1)}`;
+};
+const [first, ...middle] = RATING_BY_KEPT.slice(0, -1);
+const last = RATING_BY_KEPT.at(-1);
+export const alt = `Scatter chart of ${DATA.films.length.toLocaleString()} films: the share of the script's dialogue said word for word on screen, against IMDb rating, one dot per film. The dots form a wide cloud that tilts up a little. The median rating rises from ${first.rating.toFixed(1)} for films that kept ${band(first)} of their script (${first.n} films) to ${last.rating.toFixed(1)} for films that kept ${band(last)} (${last.n} films), with ${middle
 	.map((b) => `${b.rating.toFixed(1)} for ${band(b)}`)
-	.join(
-		', ',
-	)}). Big exceptions both ways: Interstellar kept 9% and is rated 8.7, Battlefield Earth kept 17% and is rated 2.5, and The Princess Bride kept 97% and is rated 8.0.`;
+	.join(', ')
+	.replace(
+		/, ([^,]*)$/,
+		' and $1',
+	)}, but the middle half of every group spans ${SPAN} points of rating, and script kept explains ${EXPLAINED} of the spread in ratings. Big exceptions both ways: ${exception('Interstellar', ' of an early 2008 draft')}, ${exception('Battlefield Earth')}, and ${exception('The Princess Bride')}.`;
+
+const NOTE = {
+	desktop: [
+		'Each dot is a film. Pink: the median rating in each 20% band, shaded over the middle half.',
+		`Film counts along the top. Script kept explains ${EXPLAINED} of the spread in ratings.`,
+	],
+	phone: [
+		'Each dot is a film. Pink: median rating in',
+		'each band, shaded over the middle half;',
+		'film counts on top. Script kept explains',
+		`${EXPLAINED} of the spread in ratings.`,
+	],
+};
+const footHeight = (phone) => footnoteHeight(NOTE[phone ? 'phone' : 'desktop'], phone, 18);
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 64 : 78;
-	const R = W - (phone ? 16 : 24);
-	const top = phone ? 92 : 96;
-	const bottom = H - 48;
+	const R = W - (phone ? 26 : 30);
+	const top = phone ? 100 : 104;
+	const bottom = H - 48 - footHeight(phone);
 	const x = (kept) => L + kept * (R - L);
 	const y = (rating) => bottom - ((rating - LO) / (HI - LO)) * (bottom - top);
 
@@ -105,10 +146,15 @@ function chart(f, { W, H, phone }) {
 		],
 		{ color: MUTED, width: 1.5 },
 	);
-	[0, 0.25, 0.5, 0.75, 1].forEach((v) =>
-		f.text(x(v), bottom + 16, pct(v), { size: 13, color: MUTED }),
-	);
+	KEPT_BANDS.forEach((v) => f.text(x(v), bottom + 16, pct(v), { size: 13, color: MUTED }));
 	f.text((L + R) / 2, bottom + 34, 'Script kept word for word (%)', { size: 13, color: MUTED });
+	RATING_BY_KEPT.forEach((b) =>
+		f.text((x(b.lo) + x(b.hi)) / 2, top - 22, phone ? String(b.n) : `${b.n} films`, {
+			size: 13,
+			color: MUTED,
+		}),
+	);
+	footnote(f, phone ? 20 : 16, bottom + 54, NOTE[phone ? 'phone' : 'desktop'], phone);
 	f.raw(yAxisLabel(phone ? 20 : 24, (top + bottom) / 2, 'IMDb rating (out of 10)'), 'groups');
 
 	// The dots, still, under everything that moves. data-tips feeds the hover card
@@ -145,10 +191,22 @@ function chart(f, { W, H, phone }) {
 			out.push(
 				el(
 					'rect',
+					{
+						x: n(x0),
+						y: n(y(b.q3)),
+						width: n(x1 - x0),
+						height: n(y(b.q1) - y(b.q3)),
+						fill: COLORS.pink,
+						'fill-opacity': 0.16,
+					},
+					{ opacity: shown },
+				),
+				el(
+					'rect',
 					{ x: n(x0), y: n(y(b.rating) - 2), width: n(x1 - x0), height: 4, fill: COLORS.pink },
 					{ opacity: shown },
 				),
-				label(el, (x0 + x1) / 2, y(b.rating) - 13, b.rating.toFixed(1), {
+				label(el, (x0 + x1) / 2, y(b.q1) + 12, b.rating.toFixed(1), {
 					size: 14,
 					color: COLORS.pink,
 					anims: { opacity: shown },
@@ -172,7 +230,7 @@ function chart(f, { W, H, phone }) {
 					},
 					{ opacity: shown },
 				),
-				label(el, x(kept) + dx, y(rating) + dy, title, {
+				label(el, x(kept) + dx, y(rating) + dy, SHOWN_AS[title] ?? title, {
 					size: 13,
 					anchor,
 					weight: 600,
@@ -184,5 +242,13 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 470, draw: (f) => chart(f, { W: 640, H: 470, phone: false }) };
-export const phone = { height: 420, draw: (f) => chart(f, { W: 360, H: 420, phone: true }) };
+const DESKTOP_H = 470 + footHeight(false);
+const PHONE_H = 430 + footHeight(true);
+export const desktop = {
+	height: DESKTOP_H,
+	draw: (f) => chart(f, { W: 640, H: DESKTOP_H, phone: false }),
+};
+export const phone = {
+	height: PHONE_H,
+	draw: (f) => chart(f, { W: 360, H: PHONE_H, phone: true }),
+};
