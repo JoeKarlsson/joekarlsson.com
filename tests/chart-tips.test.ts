@@ -24,11 +24,18 @@ describe('sliderName', () => {
 			sliderName(
 				"Scatter chart of 2,112 films: the share of the script's dialogue said word for word on screen, against IMDb rating.",
 			),
-		).toBe("Points: the share of the script's dialogue said word for word on screen");
+		).toBe('Scatter chart of 2,112 films');
 		expect(sliderName('Dot chart: the correlation between kept and rating, by genre. More.')).toBe(
-			'Points: the correlation between kept and rating',
+			'The correlation between kept and rating',
 		);
-		expect(sliderName('')).toBe('Points in this chart');
+		expect(sliderName('')).toBe('Chart');
+	});
+
+	it("uses the chart's own name when it gives one", () => {
+		expect(sliderName('Grid of minutes of speech in eight languages.', 'Minutes by decade')).toBe(
+			'Minutes by decade',
+		);
+		expect(sliderName('Dot chart: shares, by decade.', '  ')).toBe('Shares');
 	});
 });
 

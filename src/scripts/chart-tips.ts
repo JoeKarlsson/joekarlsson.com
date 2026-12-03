@@ -131,18 +131,23 @@ export function steppedIndex(key: string, index: number, count: number): number 
 const sliderOf = new WeakMap<SVGSVGElement, HTMLDivElement>();
 const chartOf = new WeakMap<Element, SVGSVGElement>();
 
-/** Give a chart with hover cards its slider: built here, so no script means no dead tab stop. */
-/** A slider's name from its chart's alt text, so two charts on a page don't share one:
- * "Dot chart: the correlation between X and Y, by genre." gives "Points: the correlation
- * between X and Y". */
-export function sliderName(alt: string): string {
-	const sentence = alt.split('. ')[0] ?? '';
-	const what = (sentence.includes(': ') ? sentence.slice(sentence.indexOf(': ') + 2) : sentence)
-		.split(', ')[0]
-		.trim();
-	return what ? `Points: ${what}` : 'Points in this chart';
+/** A slider's name: the one its chart gives (data-slider-name), else what the alt text's first
+ * sentence says the chart shows, so two charts on a page don't share one. "Scatter chart of 2,312
+ * films: Metascore across, ..." gives "Scatter chart of 2,312 films"; "Dot chart: the correlation
+ * between X and Y, by genre." gives "The correlation between X and Y", since "Dot chart" alone
+ * names nothing. */
+export function sliderName(alt: string, given?: string | null): string {
+	if (given?.trim()) return given.trim();
+	const sentence = (alt.split('. ')[0] ?? '').trim();
+	const colon = sentence.indexOf(': ');
+	const head = colon < 0 ? sentence : sentence.slice(0, colon);
+	const what =
+		colon >= 0 && head.split(' ').length < 3 ? sentence.slice(colon + 2).split(', ')[0] : head;
+	const name = what.trim();
+	return name ? name[0].toUpperCase() + name.slice(1) : 'Chart';
 }
 
+/** Give a chart with hover cards its slider: built here, so no script means no dead tab stop. */
 function addSlider(svg: SVGSVGElement): void {
 	const group = svg.querySelector<SVGGElement>('g[data-tips]');
 	const host = svg.parentElement;
@@ -153,7 +158,10 @@ function addSlider(svg: SVGSVGElement): void {
 	slider.className = 'chart-slider';
 	slider.tabIndex = 0;
 	slider.setAttribute('role', 'slider');
-	slider.setAttribute('aria-label', sliderName(svg.getAttribute('aria-label') ?? ''));
+	slider.setAttribute(
+		'aria-label',
+		sliderName(svg.getAttribute('aria-label') ?? '', group.getAttribute('data-slider-name')),
+	);
 	slider.setAttribute('aria-valuemin', '1');
 	slider.setAttribute('aria-valuemax', String(order.length));
 	slider.setAttribute('aria-valuenow', '1');
