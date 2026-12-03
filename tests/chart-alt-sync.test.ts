@@ -51,7 +51,7 @@ describe('data charts: the markdown alt is the one the chart computes', () => {
 			const { alt } = await import(pathToFileURL(join(DIAGRAMS, slug, `${name}.mjs`)).href);
 			for (const { path, text } of uses) {
 				const pattern = new RegExp(
-					`!\\[([^\\]]*)\\]\\(/images/[a-z]+${image.replace(/[.)]/g, '\\$&')}`,
+					`!\\[([^\\]]*)\\]\\(/images/[a-z]+${image.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`,
 					'g',
 				);
 				for (const [, written] of text.matchAll(pattern)) {
