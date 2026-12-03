@@ -169,7 +169,7 @@ LOCK_TAKEN=1
 trap cleanup EXIT
 exit_if_already_live
 cd "$BUILD_DIR"
-start_phase "manifest, purge list and plan" 30
+start_phase "build manifest" 20
 
 # The serving container is immutable — managed by OpenTofu.
 # Direct SSH/rsync/scp to the container is forbidden.
@@ -189,6 +189,7 @@ fi
 git rev-parse HEAD > dist/deployed-commit.txt
 node scripts/purge-urls.mjs write-manifest dist
 
+start_phase "purge list" 10
 # What to purge after the push: compare with the manifest the live site serves. A
 # query string sends the request past Cloudflare's cache to the origin, so this is
 # the build actually deployed. No live manifest (the first deploy with one, or the
@@ -199,6 +200,7 @@ curl -sf --max-time 20 "$SITE_URL/deploy-manifest.json?deploy=$(date +%s)" -o "$
 node scripts/purge-urls.mjs urls "$SITE_URL" dist "$LIVE_MANIFEST" > "$PURGE_LIST"
 echo "Files to purge after the push: $(grep -c . "$PURGE_LIST" || true) URL(s) ($(head -1 "$PURGE_LIST"))"
 
+start_phase "content hash and plan" 15
 # Update site_content_hash in terraform.tfvars so tofu detects the new build.
 # Hash every built file so any change (pages, images, video) triggers a push.
 # Without this, tofu sees no trigger change and skips push_content entirely;
