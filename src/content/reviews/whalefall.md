@@ -29,9 +29,9 @@ Whalefall is a daddy issues movie about an emotionally neglectful father attempt
 
 Josh Brolin plays the dad, Mitt, and he only knows how to talk about feelings through whales. Every flashback is him on a boat handing out whale facts: Inuit hunters who tattooed themselves for every whale they killed, the vocal fold that baby sperm whales use to cry out for their mothers. Then he turns it on his kid: "baby sperm whales quit crying when they grow up. Just like you."
 
-<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/whalefall/just-like-you-poster.webp" width="1280" height="694" src="/images/reviews/whalefall/just-like-you.mp4" aria-label="On a whale-watching boat, a younger Jay in a grey hoodie listens while Mitt, off screen, says baby sperm whales quit crying when they grow up, just like you."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/whalefall/just-like-you-poster.webp" width="1280" height="694" src="/images/reviews/whalefall/just-like-you.mp4" aria-label="On a whale-watching boat, Mitt at the wheel of his whale-watching boat tells a younger Jay, in a grey hoodie, that baby sperm whales quit crying when they grow up, just like you, while the camera stays on Jay."></video>
 
-_Mitt, off screen, on a whale-watching charter, to a younger Jay in the cabin._
+_Mitt at the wheel of his whale-watching charter, and a younger Jay taking it in._
 
 I never quite connected with the whales either. I kept thinking about [The Way of Water](/reviews/avatar-the-way-of-water/), and James Cameron did a better job of making me care about his. Maybe it's just how much more expressive those whales are; I'm Payakan's number one fan.
 
