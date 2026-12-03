@@ -85,8 +85,10 @@ try {
 			svg.pauseAnimations();
 			svg.setCurrentTime(t);
 		}, time);
-		// Firefox applies a seek on its next paint or two; give it a few frames to settle
-		await page.waitForTimeout(800);
+		// A seek shows on the next paint, so let two frames go by before the screenshot
+		await page.evaluate(
+			() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+		);
 		const file = path.join(out, `${name}.jpg`);
 		const jpeg = await page.locator('#frame').screenshot({ type: 'jpeg', quality: 88 });
 		const { channels } = await sharp(jpeg).stats();
