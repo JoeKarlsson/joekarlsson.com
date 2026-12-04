@@ -27,7 +27,9 @@ if (!slug || (flag && (flag !== '--preview' || !previewPath))) {
 	process.exit(2);
 }
 
-const figureDir = path.join(here, slug);
+// A path works too: tests/diagram-kit.test.ts renders a scratch figure from the temp dir, since
+// one made in scripts/diagrams raced the tests that list it (chart-alt-sync, 2026-12-04)
+const figureDir = path.resolve(here, slug);
 const names = readdirSync(figureDir)
 	// Files starting with _ are helpers shared by a post's figures, not figures
 	.filter((file) => file.endsWith('.mjs') && !file.startsWith('_'))

@@ -46,12 +46,12 @@ describe('diagram kit line check', () => {
 
 describe('npm run diagrams', () => {
 	it('fails when an arrow runs over text, not just when the kit is called directly', async () => {
-		const { mkdirSync, rmSync, writeFileSync } = await import('node:fs');
+		const { mkdtempSync, rmSync, writeFileSync } = await import('node:fs');
 		const { spawnSync } = await import('node:child_process');
+		const { tmpdir } = await import('node:os');
 		const path = await import('node:path');
-		const slug = `test-collision-${process.pid}`;
-		const dir = path.resolve('scripts/diagrams', slug);
-		mkdirSync(dir, { recursive: true });
+		// Outside scripts/diagrams: tests that list that folder ran while this one deleted it
+		const dir = mkdtempSync(path.join(tmpdir(), 'test-collision-'));
 		const draw = `{ height: 200, draw(f) { f.text(100, 100, 'label'); f.arrow([[20, 100], [200, 100]]); } }`;
 		writeFileSync(
 			path.join(dir, 'bad.mjs'),
@@ -60,7 +60,7 @@ describe('npm run diagrams', () => {
 		try {
 			const result = spawnSync(
 				'node',
-				['scripts/diagrams/render.mjs', slug, '--preview', path.join(dir, 'p.html')],
+				['scripts/diagrams/render.mjs', dir, '--preview', path.join(dir, 'p.html')],
 				{
 					encoding: 'utf8',
 				},
