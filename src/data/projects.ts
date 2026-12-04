@@ -73,6 +73,9 @@ export interface ProjectPage {
 	// Full-width stills at their own aspect ratio, after the gallery
 	screenshots?: ProjectClip[];
 	screenshotsTitle?: string;
+	// Shows the screenshots under a desktop embed too, for stills that aren't the embed's
+	// own first screen (Babel Strip's charts from its Numbers page)
+	screenshotsBesideEmbed?: boolean;
 }
 
 export interface Project {
@@ -1543,7 +1546,7 @@ export const projects: Project[] = curlEveryString(
 				introHeading: 'Artist statement',
 				intro: [
 					'Babel Strip is the first second-by-second count of which language is spoken in a film, measured from the sound itself. It listened to all 351 Best Picture nominees from 1970 to 2025, 298 hours of dialogue, with speech models that name the language every few seconds, and drew each film as a strip: one block per minute, colored by the language you hear.',
-					"Before this, the evidence was a list. IMDb lists every language anyone speaks in a film, even if it's one toast, so it tells you a language is there and not how much of it you hear. Film scholars have written about Hollywood making the whole world speak English since the early 1980s, working from examples they picked. I got curious after Blank Check's episode on Kundun, Martin Scorsese's film about the young Dalai Lama, where the hosts guessed Inglourious Basterds was \"maybe like 40% subtitled.\" By the audio, it's 53%.",
+					"Before this, the evidence was a list. IMDb lists every language anyone speaks in a film, even if it's one toast, so it tells you a language is there and not how much of it you hear. Film scholars have written about Hollywood making the whole world speak English since the early 1980s, working from examples they picked. I got curious after Blank Check's episode on Kundun, Martin Scorsese's film about the young Dalai Lama, where the hosts guessed Inglourious Basterds was \"maybe like 40% subtitled.\" By the audio, 53% of its dialogue isn't in English.",
 					"Spotlight (2015) is a solid band of English. Parasite is almost all Korean. Babel moves between Arabic, Spanish, Japanese and English. Every film has its own page, where you can scrub through its strip and read what's said in that minute.",
 				],
 				embedUrl: 'https://babel.joekarlsson.com/',
@@ -1577,7 +1580,7 @@ export const projects: Project[] = curlEveryString(
 				],
 				galleryTitle: 'Film pages',
 				galleryNote:
-					'Each film’s page shows the frame and subtitle for whatever minute is under your cursor.',
+					'Each film’s page shows the frame and subtitle for whatever minute you scrub to.',
 				screenshots: [
 					{
 						poster: '/images/projects/babel-strip/numbers-languages.webp',
@@ -1591,11 +1594,12 @@ export const projects: Project[] = curlEveryString(
 					},
 					{
 						poster: '/images/projects/babel-strip/numbers-records.webp',
-						alt: 'Six record cards from Babel Strip, each with a film still: 4 languages heard for a minute or more in Munich, 30 switches between English and another language in Minari, 17 talking minutes in a row not in English in Lion, 23 minutes not in English in Anora, 4 languages listed on IMDb and not detected in Roma, and 100% not in English in I’m Still Here',
-						caption: 'Records',
+						alt: 'Six record cards from Babel Strip, each with a film still: 4 languages heard for a minute or more in Munich, 30 switches between English and another language in Minari, 17 talking minutes in a row not in English in Lion, a mostly English film, 23 minutes not in English in Anora, the most in a mostly English film, 4 languages listed on IMDb and not detected in Roma, and 100% not in English in I’m Still Here',
+						caption: 'Records: the most languages, switches and longest runs',
 					},
 				],
 				screenshotsTitle: 'From the numbers',
+				screenshotsBesideEmbed: true,
 				made: {
 					diagram: {
 						src: '/images/projects/babel-strip/how-babel-strip-counts.svg',

@@ -230,20 +230,22 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 
 		// Only pictures whose file is bigger than they're shown, and not ones that are
 		// links or buttons (the YouTube facade), part of an embed or a link's hover preview (rehype-post-previews.mjs)
-		document.querySelectorAll<HTMLImageElement>('.prose img').forEach((img) => {
-			const fileWidth = Number(img.getAttribute('width'));
-			if (
-				img.closest('a, button, .link-peek, .review-credits, .prose .\\@container') ||
-				!(fileWidth > img.clientWidth + 40)
-			)
-				return;
-			img.classList.add('cursor-zoom-in');
-			// A blurred spoiler picture's first click shows it (reviews/[slug].astro), not the lightbox
-			const hidden = () => img.closest('.spoiler-frame[role]');
-			img.addEventListener('click', () => hidden() || open(img));
-			const button = opener('Enlarge image', img.parentElement!);
-			button.addEventListener('click', () => open(img));
-			img.after(button);
-		});
+		document
+			.querySelectorAll<HTMLImageElement>('.prose img, .work-screenshots img')
+			.forEach((img) => {
+				const fileWidth = Number(img.getAttribute('width'));
+				if (
+					img.closest('a, button, .link-peek, .review-credits, .prose .\\@container') ||
+					!(fileWidth > img.clientWidth + 40)
+				)
+					return;
+				img.classList.add('cursor-zoom-in');
+				// A blurred spoiler picture's first click shows it (reviews/[slug].astro), not the lightbox
+				const hidden = () => img.closest('.spoiler-frame[role]');
+				img.addEventListener('click', () => hidden() || open(img));
+				const button = opener('Enlarge image', img.parentElement!);
+				button.addEventListener('click', () => open(img));
+				img.after(button);
+			});
 	}
 </script>

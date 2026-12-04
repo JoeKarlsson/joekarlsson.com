@@ -9,7 +9,7 @@ export const alt =
 	"How Babel Strip counts languages, in six steps: take the dialogue channel of a film's audio track; cut the speech into stretches of 1 to 10 seconds; two speech models, Whisper and Qwen, name each stretch's language and mark it uncertain when they disagree; three more models vote on the uncertain ones, with two of three settling it; I check random samples by ear, and 275 of 288 agree with the pipeline on English vs not; each minute becomes one column of the film's strip. A handwritten note says that only the uncertain stretches go on to the judges.";
 
 export const desktop = {
-	height: 470,
+	height: 400,
 	draw(f) {
 		const row1 = 40;
 		const row2 = 270;
@@ -21,7 +21,7 @@ export const desktop = {
 		box(230, row1, 'chalk', 'Stretches', ['1 to 10 seconds', 'of speech each'], 'split');
 		box(440, row1, 'chalk', 'Two models', ['Whisper + Qwen:', 'agree, or "?"'], 'bot');
 		box(440, row2, 'chalk', 'Three judges', ['2 of 3 agreeing', 'settles a "?"'], 'scale');
-		box(230, row2, 'ink', 'My ear', ['275 of 288 agree', 'English or not'], 'user');
+		box(230, row2, 'ink', 'My ear', ['275 of 288 agree', 'on English or not'], 'user');
 		box(20, row2, 'pink', 'The strip', ['one column', 'per minute'], 'film');
 		f.arrow([
 			[204, row1 + h / 2],
