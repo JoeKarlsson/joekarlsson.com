@@ -21,5 +21,6 @@ describe('findWorkflowErrors', () => {
 			findWorkflowErrors(job('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7')),
 		).toEqual([]);
 		expect(findWorkflowErrors(job('./local-action'))).toEqual([]);
+		expect(findWorkflowErrors(job('$/.github/actions/local-action'))).toEqual([]);
 	});
 });

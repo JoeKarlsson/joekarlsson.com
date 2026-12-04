@@ -157,7 +157,7 @@ jobs:
           name: dist
           path: dist/
       # From GitHub's cache, not Ubuntu's mirror (.github/actions/apt-install-cached)
-      - uses: ./.github/actions/apt-install-cached
+      - uses: $/.github/actions/apt-install-cached
         with:
           packages: libxml2-utils
       - run: chmod +x scripts/validate-feeds.sh && bash scripts/validate-feeds.sh
@@ -351,7 +351,7 @@ jobs:
       # tests/media-dither, media-flash and archival-clip run the scripts in scripts/media (cwebp: webp)
       - run: pip install pillow
       # From GitHub's cache, not Ubuntu's mirror (.github/actions/apt-install-cached)
-      - uses: ./.github/actions/apt-install-cached
+      - uses: $/.github/actions/apt-install-cached
         with:
           packages: ffmpeg webp
       # tests/animated-svg-readcheck steps an SVG's animations in headless Chromium

@@ -9,7 +9,7 @@ const action = readFileSync('.github/actions/apt-install-cached/action.yml', 'ut
 describe('CI package installs', () => {
 	it('go through the cached install, never apt-get in a job', () => {
 		expect(workflow).not.toMatch(/apt-get/);
-		expect(workflow).toContain('uses: ./.github/actions/apt-install-cached');
+		expect(workflow).toContain('uses: $/.github/actions/apt-install-cached');
 	});
 
 	// The runner image's own lists name versions the mirror drops, so the .debs alone
