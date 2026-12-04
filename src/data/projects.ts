@@ -171,9 +171,9 @@ export const ERAS: {
 // names the piece on screen from it
 export const REEL_SLICE_SECONDS = 2.4;
 // Images cache for 30 days: a new cut needs a new name, or returning visitors see the old one
-export const REEL_VIDEO = '/images/projects/selected-works-reel-3.mp4';
+export const REEL_VIDEO = '/images/projects/selected-works-reel-4.mp4';
 
-export const SELECTED_WORKS = ['Punc', 'Bechdel Script Test', 'Connect AI × DOOM'];
+export const SELECTED_WORKS = ['Babel Strip', 'Punc', 'Bechdel Script Test', 'Connect AI × DOOM'];
 
 // Every string curled as the page shows it (doesn’t, “now playing”); code to copy keeps its quotes
 export const projects: Project[] = curlEveryString(
@@ -1512,6 +1512,7 @@ export const projects: Project[] = curlEveryString(
 			description: 'Every minute of every Best Picture nominee, heard for its language.',
 			image: '/images/projects/babel-strip-2026-poster.webp',
 			video: '/images/projects/babel-strip-2026.mp4',
+			reelStart: 10.5,
 			imageAlt:
 				"Babel Strip's site: the strip for Babel (2006) playing on the home page, the wall of all 351 nominees with Korean and then German picked out, then the Inglourious Basterds strip scrubbed from start to end as its frames and subtitles change",
 			date: '2026-11',
