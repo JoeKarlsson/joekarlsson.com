@@ -216,7 +216,19 @@ jobs:
       - run: npm ci
       # A no-op while the image matches package-lock; after a Playwright bump it fetches the browsers
       - run: npx playwright install chromium firefox webkit
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      # GitHub's artifact download has no deadline of its own: twice here (runs 46947852907 and
+      # 47406879051) its connection went silent and held the job to the 10-minute timeout. A
+      # healthy download takes about 20 s, so a stalled one is cut at 2 minutes and fetched again
+      - id: download-dist
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          name: dist
+          path: dist/
+      - if: steps.download-dist.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        timeout-minutes: 2
         with:
           name: dist
           path: dist/
