@@ -45,14 +45,16 @@ describe('handwritten callouts', () => {
 
 	it('gives reduced motion the finished note with no animation', async () => {
 		const { handwritingLayers } = await import('../scripts/diagrams/handwriting.mjs');
-		const { live, still } = handwritingLayers(
+		const { defs, live, still } = handwritingLayers(
 			[{ x: 10, y: 40, content: 'Hi there.', size: 19, color: '#ff4fd8' }],
 			{ id: 't', width: 200, height: 80 },
 		);
 		expect(live).toContain('<animate');
 		expect(still).toContain('class="anim-still"');
 		expect(still).not.toContain('<animate');
-		expect(still.match(/<path /g)).toHaveLength(8); // one outline per letter of "Hithere."
+		expect(still.match(/<use /g)).toHaveLength(8); // one per letter of "Hithere."
+		// Each glyph's outline once: H, i, t, h, e, r and . (the second "e" reuses the first)
+		expect(defs.match(/<path id=/g)).toHaveLength(7);
 	});
 
 	it('writes a full line in about a second, so it lands while the reader scrolls past', async () => {

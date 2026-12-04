@@ -56,8 +56,9 @@ function glyph(ch, hand) {
 	return g;
 }
 
-/** The letters and pen strokes of one line, its left end on the baseline at (x, y). */
-function layout(content, x, y, em, hand) {
+/** The letters and pen strokes of one line, its left end on the baseline at (x, y). Each
+ * letter is a <use> of its glyph's outline, which `glyphId` adds to the figure's defs once. */
+function layout(content, x, y, em, hand, glyphId) {
 	const size = em * SCALE[hand];
 	const letters = [];
 	const strokes = [];
@@ -65,7 +66,7 @@ function layout(content, x, y, em, hand) {
 		const g = glyph(ch, hand);
 		if (ch !== ' ') {
 			letters.push(
-				`<path d="${g.outline}" transform="translate(${n(x)} ${n(y)}) scale(${size})"/>`,
+				`<use href="#${glyphId(ch, g)}" transform="translate(${n(x)} ${n(y)}) scale(${size})"/>`,
 			);
 			for (const s of g.strokes) {
 				const pts = [];
@@ -98,8 +99,19 @@ function stepped(values, dur, attr) {
  * Each callout: { x, y (baseline), content, size, color, arrow: { d, markup } }, where
  * arrow.d is the curve the arrow follows and arrow.markup the crayon arrow itself.
  * The loop holds the finished frame long enough to read every callout, then clears.
+ * `defs` holds each glyph's outline once: written out per letter, and again for the still
+ * layer, the outlines were 352 of the Babel Strip how-it-counts figure's 503 KB.
  */
 export function handwritingLayers(callouts, { id, width, height, start = 0, hand = 'joe' }) {
+	const glyphIds = new Map();
+	const defs = [];
+	const glyphId = (ch, g) => {
+		if (!glyphIds.has(ch)) {
+			glyphIds.set(ch, `${id}-glyph-${glyphIds.size}`);
+			defs.push(`<path id="${glyphIds.get(ch)}" d="${g.outline}"/>`);
+		}
+		return glyphIds.get(ch);
+	};
 	// A note is its lines up to the one with the arrow (or the last): the whole note shares one
 	// writeTime, so a three-line note is as quick as a one-line one
 	const chars = (c) => c.content.replace(/\s/g, '').length;
@@ -116,7 +128,7 @@ export function handwritingLayers(callouts, { id, width, height, start = 0, hand
 	// After any boxes that draw on or colour in: outline, then colour, then words
 	let t = Math.max(START, start);
 	const timed = callouts.map((c, i) => {
-		const { letters, strokes } = layout(c.content, c.x, c.y, c.size, hand);
+		const { letters, strokes } = layout(c.content, c.x, c.y, c.size, hand, glyphId);
 		const write = (writeTime(noteChars[i]) * chars(c)) / noteChars[i];
 		const ink = strokes.reduce((sum, s) => sum + s.len, 0);
 		// Each stroke gets its share of the time by length, and speeds up and brakes within it
@@ -168,6 +180,7 @@ export function handwritingLayers(callouts, { id, width, height, start = 0, hand
 		(c) => `<g fill="${c.color}">${c.letters.join('')}</g>${c.arrow ? c.arrow.markup : ''}`,
 	);
 	return {
+		defs: defs.join(''),
 		live: `<g class="anim-live">${live.join('')}</g>`,
 		still: `<g class="anim-still" display="none">${still.join('')}</g>`,
 		dur,

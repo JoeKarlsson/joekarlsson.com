@@ -1212,7 +1212,7 @@ export function createFigure({ id, width, height, hand = 'joe' }) {
 			: null;
 		const svg = [
 			`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeXml(label)}">`,
-			`<defs>${crayonFilters.join('')}</defs>`,
+			`<defs>${crayonFilters.join('')}${writing ? writing.defs : ''}</defs>`,
 			`<rect width="${width}" height="${height}" fill="${COLORS.ink}"/>`,
 			...layers.groups,
 			...layers.boxes,

@@ -2,8 +2,9 @@
 // How I counted (and babel-strip/paper/claims.md): windows of 1 to 10 s, Whisper and Qwen agree
 // or the window stays "?", three judges with the third asked only on a split, 275 of 288 clips
 // agreeing with Joe's ear, one column per minute. The post's figure (diagram-how-i-counted) has
-// four handwritten notes; this one keeps only the first, since each note's write-on adds ~100 KB
-// of inline SVG and project pages don't lazy-load their diagram.
+// four handwritten notes; this one keeps only the first, since each note's write-on adds ~50 KB
+// of inline SVG (the four-note figure costs this page ~0.3 s of Lighthouse mobile LCP) and
+// project pages don't lazy-load their diagram.
 
 export const alt =
 	"How Babel Strip counts languages, in six steps: take the dialogue channel of a film's audio track; cut the speech into stretches of 1 to 10 seconds; two speech models, Whisper and Qwen, name each stretch's language and mark it uncertain when they disagree; three more models vote on the uncertain ones, with two of three settling it; I check random samples by ear, and 275 of 288 agree with the pipeline on English vs not; each minute becomes one column of the film's strip. A handwritten note says that only the uncertain stretches go on to the judges.";
