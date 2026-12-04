@@ -1,5 +1,6 @@
 ---
 title: 'Demon Slayer: Kimetsu no Yaiba Infinity Castle'
+seoTitle: 'Demon Slayer: Infinity Castle (2025) review'
 year: 2025
 date: 2025-09-17
 rating: 2
