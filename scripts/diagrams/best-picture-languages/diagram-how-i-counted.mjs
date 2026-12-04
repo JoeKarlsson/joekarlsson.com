@@ -15,11 +15,11 @@ export const desktop = {
 		const w = 180;
 		const box = (x, y, kind, label, sub, icon) =>
 			f.box({ x, y, w, h, kind, label, sub, icon, size: 17, subSize: 14 });
-		box(20, row1, 'ink', 'The dialogue', ['center channel', 'of the audio'], 'audio-lines');
+		box(20, row1, 'ink', 'The dialogue', ['center channel,', 'or the mono mix'], 'audio-lines');
 		box(230, row1, 'chalk', 'Stretches', ['1 to 10 seconds', 'of speech each'], 'split');
 		box(440, row1, 'chalk', 'Two models', ['Whisper + Qwen:', 'agree, or "?"'], 'bot');
 		box(440, row2, 'chalk', 'Three judges', ['2 of 3 agreeing', 'settles a "?"'], 'scale');
-		box(230, row2, 'ink', 'My ear', ['275 of 288 agree', 'English or not'], 'user');
+		box(230, row2, 'ink', 'My ear', ['sampled clips:', '275 of 288 agree'], 'user');
 		box(20, row2, 'pink', 'The strip', ['one column', 'per minute'], 'film');
 		f.arrow([
 			[204, row1 + h / 2],
@@ -60,11 +60,11 @@ export const phone = {
 		const x = 30;
 		const ys = [30, 150, 270, 390, 530, 650];
 		const steps = [
-			['ink', 'The dialogue', 'center channel of the audio', 'audio-lines'],
+			['ink', 'The dialogue', 'center channel, or the mono mix', 'audio-lines'],
 			['chalk', 'Stretches', '1 to 10 seconds each', 'split'],
 			['chalk', 'Two models', 'Whisper + Qwen: agree, or "?"', 'bot'],
 			['chalk', 'Three judges', '2 of 3 agreeing settles a "?"', 'scale'],
-			['ink', 'My ear', ['275 of 288 agree', 'on English vs not'], 'user'],
+			['ink', 'My ear', ['275 of 288 sampled clips', 'agree on English or not'], 'user'],
 			['pink', 'The strip', 'one column per minute', 'film'],
 		];
 		steps.forEach(([kind, label, sub, icon], i) =>

@@ -10,7 +10,7 @@
   <path d="M18 5v13" />
   <path d="M22 10v3" /></g></svg>
 <text x="199" y="59.9" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="16" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">The dialogue</text>
-<text x="199" y="79.4" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">center channel of the audio</text>
+<text x="199" y="79.4" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">center channel, or the mono mix</text>
 </g>
 <g transform="rotate(-1 180 189)">
 <path class="d-paper" d="M30.2,149.5 L45.8,151.1 L61.2,150.9 L79.3,149.9 L93.4,148.9 L109.8,150.6 L126.4,150.6 L142.3,149.1 L156.7,151.3 L174,151.6 L189.3,148.7 L207.4,151.3 L221.6,150 L237.3,150.7 L254.2,149.2 L270.4,150 L287.1,149 L303,151.6 L317.6,150.4 L329.2,149.1 L329.7,165.9 L328.5,183.4 L328.6,199.5 L329.2,215 L330.4,227.8 L315,228.6 L297,228.8 L281.3,228.7 L265.6,229.1 L248.9,226.9 L233.2,227 L219.2,227.1 L203.6,228.9 L186.4,227.6 L168.7,229.2 L153.4,229.1 L137.7,228.5 L121.7,227.2 L104.6,229.5 L91.3,228.9 L72.5,229.6 L57.2,229.5 L40.8,229.4 L30.6,227.1 L30,212.7 L28.8,194.7 L31.1,181.1 L28.6,165.3 Z" fill="#ece6da"/>
@@ -47,8 +47,8 @@
 <svg x="40" y="555" width="28" height="28" viewBox="0 0 24 24"><g fill="none" stroke="#ededed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
   <circle cx="12" cy="7" r="4" /></g></svg>
 <text x="199" y="550.8" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="16" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">My ear</text>
-<text x="199" y="570.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">275 of 288 agree</text>
-<text x="199" y="588.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">on English vs not</text>
+<text x="199" y="570.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">275 of 288 sampled clips</text>
+<text x="199" y="588.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">agree on English or not</text>
 </g>
 <g transform="rotate(0.2 180 689)">
 <path class="d-paper" d="M29.9,649.3 L45.2,648.4 L62,651.4 L76.6,649.3 L95.1,648.7 L109.2,649 L126.3,651 L140.7,648.9 L156.9,649.4 L175,649.7 L190,649.8 L207.1,651.1 L222.7,648.8 L238.4,650.1 L252.6,648.9 L271.2,649.3 L286,650.9 L301.2,649.2 L319.4,650.8 L329.5,650.1 L328.9,666.7 L328.8,681.7 L329.5,696.4 L330.6,714.5 L331.1,729.1 L315.2,726.6 L297.5,728.9 L283.1,729 L266.8,728.9 L251.2,729.1 L233.3,728 L216.5,726.6 L202.7,727.3 L185.3,726.7 L171.1,727.3 L153.5,728.7 L137.4,728.1 L121.5,727.9 L107,729 L91.6,727.2 L75.3,729.2 L58.9,727.1 L40.5,727.6 L31.2,728.9 L30.5,710.6 L31.1,696.7 L30.6,681 L29.2,662.8 Z" fill="#ff4fd8"/>
