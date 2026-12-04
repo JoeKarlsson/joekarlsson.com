@@ -4,11 +4,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// Runs a snippet with scripts/deploy-phases.sh sourced; SECONDS is set by hand to fake time
+// Runs a snippet with scripts/deploy-phases.sh sourced; SECONDS is set by hand to fake time.
+// Unset first, SECONDS is a plain variable: bash's own keeps counting after an assignment, so a
+// clock tick between `SECONDS=378` and the read made 522s come out 521s on CI (2026-12-04).
 function phases(script: string, env: Record<string, string> = {}) {
 	return spawnSync(
 		'bash',
-		['-c', `set -euo pipefail; source scripts/deploy-phases.sh; ${script}`],
+		['-c', `set -euo pipefail; unset SECONDS; source scripts/deploy-phases.sh; ${script}`],
 		{
 			encoding: 'utf8',
 			env: { ...process.env, ...env },
