@@ -1320,3 +1320,17 @@ describe('Caddyfile security headers', () => {
 		);
 	});
 });
+
+describe('end-of-post newsletter ask', () => {
+	it("asks for the post's own follow-up when the post names one (newsletterAsk)", () => {
+		const html = readDist('blog/breaking-up-with-claude-code/index.html');
+		expect(html).toMatch(/id="post-newsletter-heading"[^>]*>\s*Get the follow-up\s*</);
+		expect(html).toContain('If I write up the next round of tests');
+	});
+
+	it('keeps the stock line on a post without one', () => {
+		const html = readDist('blog/best-home-assistant-automations/index.html');
+		expect(html).toMatch(/id="post-newsletter-heading"[^>]*>\s*Works on My Machine\s*</);
+		expect(html).toContain('Get the next post by email.');
+	});
+});

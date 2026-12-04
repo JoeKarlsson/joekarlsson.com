@@ -48,6 +48,7 @@ interlude:
   line: 'Claude is the ex I still call when something is hard.'
 heroVideo: '/images/blog/breaking-up-with-claude-code/archival-d971b9c3.mp4'
 mastheadImage: '/images/blog/breaking-up-with-claude-code/archival-d971b9c3.webp'
+newsletterAsk: 'If I write up the next round of tests, it goes out in my newsletter, Works on My Machine. Leave your email if you want it.'
 ---
 
 I switched my default coding agent from Claude Code to [OpenCode](https://opencode.ai/) running open models. Claude Code was doing work for me that I never noticed until it was gone, like passing the model's reasoning back between steps and checking its own work more often. The model itself was fine, but I had to fix a lot of what was around it.

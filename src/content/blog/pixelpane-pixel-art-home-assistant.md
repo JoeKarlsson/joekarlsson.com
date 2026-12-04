@@ -40,6 +40,7 @@ marginNotes:
     at: "when my work MacBook's camera turns on"
     text: 'That covers calls. For recorded videos I say "I''m recording" and a separate mode powers up my rolling desk.'
     post: 'recording-setup-tour'
+newsletterAsk: "If the Pomodoro scene and the Siri messages get built, you'll read about them in my newsletter, Works on My Machine. Leave your email to get it."
 ---
 
 There's a black shadow box on the shelf next to my desk. Right now it's showing a pixel art pumpkin under a crescent moon, because it's October. When my camera turns on for a meeting it switches to a red ON AIR sign. When someone rings the doorbell it flashes yellow. Then it goes back to the pumpkin.

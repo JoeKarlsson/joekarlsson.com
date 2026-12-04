@@ -35,7 +35,7 @@ interface Props {
 	/** The folded list for narrow screens, shown for three or more */
 	inlineToc: Heading[];
 	share: { url: string; title: string; noun: string };
-	ask: { blurb: string; location: string };
+	ask: { blurb: string; location: string; nextStep?: string };
 	/** data-* attributes for the article (analytics read them) */
 	articleData?: Record<string, string | number | undefined>;
 }
@@ -100,7 +100,7 @@ const {
 				<slot name="end" />
 				{/* A review's more reviews come first: a reader who came for a film wants another */}
 				<slot name="related" />
-				<NewsletterAsk blurb={ask.blurb} location={ask.location} />
+				<NewsletterAsk blurb={ask.blurb} location={ask.location} nextStep={ask.nextStep} />
 				<ShareLinks url={share.url} title={share.title} noun={share.noun} class="mt-10" />
 				<AuthorBio />
 				{/* Keep reading, More works, an issue's prev/next */}

@@ -72,6 +72,8 @@ interface Props {
 	videoObjects?: Record<string, unknown>[];
 	/** The research paper this post is the readable version of (src/content/papers) */
 	paper?: string;
+	/** The post's own follow-up, asked for at the end in place of the stock newsletter line */
+	newsletterAsk?: string;
 }
 
 const {
@@ -108,6 +110,7 @@ const {
 	relatedPosts,
 	body,
 	videoObjects,
+	newsletterAsk,
 	paper,
 } = Astro.props;
 const SECTIONS = {
@@ -232,6 +235,7 @@ const captionText =
 		}}
 		ask={{
 			location: 'post-end',
+			nextStep: newsletterAsk,
 			blurb:
 				section === 'reviews'
 					? 'If you read this far for a movie review, you might like the rest of what I write: homelab builds, AI tools and open source, by email when I have something to\u00A0say.'
