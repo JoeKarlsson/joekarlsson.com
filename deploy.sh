@@ -42,7 +42,7 @@ UNPUSHED=$(git log origin/main..HEAD --format='%h %s' | grep -v ' chore: Refresh
 # The exemption is for the snapshot only: a commit with that subject that touches
 # anything else still has to be pushed first (security audit run-1)
 for SNAPSHOT_SHA in $(git log origin/main..HEAD --format='%h %s' | grep ' chore: Refresh now-feed snapshot$' | cut -d' ' -f1); do
-    if git diff-tree --no-commit-id --name-only -r "$SNAPSHOT_SHA" | grep -qvE '^(src/data/now-feed\.json|public/images/now/)'; then
+    if grep -qvE '^(src/data/now-feed\.json|public/images/now/)' < <(git diff-tree --no-commit-id --name-only -r "$SNAPSHOT_SHA"); then
         UNPUSHED+=$'\n'"$SNAPSHOT_SHA touches files outside the now-feed snapshot"
     fi
 done
@@ -241,8 +241,14 @@ if [[ -n "$INFRA_CHANGES" ]]; then
     echo "$INFRA_CHANGES" >&2
     # 2026-12-01: a fleet-wide change to how provision_hash is computed re-ran provision with an
     # unchanged script, and finding that out took a plan and a tofu console
-    echo "Who changed it: git -C $TOFU_DIR log --oneline -5 -- . (a provision_hash formula change in main.tf" >&2
-    echo "re-runs an unchanged provision.sh.tpl, which is safe to apply with -target=null_resource.provision)" >&2
+    # 2026-12-04: another session's committed but unapplied Wazuh snippet stopped a deploy, and
+    # naming it took a plan and three git logs; these are the files the provision renders from
+    echo "Recent commits to this service and the shared provision snippets it includes:" >&2
+    SHARED_SNIPPETS=$(grep -o 'shared/provision/[A-Za-z0-9_.-]*' "$TOFU_DIR/main.tf" | sort -u | sed 's|^|../../|')
+    # shellcheck disable=SC2086 # one path per snippet
+    git -C "$TOFU_DIR" log --format='  %h %cd %s' --date=format:'%Y-%m-%d %H:%M' -5 -- . $SHARED_SNIPPETS >&2
+    echo "A provision_hash formula change in main.tf re-runs an unchanged provision.sh.tpl, which is" >&2
+    echo "safe to apply with -target=null_resource.provision" >&2
     exit 1
 fi
 start_phase "content push" 60
