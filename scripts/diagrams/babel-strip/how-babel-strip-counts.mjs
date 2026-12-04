@@ -1,16 +1,14 @@
 // How a film's audio becomes its language strip, in six steps: the same facts as the post's
 // How I counted (and babel-strip/paper/claims.md): windows of 1 to 10 s, Whisper and Qwen agree
 // or the window stays "?", three judges with the third asked only on a split, 275 of 288 clips
-// agreeing with Joe's ear, one column per minute. The post's figure (diagram-how-i-counted) has
-// four handwritten notes; this one keeps only the first, since each note's write-on adds ~50 KB
-// of inline SVG (the four-note figure costs this page ~0.3 s of Lighthouse mobile LCP) and
-// project pages don't lazy-load their diagram.
+// agreeing with Joe's ear, one column per minute. The post draws the same figure
+// (best-picture-languages/diagram-how-i-counted.mjs): change both together.
 
 export const alt =
-	"How Babel Strip counts languages, in six steps: take the dialogue channel of a film's audio track; cut the speech into stretches of 1 to 10 seconds; two speech models, Whisper and Qwen, name each stretch's language and mark it uncertain when they disagree; three more models vote on the uncertain ones, with two of three settling it; I check random samples by ear, and 275 of 288 agree with the pipeline on English vs not; each minute becomes one column of the film's strip. A handwritten note says that only the uncertain stretches go on to the judges.";
+	"How Babel Strip counts languages, in six steps: take the dialogue channel of a film's audio track; cut the speech into stretches of 1 to 10 seconds; two speech models, Whisper and Qwen, name each stretch's language and mark it uncertain when they disagree; three more models vote on the uncertain ones, with two of three settling it; I check random samples by ear, and 275 of 288 agree with the pipeline on English vs not; each minute becomes one column of the film's strip. Handwritten notes say that only the uncertain stretches go on to the judges, that the third judge votes only on a split, and that a film's share is its non-English seconds over all the seconds with a language.";
 
 export const desktop = {
-	height: 400,
+	height: 470,
 	draw(f) {
 		const row1 = 40;
 		const row2 = 270;
@@ -22,7 +20,7 @@ export const desktop = {
 		box(230, row1, 'chalk', 'Stretches', ['1 to 10 seconds', 'of speech each'], 'split');
 		box(440, row1, 'chalk', 'Two models', ['Whisper + Qwen:', 'agree, or "?"'], 'bot');
 		box(440, row2, 'chalk', 'Three judges', ['2 of 3 agreeing', 'settles a "?"'], 'scale');
-		box(230, row2, 'ink', 'My ear', ['275 of 288 agree', 'on English or not'], 'user');
+		box(230, row2, 'ink', 'My ear', ['275 of 288 agree', 'English or not'], 'user');
 		box(20, row2, 'pink', 'The strip', ['one column', 'per minute'], 'film');
 		f.arrow([
 			[204, row1 + h / 2],
@@ -45,6 +43,13 @@ export const desktop = {
 			[204, row2 + h / 2],
 		]);
 		f.handwrite(300, 196, 'only the "?"s go on', { size: 17, arrow: [[458, 194], [522, 206], 12] });
+		f.handwrite(440, 408, 'the third judge only', { size: 16, arrow: [[520, 394], [524, 376], 6] });
+		f.handwrite(440, 430, 'votes on a split', { size: 16 });
+		f.handwrite(20, 408, 'share = non-English seconds', {
+			size: 16,
+			arrow: [[100, 394], [104, 376], 6],
+		});
+		f.handwrite(20, 430, 'over seconds with a language', { size: 16 });
 	},
 };
 
@@ -72,5 +77,9 @@ export const phone = {
 				[x + w / 2, ys[i + 1] - 4],
 			]);
 		f.handwrite(204, 372, 'only the "?"s', { size: 16, arrow: [[200, 372], [188, 372], 6] });
+		f.handwrite(196, 490, 'third judge', { size: 15 });
+		f.handwrite(196, 510, 'only on a split', { size: 15 });
+		f.handwrite(30, 752, 'share = non-English seconds', { size: 15 });
+		f.handwrite(30, 774, 'over seconds with a language', { size: 15 });
 	},
 };

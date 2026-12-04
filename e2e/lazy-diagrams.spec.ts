@@ -9,6 +9,8 @@ const POSTS = [
 	'/blog/bechdel-test-movie-scripts/',
 	// A homelab post whose later diagram has handwritten callouts that write on
 	'/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/',
+	// A project page's How it's made diagram (work/[slug].astro) takes the same lazy path
+	'/work/babel-strip/',
 ];
 
 for (const width of [1280, 390]) {

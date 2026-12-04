@@ -11,7 +11,7 @@ import { projects, type Project, type ProjectPage } from '../../data/projects';
 import { MARKS } from '../../data/scribbles';
 import { halftoneMode } from '../../utils/halftone';
 import { localImageSize } from '../../utils/image-size.mjs';
-import { inlineDiagram } from '../../plugins/rehype-inline-diagrams.mjs';
+import { inlineDiagram, lazyDiagram } from '../../plugins/rehype-inline-diagrams.mjs';
 import ImageLightbox from '../../components/ImageLightbox.astro';
 import MetaParts from '../../components/MetaParts.astro';
 
@@ -82,9 +82,10 @@ const lineage = (page.lineage ?? []).map(({ label, title }) => {
 	return { label, project: linked };
 });
 
-// How it's made's diagram, inlined like a post's (rehype-inline-diagrams) so it boils
+// How it's made's diagram, like a post's later diagrams (rehype-inline-diagrams): a sized
+// <img> per layout that lazy-diagrams.ts swaps for the boiling SVG as it nears the screen
 const madeDiagram = page.made?.diagram;
-const diagram = madeDiagram && inlineDiagram(madeDiagram.src, madeDiagram.alt);
+const diagram = madeDiagram && lazyDiagram(madeDiagram.src, madeDiagram.alt);
 const introFigure = page.introFigure && inlineDiagram(page.introFigure.src, page.introFigure.alt);
 if (page.introFigure && !introFigure)
 	throw new Error(`${project.title}'s statement figure ${page.introFigure.src} isn't in public/`);
@@ -462,7 +463,7 @@ const sections = [
 						<Fragment set:html={html} />
 					))}
 				</div>
-				{/* Inline SVG inside .prose, as in a post, so it boils and opens in the lightbox */}
+				{/* Inside .prose, as in a post, so it loads, boils and opens in the lightbox */}
 				{diagram && (
 					<div class="prose mb-10">
 						<figure
@@ -470,9 +471,14 @@ const sections = [
 							data-diagram-src={diagram.properties.dataDiagramSrc}
 							data-diagram-alt={diagram.properties.dataDiagramAlt}
 						>
-							{diagram.children.map((version) => (
-								<div class={version.properties.className[0]} set:html={version.children[0].value} />
-							))}
+							{diagram.children.map((version) => {
+								const { src, alt, width, height } = version.children[0].properties;
+								return (
+									<div class={version.properties.className[0]}>
+										<img {src} {alt} {width} {height} loading="lazy" decoding="async" />
+									</div>
+								);
+							})}
 						</figure>
 					</div>
 				)}

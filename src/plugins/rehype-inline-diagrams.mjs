@@ -52,13 +52,22 @@ export default function rehypeInlineDiagrams({ publicDir = 'public' } = {}) {
 /**
  * One diagram as a hast <figure class="diagram">: the desktop SVG and, when it
  * exists, its .phone.svg sibling. Null when the file isn't in public/. Project
- * pages (src/pages/work/[slug].astro) use it for their How it's made diagram.
+ * pages (src/pages/work/[slug].astro) use it for their statement figure.
  */
 export function inlineDiagram(src, alt, publicDir = 'public') {
 	return diagramFigure(src, alt, publicDir, ({ file }) => ({
 		type: 'raw',
 		value: withLabel(fs.readFileSync(file, 'utf8'), alt),
 	}));
+}
+
+/**
+ * The same figure with a sized <img> per layout, which src/scripts/lazy-diagrams.ts swaps
+ * for the SVG as it nears the screen. Project pages use it for How it's made, far below the
+ * first screen: Babel Strip's four-note figure inline cost the page 0.3 s of mobile LCP.
+ */
+export function lazyDiagram(src, alt, publicDir = 'public') {
+	return diagramFigure(src, alt, publicDir, placeholder);
 }
 
 /** The figure with `content` (the SVG, or the sized img that stands in for it) for each layout's file. */
