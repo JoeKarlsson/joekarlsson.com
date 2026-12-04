@@ -1503,7 +1503,73 @@ export const projects: Project[] = curlEveryString(
 				],
 			},
 		},
-
+		{
+			title: 'Babel Strip',
+			shareTitle: 'Babel Strip: Which language every Best Picture nominee speaks, minute by minute',
+			description:
+				'Which language is spoken, minute by minute, in all 351 Best Picture nominees from 1970 to 2025, heard from the audio. Each film becomes a strip, one block per minute.',
+			image: '/images/projects/babel-strip-2026-poster.webp',
+			video: '/images/projects/babel-strip-2026.mp4',
+			imageAlt:
+				"Babel Strip's site: the strip for Babel (2006) playing on the home page, the wall of all 351 nominees with Korean and then German picked out, then the Inglourious Basterds strip scrubbed from start to end as its frames and subtitles change",
+			date: '2026-11',
+			tech: ['Python', 'Whisper', 'Qwen2.5-Omni', 'Silero VAD', 'Astro', 'TypeScript'],
+			sourceUrl: 'https://github.com/JoeKarlsson/babel-strip-data',
+			demoUrl: 'https://babel.joekarlsson.com/',
+			page: {
+				slug: 'babel-strip',
+				marginNotes: [
+					{
+						type: 'term',
+						at: 'name the language every few seconds',
+						term: 'Language identification',
+						text: 'a model listens to a few seconds of speech and guesses which language it is, without writing down the words.',
+					},
+					{
+						type: 'see',
+						at: 'episode on Kundun',
+						text: "I watched it for Blank Check's Scorsese miniseries. Disney opened it in two theaters, barely pushed it, and then apologized to China for it.",
+						post: 'reviews/kundun',
+					},
+					{
+						type: 'see',
+						at: 'on a GPU in my homelab',
+						text: 'The same Whisper on the same two cards writes subtitles for my whole video library, waiting its turn behind Plex.',
+						post: 'building-a-gpu-accelerated-subtitle-generator',
+					},
+				],
+				tagline: 'Every minute of every Best Picture nominee, heard for its language.',
+				metaDescription:
+					'Which language is spoken, minute by minute, in all 351 Best Picture nominees from 1970 to 2025, heard from the audio and drawn as one strip per film.',
+				introHeading: 'Artist statement',
+				intro: [
+					"IMDb lists every language anyone speaks in a film, even if it's one toast, so its list tells you a language is there and not how much of it you hear. I wanted to know how much after Blank Check's episode on Kundun, Martin Scorsese's film about the young Dalai Lama, where the hosts guessed Inglourious Basterds was \"maybe like 40% subtitled.\" I couldn't find anyone who had measured it from the sound.",
+					'Babel Strip measures it from the audio. It runs the dialogue of all 351 Best Picture nominees from 1970 to 2025, 298 hours of it, through speech models that name the language every few seconds, and draws each film as a strip: one block per minute, colored by the language you hear. Spotlight is a solid band of English, Inglourious Basterds is more than half German, French and Italian, and Parasite is almost all Korean.',
+					"The strips stack into one wall of every nominee, and each film gets its own page, where you can scrub through its strip and read what's said in that minute.",
+				],
+				made: {
+					text: [
+						'Silero VAD finds the speech in each film’s dialogue channel. Whisper and Qwen2.5-Omni name the language of every stretch, three more models vote on the stretches they disagree on, and I checked random samples by ear: 275 of 288 matched on English or not. It took about two weeks of running around the clock on a GPU in my homelab. [The data and analysis code](https://github.com/JoeKarlsson/babel-strip-data) and [the site](https://github.com/JoeKarlsson/babel-strip-site) are on GitHub, MIT licensed.',
+					],
+				},
+				lineage: [
+					{ label: 'Also counts movies', title: 'Bechdel Script Test' },
+					{ label: 'Same GPUs', title: 'GPU-Accelerated Subtitle Generator' },
+				],
+				screenshots: [
+					{
+						poster: '/images/projects/babel-strip-2026-wall.webp',
+						alt: 'The Babel Strip wall: every nominee as one thin row of minutes, grouped into 2010-25, 1990-09 and 1970-89, almost all pale for English with scattered black where another language is spoken, under buttons to spotlight one language',
+						caption: 'The wall: every nominee as one row, newest at the top',
+					},
+					{
+						poster: '/images/projects/babel-strip-2026-films.webp',
+						alt: 'The Babel Strip film list: all 351 nominees newest first, each with how much of its dialogue is not in English, from Sentimental Value at 69% to Hamnet at 0%',
+						caption: 'Every film gets its own page and strip',
+					},
+				],
+			},
+		},
 		{
 			title: 'Connect AI × DOOM',
 			shareTitle: 'Connect AI × DOOM: Doom levels built from live business data',
