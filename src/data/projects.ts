@@ -1506,14 +1506,13 @@ export const projects: Project[] = curlEveryString(
 		{
 			title: 'Babel Strip',
 			shareTitle: 'Babel Strip: Which language every Best Picture nominee speaks, minute by minute',
-			description:
-				'Which language is spoken, minute by minute, in all 351 Best Picture nominees from 1970 to 2025, heard from the audio. Each film becomes a strip, one block per minute.',
+			description: 'Every minute of every Best Picture nominee, heard for its language.',
 			image: '/images/projects/babel-strip-2026-poster.webp',
 			video: '/images/projects/babel-strip-2026.mp4',
 			imageAlt:
 				"Babel Strip's site: the strip for Babel (2006) playing on the home page, the wall of all 351 nominees with Korean and then German picked out, then the Inglourious Basterds strip scrubbed from start to end as its frames and subtitles change",
 			date: '2026-11',
-			tech: ['Python', 'Whisper', 'Qwen2.5-Omni', 'Silero VAD', 'Astro', 'TypeScript'],
+			tech: ['Python', 'Whisper', 'Qwen2.5-Omni', 'Astro'],
 			sourceUrl: 'https://github.com/JoeKarlsson/babel-strip-data',
 			demoUrl: 'https://babel.joekarlsson.com/',
 			page: {
@@ -1543,11 +1542,65 @@ export const projects: Project[] = curlEveryString(
 					'Which language is spoken, minute by minute, in all 351 Best Picture nominees from 1970 to 2025, heard from the audio and drawn as one strip per film.',
 				introHeading: 'Artist statement',
 				intro: [
-					"IMDb lists every language anyone speaks in a film, even if it's one toast, so its list tells you a language is there and not how much of it you hear. I wanted to know how much after Blank Check's episode on Kundun, Martin Scorsese's film about the young Dalai Lama, where the hosts guessed Inglourious Basterds was \"maybe like 40% subtitled.\" I couldn't find anyone who had measured it from the sound.",
-					'Babel Strip measures it from the audio. It runs the dialogue of all 351 Best Picture nominees from 1970 to 2025, 298 hours of it, through speech models that name the language every few seconds, and draws each film as a strip: one block per minute, colored by the language you hear. Spotlight is a solid band of English, Inglourious Basterds is more than half German, French and Italian, and Parasite is almost all Korean.',
-					"The strips stack into one wall of every nominee, and each film gets its own page, where you can scrub through its strip and read what's said in that minute.",
+					'Babel Strip is the first second-by-second count of which language is spoken in a film, measured from the sound itself. It listened to all 351 Best Picture nominees from 1970 to 2025, 298 hours of dialogue, with speech models that name the language every few seconds, and drew each film as a strip: one block per minute, colored by the language you hear.',
+					"Before this, the evidence was a list. IMDb lists every language anyone speaks in a film, even if it's one toast, so it tells you a language is there and not how much of it you hear. Film scholars have written about Hollywood making the whole world speak English since the early 1980s, working from examples they picked. I got curious after Blank Check's episode on Kundun, Martin Scorsese's film about the young Dalai Lama, where the hosts guessed Inglourious Basterds was \"maybe like 40% subtitled.\" By the audio, it's 53%.",
+					"Spotlight (2015) is a solid band of English. Parasite is almost all Korean. Babel moves between Arabic, Spanish, Japanese and English. Every film has its own page, where you can scrub through its strip and read what's said in that minute.",
 				],
+				embedUrl: 'https://babel.joekarlsson.com/',
+				embedHeading: 'Try it',
+				embedNote: 'Scrub the strip, or pick another film.',
+				gallery: [
+					{
+						video: '/images/projects/babel-strip/film-babel-2006.mp4',
+						poster: '/images/projects/babel-strip/film-babel-2006-poster.webp',
+						alt: 'Babel\'s page on Babel Strip: the cursor runs along the film\'s strip, and the frame above changes with each minute, starting on an Arabic line subtitled "Good morning," then scenes in English and scenes with no dialogue',
+						caption: 'Babel (2006): Arabic, Spanish, Japanese and English',
+					},
+					{
+						video: '/images/projects/babel-strip/film-the-godfather-part-ii-1974.mp4',
+						poster: '/images/projects/babel-strip/film-the-godfather-part-ii-1974-poster.webp',
+						alt: "The Godfather Part II's page on Babel Strip: the cursor runs along the film's strip, and the frame above changes with each minute, starting on an Italian line subtitled \"Don Ciccio, you killed my husband because he wouldn't bow down\"",
+						caption: 'The Godfather Part II (1974): Italian and Spanish',
+					},
+					{
+						video: '/images/projects/babel-strip/film-past-lives-2023.mp4',
+						poster: '/images/projects/babel-strip/film-past-lives-2023-poster.webp',
+						alt: 'Past Lives\' page on Babel Strip: the cursor runs along the film\'s strip, and the frame above changes with each minute, starting on a carousel where a Korean line is subtitled "Why are you so angry?"',
+						caption: 'Past Lives (2023): Korean and English',
+					},
+					{
+						video: '/images/projects/babel-strip/film-roma-2018.mp4',
+						poster: '/images/projects/babel-strip/film-roma-2018-poster.webp',
+						alt: 'Roma\'s page on Babel Strip: the cursor runs along the film\'s strip, and the black-and-white frame above changes with each minute, starting on the beach with a Spanish line subtitled "You need a bath, Borras"',
+						caption: 'Roma (2018): mostly Spanish',
+					},
+				],
+				galleryTitle: 'Film pages',
+				galleryNote:
+					'Each film’s page shows the frame and subtitle for whatever minute is under your cursor.',
+				screenshots: [
+					{
+						poster: '/images/projects/babel-strip/numbers-languages.webp',
+						alt: 'Bar chart from Babel Strip: minutes of speech in each language across all 351 films, colored by decade. Italian leads at 151 minutes, then French 126, Portuguese 107, Korean 104, German 103, Spanish 96 and Japanese 86, down to Hindi at 13',
+						caption: 'Minutes of speech in each language, by decade',
+					},
+					{
+						poster: '/images/projects/babel-strip/numbers-minutes.webp',
+						alt: 'Babel Strip chart: every film with foreign speech as one block, its width that film’s minutes not in English. Parasite, The Secret Agent and Life Is Beautiful are the widest, and the top 35 films hold 87% of the 17 hours',
+						caption: 'Where the 17 hours not in English are',
+					},
+					{
+						poster: '/images/projects/babel-strip/numbers-records.webp',
+						alt: 'Six record cards from Babel Strip, each with a film still: 4 languages heard for a minute or more in Munich, 30 switches between English and another language in Minari, 17 talking minutes in a row not in English in Lion, 23 minutes not in English in Anora, 4 languages listed on IMDb and not detected in Roma, and 100% not in English in I’m Still Here',
+						caption: 'Records',
+					},
+				],
+				screenshotsTitle: 'From the numbers',
 				made: {
+					diagram: {
+						src: '/images/projects/babel-strip/how-babel-strip-counts.svg',
+						alt: "How Babel Strip counts languages, in six steps: take the dialogue channel of a film's audio track; cut the speech into stretches of 1 to 10 seconds; two speech models, Whisper and Qwen, name each stretch's language and mark it uncertain when they disagree; three more models vote on the uncertain ones, with two of three settling it; I check random samples by ear, and 275 of 288 agree with the pipeline on English vs not; each minute becomes one column of the film's strip. A handwritten note says that only the uncertain stretches go on to the judges.",
+					},
 					text: [
 						'Silero VAD finds the speech in each film’s dialogue channel. Whisper and Qwen2.5-Omni name the language of every stretch, three more models vote on the stretches they disagree on, and I checked random samples by ear: 275 of 288 matched on English or not. It took about two weeks of running around the clock on a GPU in my homelab. [The data and analysis code](https://github.com/JoeKarlsson/babel-strip-data) and [the site](https://github.com/JoeKarlsson/babel-strip-site) are on GitHub, MIT licensed.',
 					],
@@ -1555,18 +1608,6 @@ export const projects: Project[] = curlEveryString(
 				lineage: [
 					{ label: 'Also counts movies', title: 'Bechdel Script Test' },
 					{ label: 'Same GPUs', title: 'GPU-Accelerated Subtitle Generator' },
-				],
-				screenshots: [
-					{
-						poster: '/images/projects/babel-strip-2026-wall.webp',
-						alt: 'The Babel Strip wall: every nominee as one thin row of minutes, grouped into 2010-25, 1990-09 and 1970-89, almost all pale for English with scattered black where another language is spoken, under buttons to spotlight one language',
-						caption: 'The wall: every nominee as one row, newest at the top',
-					},
-					{
-						poster: '/images/projects/babel-strip-2026-films.webp',
-						alt: 'The Babel Strip film list: all 351 nominees newest first, each with how much of its dialogue is not in English, from Sentimental Value at 69% to Hamnet at 0%',
-						caption: 'Every film gets its own page and strip',
-					},
 				],
 			},
 		},
