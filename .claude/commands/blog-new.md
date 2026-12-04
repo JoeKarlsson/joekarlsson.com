@@ -355,6 +355,8 @@ tldr: 'TL;DR summary for the frontmatter field'
 
 `date` is the publish time: Central wall-clock time with a `Z` on the end (`date +%Y-%m-%dT%H:%M:%SZ`). The time breaks same-day ties so the newest post sorts first, and the `Z` keeps the shown day right, because the site displays every date in UTC.
 
+When the draft names a concrete next step (a test round, a build, a part two), add `newsletterAsk:` with one line in Joe's voice that promises that follow-up by email and names Works on My Machine, then run it through the humanizer. The end ask turns into "Get the follow-up" with that line (DECISIONS.md 2026-12-04). It promises only what the post itself names; a post with no named next step leaves the field out and keeps the stock ask. Example: `newsletterAsk: 'If I write up the next round of tests, it goes out in my newsletter, Works on My Machine. Leave your email if you want it.'`
+
 ### Structure
 
 - Put the TL;DR in the frontmatter `tldr:` field ONLY. The BlogPost layout renders it as a box above the body. Never also add a `> **TL;DR:**` blockquote in the body - that shows up twice (a test in `tests/content-schema.test.ts` fails if you do)
