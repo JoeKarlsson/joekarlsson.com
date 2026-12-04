@@ -93,7 +93,8 @@ test.describe('Pink pictures', () => {
 	test('a picture is pink before any script runs', async ({ browser }) => {
 		const context = await browser.newContext({ javaScriptEnabled: false });
 		const page = await context.newPage();
-		await page.goto('/blog/best-home-assistant-automations/');
+		// A post whose header is a still on purpose (its panel's own scenes), not a clip
+		await page.goto('/blog/pixelpane-pixel-art-home-assistant/');
 		const picture = page.locator('.masthead img[data-halftone]');
 		await expect(picture).toBeVisible();
 		expect(await picture.evaluate((img) => getComputedStyle(img).opacity)).toBe('1');

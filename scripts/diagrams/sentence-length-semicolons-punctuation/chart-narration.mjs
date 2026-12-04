@@ -1,6 +1,7 @@
 // Narration alone, dialogue removed, against all the text: both fall together, so the
 // shorter sentence isn't just dialogue.
 import {
+	span,
 	COLORS,
 	DATA,
 	MUTED,
@@ -12,22 +13,28 @@ import {
 	panel,
 	pathOf,
 	prog,
+	withSource,
 } from './_chart.mjs';
 
 const P = DATA.narration.filter((p) => Number(p.period.slice(0, 4)) >= 1700);
 const T0 = 0.3;
 const DRAW = 2;
 
-export const alt =
-	'Line chart of median words between stops (periods, question marks, exclamation marks, semicolons and colons), by 50-year period from 1700-49 to 1950-74, in the 883 deduplicated books that still have a full text. Narration alone, with every quoted word removed, falls from 21.9 words in 1700-49 to 14.6 in 1900-49. All the text falls from 21.9 to 13.3. The two lines fall together, so sentences got shorter outside dialogue too. 1700-49 has only 16 books and 1950-74 only 17, where narration sits at 14.9 and all the text at 13.2.';
+// "1700-1749" reads as "1700–49" in the alt text
+const at = (start) => P.find((p) => p.period.startsWith(start));
+const [first, last] = [P[0], P.at(-1)];
+const [early, modern] = [at('1700'), at('1900')];
+const books = DATA.narration.reduce((sum, p) => sum + p.n, 0);
+
+export const alt = `Line chart of median words between stops (periods, question marks, exclamation marks, semicolons and colons), by 50-year period from ${span(first.period)} to ${span(last.period)}, in the ${books} deduplicated books that still have a full text. Narration alone, with every quoted word removed, falls from ${early.narration_between_stops} words in ${span(early.period)} to ${modern.narration_between_stops} in ${span(modern.period)}. All the text falls from ${early.all_between_stops} to ${modern.all_between_stops}. The two lines fall together, so sentences got shorter outside dialogue too. ${span(first.period)} has only ${first.n} books and ${span(last.period)} only ${last.n}, where narration sits at ${last.narration_between_stops} and all the text at ${last.all_between_stops}.`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 64 : 60;
 	const R = W - (phone ? 22 : 40);
-	const T = phone ? 112 : 100;
+	const T = phone ? 112 : 116;
 	const B = H - (phone ? 62 : 64);
 	const px = (i) => L + (i * (R - L)) / (P.length - 1);
-	const py = (v) => B - ((v - 10) / 14) * (B - T);
+	const py = (v) => B - (v / 24) * (B - T);
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
 	f.text(
 		phone ? 20 : 16,
@@ -40,19 +47,21 @@ function chart(f, { W, H, phone }) {
 			upper: true,
 		},
 	);
-	if (phone)
-		f.text(12, 37, 'Words between stops, dialogue removed', {
-			size: 13,
-			anchor: 'start',
-			color: MUTED,
-		});
-	[10, 15, 20].forEach((v) => {
+	f.text(
+		phone ? 12 : 16,
+		phone ? 37 : 62,
+		phone
+			? 'Median words between stops, per book'
+			: 'Median words between stops (. ? ! ; :) per book, narration only against all the text',
+		{ size: 13, anchor: 'start', color: MUTED },
+	);
+	[0, 10, 20].forEach((v) => {
 		f.line(
 			[
 				[L, py(v)],
 				[R, py(v)],
 			],
-			{ color: v === 10 ? MUTED : '#303030', width: v === 10 ? 1.5 : 1 },
+			{ color: v === 0 ? MUTED : '#303030', width: v === 0 ? 1.5 : 1 },
 		);
 		f.text(L - 10, py(v), String(v), { size: 13, anchor: 'end', color: MUTED });
 	});
@@ -77,7 +86,7 @@ function chart(f, { W, H, phone }) {
 		{ key: 'all_between_stops', color: COLORS.chalk, below: true },
 		{ key: 'narration_between_stops', color: COLORS.pink, below: false },
 	];
-	const keyY = phone ? 70 : 72;
+	const keyY = phone ? 70 : 88;
 
 	layers(f, phone, (el) => {
 		const out = [];
@@ -157,5 +166,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 380, draw: (f) => chart(f, { W: 640, H: 380, phone: false }) };
-export const phone = { height: 400, draw: (f) => chart(f, { W: 360, H: 400, phone: true }) };
+export const desktop = withSource(
+	{ height: 380, draw: (f) => chart(f, { W: 640, H: 380, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 400, draw: (f) => chart(f, { W: 360, H: 400, phone: true }) },
+	true,
+);

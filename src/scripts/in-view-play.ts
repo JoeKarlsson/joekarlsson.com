@@ -65,9 +65,8 @@ if (videos.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matc
 	};
 	const onScreen = new Set<HTMLVideoElement>();
 	const play = (video: HTMLVideoElement) => {
-		// Rejects when autoplay is blocked (iOS Low Power Mode) or a pause() cuts in; the frame stays still
 		if (!pausedByViewer.has(video) && !isMotionPaused() && mayAutoplay(video))
-			video.play().catch(() => {});
+			video.play().catch(() => {}); // rejects when autoplay is blocked (iOS Low Power Mode) or a pause() cuts in; the frame stays still
 	};
 	const autoPause = (video: HTMLVideoElement) => {
 		if (video.paused) return;

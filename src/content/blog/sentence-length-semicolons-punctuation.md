@@ -58,6 +58,8 @@ You can see it before you count anything. Here are 1,000 words from the middle o
 
 ![The punctuation from 1,000 words in the middle of two novels, side by side on black, with semicolons and colons in pink. Tom Jones (1749) has 24 semicolons and colons and 41 sentence ends, its pink marks scattered all through the block. A Farewell to Arms (1929) has 1 semicolon and 166 sentence ends, a long block of periods and quotation marks with a single pink mark.](/images/blog/sentence-length-semicolons-punctuation/side-by-side.webp)
 
+_Tom Jones: 24 semicolons and colons, 41 sentence ends. A Farewell to Arms: 1 semicolon, 166 sentence ends._
+
 ## Try Punc
 
 <p class="embed-large:hidden">Punc’s shelf is built for a bigger screen, so on a phone, <a href="https://punc.joekarlsson.com/">open it in a new tab</a>.</p>
@@ -80,7 +82,7 @@ It's an erasure, like the blackout poems I make on paper, except a blackout poem
 
 I built it to make pictures. Once the shelf held 1,959 books, though, the pictures turned into a dataset, and the dataset could test a claim people have been making since the 1890s.
 
-I think art and data analysis together are good ground for this kind of research. Making a picture of a text makes you look at it in a way nobody planned, and that's where you find evidence you weren't looking for, which is the fun part. I wrote more about making art with code in [Rereading Hackers and Painters as a painter who codes with AI agents](/blog/hackers-and-painters-ai-agents/). In 2015 my sister and I built a [screenplay parser for the Bechdel test](/blog/bechdel-test-script-parser-works/) in the same spirit.
+I think art and data analysis together are good ground for this kind of research. Making a picture of a text makes you look at it in a way nobody planned, and that's where you find evidence you weren't looking for, which is the fun part. I wrote more about making art with code in [why coding with AI agents feels like painting](/blog/hackers-and-painters-ai-agents/). In 2015 my sister and I built a [screenplay parser for the Bechdel test](/blog/bechdel-test-script-parser-works/) in the same spirit.
 
 ## Prior work
 
@@ -101,11 +103,11 @@ I'll use two measures for the rest of the post:
 
 ## About 40% of the sentence length drop is punctuation
 
-That's what the data shows, across the 938 books with a first-publication date between 1600 and 1974, after dropping 16 copies of works the shelf held twice (the other dated books are older or newer, and about 45% of the shelf has no date I could pin down). Words between periods rise to 31.1 in 1700–49 (just 17 books) and fall to 14.5 by 1900–49 (445 books). Words between stops fall from 21.9 to 13.3 over the same span. That's a drop of 16.6 words counting periods and 8.6 counting stops, so taken at face value, 8.0 of the 16.6 words, or 48% of the drop, disappear once semicolons and colons count. By 1950–74 the two lines meet at 12.5 and 12.4, because modern books barely use either mark, which matches Westin's result.
+That's what the data shows, across the 938 books with a first-publication date between 1600 and 1974, after dropping 16 copies of works the shelf held twice (the other dated books are older or newer, and about 45% of the shelf has no date I could pin down). Words between periods rise to 31.1 in 1700–49 (just 17 books) and fall to 14.5 by 1900–49 (445 books). Words between stops fall from 21.9 to 13.3 over the same span. That's a drop of 16.6 words counting periods and 8.6 counting stops, so taken at face value, 8.0 of the 16.6 words, or 48% of the drop, disappear once semicolons and colons count. By 1950–74 the two lines meet at 12.5 and 12.4, because modern books barely use either mark, which matches Westin's result. The solid white line in the chart is the fairer count: it counts each semicolon and colon only as often as the hand-coded sample a few paragraphs down says it glues two clauses (72% of semicolons, 59% of colons), and that brings 48% down to about 40%.
 
 I measure from 1700–49, the peak, not from Lewis's Elizabethans. Nine of the shelf's 20 books from 1600–49 are plays, which run about 8 words a sentence and drag that period's median down. The 10 prose books from those years have a median of about 38 words, not far from Sherman's 41 for Hooker, but 10 books is too few to measure from.
 
-![Line chart of median sentence length in 938 dated Project Gutenberg books (duplicate copies removed), by 50-year period from 1600 to 1974. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at 31.1 words in 1700–49 and fall to 14.5 in 1900–49 and 12.5 in 1950–74. Counting semicolons and colons as stops too, the second line runs from 21.9 in 1700–49 to 13.3 in 1900–49, and the two lines meet at 12.4 in 1950–74. The gap between them, the glued sentences, is widest before 1800.](/images/blog/sentence-length-semicolons-punctuation/chart-sentence-length.svg)
+![Line chart of median sentence length in 938 dated Project Gutenberg books (duplicate copies removed), by 50-year period from 1600 to 1974. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at 31.1 words in 1700–49 and fall to 14.5 in 1900–49 and 12.5 in 1950–74. Counting each semicolon and colon as a stop only as often as it glues two clauses, the second line runs from 23.6 in 1700–49 to 13.6 in 1900–49, so about 40% of the drop is punctuation. Counting every semicolon and colon as a stop, a dashed line runs from 21.9 to 13.3. The lines meet at about 12.4 in 1950–74. The gap, the glued sentences, is widest before 1800.](/images/blog/sentence-length-semicolons-punctuation/chart-sentence-length.svg)
 
 ![Oil portrait of Adam Smith in a dark coat and powdered wig](/images/blog/sentence-length-semicolons-punctuation/adam-smith-muir-portrait.webp 'margin: Adam Smith, the Muir portrait. Wikimedia Commons')
 
@@ -123,11 +125,11 @@ So I pulled 100 random semicolons and colons out of 1700s English prose and had 
 
 A second, separate Claude agent that saw only the passages and the rule coded the same 100 and agreed on 95 (Cohen's kappa 0.89). With its codes in place of the first pass, the share is 39%. That's one model agreeing with itself, not two linguists, so treat the 40% as a careful estimate. It also coded 100 marks from 1900–49 books, to check whether the marks changed jobs. The semicolons mostly hadn't (62% still glue two clauses), but the colons had: only 18% did, because by then a colon mostly introduced a list or a quotation.
 
-![Eighty-two paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of 100. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. 36 of 50 semicolons glue two clauses (72%), and 19 of 32 colons do (59%).](/images/blog/sentence-length-semicolons-punctuation/chart-hand-coded.svg)
+![Eighty-two paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of 100. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. 36 of 50 semicolons glue two clauses (72%), and 19 of 32 colons do (59%). Coded by Claude Opus 5.5; a second Claude pass agreed on 95 of all 100 coded marks, 18 of which came from translations and are left out here.](/images/blog/sentence-length-semicolons-punctuation/chart-hand-coded.svg)
 
-Other ways of counting move the number around. With each mark weighted by how often it glues, taking out plays and poetry gives 41%, measuring from 1750 instead of 1700 gives 39%, and dropping the books Gutenberg flags as translations gives 47%, though that flag misses some translations and catches some English originals. Without the weighting, the same counts run from 47% to 59%. The checks that need the full texts (a stricter sentence splitter that skips "Mr.", initials, ellipses and dialogue tags like `"Help!" he cried`, dashes counted as stops, narration only) landed between 43% and 58% before I removed the duplicates, unweighted. Weighting takes 8 to 12 points off every count where I've run both ways, because the unweighted count treats marks that glue nothing as sentence ends.
+Other ways of counting move the number around. With each mark weighted by how often it glues, taking out plays and poetry gives 41%, measuring from 1750 instead of 1700 gives 39%, and dropping the books Gutenberg flags as translations gives 47%, though that flag misses some translations and catches some English originals. Without the weighting, the same counts run from 48% to 59%. I also reran the checks that need the full texts (a stricter sentence splitter that skips "Mr.", initials, ellipses and dialogue tags like `"Help!" he cried`, dashes counted as stops, narration only), weighted and without the duplicates. They land between 35% and 49%, on the 883 books Punc still has full texts for, where the plain weighted count is 42%. Weighting takes 8 to 15 points off every count where I've run both ways, because the unweighted count treats marks that glue nothing as sentence ends.
 
-![Dot and interval chart: the share of the 1700–49 to 1900–49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. Each way counts a semicolon or colon only as often as it glues two clauses, except the last. Dashes counted as stops: 39%. Measured from 1750–99: 39%. The second coder's rates: 39%. The main estimate, all books: 40% (24 to 51). Each era's own glue rates: 41%. Plays and poetry removed: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. Narration only: 45%. English originals, checked by title page: 45% (29 to 53). Every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%.](/images/blog/sentence-length-semicolons-punctuation/chart-every-count.svg)
+![Dot and interval chart: the share of the 1700–49 to 1900–49 drop in sentence length that is punctuation, measured eleven ways with 95% intervals. The first ten count a semicolon or colon only as often as it glues two clauses, and all land near 40%. Measured from 1750–99: 39%. The second coder's rates: 39%. Dashes counted as stops: 39%. The main estimate, all books: 40% (24 to 51). Plays and poetry removed: 41%. Each era's own glue rates: 41%. Editors' notes removed: 41%. Strict sentence splitter: 43%. English originals, checked by title page: 45% (29 to 53). Narration only: 45%. Dashes, editors' notes, the strict splitter and narration use the 883 books still on the shelf, where the main estimate is 42%. Below a rule, not weighted, every semicolon and colon counted as a stop: 48% (33 to 61). A line marks about 40%. The paper's full list of weighted counts runs from 34% to 49%.](/images/blog/sentence-length-semicolons-punctuation/chart-every-count.svg)
 
 I'm calling it about 40%. It's the estimate that counts a semicolon or colon only as often as it actually ends a thought, which is the version I can defend against someone who knows what a semicolon does.
 
@@ -151,13 +153,13 @@ One result doesn't line up. Darmon, Bazzi, Howison and Porter found semicolons f
 
 ## Careers and generations
 
-If writers dropped the semicolon, you'd expect to see it in their careers. Thirteen English-original authors on the shelf have five or more dated books spanning 20 or more years, counting one copy of each work. Seven of them use fewer semicolons over time and six use more, and the median slope is about zero, with a 95% interval from -0.8 to +0.5 semicolons per 1,000 words per decade. Dickens drops from about 12 semicolons per 1,000 words to 6, and Henry James from 12 to 7. Jane Austen, Mark Twain and G. K. Chesterton rise, though Austen's first dated book is juvenilia.
+If writers dropped the semicolon, you'd expect to see it in their careers. Thirteen English-original authors on the shelf have five or more dated books spanning 20 or more years, counting one copy of each work. Seven of them use fewer semicolons over time and six use more, and the median slope is about zero, with a 95% interval from -0.8 to +0.5 semicolons per 1,000 words per decade. That interval also holds the whole shelf's own fall of -0.75 per decade, so these careers can't tell "writers don't change" apart from "writers change as fast as everyone else." Dickens drops from about 12 semicolons per 1,000 words to 6, and Henry James from 12 to 7. Jane Austen, Mark Twain and G. K. Chesterton rise, though Austen's first dated book is juvenilia.
 
 Thirteen authors is too few to settle it, so I tried something with more data. Gutenberg's [catalog](https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv) lists author birth years, which let me put birth year and publication year in the same model for 748 English-original books from 1750 to 1974. Each takes about half of the semicolon's fall: -3.1 per 1,000 words per century for publication year and -3.7 for birth year. Resampling authors rather than books, neither interval crosses zero (publication year only just), but the two overlap almost completely, and birth year and publication year move together, so this can't separate them.
 
 ![Thirteen authors with five or more dated books spanning 20 or more years (English originals, one copy of each work), each drawn as a line from the fitted semicolon rate of their first book to their last, over the median book of the whole shelf by 25-year period. Seven fall and six rise. Dickens falls from 11.9 to 5.5 semicolons per 1,000 words (1836–1870), Henry James from 12.4 to 6.8; Jane Austen rises from 6.0 to 15.5 and Mark Twain from 8.5 to 14.4. In a model of 748 English-original books from 1750 to 1974 with both, publication year accounts for -3.1 semicolons per 1,000 words per century (95% interval -6.2 to -0.02, resampling authors) and author birth year for -3.7 (-6.7 to -0.7). The intervals overlap, so the model cannot say which matters more.](/images/blog/sentence-length-semicolons-punctuation/chart-careers.svg)
 
-So I can't rule out either one, and both probably contributed. Writers born later used fewer semicolons, which fits Underwood and colleagues' finding, in 10,830 works of fiction from 1880 to 1999, that 54.7% of the change explained by time is explained better by an author's birth year than by the book's publication year [[Underwood et al. 2022]](https://sociologicalscience.com/articles-v9-8-184/). And books published later used fewer, even from the same generation. Since individual careers barely move, my guess is that the "later" half belongs to publishers and later editors more than to authors changing their minds. I can't prove that from punctuation counts.
+So I can't rule out either one, and both probably contributed. Writers born later used fewer semicolons, which fits Underwood and colleagues' finding, in 10,830 works of fiction from 1880 to 1999, that 54.7% of the change explained by time is explained better by an author's birth year than by the book's publication year [[Underwood et al. 2022]](https://sociologicalscience.com/articles-v9-8-184/). And books published later used fewer, even from the same generation. My guess is that the "later" half belongs to publishers and later editors more than to authors changing their minds, but the careers can't settle that, and neither can anything else in punctuation counts.
 
 ## Punctuation as a fingerprint
 
@@ -189,7 +191,7 @@ _Charles Dickens, photographed by Jeremiah Gurney around 1867 ([Wikimedia Common
 
 ![Charles Dickens is 1 of 19: going by punctuation alone, one of his 19 books is matched to him and stays on his shelf. Each of the other 18 flies to the author it was taken for: Robert E. Howard 5, Fyodor Dostoyevsky 2, Alexandre Dumas 2, Lord Byron 2, and one each to Jules Verne, Robert Louis Stevenson, Edgar Allan Poe, Jacob Grimm, Leo Tolstoy, John Milton and Charles Darwin.](/images/blog/sentence-length-semicolons-punctuation/chart-dickens.svg)
 
-No single mark carries the signature. Leave any one mark out of the fingerprint and accuracy drops by about 4 points at most. The period matters most (31.2% without it), and double quotes matter least.
+No single mark carries the signature. Leave any one mark out of the fingerprint and accuracy drops by about 4 points at most. The period, the colon and the comma cost the most (31.2%, 31.6% and 31.8% without them), a few books apart out of 645, and double quotes cost the least.
 
 ![Bar chart: how often punctuation alone names the author when one of the ten tracked marks is left out of the fingerprint, against 35.5% with all ten, counting one copy of each work. Without the period: 31.2%. Without the colon: 31.6%. Without the comma: 31.8%. Without the exclamation mark: 32.7%. Without the semicolon or parentheses: 32.9%. Without the apostrophe: 33.3%. Without the question mark: 33.5%. Without the dash: 33.6%. Without the double quote: 34.1%. No single mark carries the signature.](/images/blog/sentence-length-semicolons-punctuation/chart-leave-one-mark.svg)
 
@@ -207,20 +209,18 @@ Genres do have fingerprints of their own. Mystery and crime has the most dialogu
 
 **Hand-coding.** 100 marks drawn at random (seed 42) from 49 prose books dated 1700–1799 that Gutenberg's catalog doesn't list as translations (18 of the marks came from translations anyway and are left out of the rates), and 100 from 382 books dated 1900–1949, coded with Claude Opus 5.5 as described in the main results. The prompt and the codes are in the repo.
 
-The table behind the main result:
+The table behind the main result. Each column is the median number of words between periods, between stops, and between weighted stops ("Weighted"), which count each semicolon and colon at the rate it glued two clauses in the hand-coded sample (72% and 59%).
 
-| Period    | Books | Words between periods | Words between stops | Words between weighted stops |
-| --------- | ----: | --------------------: | ------------------: | ---------------------------: |
-| 1600–1649 |    20 |                  16.2 |                11.8 |                         13.4 |
-| 1650–1699 |    12 |                  25.4 |                16.4 |                         19.7 |
-| 1700–1749 |    17 |                  31.1 |                21.9 |                         23.6 |
-| 1750–1799 |    44 |                  26.7 |                19.3 |                         21.1 |
-| 1800–1849 |    91 |                  21.2 |                16.3 |                         17.6 |
-| 1850–1899 |   284 |                  17.9 |                15.0 |                         15.8 |
-| 1900–1949 |   445 |                  14.5 |                13.3 |                         13.6 |
-| 1950–1974 |    25 |                  12.5 |                12.4 |                         12.4 |
-
-Weighted stops count each semicolon and colon at the rate it glued two clauses in the hand-coded sample (72% and 59%).
+| Period  | Books | Periods | Stops | Weighted |
+| ------- | ----: | ------: | ----: | -------: |
+| 1600–49 |    20 |    16.2 |  11.8 |     13.4 |
+| 1650–99 |    12 |    25.4 |  16.4 |     19.7 |
+| 1700–49 |    17 |    31.1 |  21.9 |     23.6 |
+| 1750–99 |    44 |    26.7 |  19.3 |     21.1 |
+| 1800–49 |    91 |    21.2 |  16.3 |     17.6 |
+| 1850–99 |   284 |    17.9 |  15.0 |     15.8 |
+| 1900–49 |   445 |    14.5 |  13.3 |     13.6 |
+| 1950–74 |    25 |    12.5 |  12.4 |     12.4 |
 
 Punc's counting code is the same TypeScript the site runs, [on GitHub](https://github.com/JoeKarlsson/punc). The Python scripts behind the new analyses, the hand-coded sample and a ledger of every number in this post are in the repo's [`analysis/` folder](https://github.com/JoeKarlsson/punc/tree/1ac6cf4/analysis), pinned to the commit this post used. I wrote those scripts with Claude Code. Before adding anything new, they reproduce Punc's own numbers: the same period medians and the same 241 of 708 authors. The corrected numbers in this post, with duplicate copies and translations taken out, come from the [`paper/` folder](https://github.com/JoeKarlsson/punc/tree/main/paper).
 

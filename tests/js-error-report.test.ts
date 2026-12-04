@@ -159,3 +159,24 @@ describe('JS Error reporting', () => {
 		}
 	});
 });
+
+describe('Plausible queue', () => {
+	// The 404 page sends its event before the async Plausible script has loaded
+	it('queues events sent before the Plausible script arrives', () => {
+		const window: { trustedTypes?: undefined; plausible?: { q?: unknown[][] } } = {};
+		runInNewContext(script, {
+			window,
+			navigator: { webdriver: false, userAgent: 'Mozilla/5.0', languages: ['en'] },
+			location: { hostname: 'www.joekarlsson.com', pathname: '/nope/' },
+			document: { createElement: () => ({ dataset: {} }), head: { appendChild: () => {} } },
+			addEventListener: () => {},
+		});
+		expect(typeof window.plausible).toBe('function');
+		(window.plausible as unknown as (...a: unknown[]) => void)('404', {
+			props: { path: '/nope/' },
+		});
+		expect(window.plausible!.q!.map((args) => [...args])).toEqual([
+			['404', { props: { path: '/nope/' } }],
+		]);
+	});
+});

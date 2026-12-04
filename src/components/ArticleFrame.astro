@@ -35,7 +35,7 @@ interface Props {
 	/** The folded list for narrow screens, shown for three or more */
 	inlineToc: Heading[];
 	share: { url: string; title: string; noun: string };
-	ask: { blurb: string; location: string };
+	ask: { blurb: string; location: string; nextStep?: string };
 	/** data-* attributes for the article (analytics read them) */
 	articleData?: Record<string, string | number | undefined>;
 }
@@ -96,11 +96,11 @@ const {
 				<InlineToc headings={inlineToc} />
 				<slot />
 				{/* End mark: the article is over */}
-				<Logo text="JK" class="text-paper" style="display:block;margin-top:2rem;font-size:20px" />
+				<Logo hand="jk" class="text-paper" style="display:block;margin-top:2rem;font-size:20px" />
 				<slot name="end" />
 				{/* A review's more reviews come first: a reader who came for a film wants another */}
 				<slot name="related" />
-				<NewsletterAsk blurb={ask.blurb} location={ask.location} />
+				<NewsletterAsk blurb={ask.blurb} location={ask.location} nextStep={ask.nextStep} />
 				<ShareLinks url={share.url} title={share.title} noun={share.noun} class="mt-10" />
 				<AuthorBio />
 				{/* Keep reading, More works, an issue's prev/next */}
@@ -147,6 +147,7 @@ const {
 			const pct = Math.max(0, Math.min(100, total > 0 ? Math.round((scrolled / total) * 100) : 0));
 			trackScrollDepth(pct);
 			// scale, not width: no layout per scroll. CSS drives it where it can (global.css)
+			// design-ok: a reading-progress bar, not a scroll-in reveal; the content is already there
 			if (!CSS.supports('animation-timeline: view()')) progressEl.style.scale = `${pct / 100} 1`;
 		};
 

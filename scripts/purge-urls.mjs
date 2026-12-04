@@ -17,7 +17,9 @@
 // manifest to compare with, or when so much changed that a full purge is simpler.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { mapWithConcurrency } from '../src/integrations/map-with-concurrency.mjs';
 import { fileURLToPath } from 'node:url';
 
 export const MANIFEST_NAME = 'deploy-manifest.json';
@@ -27,22 +29,23 @@ export const MAX_URLS = 3000;
 // Cloudflare takes at most 30 URLs per purge call below Enterprise
 const URLS_PER_CALL = 30;
 
-/** Every file under dir, as a path relative to it, mapped to its sha256 */
-export function hashFiles(dir) {
-	const hashes = {};
-	const walk = (current) => {
-		for (const entry of readdirSync(current, { withFileTypes: true })) {
-			const path = join(current, entry.name);
-			if (entry.isDirectory()) walk(path);
-			else {
-				const relativePath = relative(dir, path).split('\\').join('/');
-				if (relativePath === MANIFEST_NAME) continue;
-				hashes[relativePath] = createHash('sha256').update(readFileSync(path)).digest('hex');
-			}
-		}
-	};
-	walk(dir);
-	return hashes;
+/**
+ * Every file under dir, as a path relative to it, mapped to its sha256, in path order.
+ * Read many at once: a deploy reads each freshly built file here for the first time, and
+ * at a few milliseconds a file, one after another took 40 of a deploy's seconds (2026-12-02).
+ */
+export async function hashFiles(dir) {
+	const paths = readdirSync(dir, { recursive: true, withFileTypes: true })
+		.filter((entry) => entry.isFile())
+		.map((entry) => relative(dir, join(entry.parentPath, entry.name)).split('\\').join('/'))
+		.filter((path) => path !== MANIFEST_NAME)
+		.sort();
+	const hashes = await mapWithConcurrency(paths, 32, async (path) =>
+		createHash('sha256')
+			.update(await readFile(join(dir, path)))
+			.digest('hex'),
+	);
+	return Object.fromEntries(paths.map((path, index) => [path, hashes[index]]));
 }
 
 /** Paths added, changed or removed between two manifests */
@@ -126,10 +129,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const [command, ...args] = process.argv.slice(2);
 	if (command === 'write-manifest') {
 		const [dist] = args;
-		writeFileSync(join(dist, MANIFEST_NAME), JSON.stringify(hashFiles(dist)));
+		writeFileSync(join(dist, MANIFEST_NAME), JSON.stringify(await hashFiles(dist)));
 	} else if (command === 'urls') {
 		const [site, dist, oldFile] = args;
-		const list = purgeList(site, readManifest(oldFile), hashFiles(dist));
+		// The manifest write-manifest just wrote: hashing dist again read every file twice
+		const built = JSON.parse(readFileSync(join(dist, MANIFEST_NAME), 'utf8'));
+		const list = purgeList(site, readManifest(oldFile), built);
 		if (list.length) console.log(list.join('\n'));
 	} else if (command === 'purge') {
 		const list = readFileSync(args[0], 'utf8').split('\n').filter(Boolean);

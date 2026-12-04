@@ -14,6 +14,8 @@ letterboxdAverage: 3.09
 slug: 'smiles-and-kisses-you'
 description: 'This movie thinks an AI girlfriend is an inspirational solution. Bro.'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/smiles-and-kisses-you/'
+heroImage: '/images/reviews/smiles-and-kisses-you/backdrop.webp'
+heroAlt: 'A still from *smiles and kisses you* (2024)'
 poster: '/images/reviews/smiles-and-kisses-you/poster.webp'
 ---
 

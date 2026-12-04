@@ -48,7 +48,7 @@ async function measureBenchmarkIndex() {
 		}
 		return indexes.sort((a, b) => a - b)[1];
 	} finally {
-		await chrome.kill();
+		chrome.kill();
 		server.close();
 	}
 }

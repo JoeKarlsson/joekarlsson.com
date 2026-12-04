@@ -41,6 +41,8 @@ const watchedYears = options(
 	true,
 );
 
+// Posters shown before Show more; the script's PAGE_SIZE must match
+const FIRST_PAGE = 48;
 const LABEL = 'mb-1.5 block text-sm text-muted';
 const SELECT =
 	'w-full cursor-pointer rounded-md border border-muted bg-ink px-3 py-2.5 text-paper transition-colors focus:border-pink';
@@ -174,7 +176,7 @@ const SELECT =
 >
 	{reviews.map((r, i) => (
 		<li
-			hidden={i >= 48 ? 'until-found' : undefined}
+			hidden={i >= FIRST_PAGE ? 'until-found' : undefined}
 			data-search={plain(`${r.data.title} ${r.data.director ?? ''}`)}
 			data-order={i}
 			data-rating={r.data.rating ?? 0}
@@ -183,7 +185,19 @@ const SELECT =
 			data-genres={`|${r.data.genres.join('|')}|`}
 			data-title={r.data.title.toLowerCase().replace(/^(the|a|an) /, '')}
 		>
-			<ReviewPoster review={r} />
+			{i < FIRST_PAGE ? (
+				<ReviewPoster review={r} />
+			) : (
+				<>
+					{/* A folded poster is its title for find in page, with the poster itself in an inert
+					template until it's shown: 513 full posters in the page cost /reviews/ a third of
+					its load-time style and layout work and failed Lighthouse's blocking-time budget */}
+					<a href={`/reviews/${r.data.slug}/`}>{r.data.title}</a>
+					<template>
+						<ReviewPoster review={r} />
+					</template>
+				</>
+			)}
 		</li>
 	))}
 </ul>
@@ -221,12 +235,21 @@ const SELECT =
 		let matches: HTMLLIElement[] = items;
 		let limit = PAGE_SIZE;
 
+		const unfold = (li: HTMLLIElement) => {
+			const poster = li.querySelector('template');
+			if (poster) li.replaceChildren(poster.content);
+		};
+		// Firefox can reveal a text-fragment match before this script runs
+		items.filter((li) => !li.hidden).forEach(unfold);
+
 		// Matches past the limit stay findable with find-in-page (hidden="until-found"), like the blog list
 		function show() {
 			items.forEach((li) => (li.hidden = true));
-			matches.forEach((li, i) =>
-				i < limit ? li.removeAttribute('hidden') : li.setAttribute('hidden', 'until-found'),
-			);
+			matches.forEach((li, i) => {
+				if (i >= limit) return li.setAttribute('hidden', 'until-found');
+				unfold(li);
+				li.removeAttribute('hidden');
+			});
 			more.classList.toggle('hidden', limit >= matches.length);
 		}
 		grid.addEventListener(
@@ -236,6 +259,8 @@ const SELECT =
 				if (!card) return;
 				limit = Math.max(limit, matches.indexOf(card as HTMLLIElement) + 1);
 				show();
+				// Unfolding replaced the title the browser was about to scroll to
+				card.scrollIntoView({ block: 'center' });
 			},
 			{ capture: true },
 		);

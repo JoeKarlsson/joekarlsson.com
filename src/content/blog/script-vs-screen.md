@@ -1,20 +1,26 @@
 ---
-title: 'I compared 2,112 movie scripts with what was actually said on screen. Bad movies threw their scripts out.*'
-shareTitle: 'I compared 2,112 scripts with the screen. Bad movies threw their scripts out'
+title: 'I compared 2,112 movie scripts with what was actually said on screen. Films that went off script rated a bit worse.*'
+shareTitle: 'I compared 2,112 scripts with the screen. Off-script films rated a bit worse'
 seoTitle: 'How much of a movie script ends up on screen?'
 date: 2026-11-24
+updatedDate: 2026-12-03
 slug: 'script-vs-screen'
-description: 'I lined up 2,112 screenplays with what was said on screen. The further a movie strays from its script, the worse it tends to be rated. Jaws strayed anyway.'
+description: 'I lined up 2,112 screenplays with what was said on screen. Movies that stray further from their scripts tend to be rated a little worse. Jaws strayed anyway.'
 categories: ['Web Dev']
 tags: ['bechdel', 'digital-humanities', 'data-analysis', 'film', 'screenplays']
-tldr: 'I lined up 2,112 screenplays, word for word, with the subtitles of the films they became. Films rated under 6 on IMDb kept 30% of their scripts, and films rated 8 or more kept 50%. Some of the best movies ever made threw their scripts out anyway. My read: going off the page is a gamble that usually loses, and the wins need a rare kind of director.'
+tldr: "I lined up 2,112 screenplays, word for word, with the subtitles of the films they became. Films rated under 6 on IMDb kept 30% of their scripts, and films rated 8 or more kept 50%. Some of the best movies ever made threw their scripts out anyway. It's a weak link: how much a film kept explains about 7% of the spread in ratings. My read: going off the page is a gamble with slightly worse odds, and the wins need a rare kind of director."
+corrections:
+  - date: 2026-12-03
+    note: "I said the pattern holds inside every big genre. It holds in most, but in biopics and history films better-rated films kept slightly less. I also flipped the rating chart so rating is on the vertical axis, added a chart of the link inside each genre, and added how I checked subtitle quality. The genre chart's title said action movies rewrite the most; sport and war films sit lower, so it now says what it shows, with film counts."
+  - date: 2026-12-03
+    note: "The title said bad movies threw their scripts out, which oversold a weak link: how much a film kept explains about 7% of the spread in ratings. The title now says what the data shows, and every chart says what it measures, how many films are in each group and where the data comes from. The Interstellar script in the study turned out to be Jonathan Nolan's 2008 draft, so its 9% measures a rewrite before the shoot, and the Blade Runner chart no longer strikes out stage directions, which the score never counted."
 faq:
   - question: 'How much of a movie script actually ends up in the film?'
     answer: "Less than half, word for word. Across 2,112 screenplays lined up with the English subtitles of the released films, the median film keeps 42% of its script's dialogue exactly as written. The middle half of films keep between 26% and 61%. A reworded line counts as lost, so this measures exact wording, not plot."
   - question: 'Do better movies stick closer to their scripts?'
-    answer: 'On average, yes. Films rated under 6 on IMDb kept a median 30% of their scripts word for word, and films rated 8 or higher kept 50% (Spearman correlation 0.26). The pattern holds within shooting scripts and within early drafts. There are famous exceptions: Jaws kept 26%, Apocalypse Now 10% and Interstellar 9%.'
+    answer: "On average, yes. Films rated under 6 on IMDb kept a median 30% of their scripts word for word, and films rated 8 or higher kept 50% (Spearman correlation 0.26). It's a weak link: how much a film kept explains about 7% of the spread in ratings. The pattern holds within shooting scripts and within early drafts. There are famous exceptions: Jaws kept 26% and Apocalypse Now 10%."
   - question: 'Why do animated movies keep so much of their script?'
-    answer: 'Because they are edited before they are animated. Animated films keep a median 88% of their scripts, the most of any genre. As Toy Story 3 editor Ken Schretzmann put it, "In animation, you edit first and shoot later." Dialogue is recorded and the story is reworked in storyboard reels before a scene is animated, and changing lines after that is expensive.'
+    answer: 'Because they are edited before they are animated. Animated films keep a median 88% of their scripts, the most of any genre. As Toy Story 3 editor Ken Schretzmann put it, "In animation, you edit first and shoot later." Dialogue is recorded and the story is reworked in storyboard reels before a scene is animated, and changing lines after that is expensive. The scripts that get published are usually written after the reels, which is why they match: the 13 animated shooting scripts in the study keep 90%, and the 4 early drafts 19%.'
   - question: 'Why do action movies change their scripts so much?'
     answer: 'Because the script often is not finished when shooting starts. Action films keep a median 33% of their scripts, among the lowest of any genre. Big action productions often start shooting before the script is done and write around stunts and locations. Christopher McQuarrie, who directed Mission: Impossible - Fallout, said, "I''m not going to start writing until I know where I''m shooting."'
   - question: 'Was "You''re gonna need a bigger boat" improvised?'
@@ -72,13 +78,13 @@ heroVideo: '/images/blog/script-vs-screen/archival-f79c57a3.mp4'
 mastheadImage: '/images/blog/script-vs-screen/archival-f79c57a3.webp'
 ---
 
-I lined up 2,112 movie scripts, word by word, with the English subtitles of the films they became, to see how much of the plan survives. The typical movie keeps 42% of its script's dialogue word for word. And the less of its script a movie kept, the worse people tend to rate it.
+I lined up 2,112 movie scripts, word by word, with the English subtitles of the films they became, to see how much of the plan survives. The typical movie keeps 42% of its script's dialogue word for word. And the less of its script a movie kept, the worse people tend to rate it, though only by a little.
 
-Going off script is a gamble, and most of the time it loses. The famous wins, like <a href="/reviews/jaws/" target="_blank" rel="noopener"><em>Jaws</em></a> and _Blade Runner_, are why it looks like a better bet than it is.
+Going off script is a gamble with slightly worse odds. The famous wins, like <a href="/reviews/jaws/" target="_blank" rel="noopener"><em>Jaws</em></a> and _Blade Runner_, are why it looks like a better bet than it is.
 
-![Scatter chart of 2,112 films: IMDb rating against the share of the script's dialogue said word for word on screen. The median rises with the rating: 30% for films rated under 6, 38% for 6 to 7, 47% for 7 to 8 and 50% for 8 and up. Big exceptions both ways: Interstellar (rated 8.7, 9% kept) and Bridesmaids (6.8, 6%) near the bottom, The Princess Bride (8.0, 97%) at the top.](/images/blog/script-vs-screen/chart-rating.svg)
+![Scatter chart of 2,112 films: the share of the script's dialogue said word for word on screen, against IMDb rating, one dot per film. The dots form a wide cloud that tilts up a little. The median rating rises from 6.6 for films that kept under 20% of their script (352 films) to 7.3 for films that kept 80% or more (217 films), with 6.9 for 20% to 40%, 7.0 for 40% to 60% and 7.2 for 60% to 80%, but the middle half of every group spans 0.8 to 1.1 points of rating, and script kept explains about 7% of the spread in ratings. Big exceptions both ways: Interstellar kept 9% of an early 2008 draft and is rated 8.7, Battlefield Earth kept 17% and is rated 2.5, and The Princess Bride kept 97% and is rated 8.0.](/images/blog/script-vs-screen/chart-rating-by-kept.svg)
 
-Movies rated under 6 on IMDb kept 30% of their scripts. Movies rated 8 or higher kept 50%. Hover over or tap a dot to find a film. It's a real pattern with plenty of exceptions.
+Movies rated under 6 on IMDb kept 30% of their scripts. Movies rated 8 or higher kept 50%. Seen the other way, the median rating climbs from 6.6 for films that kept under 20% of their script to 7.3 for films that kept 80% or more. Hover over or tap a dot to find a film. It's a real pattern, but a weak one with plenty of exceptions: how much of its script a film kept explains about 7% of the spread in ratings, and the shaded boxes, the middle half of each group, overlap from end to end.
 
 ## The odds of going off script
 
@@ -92,20 +98,24 @@ Put the films in groups by how much of their script they kept, and the gamble sh
 | 60% to 80%  |   325 |            4% |      11% |
 | 80% or more |   217 |            3% |      16% |
 
-So a film that kept under 20% of its script is about seven times as likely to be a flop as one that kept 80% or more, and about a third as likely to be a classic. The top group is where some of the scripts online are transcripts of the finished film, but leave it out and the gap still holds: 15% flops among films that kept 20% to 40%, against 4% among films that kept 60% to 80%.
+So a film that kept under 20% of its script is about seven times as likely to be a flop as one that kept 80% or more, and about a third as likely to be a classic. Most films in every group still land between 6 and 8. The top group is where some of the scripts online are transcripts of the finished film, but leave it out and the gap still holds: 15% flops among films that kept 20% to 40%, against 4% among films that kept 60% to 80%.
 
 ## Better movies keep more in every kind of draft
 
 Famous movies might just have better scripts online: studios publish polished final versions of their prestige films, and those match the screen better than an early draft would. So I compared like with like.
 
-The study has 640 shooting scripts and 131 early drafts, and better-rated films keep more of their scripts in both. It holds for films from before 1990, from 1990 to 2009, and from 2010 on, and inside every big genre, from dramas to action movies. Here's the share of the script kept word for word, as a median:
+The study has 640 shooting scripts and 131 early drafts, and better-rated films keep more of their scripts in both. It holds for films from before 1990, from 1990 to 2009, and from 2010 on, and inside most big genres, from dramas to action movies. Biopics and history films are the exceptions, with no link either way. Here's the share of the script kept word for word, as a median:
 
-| IMDb rating | Films | All | Shooting | Early drafts |
-| ----------- | ----: | --: | -------: | -----------: |
-| Under 6     |   249 | 30% |      32% |          15% |
-| 6 to 7      |   768 | 38% |      38% |          23% |
-| 7 to 8      |   899 | 47% |      47% |          35% |
-| 8 and up    |   196 | 50% |      51% |          45% |
+| IMDb     | Films | All | Shooting | Early drafts (n) |
+| -------- | ----: | --: | -------: | ---------------: |
+| Under 6  |   249 | 30% |      32% |         15% (28) |
+| 6 to 7   |   768 | 38% |      38% |         23% (56) |
+| 7 to 8   |   899 | 47% |      47% |         35% (36) |
+| 8 and up |   196 | 50% |      51% |         45% (11) |
+
+Inside most genres the link looks about the same. Dramas show less of it, and biopics and history films none. Here it is inside each genre with 60 or more films, with a 95% range around each:
+
+![Dot chart: the correlation between how much of its script a film kept and its IMDb rating, by genre, with 95% intervals. All 2,112 films: 0.26. Family 0.49 (67 films, 0.29 to 0.64), Adventure 0.38 (379 films, 0.29 to 0.46), Fantasy 0.36 (170 films, 0.22 to 0.50), Action 0.30 (456 films, 0.22 to 0.39), Comedy 0.30 (704 films, 0.23 to 0.36), Crime 0.30 (440 films, 0.21 to 0.38), Thriller 0.29 (391 films, 0.19 to 0.38), Mystery 0.29 (261 films, 0.18 to 0.39), Sci-Fi 0.28 (191 films, 0.14 to 0.41), Animation 0.25 (70 films, 0.02 to 0.45), Horror 0.22 (265 films, 0.11 to 0.34), Romance 0.20 (303 films, 0.08 to 0.30), Drama 0.16 (1259 films, 0.10 to 0.21), Biography −0.11 (220 films, −0.23 to 0.02), History −0.11 (82 films, −0.32 to 0.11). Most genres' intervals overlap the all-films value; dramas sit a little lower, and biopics and history films are the only genres below zero, with intervals that cross it.](/images/blog/script-vs-screen/chart-rating-by-genre.svg)
 
 ## When rewrites sink a movie
 
@@ -117,11 +127,11 @@ _Battlefield Earth_ kept 17%, and IMDb voters rate it 2.5 out of 10. The script 
 
 ## Why films leave the page
 
-How much of the script survives depends a lot on what kind of movie it is. Comedies, for all their improvising, keep 42% of their scripts, right at the average. Action and war movies keep the least, and animation keeps by far the most.
+How much of the script survives depends a lot on what kind of movie it is. Comedies, for all their improvising, keep 42% of their scripts, right at the average. Action movies keep among the least, along with sport and war films (both small groups), and animation keeps by far the most.
 
-![Bar chart: median share of the script said word for word, by genre. Animation 88%, History 52%, Biography 47%, Fantasy 47%, Romance 47%, Drama 46%, Family 44%, Adventure 43%, Comedy 42%, Mystery 42%, Music 40%, Thriller 39%, Crime 39%, Sci-Fi 39%, Horror 35%, Action 33%, Sport 31%, War 31%.](/images/blog/script-vs-screen/chart-genres.svg)
+![Bar chart: median share of the script said word for word on screen, by IMDb genre (genres with 30 or more films; those under 60 films are drawn faded), against 42% for all films. Animation 88% (70 films), History 52% (82 films), Biography 47% (220 films), Fantasy 47% (170 films), Romance 47% (303 films), Drama 46% (1259 films), Family 44% (67 films), Adventure 43% (379 films), Comedy 42% (704 films), Mystery 42% (261 films), Music 40% (57 films), Thriller 39% (391 films), Crime 39% (440 films), Sci-Fi 39% (191 films), Horror 35% (265 films), Action 33% (456 films), Sport 31% (47 films), War 31% (35 films).](/images/blog/script-vs-screen/chart-genres-kept.svg)
 
-**Animated films keep 88% of their scripts because they're made backwards.** Ken Schretzmann, who edited _Toy Story 3_, [put it this way](https://blog.frame.io/2019/07/15/animation-editing/): "In live-action, you shoot first and edit later. In animation, you edit first and shoot later." The rewriting happens in story reels: [Pete Docter has described](https://www.avclub.com/pete-docter-1798216800) filming the storyboards with temporary dialogue and music, and watching the story change again. Once a scene's real dialogue is recorded, it goes to the animators, and from then on changes are expensive, since two animators can spend months on one scene. Even [Robin Williams's famous improvising](https://www.yahoo.com/entertainment/aladdin-director-remembers-robin-williams-175618298.html) on _Aladdin_ happened in the recording booth, before anything was animated.
+**The animated scripts online keep 88% of their dialogue on screen, because animation is made backwards.** Ken Schretzmann, who edited _Toy Story 3_, [put it this way](https://blog.frame.io/2019/07/15/animation-editing/): "In live-action, you shoot first and edit later. In animation, you edit first and shoot later." The rewriting happens in story reels: [Pete Docter has described](https://www.avclub.com/pete-docter-1798216800) filming the storyboards with temporary dialogue and music, and watching the story change again. Once a scene's real dialogue is recorded, it goes to the animators, and from then on changes are expensive, since two animators can spend months on one scene. Even [Robin Williams's famous improvising](https://www.yahoo.com/entertainment/aladdin-director-remembers-robin-williams-175618298.html) on _Aladdin_ happened in the recording booth, before anything was animated. It's also why the animated scripts online match the screen so well: most are written after the reels. The 13 animated shooting scripts in the study keep 90%, and the 4 early drafts keep 19%.
 
 ![Two pipelines. Live action: script, then the shoot, then the edit, and the dialogue changes during the shoot and the edit. Animation: script, then story reels with temporary voices, where the rewriting happens; then the real voices are recorded; then the scenes are animated, and by then changing a line means animating the scene again.](/images/blog/script-vs-screen/diagram-animation.svg)
 
@@ -140,13 +150,13 @@ _Taxi Driver. Frame from Movieclips' official clip._
 
 _Blade Runner_ is the clearest case. It kept 19% of its script. The one in the study is [Hampton Fancher's draft](https://imsdb.com/scripts/Blade-Runner.html), and in it Roy Batty never gives a speech. He pulls a nail out of the wall, hands it to Deckard, and tells him to stick it in his ear. Deckard shoots him a few lines later.
 
-![Blade Runner's ending, script against screen. In Hampton Fancher's draft, Batty says "It's time to die," hands Deckard a nail ("Stick it in your ear and push"), and Deckard shoots him dead. In the film, Batty saves Deckard and says: I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time like tears in the rain. Time to die. Of the draft's lines, only "time to die" is said on screen.](/images/blog/script-vs-screen/chart-blade-runner.svg)
+![Blade Runner's ending, script against screen. In Hampton Fancher's draft, Batty says "It's time to die," hands Deckard a nail ("Stick it in your ear and push"), and Deckard shoots him dead. In the film, Batty saves Deckard and says: I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time like tears in the rain. Time to die. Of the draft's dialogue, only "time to die" is said on screen; its stage directions aren't scored.](/images/blog/script-vs-screen/chart-blade-runner.svg)
 
 Three words made it: "time to die." David Peoples rewrote Fancher's script and gave Batty a speech. Then [Rutger Hauer](https://en.wikipedia.org/wiki/Tears_in_rain_monologue) called the scripted speech opera talk, cut it down the night before they filmed, and added the line about tears in rain. It's one of the most quoted speeches in film.
 
 https://www.youtube.com/watch?v=jvFYgELj2X0
 
-I've reviewed 127 of these films on this site, and my favorites are full of these exceptions: _Jaws_, _The Truman Show_, <a href="/reviews/alien/" target="_blank" rel="noopener"><em>Alien</em></a> and <a href="/reviews/interstellar/" target="_blank" rel="noopener"><em>Interstellar</em></a> all kept less than a third of their scripts, and I gave _Jaws_ and _The Truman Show_ five stars.
+I've reviewed 127 of these films on this site, and my favorites are full of these exceptions: _Jaws_, _The Truman Show_ and <a href="/reviews/alien/" target="_blank" rel="noopener"><em>Alien</em></a> all kept less than a third of their scripts, and I gave _Jaws_ and _The Truman Show_ five stars.
 
 ## The directors who can wrangle it
 
@@ -161,15 +171,15 @@ On _Jaws_, Spielberg [called the shoot](https://theasc.com/article/on-location-w
 
 https://www.youtube.com/watch?v=2DeOnb2DvdY
 
-![Dot chart: share of each film's script said word for word, for six directors. Joel Coen, 19 films: median 73%. Billy Wilder, 5 films: median 81%. Christopher Nolan, 11 films: median 67%, from Interstellar at 9% to Dunkirk at 80%. Quentin Tarantino, 9 films: median 48%. Martin Scorsese, 16 films: median 48%. Steven Spielberg, 21 films: median 37%, from The Post at 7% to War Horse at 96%.](/images/blog/script-vs-screen/chart-directors.svg)
+![Dot chart: the share of each film's script said word for word on screen, for six well-known directors I picked. Joel Coen (writes his own scripts), 19 films: median 73%, from Intolerable Cruelty at 27% to The Tragedy of Macbeth at 90%. Billy Wilder (writes his own scripts), 5 films: median 81%, from The Lost Weekend at 78% to The Private Life of Sherlock Holmes at 85%. Christopher Nolan (wrote 10 of these 11), 11 films: median 67%, from Interstellar at 9% (an early 2008 draft) to Dunkirk at 80%. Quentin Tarantino (writes his own scripts), 9 films: median 48%, from Django Unchained at 30% to Pulp Fiction at 74%. Martin Scorsese (mostly shoots other writers' scripts), 16 films: median 48%, from Raging Bull at 21% to Casino at 77%. Steven Spielberg (mostly shoots other writers' scripts), 21 films: median 37%, from The Post at 7% to War Horse at 96%. A dashed line marks all films, at 42%.](/images/blog/script-vs-screen/chart-directors-writers.svg)
 
-The Coens and Billy Wilder stay close to the page almost every time: 17 of the Coens' 19 films keep more than 60% of their scripts. Spielberg's range is the widest of the six.
+The Coens and Billy Wilder stay close to the page almost every time: 17 of the Coens' 19 films keep more than 60% of their scripts. Spielberg's range is the widest of the six. I picked these six because they're well known. Among the 95 directors with five or more films in the study, the typical one keeps 47%; the Coens and Wilder are in the top ten, and Spielberg is 65th. Four of the six write their own scripts (Nolan wrote 10 of his 11 here, all but _Insomnia_). Across all 2,112 films, writer-directors keep 49% of their scripts and everyone else 37%. Tarantino is the exception, at the same 48% as Scorsese.
 
 Christopher McQuarrie works the same way on the _Mission: Impossible_ films. On _Rogue Nation_ he told [Film Comment](https://www.filmcomment.com/interview-christopher-mcquarrie/), "I was constantly rewriting the script and trying to find the end of the movie," and it worked. Simon Pegg [described](https://ca.news.yahoo.com/mission-impossible-star-simon-pegg-210000097.html) the later films as "a fly by the seat of your pants way of working," and the last one, _The Final Reckoning_, didn't work for me.
 
 ## Where I land
 
-When you hear that a movie was "found on set" or rewritten through the shoot, the odds are against it. What subtitles can't tell me is which way it runs: whether rewriting sinks films, or troubled productions both rewrite and turn out badly.
+When you hear that a movie was "found on set" or rewritten through the shoot, the odds are a little against it. What subtitles can't tell me is which way it runs: whether rewriting sinks films, or troubled productions both rewrite and turn out badly.
 
 ## How I counted
 
@@ -177,34 +187,34 @@ I didn't set out to study script rewrites. I run [Bechdel Script Test](https://b
 
 ![How each film is scored, on one line from Blade Runner. The script has Pris say "I have some, but I have to find out where they are staying." The subtitles have "I have some, but I have to find them." Lined up word by word, in order, 8 of the script's 13 words are said; a word counts only if most of the film's subtitle versions have it. Blade Runner's whole script scores 19%.](/images/blog/script-vs-screen/diagram-counting.svg)
 
-For each film I took the share of the script's dialogue words that turn up in the English subtitles in the same order. A reworded line counts as lost, so this measures exact wording, not plot. Subtitles shorten speech, so I listened to 100 lines my tool called cut or reworded, in the films themselves; about nine in ten were.
+For each film I took the share of the script's dialogue words that turn up in the English subtitles in the same order. A reworded line counts as lost, so this measures exact wording, not plot. Subtitles shorten speech, so I listened to 100 lines my tool called cut or reworded, in the films themselves; about nine in ten were. Cheap films don't get sloppier subtitles here: the subtitle versions of better-rated films agree with each other slightly less, and on the 1,860 films whose versions agree 80% or more, the pattern is the same. Only dialogue counts, so cut action and description don't show up.
 
-The limits: subtitles aren't a transcript, and "not in the script" means not in the draft I had. A single film's score depends on which version of its script is online: Judd Apatow's _Knocked Up_ kept 96% of its script and his _Funny People_ 11%, and the _Knocked Up_ script online is probably a transcript, so trust the patterns more than any one dot. Scripts online skew popular, American and recent. Ratings are IMDb's, as of November 2026. I couldn't find a good explanation for why war and sport movies sit at the bottom with action. The method and every check are in [METHODS.md](https://github.com/JoeKarlsson/bechdel-test/blob/main/docs/page-vs-screen/METHODS.md).
+The limits: subtitles aren't a transcript, and "not in the script" means not in the draft I had. A single film's score depends on which version of its script is online: Judd Apatow's _Knocked Up_ kept 96% of its script and his _Funny People_ 11%, and the _Knocked Up_ script online is probably a transcript, so trust the patterns more than any one dot. I could date only 771 of the 2,112 scripts as shooting scripts or early drafts. _Interstellar_'s 9% is one of the undated ones, and it turns out to be Jonathan Nolan's 2008 draft, written when Spielberg was attached and rewritten before the shoot, so its score measures that rewrite rather than anything changed on set. Scripts online skew popular, American and recent. Ratings are IMDb's, as of November 2026. I couldn't find a good explanation for why war and sport movies sit at the bottom with action. The method and every check are in [METHODS.md](https://github.com/JoeKarlsson/bechdel-test/blob/main/docs/page-vs-screen/METHODS.md).
 
 ## The films in this post
 
 <details>
 <summary>Show all 17 films</summary>
 
-| Film                     | Kept | IMDb | Year | My review                                                                                             |
-| ------------------------ | ---: | ---: | ---: | ----------------------------------------------------------------------------------------------------- |
-| Shrek                    |  97% |  7.9 | 2001 |                                                                                                       |
-| The Princess Bride       |  97% |  8.0 | 1987 |                                                                                                       |
-| Up                       |  96% |  8.3 | 2009 |                                                                                                       |
-| The Dark Knight          |  77% |  9.1 | 2008 |                                                                                                       |
-| The Shawshank Redemption |  71% |  9.3 | 1994 |                                                                                                       |
-| Taxi Driver              |  27% |  8.2 | 1976 |                                                                                                       |
-| Jaws                     |  26% |  8.1 | 1975 | <a href="/reviews/jaws/" target="_blank" rel="noopener">5 stars</a>                                   |
-| Alien                    |  22% |  8.4 | 1979 | <a href="/reviews/alien/" target="_blank" rel="noopener">4.5 stars</a>                                |
-| Blade Runner             |  19% |  8.1 | 1982 |                                                                                                       |
-| The Truman Show          |  19% |  8.2 | 1998 | <a href="/reviews/the-truman-show/" target="_blank" rel="noopener">5 stars</a>                        |
-| Anchorman                |  18% |  7.1 | 2004 | <a href="/reviews/anchorman-the-legend-of-ron-burgundy/" target="_blank" rel="noopener">4.5 stars</a> |
-| Battlefield Earth        |  17% |  2.5 | 2000 |                                                                                                       |
-| Step Brothers            |  15% |  6.9 | 2008 |                                                                                                       |
-| Apocalypse Now           |  10% |  8.4 | 1979 |                                                                                                       |
-| Interstellar             |   9% |  8.7 | 2014 | <a href="/reviews/interstellar/" target="_blank" rel="noopener">4.5 stars</a>                         |
-| Inspector Gadget         |   7% |  4.2 | 1999 |                                                                                                       |
-| Bridesmaids              |   6% |  6.8 | 2011 |                                                                                                       |
+| Film                      | Kept | IMDb | Year | My review                                                                                             |
+| ------------------------- | ---: | ---: | ---: | ----------------------------------------------------------------------------------------------------- |
+| Shrek                     |  97% |  7.9 | 2001 |                                                                                                       |
+| The Princess Bride        |  97% |  8.0 | 1987 |                                                                                                       |
+| Up                        |  96% |  8.3 | 2009 |                                                                                                       |
+| The Dark Knight           |  77% |  9.1 | 2008 |                                                                                                       |
+| The Shawshank Redemption  |  71% |  9.3 | 1994 |                                                                                                       |
+| Taxi Driver               |  27% |  8.2 | 1976 |                                                                                                       |
+| Jaws                      |  26% |  8.1 | 1975 | <a href="/reviews/jaws/" target="_blank" rel="noopener">5 stars</a>                                   |
+| Alien                     |  22% |  8.4 | 1979 | <a href="/reviews/alien/" target="_blank" rel="noopener">4.5 stars</a>                                |
+| Blade Runner              |  19% |  8.1 | 1982 |                                                                                                       |
+| The Truman Show           |  19% |  8.2 | 1998 | <a href="/reviews/the-truman-show/" target="_blank" rel="noopener">5 stars</a>                        |
+| Anchorman                 |  18% |  7.1 | 2004 | <a href="/reviews/anchorman-the-legend-of-ron-burgundy/" target="_blank" rel="noopener">4.5 stars</a> |
+| Battlefield Earth         |  17% |  2.5 | 2000 |                                                                                                       |
+| Step Brothers             |  15% |  6.9 | 2008 |                                                                                                       |
+| Apocalypse Now            |  10% |  8.4 | 1979 |                                                                                                       |
+| Interstellar (2008 draft) |   9% |  8.7 | 2014 | <a href="/reviews/interstellar/" target="_blank" rel="noopener">4.5 stars</a>                         |
+| Inspector Gadget          |   7% |  4.2 | 1999 |                                                                                                       |
+| Bridesmaids               |   6% |  6.8 | 2011 |                                                                                                       |
 
 </details>
 

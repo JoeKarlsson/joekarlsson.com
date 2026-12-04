@@ -23,3 +23,45 @@ export function jkMark(x, y, width) {
 		`</g>`
 	);
 }
+
+/**
+ * Where the mark goes, given a function per mark size (largest first) that measures its candidate
+ * spots. Each size is measured only when an earlier step needs it: measuring is the slow part.
+ * A spot is { order, busy, near, inside }: `busy` is the share of off-background pixels in the
+ * mark's box plus a margin around it, `near` how many of those sit in the margin, `inside` how
+ * many sit under the mark itself. Lists are in corner-preference order.
+ *
+ * 1. A clear spot: nothing under the mark and nothing in its margin. Under 1% was the old bar,
+ *    and a single scatter dot is under 1% of the box, so the mark landed on data.
+ * 2. A tight spot: nothing under the mark, though its margin touches something. In a dense
+ *    chart the only empty room is a thin strip, such as between a frame and the top gridline,
+ *    where the margin always reaches the frame; the largest size that fits there, with the
+ *    least crowding around it, beats sitting on the data.
+ * 3. Nearly clear under the mark and its margin (the old bar).
+ * 4. The least busy full-size spot, which may cover data.
+ * `note` says which fallback was used, so the run can list the file for a look.
+ */
+export function pickSpot(sizes) {
+	const lists = [];
+	const all = () => sizes.map((measure, i) => (lists[i] ??= measure()));
+	for (const [i, measure] of sizes.entries()) {
+		const spots = (lists[i] ??= measure());
+		const clear = spots.find((s) => s.inside === 0 && s.near === 0);
+		if (clear) return { spot: clear, note: null };
+	}
+	for (const spots of all()) {
+		const empty = spots.filter((s) => s.inside === 0);
+		if (empty.length)
+			return {
+				spot: empty.reduce((a, b) => (b.near < a.near ? b : a)),
+				note: 'tight spot; the mark sits close to something',
+			};
+	}
+	for (const spots of all()) {
+		const nearly = spots.find((s) => s.busy < 0.01);
+		if (nearly)
+			return { spot: nearly, note: 'no empty margin; the mark may sit close to something' };
+	}
+	const least = all()[0].toSorted((a, b) => a.busy - b.busy)[0];
+	return { spot: least, note: `busy ${least.busy.toFixed(2)}; the mark covers part of the figure` };
+}

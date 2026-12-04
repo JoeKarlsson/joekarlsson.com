@@ -4,6 +4,27 @@ import { expect, test } from '@playwright/test';
 // one role="slider" tab stop over it, the arrows step through its marks, Escape closes the card.
 const POST = '/blog/best-picture-languages/';
 
+// Phone figures keep their text readable on the narrowest phones (dataviz review, 2026-12-03)
+for (const post of ['/blog/bechdel-test-movie-scripts/', '/blog/script-vs-screen/'])
+	for (const width of [320, 375])
+		test(`phone charts in ${post} render no text under 12px on a ${width}px screen`, async ({
+			page,
+		}) => {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto(post);
+			const smallest = await page.evaluate(() => {
+				let min = Infinity;
+				for (const svg of document.querySelectorAll<SVGSVGElement>('.prose .diagram-phone svg')) {
+					const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+					for (const text of svg.querySelectorAll('text'))
+						min = Math.min(min, parseFloat(getComputedStyle(text).fontSize) * scale);
+				}
+				return min;
+			});
+			expect(smallest).toBeGreaterThanOrEqual(11.99);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+		});
+
 test('a chart with hover cards opens them from the keyboard', async ({ page }) => {
 	await page.goto(POST);
 	const slider = page.locator('.prose .diagram-wide [role="slider"]').first();

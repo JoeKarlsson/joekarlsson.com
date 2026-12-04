@@ -25,7 +25,7 @@ import rehypeNewsletterMiddle from './src/plugins/rehype-newsletter-middle.mjs';
 import rehypeNoWidows from './src/plugins/rehype-no-widows.mjs';
 import rehypePaperCitations, { rehypePaperRaw } from './src/plugins/rehype-paper-citations.mjs';
 import rehypeLazyImages from './src/plugins/rehype-lazy-images.mjs';
-import rehypePostPreviews from './src/plugins/rehype-post-previews.mjs';
+import rehypePostPreviews, { previewFingerprint } from './src/plugins/rehype-post-previews.mjs';
 import rehypeSpoilers from './src/plugins/rehype-spoilers.mjs';
 import rehypeStrayThoughts from './src/plugins/rehype-stray-thoughts.mjs';
 import rehypeYouTubeEmbed from './src/plugins/rehype-youtube-embed.mjs';
@@ -177,7 +177,9 @@ export default defineConfig({
 				// After spoilers: a spoiler picture's paragraph becomes its figure
 				rehypeFrames,
 				rehypeStrayThoughts,
-				rehypePostPreviews,
+				// The option is unused by the plugin: a changed title, date or header anywhere
+				// changes it, which makes Astro re-render the pages whose previews show it
+				[rehypePostPreviews, { pagesShown: previewFingerprint() }],
 				rehypeNoWidows,
 				rehypeSlug,
 				// After slug: a table's scroll box is named by the heading above it

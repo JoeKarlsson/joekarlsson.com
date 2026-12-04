@@ -31,16 +31,27 @@ The whole look (colors, type, motion, what Joe has turned down) is on one page: 
    box or the canvas, and on any arrow or callout that runs over text, runs
    through a box or ends buried inside one, naming the part. Fix layout, never the
    check.
-   Then add Joe's JK mark: `node scripts/watermark-diagrams.mjs public/images/blog/<slug>/*.svg`
-   puts it in each figure's clearest spot inside the frame (DECISIONS 2026-11-24).
-   A render rewrites the file without it, so run this after every render;
-   `tests/watermark.test.ts` fails on any diagram missing it.
+   The render then adds Joe's JK mark itself (`scripts/watermark-diagrams.mjs`, which
+   puts it in each figure's clearest spot inside the frame, DECISIONS 2026-11-24; it
+   needs the network for fonts). `tests/watermark.test.ts` fails on any diagram missing it.
 5. **Swap the post's images** for `![alt](/images/blog/<slug>/<name>.svg)`, one per
    figure, alt text written for the post. Delete the old image files in the same
-   change once nothing else references them.
+   change once nothing else references them. A chart drawn from a data file (it reads
+   JSON or imports a sibling `_chart.mjs`) computes its alt from the data: the markdown
+   alt must be that string exactly, and edits to the wording go in the module
+   (`tests/chart-alt-sync.test.ts`).
 6. **Check the built page**: `rm -rf .astro node_modules/.astro` (the plugin reads public/
    from disk, which Astro's cache doesn't track), `npx astro build`, serve `dist/`
    on a free port, and look at the figure at 1280px, at 390px and in the lightbox.
+   For social posts, `npm run diagrams:social -- <slug> --out <dir> [--only name,name]`
+   exports each desktop figure as `<name>.jpg` (about 2400px, on black) at the frame
+   where its animations end; a plain screenshot of an animated chart is its empty first frame.
+7. **Data review**: any chart, table or figure that shows numbers or a process gets the
+   `dataviz-reviewer` agent on the built page (post URL, figure names, the
+   `scripts/diagrams/<slug>/` folder and its data files). Fix its High and Medium findings
+   before Joe sees the figure, and run it again before the post ships if the figure changed.
+   The Stop hook holds the session until it has run. Why: readers on Threads picked apart
+   the script-vs-screen charts after they shipped (2026-12-03).
 
 ## Style rules
 

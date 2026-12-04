@@ -79,8 +79,26 @@ function scalePath(d, k, dy = 0) {
 	});
 }
 
+// Joe's hand-drawn marks, traced with potrace from his sketchbook (brand/source/hand/*.png,
+// cleaned scans). They were traced from upside-down copies, so the paths are already y-down
+// and the file's flipping transform is ignored. Scaled so the whole mark is CAP tall.
+export function handMark(file) {
+	const svg = readFileSync(join(ROOT, 'brand/source/hand', file), 'utf8');
+	const [, , w, h] = svg
+		.match(/viewBox="([^"]+)"/)[1]
+		.split(' ')
+		.map(Number);
+	const d = [...svg.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1].replace(/\s+/g, ' ')).join(' ');
+	const k = CAP / h;
+	return { d: scalePath(d, k), width: +(w * k).toFixed(2), height: CAP };
+}
+
 // The marks, each as { d, width, height }
 const MARKS = {
+	// The fat-marker JK: favicons and the phone nav (DECISIONS.md 2026-12-02)
+	'hand-jk': () => handMark('jk.svg'),
+	// The one-line "Joe Karlsson": the desktop nav (DECISIONS.md 2026-12-02)
+	'hand-signature': () => handMark('signature.svg'),
 	jk: () => {
 		const { d, width } = textPath('JK');
 		return { d, width, height: CAP };
@@ -140,12 +158,13 @@ function logoSvg({
 	frame = 0,
 	square = false,
 	strokeOverride,
+	padOverride,
 }) {
 	const m = MARKS[mark]();
 	const t = THEMES[theme];
 	const s = STYLES[style];
 	const stroke = strokeOverride ?? s.stroke;
-	const pad = s.sparkles ? 26 : 14;
+	const pad = padOverride ?? (s.sparkles ? 26 : 14);
 	let w = m.width + pad * 2;
 	let h = m.height + pad * 2;
 	let ox = pad;
@@ -206,8 +225,8 @@ export function toIco(pngs, sizes) {
 }
 
 // PNG widths per mark: big enough for slides and print-ish use
-const PNG_WIDTH = { jk: 1024, name: 2000, stacked: 1200 };
-const ANIMATED_WIDTH = { jk: 400, name: 900, stacked: 600 };
+const PNG_WIDTH = { jk: 1024, name: 2000, stacked: 1200, 'hand-jk': 1024, 'hand-signature': 2000 };
+const ANIMATED_WIDTH = { jk: 400, name: 900, stacked: 600, 'hand-jk': 400, 'hand-signature': 900 };
 
 let page;
 // The SVG drawn at `width` px wide in Chromium, as a PNG buffer (transparent where it has no bg)
@@ -476,8 +495,13 @@ async function main() {
 		}
 	}
 
-	// Favicons: the JK on black, edge to edge, with an outline heavy enough to survive 16px
-	const favicon = logoSvg({ mark: 'jk', theme: 'on-black', square: true, strokeOverride: 4.2 });
+	// Favicons: the hand-drawn JK on black, edge to edge, with an outline heavy enough to survive 16px
+	const favicon = logoSvg({
+		mark: 'hand-jk',
+		theme: 'on-black',
+		square: true,
+		strokeOverride: 4.2,
+	});
 	writeFileSync(join(ROOT, 'public/favicon.svg'), favicon);
 	for (const [file, size] of [
 		['favicon-16x16', 16],
@@ -493,6 +517,36 @@ async function main() {
 	const icoPngs = [];
 	for (const size of icoSizes) icoPngs.push(await rasterize(favicon, size));
 	writeFileSync(join(ROOT, 'public/favicon.ico'), toIco(icoPngs, icoSizes));
+	// Maskable icons for Android's shaped masks: the whole JK and its outline inside the
+	// safe circle (radius 40% of the side). The JK's half-diagonal plus outline is ~94 units,
+	// so the side needs ~235: pad 46 around its 146-unit width.
+	const maskable = logoSvg({
+		mark: 'hand-jk',
+		theme: 'on-black',
+		square: true,
+		strokeOverride: 4.2,
+		padOverride: 46,
+	});
+	for (const size of [192, 512]) {
+		await sharp(await rasterize(maskable, size)).toFile(
+			join(ROOT, 'public', `maskable-${size}.png`),
+		);
+	}
+	// The site draws the hand marks inline: the nav (src/components/Logo.astro) and the tilted
+	// Joe over KARLSSON in the author block (src/components/AuthorBio.astro)
+	writeFileSync(
+		join(ROOT, 'src/data/hand-logo.json'),
+		// Tab-indented, as prettier formats it, so a rerun leaves the file unchanged
+		`${JSON.stringify(
+			{
+				jk: MARKS['hand-jk'](),
+				signature: MARKS['hand-signature'](),
+				joe: handMark('joe.svg'),
+			},
+			null,
+			'\t',
+		)}\n`,
+	);
 	await writeEmailSignature();
 	await browser.close();
 	writeFileSync(join(ROOT, 'brand/index.html'), galleryHtml());

@@ -58,6 +58,7 @@ marginNotes:
     alt: 'My two CyberPower OR1500PFCRT2U rack UPSes stacked on the living room rug, just out of the box'
 heroVideo: '/images/blog/homelab-two-years-later/archival-ea921b10.mp4'
 mastheadImage: '/images/blog/homelab-two-years-later/archival-ea921b10.webp'
+newsletterAsk: 'Anything I write up from that list goes out in my newsletter, Works on My Machine. Leave your email if you want to hear how it goes.'
 ---
 
 Two years ago I bought a $200 ThinkServer off Facebook Marketplace, put Proxmox on it, ran about 15 containers, and wrote an [original homelab post](/blog/how-to-get-started-building-a-homelab-server/) telling everyone that was all a homelab needed.

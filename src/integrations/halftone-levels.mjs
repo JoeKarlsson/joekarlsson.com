@@ -4,9 +4,11 @@
 // picture paints pink on the first frame with no script. A video is measured from its poster.
 // The dev server skips this, so there every picture is pink at its plain levels.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { mapWithConcurrency } from './map-with-concurrency.mjs';
 
 const SAMPLE_SIZE = 32;
 // Ignore the darkest and brightest 2% when finding a picture's range
@@ -103,15 +105,19 @@ export default function halftoneLevels() {
 					if (!cache.has(file)) cache.set(file, measureLevels(file));
 					return cache.get(file);
 				};
-				let pages = 0;
-				for (const file of htmlFiles(root)) {
-					const html = readFileSync(file, 'utf8');
-					const leveled = await withHalftoneLevels(html, levelsFor);
-					if (leveled !== html) {
+				// A core each: one page after another, every picture's decode waited on the last
+				const changed = await mapWithConcurrency(
+					htmlFiles(root),
+					availableParallelism(),
+					async (file) => {
+						const html = readFileSync(file, 'utf8');
+						const leveled = await withHalftoneLevels(html, levelsFor);
+						if (leveled === html) return false;
 						writeFileSync(file, leveled);
-						pages++;
-					}
-				}
+						return true;
+					},
+				);
+				const pages = changed.filter(Boolean).length;
 				logger.info(`Pink levels for ${cache.size} pictures on ${pages} pages`);
 			},
 		},

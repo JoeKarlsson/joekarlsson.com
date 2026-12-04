@@ -1,14 +1,28 @@
 // Dickens, 1 of 19 (one copy of each work): each book taken for someone else flies from his shelf
 // to that author; the one matched to him stays put. Five land on Robert E. Howard.
-import { COLORS, DATA, MUTED, PANEL, easeOut, label, layers, n, panel, prog } from './_chart.mjs';
+import {
+	COLORS,
+	DATA,
+	MUTED,
+	PANEL,
+	easeOut,
+	label,
+	layers,
+	n,
+	panel,
+	prog,
+	withSource,
+} from './_chart.mjs';
 
 const D = DATA.dickens;
 const WHO = Object.entries(D.mistaken_for); // largest first, as the data lists them
 const T0 = 0.5;
 const EACH = 0.16;
 
-export const alt =
-	'Charles Dickens is 1 of 19: going by punctuation alone, one of his 19 books is matched to him and stays on his shelf. Each of the other 18 flies to the author it was taken for: Robert E. Howard 5, Fyodor Dostoyevsky 2, Alexandre Dumas 2, Lord Byron 2, and one each to Jules Verne, Robert Louis Stevenson, Edgar Allan Poe, Jacob Grimm, Leo Tolstoy, John Milton and Charles Darwin.';
+const several = WHO.filter(([, k]) => k > 1).map(([name, k]) => `${name} ${k}`);
+const ones = WHO.filter(([, k]) => k === 1).map(([name]) => name);
+const listed = (names) => `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+export const alt = `Charles Dickens is ${D.right} of ${D.books}: going by punctuation alone, one of his ${D.books} books is matched to him and stays on his shelf. Each of the other ${D.books - D.right} flies to the author it was taken for: ${several.join(', ')}, and one each to ${listed(ones)}.`;
 
 function chart(f, { W, H, phone }) {
 	const bw = phone ? 9 : 14;
@@ -147,5 +161,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 440, draw: (f) => chart(f, { W: 640, H: 440, phone: false }) };
-export const phone = { height: 490, draw: (f) => chart(f, { W: 360, H: 490, phone: true }) };
+export const desktop = withSource(
+	{ height: 440, draw: (f) => chart(f, { W: 640, H: 440, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 490, draw: (f) => chart(f, { W: 360, H: 490, phone: true }) },
+	true,
+);

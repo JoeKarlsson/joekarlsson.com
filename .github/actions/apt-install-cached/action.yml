@@ -1,0 +1,45 @@
+name: Install apt packages from GitHub's cache
+description: >
+  Installs Ubuntu packages without asking Ubuntu's mirror, which stalled CI's installs for
+  13 minutes (2026-12-02) and again (2026-12-03), holding every deploy behind them. The cache
+  holds the .debs and the package lists they were chosen from: the runner image's own lists
+  already name versions the mirror has dropped, so the .debs alone never installed offline.
+  The key follows the runner image and the package list; a miss downloads them once.
+inputs:
+  packages:
+    description: Space-separated package names
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+      run: echo "key=apt-lists-$ImageOS-$ImageVersion-${PACKAGES// /-}" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/apt-cache
+        key: ${{ steps.key.outputs.key }}
+    - shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+      run: |
+        archives="$HOME/apt-cache/archives" lists="$HOME/apt-cache/lists"
+        mkdir -p "$archives/partial" "$lists"
+        # shellcheck disable=SC2086 # PACKAGES is a word list
+        apt_install() { sudo apt-get install -y -o Dir::Cache::Archives="$archives" "$@" $PACKAGES; }
+        if [[ -n "$(ls -A "$lists")" ]]; then
+          sudo cp -a "$lists/." /var/lib/apt/lists/
+          apt_install --no-download || {
+            echo "::warning::The apt cache for this runner image didn't install offline: asking the mirror"
+            sudo apt-get update && apt_install
+          }
+        else
+          echo "::notice::No apt cache for this runner image yet: downloading $PACKAGES once"
+          sudo apt-get update
+          apt_install
+          sudo cp -a /var/lib/apt/lists/. "$lists/"
+        fi
+        # apt leaves its locks root-only, and the cache can't save what it can't read
+        sudo chown -R "$USER" "$HOME/apt-cache"

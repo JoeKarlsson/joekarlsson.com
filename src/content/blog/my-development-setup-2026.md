@@ -290,7 +290,7 @@ At work I've had five agents in one docs repo at once, each in its own worktree:
 
 More agents doesn't mean less review. My repos have tests, I read all the code before it merges, and on a collaborative project other people review and test it too.
 
-I wrote about what working this way feels like in [Rereading Hackers and Painters as a painter who codes with AI agents](/blog/hackers-and-painters-ai-agents/).
+I wrote about what working this way feels like in [why coding with AI agents feels like painting](/blog/hackers-and-painters-ai-agents/).
 
 ### Status line: which pane is which
 

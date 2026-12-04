@@ -225,6 +225,34 @@ test('review search finds a curled title from a straight-quote query', async ({ 
 	await expect(page.locator('[data-search]:visible').first()).toContainText('Kiki’s');
 });
 
+// Folded posters wait in an inert template (they cost /reviews/ its Lighthouse blocking-time
+// budget as live DOM) and become full posters when shown
+test('review posters past the first page load folded and unfold on Show more', async ({ page }) => {
+	await page.goto('/reviews/');
+	const firstFolded = page.locator('[data-review-grid] > li').nth(48);
+	await expect(firstFolded).toHaveAttribute('hidden', 'until-found');
+	expect(await page.locator('[data-review-grid] > li[hidden] img').count()).toBe(0);
+	await page.getByRole('button', { name: 'Show more reviews' }).click();
+	await expect(firstFolded.locator('img')).toBeVisible();
+	await expect(firstFolded.locator('a')).toBeFocused();
+});
+
+// A link into a folded poster's title (a search result's #:~:text=) unfolds it and lands on it
+test('a text-fragment link to a folded review poster scrolls to the unfolded poster', async ({
+	page,
+	browserName,
+}) => {
+	test.skip(browserName === 'webkit', 'WebKit has no hidden="until-found"');
+	await page.goto('/reviews/');
+	const folded = page.locator('[data-review-grid] > li[hidden]').nth(200);
+	const title = (await folded.locator('a').textContent())!.trim();
+	// A text fragment applies only on a fresh load; "-" is part of its syntax
+	await page.goto('about:blank');
+	await page.goto(`/reviews/#:~:text=${encodeURIComponent(title).replaceAll('-', '%2D')}`);
+	const poster = page.locator('[data-review-grid] > li', { hasText: title }).first();
+	await expect(poster.locator('img')).toBeInViewport();
+});
+
 // DECISIONS.md 2026-11-22: clicking a heading gives the link to its section
 test('clicking a post heading puts its section link in the address bar and copies it', async ({
 	page,

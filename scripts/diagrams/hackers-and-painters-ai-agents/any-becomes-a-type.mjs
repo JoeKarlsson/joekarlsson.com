@@ -15,7 +15,7 @@ import {
 } from './_sketch.mjs';
 
 export const alt =
-	'The function signature makeTape(template, film: any). A pencil scribbles out the word any and writes ShelfFilm above it, one letter at a time. Then it clears and starts again.';
+	'The function signature makeTape(template, film: any). A pencil scribbles out the word any and writes ShelfFilm above it, one letter at a time. It holds on ShelfFilm above the scribbled-out any, then clears and starts again.';
 
 const MONO = "var(--font-jetbrains-mono, 'JetBrains Mono'), Menlo, monospace";
 const BEFORE = 'makeTape(template, film: ';

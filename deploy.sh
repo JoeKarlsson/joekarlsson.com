@@ -7,6 +7,10 @@ export NVM_DIR="$HOME/.nvm"
 
 # The main checkout, even when this runs from a worktree: .env and node_modules live there
 MAIN_DIR=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+# This checkout's scripts, absolute so they still resolve after a cd
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+# Each phase's time against its budget, printed at the end (scripts/deploy-phases.sh)
+source "$SCRIPT_DIR/scripts/deploy-phases.sh"
 
 if [[ -f "$MAIN_DIR/.env" ]]; then
     set -a
@@ -14,6 +18,20 @@ if [[ -f "$MAIN_DIR/.env" ]]; then
     set +a
 fi
 SITE_URL="https://www.joekarlsson.com"
+
+# The CI wait and the now-feed both call api.github.com. A stuck entry in the Mac's DNS cache
+# made both time out while dig still answered, and gh only said "check your internet
+# connection" (2026-12-02), so name the cause before either runs.
+if [[ "${SKIP_CI:-}" != "1" || "${SKIP_NOW_REFRESH:-}" != "1" ]] &&
+    ! curl -s --max-time 8 -o /dev/null https://api.github.com/zen; then
+    if [[ -z "$(dscacheutil -q host -a name api.github.com)" && -n "$(dig +short +time=3 +tries=1 api.github.com)" ]]; then
+        echo "ERROR: DNS servers answer for api.github.com but this Mac's DNS cache doesn't. Flush it, then deploy:" >&2
+        echo "  sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder" >&2
+    else
+        echo "ERROR: can't reach api.github.com, which the CI wait and the now-feed need. Check this network, then https://www.githubstatus.com" >&2
+    fi
+    exit 1
+fi
 
 # Every deploy ships the newest origin/main, so one deploy carries every session's
 # pushed commits. This session's own commits must be on origin first, so the live
@@ -24,7 +42,7 @@ UNPUSHED=$(git log origin/main..HEAD --format='%h %s' | grep -v ' chore: Refresh
 # The exemption is for the snapshot only: a commit with that subject that touches
 # anything else still has to be pushed first (security audit run-1)
 for SNAPSHOT_SHA in $(git log origin/main..HEAD --format='%h %s' | grep ' chore: Refresh now-feed snapshot$' | cut -d' ' -f1); do
-    if git diff-tree --no-commit-id --name-only -r "$SNAPSHOT_SHA" | grep -qvE '^(src/data/now-feed\.json|public/images/now/)'; then
+    if grep -qvE '^(src/data/now-feed\.json|public/images/now/)' < <(git diff-tree --no-commit-id --name-only -r "$SNAPSHOT_SHA"); then
         UNPUSHED+=$'\n'"$SNAPSHOT_SHA touches files outside the now-feed snapshot"
     fi
 done
@@ -34,38 +52,42 @@ if [[ -n "$UNPUSHED" ]]; then
     exit 1
 fi
 TARGET=$(git rev-parse origin/main)
-
-# Wait for CI before taking the deploy lock: holding the lock through the CI wait
-# made every other session's deploy fail for ten minutes at a time (2026-11-14).
-# A red CI stops the deploy (scripts/wait-for-ci.sh). SKIP_CI=1 ships without
-# waiting, for when GitHub's runners are down.
-if [[ "${SKIP_CI:-}" == "1" ]]; then
-    echo "SKIP_CI=1: deploying without waiting for GitHub CI"
-else
-    bash "$(dirname "$0")/scripts/wait-for-ci.sh" "$TARGET"
-fi
-
-# One deploy at a time; a second one waits its turn (scripts/deploy-lock.sh)
 LOCK_DIR="$(git rev-parse --path-format=absolute --git-common-dir)/deploy.lock"
-source "$(dirname "$0")/scripts/deploy-lock.sh"
-take_deploy_lock "$LOCK_DIR"
 
 # Already live: a deploy that ran while this one waited shipped this commit or a newer
 # one. Deploying it again would only redo the work, and an older commit would undo theirs.
-# FORCE_DEPLOY=1 deploys anyway, for a fresh now-feed with nothing new to ship.
-LIVE=$(curl -sf --max-time 20 "$SITE_URL/deployed-commit.txt?deploy=$(date +%s)" | tr -dc '0-9a-f' || true)
-if [[ "${FORCE_DEPLOY:-}" != "1" && -n "$LIVE" ]] && git cat-file -e "$LIVE^{commit}" 2>/dev/null &&
-    git merge-base --is-ancestor "$TARGET" "$LIVE"; then
-    echo "Already live: $SITE_URL runs ${LIVE:0:8}, which includes ${TARGET:0:8}. Nothing to deploy (FORCE_DEPLOY=1 to deploy anyway)."
-    exit 0
-fi
+# FORCE_DEPLOY=1 deploys anyway, for a fresh now-feed with nothing new to ship. Checked
+# before building, so a deploy with nothing to ship skips the build, and again under the lock.
+exit_if_already_live() {
+    local live
+    live=$(curl -sf --max-time 20 "$SITE_URL/deployed-commit.txt?deploy=$(date +%s)" | tr -dc '0-9a-f' || true)
+    if [[ "${FORCE_DEPLOY:-}" != "1" && -n "$live" ]] && git cat-file -e "$live^{commit}" 2>/dev/null &&
+        git merge-base --is-ancestor "$TARGET" "$live"; then
+        echo "Already live: $SITE_URL runs ${live:0:8}, which includes ${TARGET:0:8}. Nothing to deploy (FORCE_DEPLOY=1 to deploy anyway)."
+        exit 0
+    fi
+}
+exit_if_already_live
 
 # Build from a clean copy of that commit, never from the working tree. Other sessions
 # share this checkout, and building it shipped whatever they had half-finished on disk
 # (2026-11-07). Anything not committed and pushed doesn't ship.
 BUILD_DIR=$(mktemp -d "${TMPDIR:-/tmp}/joekarlsson-deploy.XXXXXX")
+BUILD_LOG="$BUILD_DIR.build.log"
+BUILD_PID=""
+LOCK_TAKEN=0
 git worktree add --quiet --detach "$BUILD_DIR" "$TARGET"
-trap 'rm -rf "$LOCK_DIR"; cd "$MAIN_DIR" && git worktree remove --force "$BUILD_DIR"' EXIT
+# The lock is only removed once this deploy holds it: before that it's another deploy's
+cleanup() {
+    # A deploy that stopped shows how far it got and how long each step took
+    if [[ -z "${DEPLOY_PHASES_PRINTED:-}" ]]; then print_phases; fi
+    # The whole group: killing the subshell alone left npm and Astro building on their own
+    if [[ -n "$BUILD_PID" ]]; then kill -- "-$BUILD_PID" 2>/dev/null || true; fi
+    if [[ "$LOCK_TAKEN" == "1" ]]; then rm -rf "$LOCK_DIR"; fi
+    cd "$MAIN_DIR" && git worktree remove --force "$BUILD_DIR"
+    rm -f "$BUILD_LOG"
+}
+trap cleanup EXIT
 # The build borrows the main checkout's node_modules, so it must have been installed
 # from the lockfile being built, not one another session changed (security audit run-1)
 if ! cmp -s "$MAIN_DIR/package-lock.json" "$BUILD_DIR/package-lock.json"; then
@@ -75,36 +97,79 @@ if ! cmp -s "$MAIN_DIR/package-lock.json" "$BUILD_DIR/package-lock.json"; then
 fi
 # Link each package, not the whole folder, so the build's Astro and Vite caches (.astro,
 # .vite) start empty in the build copy and never touch the ones other sessions are using in
-# the main checkout. .cache holds the image variants, each checked against its source's bytes.
+# the main checkout. .cache holds the image variants, each checked against its source's bytes
+# and written atomically, so two builds can share it (src/integrations/responsive-images.mjs).
 mkdir -p "$MAIN_DIR/node_modules/.cache" "$BUILD_DIR/node_modules"
 for entry in "$MAIN_DIR"/node_modules/* "$MAIN_DIR"/node_modules/.bin "$MAIN_DIR"/node_modules/.cache; do
     ln -s "$entry" "$BUILD_DIR/node_modules/"
 done
 if [[ -f "$MAIN_DIR/.env" ]]; then cp "$MAIN_DIR/.env" "$BUILD_DIR/.env"; fi
 
-# Audiobookshelf and Prometheus are only reachable on the LAN, so the now-feed snapshot
-# is taken here, in the build copy, and baked into the build (it used to be committed in
-# the session's checkout, where it collided with every rebase). A failure stops the
-# deploy rather than shipping stale data. SKIP_NOW_REFRESH=1 builds with the committed
-# snapshot instead, for when a source is down or you're off the home network.
-if [[ "${SKIP_NOW_REFRESH:-}" == "1" ]]; then
-    echo "SKIP_NOW_REFRESH=1: deploying with the committed now-feed snapshot"
-else
-    echo "Refreshing now-feed snapshot..."
-    (cd "$BUILD_DIR" && npm run update:now)
-fi
-# Astro caches rendered markdown without tracking the diagram SVGs it inlines, so a
-# warm cache can ship old diagrams: the build copy's own .astro starts empty, so this builds cold
-cd "$BUILD_DIR"
-echo "Building a clean copy of $(git rev-parse --short HEAD)..."
-npm run build
+# The build runs while CI does: both take about three and a half minutes, and one after
+# the other they were most of a deploy. Nothing ships until CI passes and the build checks out.
+build_copy() {
+    local started=$SECONDS
+    cd "$BUILD_DIR"
+    # Audiobookshelf and Prometheus are only reachable on the LAN, so the now-feed snapshot
+    # is taken here, in the build copy, and baked into the build (it used to be committed in
+    # the session's checkout, where it collided with every rebase). A failure stops the
+    # deploy rather than shipping stale data. SKIP_NOW_REFRESH=1 builds with the committed
+    # snapshot instead, for when a source is down or you're off the home network.
+    if [[ "${SKIP_NOW_REFRESH:-}" == "1" ]]; then
+        echo "SKIP_NOW_REFRESH=1: deploying with the committed now-feed snapshot"
+    else
+        echo "Refreshing now-feed snapshot..."
+        npm run update:now
+    fi
+    # Astro caches rendered markdown without tracking the diagram SVGs it inlines, so a
+    # warm cache can ship old diagrams: the build copy's own .astro starts empty, so this builds cold
+    echo "Building a clean copy of $(git rev-parse --short HEAD)..."
+    npm run build
+    # The pre-push hook doesn't build, and a warm Astro cache can render a converted image
+    # as an <img> pointing at a file that no longer exists. Validate what is about to ship.
+    echo "Validating build output..."
+    npm run test:images
+    npm run test:caddyfile
+    echo "Build copy ready in $((SECONDS - started))s"
+}
+echo "Building ${TARGET:0:8} in the background (log: $BUILD_LOG)..."
+# set -m gives the build its own process group, which cleanup kills when CI fails
+set -m
+build_copy >"$BUILD_LOG" 2>&1 &
+BUILD_PID=$!
+set +m
+start_phase "CI wait (the build runs alongside)" 480
 
-# The pre-push hook doesn't build, and deploying does not have to go
-# through a push - and a warm Astro cache can render a converted image as an
-# <img> pointing at a file that no longer exists. Validate what is about to ship.
-echo "Validating build output..."
-npm run test:images
-npm run test:caddyfile
+# A red CI stops the deploy (scripts/wait-for-ci.sh). SKIP_CI=1 ships without waiting,
+# for when GitHub's runners are down. The lock comes after: holding it through the CI wait
+# made every other session's deploy fail for ten minutes at a time (2026-11-14).
+if [[ "${SKIP_CI:-}" == "1" ]]; then
+    echo "SKIP_CI=1: deploying without waiting for GitHub CI"
+else
+    bash "$SCRIPT_DIR/scripts/wait-for-ci.sh" "$TARGET"
+fi
+
+if ! wait "$BUILD_PID"; then
+    BUILD_PID=""
+    echo "ERROR: the build of ${TARGET:0:8} failed. The end of its log:" >&2
+    tail -40 "$BUILD_LOG" >&2
+    exit 1
+fi
+BUILD_PID=""
+grep -E '^(Refreshing|Building|Validating|SKIP_NOW_REFRESH)|page\(s\) built in' "$BUILD_LOG" || true
+
+add_phase "build (during the CI wait)" "$(sed -n 's/^Build copy ready in \([0-9]*\)s$/\1/p' "$BUILD_LOG")" 300
+
+# One deploy at a time; a second one waits its turn (scripts/deploy-lock.sh)
+start_phase "waiting for another deploy" 0
+source "$SCRIPT_DIR/scripts/deploy-lock.sh"
+take_deploy_lock "$LOCK_DIR"
+LOCK_TAKEN=1
+# take_deploy_lock sets its own EXIT trap; this one also removes the build copy
+trap cleanup EXIT
+exit_if_already_live
+cd "$BUILD_DIR"
+start_phase "build manifest" 20
 
 # The serving container is immutable — managed by OpenTofu.
 # Direct SSH/rsync/scp to the container is forbidden.
@@ -124,6 +189,7 @@ fi
 git rev-parse HEAD > dist/deployed-commit.txt
 node scripts/purge-urls.mjs write-manifest dist
 
+start_phase "purge list" 10
 # What to purge after the push: compare with the manifest the live site serves. A
 # query string sends the request past Cloudflare's cache to the origin, so this is
 # the build actually deployed. No live manifest (the first deploy with one, or the
@@ -134,6 +200,7 @@ curl -sf --max-time 20 "$SITE_URL/deploy-manifest.json?deploy=$(date +%s)" -o "$
 node scripts/purge-urls.mjs urls "$SITE_URL" dist "$LIVE_MANIFEST" > "$PURGE_LIST"
 echo "Files to purge after the push: $(grep -c . "$PURGE_LIST" || true) URL(s) ($(head -1 "$PURGE_LIST"))"
 
+start_phase "content hash and plan" 15
 # Update site_content_hash in terraform.tfvars so tofu detects the new build.
 # Hash every built file so any change (pages, images, video) triggers a push.
 # Without this, tofu sees no trigger change and skips push_content entirely;
@@ -172,12 +239,24 @@ INFRA_CHANGES=$(tofu -chdir="$TOFU_DIR" show -json "$TOFU_PLAN" |
 if [[ -n "$INFRA_CHANGES" ]]; then
     echo "ERROR: this deploy would also change infrastructure. Review and apply it from $TOFU_DIR first:" >&2
     echo "$INFRA_CHANGES" >&2
+    # 2026-12-01: a fleet-wide change to how provision_hash is computed re-ran provision with an
+    # unchanged script, and finding that out took a plan and a tofu console
+    # 2026-12-04: another session's committed but unapplied Wazuh snippet stopped a deploy, and
+    # naming it took a plan and three git logs; these are the files the provision renders from
+    echo "Recent commits to this service and the shared provision snippets it includes:" >&2
+    SHARED_SNIPPETS=$(grep -o 'shared/provision/[A-Za-z0-9_.-]*' "$TOFU_DIR/main.tf" | sort -u | sed 's|^|../../|')
+    # shellcheck disable=SC2086 # one path per snippet
+    git -C "$TOFU_DIR" log --format='  %h %cd %s' --date=format:'%Y-%m-%d %H:%M' -5 -- . $SHARED_SNIPPETS >&2
+    echo "A provision_hash formula change in main.tf re-runs an unchanged provision.sh.tpl, which is" >&2
+    echo "safe to apply with -target=null_resource.provision" >&2
     exit 1
 fi
+start_phase "content push" 60
 # terraform.tfvars loads again at apply time, so pass the same dist path the plan used
 tofu -chdir="$TOFU_DIR" apply -input=false -var-file=terraform.tfvars -var "site_dist_path=$BUILD_DIR/dist" "$TOFU_PLAN"
 
 echo "Deployed to origin server"
+start_phase "purge and verify live" 90
 
 # Purge what this deploy changed from Cloudflare, so HTML and CSS stay in sync
 # while unchanged images keep their cache (scripts/purge-urls.mjs)
@@ -257,10 +336,19 @@ echo "  all smoke checks passed"
 # script errors and desktop-only games loading on a phone (scripts/smoke-phone.mjs)
 # A burst of simultaneous origin requests, as a cold-cache /work/ makes: fails if a
 # rate limit in front of the site comes back (scripts/smoke-burst.mjs)
+start_phase "smoke checks" 90
 echo "Checking the site takes a burst of requests..."
 node scripts/smoke-burst.mjs "$SITE_URL"
 
 echo "Checking the site on an iPhone..."
 node scripts/smoke-phone.mjs "$SITE_URL"
 
+# Last, once the new build is verified live: Bing and the other IndexNow engines
+# recrawl the pages this deploy added, changed or removed (scripts/indexnow.mjs)
+start_phase "IndexNow" 30
+node scripts/indexnow.mjs dist "$LIVE_MANIFEST"
+
 echo "Done! Site available at $SITE_URL"
+print_phases
+DEPLOY_PHASES_PRINTED=1
+report_deploy_speed "${TARGET:0:8}"

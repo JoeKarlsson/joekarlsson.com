@@ -14,7 +14,7 @@ on:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   # The guides version last reviewed against; the check says when Google publishes a newer one
-  MODERN_WEB_GUIDANCE: 1.0.2
+  MODERN_WEB_GUIDANCE: 1.0.3
   # The scanner reports usage to Google unless this is set
   DISABLE_TELEMETRY: 1
 
@@ -25,10 +25,13 @@ jobs:
     permissions:
       issues: write
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
       - name: Scan src and check for new guides
@@ -60,8 +63,9 @@ jobs:
       - name: Close the issue when there's nothing left
         if: steps.scan.outputs.flagged == 'false' && steps.existing.outputs.number != ''
         env:
+          ISSUE_NUMBER: ${{ steps.existing.outputs.number }}
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close "${{ steps.existing.outputs.number }}" --comment "Clean scan and current guides. Closing automatically."
+        run: gh issue close "$ISSUE_NUMBER" --comment "Clean scan and current guides. Closing automatically."
 
   field:
     name: Real-visitor Core Web Vitals
@@ -69,10 +73,13 @@ jobs:
     permissions:
       issues: write
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
       # p75 of real Chrome visits over 28 days, phone and desktop (scripts/crux-report.mjs)
@@ -102,8 +109,9 @@ jobs:
       - name: Close the issue when every metric is good again
         if: steps.crux.outputs.flagged == 'false' && steps.existing.outputs.number != ''
         env:
+          ISSUE_NUMBER: ${{ steps.existing.outputs.number }}
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close "${{ steps.existing.outputs.number }}" --comment "Every Core Web Vital is good at p75 on phone and desktop. Closing automatically."
+        run: gh issue close "$ISSUE_NUMBER" --comment "Every Core Web Vital is good at p75 on phone and desktop. Closing automatically."
 
   crossposts:
     name: Crosspost originals still exist
@@ -111,10 +119,13 @@ jobs:
     permissions:
       issues: write
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
       # A post whose original is gone drops its canonicalUrl (scripts/crosspost-originals-report.mjs)
@@ -142,5 +153,6 @@ jobs:
       - name: Close the issue when every original is back or handled
         if: steps.originals.outputs.flagged == 'false' && steps.existing.outputs.number != ''
         env:
+          ISSUE_NUMBER: ${{ steps.existing.outputs.number }}
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close "${{ steps.existing.outputs.number }}" --comment "Every crosspost's original that answered still exists. Closing automatically."
+        run: gh issue close "$ISSUE_NUMBER" --comment "Every crosspost's original that answered still exists. Closing automatically."

@@ -35,6 +35,35 @@ describe('deploy.sh guards', () => {
 		expect(deploy).toContain('ln -s "$entry" "$BUILD_DIR/node_modules/"');
 	});
 
+	it('builds while CI runs, and ships only after both pass', () => {
+		const build = deploy.indexOf('build_copy >"$BUILD_LOG" 2>&1 &');
+		const ci = deploy.indexOf('scripts/wait-for-ci.sh" "$TARGET"');
+		const buildChecked = deploy.indexOf('if ! wait "$BUILD_PID"; then');
+		const lock = deploy.indexOf('take_deploy_lock "$LOCK_DIR"');
+		const apply = deploy.indexOf('tofu -chdir="$TOFU_DIR" apply');
+		expect(build).toBeGreaterThan(0);
+		expect(build).toBeLessThan(ci);
+		expect(ci).toBeLessThan(buildChecked);
+		expect(buildChecked).toBeLessThan(lock);
+		expect(lock).toBeLessThan(apply);
+	});
+
+	// The build copy now exists before the lock is taken: exiting then must not delete
+	// another deploy's lock
+	it('removes the deploy lock only once it holds it', () => {
+		expect(deploy).toContain('if [[ "$LOCK_TAKEN" == "1" ]]; then rm -rf "$LOCK_DIR"; fi');
+		expect(deploy).not.toMatch(/trap '[^']*rm -rf "\$LOCK_DIR"/);
+		expect(deploy.indexOf('LOCK_TAKEN=1')).toBeGreaterThan(
+			deploy.indexOf('take_deploy_lock "$LOCK_DIR"'),
+		);
+	});
+
+	// A red CI exits while the build runs: npm and Astro must go with it, not run on orphaned
+	it('kills the whole background build when it exits early', () => {
+		expect(deploy).toMatch(/set -m\nbuild_copy >"\$BUILD_LOG" 2>&1 &\nBUILD_PID=\$!\nset \+m/);
+		expect(deploy).toContain('kill -- "-$BUILD_PID"');
+	});
+
 	it('parses', () => {
 		expect(() => execFileSync('bash', ['-n', 'deploy.sh'])).not.toThrow();
 	});
@@ -58,6 +87,60 @@ function takeLock(lockPid: number) {
 		rmSync(dir, { recursive: true, force: true });
 	}
 }
+
+// Runs deploy.sh's api.github.com check with stub curl, dscacheutil and dig on PATH:
+// each prints an address (or succeeds) only when told to
+function checkGitHubApi(
+	reachable: boolean,
+	cacheResolves: boolean,
+	digResolves: boolean,
+	env = {},
+) {
+	const start = deploy.indexOf('if [[ "${SKIP_CI:-}" != "1"');
+	const block = deploy.slice(start, deploy.indexOf('\nfi\n', deploy.indexOf('exit 1', start)) + 4);
+	const bin = mkdtempSync(join(tmpdir(), 'deploy-dns-'));
+	try {
+		const stub = (name: string, body: string) =>
+			writeFileSync(join(bin, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
+		stub('curl', `exit ${reachable ? 0 : 28}`);
+		stub('dscacheutil', cacheResolves ? 'echo "ip_address: 140.82.112.6"' : '');
+		stub('dig', digResolves ? 'echo 140.82.112.6' : '');
+		return spawnSync('bash', ['-c', `${block}\necho WENT_ON`], {
+			env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, ...env },
+			encoding: 'utf8',
+		});
+	} finally {
+		rmSync(bin, { recursive: true, force: true });
+	}
+}
+
+describe('deploy.sh api.github.com check', () => {
+	it('goes on when GitHub answers', () => {
+		expect(checkGitHubApi(true, true, true).stdout).toContain('WENT_ON');
+	});
+
+	it("names a stuck DNS cache when the Mac can't resolve what the DNS servers can", () => {
+		const run = checkGitHubApi(false, false, true);
+		expect(run.status).toBe(1);
+		expect(run.stderr).toContain('sudo dscacheutil -flushcache');
+	});
+
+	it('blames the network or GitHub, not the cache, when the name resolves', () => {
+		const run = checkGitHubApi(false, true, true);
+		expect(run.status).toBe(1);
+		expect(run.stderr).not.toContain('dscacheutil');
+		expect(run.stderr).toContain('githubstatus.com');
+	});
+
+	it('is skipped when neither step that needs GitHub runs', () => {
+		const skipped = { SKIP_CI: '1', SKIP_NOW_REFRESH: '1' };
+		expect(checkGitHubApi(false, false, false, skipped).stdout).toContain('WENT_ON');
+	});
+
+	it('runs before the CI wait', () => {
+		expect(deploy.indexOf('api.github.com/zen')).toBeLessThan(deploy.indexOf('wait-for-ci.sh'));
+	});
+});
 
 describe('deploy.sh lock', () => {
 	it('waits for CI before taking the lock, so a deploy never holds it through the CI wait', () => {

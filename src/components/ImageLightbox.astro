@@ -65,10 +65,10 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 		};
 
 		let currentMorph: ViewTransition | undefined;
-		const morph = (update: () => void, closing: boolean) => {
+		const morph = async (update: () => void, closing: boolean) => {
 			if (!canMorph()) {
 				update();
-				return Promise.resolve();
+				return;
 			}
 			const root = document.documentElement;
 			// Closed mid-open: play the grow backwards from where it is, rather than a new
@@ -85,7 +85,9 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 					// Shut the dialog as the grow lands back in the post, before that frame paints:
 					// shutting it now would drop the enlarged picture and cancel the transition.
 					// Settled, not all: a grow cut short (another transition) still shuts it
-					return Promise.allSettled(growing.map((a) => a.finished)).then(update);
+					await Promise.allSettled(growing.map((a) => a.finished));
+					update();
+					return;
 				}
 			}
 			root.classList.toggle('lightbox-closing', closing);
@@ -97,15 +99,18 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 				name(closing ? source : shown, true);
 			});
 			currentMorph = transition;
-			return transition.finished.finally(() => {
+			try {
+				await transition.finished;
+			} finally {
 				// Closed mid-open: the opening's cleanup would wipe the names the close
 				// just set, and the close would lose its morph back into the page
-				if (currentMorph !== transition) return;
-				name(source, false);
-				name(shown, false);
-				dialog.removeAttribute('data-morph');
-				root.classList.remove('lightbox-closing');
-			});
+				if (currentMorph === transition) {
+					name(source, false);
+					name(shown, false);
+					dialog.removeAttribute('data-morph');
+					root.classList.remove('lightbox-closing');
+				}
+			}
 		};
 
 		const show = (from: Element, prepare: () => void) => {
@@ -182,12 +187,15 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 				copy.removeAttribute('height');
 				copy.style.viewTransitionName = '';
 				// Ids the post's copy already uses make Chrome draw this copy's filters (a
-				// collage's shadows) from the wrong element. Diagrams refer to ids only by url(#…)
+				// collage's shadows) from the wrong element. Diagrams refer to ids by url(#…) and,
+				// for handwriting's letters, by a <use>'s href
 				copy.querySelectorAll('[id]').forEach((element) => (element.id += '-enlarged'));
 				copy.querySelectorAll('*').forEach((element) => {
 					for (const attribute of element.attributes)
 						if (attribute.value.includes('url(#'))
 							attribute.value = attribute.value.replace(/url\(#([^)]+)\)/g, 'url(#$1-enlarged)');
+						else if (attribute.name === 'href' && attribute.value.startsWith('#'))
+							attribute.value += '-enlarged';
 				});
 				// Each arrow redraws, 30ms after the one before (motion.css)
 				copy.querySelectorAll('.d-flow').forEach((flow, i) => {
@@ -232,7 +240,9 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 		// links or buttons (the YouTube facade), part of an embed or a link's hover preview (rehype-post-previews.mjs)
 		// Read every picture's shown width first, then add the class and button: reading a width
 		// right after a write forces a layout per picture (659 ms on the Babel Strip post)
-		const zoomable = [...document.querySelectorAll<HTMLImageElement>('.prose img')].filter(
+		const zoomable = [
+			...document.querySelectorAll<HTMLImageElement>('.prose img, .work-screenshots img'),
+		].filter(
 			(img) =>
 				!img.closest('a, button, .link-peek, .review-credits, .prose .\\@container, .diagram') &&
 				Number(img.getAttribute('width')) > img.clientWidth + 40,

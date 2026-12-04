@@ -23,14 +23,25 @@ const isImage = (node) =>
 	node.type === 'element' &&
 	(node.tagName === 'img' ||
 		(node.tagName === 'video' && node.properties?.className?.includes('gif-video')));
-// On a review page a clip with sound (a line clip) is a frame too. Markdown leaves its HTML as two
-// raw pieces, `<video ...>` and `</video>`, so they're held together in one block
 const isRaw = (node, pattern) => node?.type === 'raw' && pattern.test(node.value.trim());
 const isClip = (node) => node.type === 'element' && node.tagName === 'video';
-const rawClip = (children) =>
-	children.length === 2 && isRaw(children[0], /^<video\b/) && isRaw(children[1], /^<\/video>$/)
-		? element('div', 'frame-clip', children)
-		: undefined;
+// On a review page a clip with sound (a line clip) is a frame too. Markdown leaves its HTML as two
+// raw pieces, `<video ...>` and `</video>`, so they're held together in one block. Up to three on
+// consecutive lines stack as one comparison (Joe, 2026-12-02: Kind's "Take her to the moon" over
+// Bing Bong's); a clip's `data-label` labels it under the frame like a picture's title
+const rawClips = (children) => {
+	if (children.length % 2 || children.length < 2 || children.length > 6) return undefined;
+	const clips = [];
+	for (let i = 0; i < children.length; i += 2) {
+		const [open, close] = children.slice(i, i + 2);
+		if (!isRaw(open, /^<video\b/) || !isRaw(close, /^<\/video>$/)) return undefined;
+		const clip = element('div', 'frame-clip', [open, close]);
+		const label = open.value.match(/\bdata-label="([^"]*)"/)?.[1];
+		if (label) clip.properties.title = label;
+		clips.push(clip);
+	}
+	return clips;
+};
 const isEm = (node) => node?.type === 'element' && node.tagName === 'em';
 const isSrOnly = (node) =>
 	node.type === 'element' &&
@@ -46,8 +57,8 @@ const content = (node) => node.children.filter((child) => !isBlank(child));
 const pictures = (node) => {
 	if (node?.type !== 'element' || node.tagName !== 'p') return { images: [] };
 	const children = content(node).filter((child) => !isSpoilerShow(child));
-	const clip = rawClip(children);
-	if (clip) return { images: [clip] };
+	const clips = rawClips(children);
+	if (clips) return { images: clips };
 	const isPicture = (child) => isImage(child) || isClip(child);
 	const inlineCaption = children.length > 1 && isEm(children.at(-1)) ? children.at(-1) : undefined;
 	const rest = inlineCaption ? children.slice(0, -1) : children;

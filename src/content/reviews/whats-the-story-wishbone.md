@@ -21,6 +21,8 @@ letterboxdAverage: 3.61
 slug: 'whats-the-story-wishbone'
 description: 'A warm documentary about a show that deserved a slightly more searching and intersting one.'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/whats-the-story-wishbone/'
+heroImage: '/images/reviews/whats-the-story-wishbone/backdrop.webp'
+heroAlt: "A still from What's the Story, Wishbone? (2026)"
 poster: '/images/reviews/whats-the-story-wishbone/poster.webp'
 marginNotes:
   - type: see

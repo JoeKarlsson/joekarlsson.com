@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterAll, expect, it } from 'vitest';
@@ -8,6 +9,12 @@ import { afterAll, expect, it } from 'vitest';
 // imported src/data/scribbles.ts up front, so one session's half-edited marks file (missing an
 // export) failed every other session's commits, though none of them staged a newsletter issue.
 const ROOT = resolve(import.meta.dirname, '..');
+// Where Node really finds the packages: a worktree under .claude/worktrees has no node_modules
+// of its own and resolves the main checkout's by walking up, so ROOT/node_modules may not exist.
+const NODE_MODULES = resolve(
+	dirname(createRequire(import.meta.url).resolve('yaml/package.json')),
+	'..',
+);
 const copy = mkdtempSync(join(tmpdir(), 'issue-card-hook-'));
 afterAll(() => rmSync(copy, { recursive: true, force: true }));
 
@@ -33,7 +40,7 @@ it('a commit with no newsletter issue staged never loads the marks file', () => 
 	mkdirSync(join(copy, 'src/content/newsletter'), { recursive: true });
 	mkdirSync(join(copy, 'src/data'));
 	writeFileSync(join(copy, 'src/data/scribbles.ts'), 'export const MARKS = {};\n');
-	symlinkSync(join(ROOT, 'node_modules'), join(copy, 'node_modules'));
+	symlinkSync(NODE_MODULES, join(copy, 'node_modules'));
 	execFileSync('git', ['init', '-q'], { cwd: copy, env: withoutGitEnv() });
 
 	expect(() =>

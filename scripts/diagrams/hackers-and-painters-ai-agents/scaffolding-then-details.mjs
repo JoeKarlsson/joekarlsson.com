@@ -18,7 +18,7 @@ import {
 } from './_sketch.mjs';
 
 export const alt =
-	'A scaffold of poles and planks appears in two quick beats. Then a pencil draws one window in a single bay, crooked, rubs it out, draws it crooked again, rubs it out, and finally draws it square with a cross in the middle. Then everything clears and it starts again.';
+	'A scaffold of poles and planks appears in two quick beats. Then a pencil draws one window in a single bay, crooked, rubs it out, draws it crooked again, rubs it out, and finally draws it square with a cross in the middle. It holds on the scaffold with its one square window, then everything clears and it starts again.';
 
 function figure(f, { phone, x0, x1, ground, top, cols, rows, bay, rest, scale }) {
 	const xs = Array.from({ length: cols }, (_, i) => x0 + ((x1 - x0) * i) / (cols - 1));

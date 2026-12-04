@@ -22,17 +22,45 @@ const NAMED = {
 		['Fight Club', -9, -2, 'end'],
 		['The Prestige', -9, 6, 'end'],
 		['WALL·E', -9, 10, 'end'],
-		['Parasite', -9, -8, 'end'],
+		['Parasite', 6, -14, 'end'],
 	],
 	phone: [
-		['Fight Club', -9, -4, 'end'],
+		['Fight Club', 8, -9, 'start'],
 		['WALL·E', -9, 10, 'end'],
 	],
 };
 const spread = (i) => (((i * 2654435761) >>> 0) / 4294967296 - 0.5) * 0.09;
 const pass = PTS.filter((p) => p[4]).length;
+// The two outer groups the post compares: IMDb x10 minus Metascore above +14 or below -4
+const gap = (p) => Math.round(p[2] * 10) - p[3];
+const share = (pts) => Math.round((100 * pts.filter((p) => p[4]).length) / pts.length);
+const FANS = PTS.filter((p) => gap(p) > 14);
+const CRITICS = PTS.filter((p) => gap(p) < -4);
+if (share(FANS) !== 44 || share(CRITICS) !== 59)
+	throw new Error(
+		`fans/critics groups moved: ${share(FANS)}% / ${share(CRITICS)}%, update the post`,
+	);
+// The post's in-band check: inside each Metascore band, the third with the widest fan gap
+// (gap above the band's 2/3 quantile) against the third critics favor (below its 1/3 quantile)
+const quantile = (values, f) => [...values].sort((a, b) => a - b)[Math.floor(f * values.length)];
+const IN_BAND = [
+	[0, 50, 43, 59],
+	[50, 65, 45, 62],
+	[65, 80, 48, 62],
+	[80, Infinity, 50, 59],
+];
+for (const [lo, hi, fans, critics] of IN_BAND) {
+	const band = PTS.filter((p) => p[3] >= lo && p[3] < hi);
+	const gaps = band.map(gap);
+	const got = [
+		share(band.filter((p) => gap(p) > quantile(gaps, 2 / 3))),
+		share(band.filter((p) => gap(p) < quantile(gaps, 1 / 3))),
+	];
+	if (got[0] !== fans || got[1] !== critics)
+		throw new Error(`Metascore ${lo}+ band moved: ${got.join('% / ')}%, update the post`);
+}
 
-export const alt = `Scatter chart of ${PTS.length.toLocaleString()} films: Metascore across, IMDb rating up, each dot colored by whether bechdeltest.com readers say it passes the Bechdel test (${pass.toLocaleString()} pass). A diagonal marks where fans and critics agree. Films above it, which fans like more than critics, pass less often (44% of the quarter furthest above) than films below it (59% of the quarter furthest below). Named: Fight Club and The Prestige above the line, WALL·E and Parasite below it.`;
+export const alt = `Scatter chart of ${PTS.length.toLocaleString()} films: Metascore across, IMDb rating up, each dot colored by whether bechdeltest.com readers say it passes the Bechdel test (${pass.toLocaleString()} pass). A diagonal marks where fans and critics agree. Two more lines mark the post's groups: the ${FANS.length} films fans rate furthest above critics pass ${share(FANS)}% of the time, the ${CRITICS.length} films critics rate furthest above fans pass ${share(CRITICS)}%. Named: Fight Club and The Prestige above the line, WALL·E and Parasite below it.`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 52 : 70;
@@ -42,7 +70,11 @@ function chart(f, { W, H, phone }) {
 	const x = (m) => L + (m / 100) * (R - L);
 	const y = (r) => bottom - ((r - LO) / (HI - LO)) * (bottom - top);
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
-	title(f, phone, 'Fans vs critics, film by film');
+	title(
+		f,
+		phone,
+		phone ? 'Fans rate it higher? It passes less' : 'Films fans rate above critics pass less',
+	);
 	[2, 4, 6, 8].forEach((r) => {
 		f.line(
 			[
@@ -64,6 +96,16 @@ function chart(f, { W, H, phone }) {
 		`<line x1="${n(x(m0))}" y1="${n(y(LO))}" x2="${n(x(96))}" y2="${n(y(9.6))}" stroke="${MUTED}" stroke-width="1.5" stroke-dasharray="5 5"/>`,
 		'groups',
 	);
+	f.text(x(96) - 4, y(9.6) - 12, 'Fans = critics', { size: 13, anchor: 'end', color: MUTED });
+	// The group boundaries, parallel to the diagonal: IMDb = (Metascore + gap) / 10
+	[14, -4].forEach((g) => {
+		const m1 = LO * 10 - g;
+		const m2 = Math.min(100, HI * 10 - g);
+		f.raw(
+			`<line x1="${n(x(Math.max(0, m1)))}" y1="${n(y((Math.max(0, m1) + g) / 10))}" x2="${n(x(m2))}" y2="${n(y((m2 + g) / 10))}" stroke="${MUTED}" stroke-opacity="0.6" stroke-width="1"/>`,
+			'groups',
+		);
+	});
 	const r = phone ? 1.5 : 1.9;
 	// Passing dots first, then failing, each set in its own colored group inside one data-tips
 	// group: chart-tips.ts reads the circles in document order, so the tips follow that order
@@ -82,7 +124,7 @@ function chart(f, { W, H, phone }) {
 	const passing = order.filter(([p]) => p[4]);
 	const failing = order.filter(([p]) => !p[4]);
 	f.raw(
-		`<g data-tips="${escapeXml(tips).replace(/\n/g, '&#10;')}"><g fill="${COLORS.pink}" fill-opacity="0.75">${passing.map(dot).join('')}</g><g fill="${COLORS.chalk}" fill-opacity="0.35">${failing.map(dot).join('')}</g></g>`,
+		`<g data-tips="${escapeXml(tips).replace(/\n/g, '&#10;')}"><g fill="${COLORS.pink}" fill-opacity="0.75">${passing.map(dot).join('')}</g><g fill="${COLORS.chalk}" fill-opacity="0.4">${failing.map(dot).join('')}</g></g>`,
 		'groups',
 	);
 	f.text(x(phone ? 4 : 6), y(9.1), 'Fans like it more', {
@@ -91,10 +133,20 @@ function chart(f, { W, H, phone }) {
 		weight: 700,
 		color: COLORS.paper,
 	});
+	f.text(x(phone ? 4 : 6), y(9.1) + 17, `${share(FANS)}% pass · ${FANS.length} films`, {
+		size: 13,
+		anchor: 'start',
+		color: COLORS.paper,
+	});
 	f.text(R - 6, y(3.6), 'Critics like it more', {
 		size: 13,
 		anchor: 'end',
 		weight: 700,
+		color: COLORS.paper,
+	});
+	f.text(R - 6, y(3.6) + 17, `${share(CRITICS)}% pass · ${CRITICS.length} films`, {
+		size: 13,
+		anchor: 'end',
 		color: COLORS.paper,
 	});
 	const ly = y(2.6);
@@ -104,7 +156,7 @@ function chart(f, { W, H, phone }) {
 	);
 	f.text(R - (phone ? 110 : 140), ly, 'Passes', { size: 13, anchor: 'start' });
 	f.raw(
-		`<circle cx="${n(R - (phone ? 52 : 74))}" cy="${n(ly)}" r="5" fill="${COLORS.chalk}" fill-opacity="0.5"/>`,
+		`<circle cx="${n(R - (phone ? 52 : 74))}" cy="${n(ly)}" r="5" fill="${COLORS.chalk}" fill-opacity="0.4"/>`,
 		'groups',
 	);
 	f.text(R - (phone ? 42 : 64), ly, 'Fails', { size: 13, anchor: 'start' });

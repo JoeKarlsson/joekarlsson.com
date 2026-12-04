@@ -12,6 +12,8 @@ letterboxdAverage: 3.49
 slug: 'the-haunted-history-of-halloween'
 description: 'Very cozy Halloween special. I learned absolutely nothing, but it felt good'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/the-haunted-history-of-halloween/'
+heroImage: '/images/reviews/the-haunted-history-of-halloween/backdrop.webp'
+heroAlt: 'A still from The Haunted History of Halloween (1997)'
 poster: '/images/reviews/the-haunted-history-of-halloween/poster.webp'
 ---
 

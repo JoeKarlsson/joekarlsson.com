@@ -138,7 +138,7 @@ Part of why it's hard is my career. Sometimes it's felt like my career was dicta
 
 I think Cameron is right to push. The hard part is what dreaming bigger means in our society: more responsibility, more hours, less time for yourself. I don't dream of that labor. Every time I think about a job that might be cool, I start thinking about all the hard work that comes with it, and that work doesn't bring me joy.
 
-![A paper collage on a cobalt field: Joe stands while a calendar, a briefcase and an old candlestick phone stack up beside him into a tower, and the phone rattles on top. A yellow Adirondack chair slides in, and he walks away from the tower to it, where his watercolor palettes and a leaf painting land, the only pieces in color. The words I DON'T DREAM OF LABOR land last.](/images/blog/the-artists-way-review/dont-dream-of-labor.svg)
+![A paper collage on a cobalt field: Joe stands while a calendar, a briefcase and an old candlestick phone stack up beside him into a tower, and the phone rattles on top. A yellow Adirondack chair slides in, and he walks away from the tower to it, where his watercolor palettes and a leaf painting land. The chair, the palettes and the painting are the only pieces in color. The words I DON'T DREAM OF LABOR land last.](/images/blog/the-artists-way-review/dont-dream-of-labor.svg)
 
 ![Joe in a baseball cap outside at night, holding up a small plush toy wearing a shirt that says MOVIE FAN.](/images/blog/the-artists-way-review/movie-fan.webp 'margin: Me and a MOVIE FAN plush.')
 

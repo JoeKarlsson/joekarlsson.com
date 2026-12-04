@@ -23,7 +23,9 @@ logo/animated/{style}/{mark}-on-*.gif          the same as GIF, solid background
 explorations/round-{1..4}.html                 the option pages that led to the logo
 ```
 
-- **Marks**: `jk`, `name` (JOE KARLSSON on one line), `stacked` (JOE over KARLSSON)
+- **Marks**: `jk`, `name` (JOE KARLSSON on one line), `stacked` (JOE over KARLSSON), and my
+  hand-drawn `hand-jk` (fat marker) and `hand-signature` ("Joe Karlsson"), traced from my
+  sketchbook (`source/hand/`: the cleaned scan and its potrace trace)
 - **Themes**: `on-black`, `on-pink`, `for-dark` (transparent, dark backgrounds),
   `for-light` (transparent, light backgrounds)
 - **Styles**: `off-register` is the logo. `off-register-sparkles` adds twinkling sparkles
@@ -33,8 +35,9 @@ The letters are outlines, not text, so the files look the same with no fonts ins
 
 ## Where the site uses it
 
-- Nav: `JOE KARLSSON` from tablet width up, `JK` on phones (`src/components/Logo.astro`)
-- Favicons in `public/`, written by the same script
+- Nav: `hand-signature` from tablet width up, `hand-jk` on phones (`src/components/Logo.astro`,
+  from `src/data/hand-logo.json`, which the script writes)
+- Favicons in `public/`, written by the same script from `hand-jk`
 - Footer sign-off, the end of every blog post, newsletter issue cards, the default share image
 
 ## Changing it

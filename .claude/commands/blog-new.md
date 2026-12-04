@@ -355,6 +355,8 @@ tldr: 'TL;DR summary for the frontmatter field'
 
 `date` is the publish time: Central wall-clock time with a `Z` on the end (`date +%Y-%m-%dT%H:%M:%SZ`). The time breaks same-day ties so the newest post sorts first, and the `Z` keeps the shown day right, because the site displays every date in UTC.
 
+When the draft names a concrete next step (a test round, a build, a part two), add `newsletterAsk:` with one line in Joe's voice that promises that follow-up by email and names Works on My Machine, then run it through the humanizer. The end ask turns into "Get the follow-up" with that line (DECISIONS.md 2026-12-04). It promises only what the post itself names; a post with no named next step leaves the field out and keeps the stock ask. Example: `newsletterAsk: 'If I write up the next round of tests, it goes out in my newsletter, Works on My Machine. Leave your email if you want it.'`
+
 ### Structure
 
 - Put the TL;DR in the frontmatter `tldr:` field ONLY. The BlogPost layout renders it as a box above the body. Never also add a `> **TL;DR:**` blockquote in the body - that shows up twice (a test in `tests/content-schema.test.ts` fails if you do)
@@ -616,7 +618,7 @@ Run final review agents in parallel, then apply findings.
 
 ### 6a. Launch review agents (run in parallel)
 
-Launch these three agents simultaneously with the final draft file path, and tell each one the post's lane (reference or story, from Phase 1a); a reference post gets their **Reference lane** checks:
+Launch these agents simultaneously with the final draft file path, and tell each one the post's lane (reference or story, from Phase 1a); a reference post gets their **Reference lane** checks:
 
 **Agent: `blog-eeat-reviewer`** - checks originality, first-hand experience, expertise signal, sourcing, and trustworthiness. A post that passes fact-check but has zero original insight gets a REVISE verdict here.
 
@@ -624,9 +626,11 @@ Launch these three agents simultaneously with the final draft file path, and tel
 
 **Agent: `blog-positioning-reviewer`** in **DRAFT mode** - checks that the post delivered its thesis and that the analytical stance is consistent.
 
+**Agent: `dataviz-reviewer`** - when the post has any chart, data table, diagram or animated figure: checks each one against `~/.claude/knowledge/dataviz-sources.md`, checks its numbers against the data and the prose, and reads it the way a skeptical reader on Threads or Hacker News would. Its High and Medium findings are must-fix.
+
 ### 6b. Apply findings
 
-For each **must-fix** item across all three reports:
+For each **must-fix** item across all the reports:
 - Apply immediately (EEAT: add original beat or caveat; SEO: fix meta or keyword; Positioning: sharpen intro or hedged claim)
 
 For **should-fix** items: apply where they strengthen the post. Then run the cut pass again (`.claude/blog-core/length.md`): review fixes add words.
@@ -683,7 +687,7 @@ Add any new technical terms to `cspell-custom.txt` so spell check won't flag the
 
 ## Phase 7: Hero Image
 
-The hero (also the feed thumbnail and og:image) is a public-domain photo that works as a metaphor for the post, drawn in the site's pink-and-black look. Follow `.claude/rules/metaphor-thumbnails.md`: pick the metaphor from the post's one idea, search Wikimedia Commons for a Public domain or CC0 photo, add it to `scripts/work-thumbnail-plan.json`, and run `npm run thumbnails:work -- {slug}`. The script sets `heroImage` and `heroAlt`.
+The hero is a short looping archival clip that works as a metaphor for the post (DECISIONS.md 2026-11-25), and the feed card and og:image are a frame of that same clip, drawn in the site's pink-and-black look. Pick the metaphor from the post's one idea, find a public-domain shot of at least 1080p in the footage sources of `docs/public-domain-sources.md` (go easy on war footage), cut it with `scripts/media/archival-clip.sh <shot.mp4> public/images/blog/{slug}/archival-<hash>`, set `heroVideo` to the `.mp4`, add `"picture": { "video": "<that mp4>", "at": <seconds> }` for the post in `scripts/work-thumbnail-plan.json` (`.claude/rules/metaphor-thumbnails.md` for the look, mark and alt), and run `npm run thumbnails:work -- {slug}`. The script sets `heroImage` and `heroAlt`. Why: the Bechdel post (2026-11-28) shipped with a still because this phase still said "photo", and Joe asked where its video was.
 
 Show Joe the card, the metaphor in one line, and the Commons link. If he has his own photo for the hero, use it instead (`"picture": { "image": "/images/blog/{slug}/<photo>.webp" }` in the plan, same command).
 

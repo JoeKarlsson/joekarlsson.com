@@ -13,6 +13,8 @@ letterboxdAverage: 3.94
 slug: 'wto-99'
 description: 'A document about a turning point in American politics and protest culture. If you want to understand how we got here, start in Seattle in 1999.'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/wto-99/'
+heroImage: '/images/reviews/wto-99/backdrop.webp'
+heroAlt: 'A still from WTO/99 (2025)'
 poster: '/images/reviews/wto-99/poster.webp'
 updatedDate: 2026-11-17
 corrections:

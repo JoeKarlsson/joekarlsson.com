@@ -1,12 +1,33 @@
 // The hero chart: words between periods draws left to right, then semicolons and colons
-// start counting as stops and the second line drops out of the first. The gap that opens
-// is the glued sentences.
-import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, pathOf, prog } from './_chart.mjs';
+// start counting as stops and the lower lines drop out of it. The pink gap that opens is the
+// glued sentences, counted at the rate each mark actually glues (the post's 40%); the dashed
+// line is the upper bound with every semicolon and colon counted as a stop (48%).
+import {
+	span,
+	COLORS,
+	DATA,
+	MUTED,
+	easeOut,
+	label,
+	layers,
+	n,
+	panel,
+	pathOf,
+	prog,
+	withSource,
+} from './_chart.mjs';
 
 const P = DATA.sentence_length_50yr;
 
-export const alt =
-	'Line chart of median sentence length in 938 dated Project Gutenberg books (duplicate copies removed), by 50-year period from 1600 to 1974. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at 31.1 words in 1700-49 and fall to 14.5 in 1900-49 and 12.5 in 1950-74. Counting semicolons and colons as stops too, the second line runs from 21.9 in 1700-49 to 13.3 in 1900-49, and the two lines meet at 12.4 in 1950-74. The gap between them, the glued sentences, is widest before 1800.';
+// "1700-1749" reads as "1700–49" in the alt text
+const peak = P.reduce((top, p) => (p.between_periods > top.between_periods ? p : top));
+const modern = P.find((p) => p.period.startsWith('1900'));
+const last = P.at(-1);
+const books = P.reduce((sum, p) => sum + p.n, 0);
+// "about 40%; every weighted count in the paper 34-49%" -> "about 40%"
+const GLUED_SHARE = DATA.every_count_headline.split(';')[0];
+
+export const alt = `Line chart of median sentence length in ${books} dated Project Gutenberg books (duplicate copies removed), by 50-year period from ${P[0].period.slice(0, 4)} to ${last.period.slice(-4)}. Counting only periods, question marks and exclamation marks as sentence ends, sentences peak at ${peak.between_periods} words in ${span(peak.period)} and fall to ${modern.between_periods} in ${span(modern.period)} and ${last.between_periods} in ${span(last.period)}. Counting each semicolon and colon as a stop only as often as it glues two clauses, the second line runs from ${peak.between_weighted_stops} in ${span(peak.period)} to ${modern.between_weighted_stops} in ${span(modern.period)}, so ${GLUED_SHARE} of the drop is punctuation. Counting every semicolon and colon as a stop, a dashed line runs from ${peak.between_stops} to ${modern.between_stops}. The lines meet at about ${last.between_stops} in ${span(last.period)}. The gap, the glued sentences, is widest before 1800.`;
 
 const T_DRAW = 0.3;
 const DRAW = 1.6;
@@ -14,33 +35,26 @@ const T_DROP = 2.2;
 const T_LABELS = 3.4;
 
 function chart(f, { W, H, phone }) {
-	const L = phone ? 76 : 76;
+	const L = 76;
 	const R = W - (phone ? 26 : 40);
-	const T = phone ? 92 : 78;
-	const B = H - (phone ? 70 : 74);
+	const T = phone ? 172 : 96;
+	const B = H - 86;
 	const px = (i) => L + (i * (R - L)) / (P.length - 1);
 	const py = (v) => B - (v / 32) * (B - T);
 	const size = 13;
 
-	panel(f, 6, phone ? 48 : 44, W - 12, H - (phone ? 54 : 50));
-	f.text(
-		phone ? 20 : 16,
-		phone ? 18 : 20,
-		phone ? 'Words between periods' : 'Words between periods vs words between stops',
-		{
+	panel(f, 6, phone ? 54 : 44, W - 12, H - (phone ? 60 : 50));
+	(phone
+		? ['About 40% of the drop', 'is punctuation']
+		: ['About 40% of the drop is punctuation']
+	).forEach((line, i) =>
+		f.text(phone ? 20 : 16, (phone ? 18 : 20) + i * 20, line, {
 			font: 'display',
 			size: phone ? 19 : 22,
 			anchor: 'start',
 			upper: true,
-		},
+		}),
 	);
-	if (phone)
-		f.text(12, 38, 'vs words between stops', {
-			font: 'display',
-			size: 19,
-			anchor: 'start',
-			upper: true,
-		});
 	[0, 10, 20, 30].forEach((v) => {
 		f.line(
 			[
@@ -68,7 +82,9 @@ function chart(f, { W, H, phone }) {
 	f.text(
 		phone ? 20 : 14,
 		B + 58,
-		phone ? 'Medians of per-book values' : 'Medians of per-book values. Words per sentence.',
+		phone
+			? 'Median words per sentence, by book. Last: 1950–74'
+			: 'Median words per sentence, by book. 938 books, duplicate copies removed.',
 		{
 			size,
 			anchor: 'start',
@@ -78,13 +94,35 @@ function chart(f, { W, H, phone }) {
 
 	const drawn = (t) => easeOut(prog(t, T_DRAW, DRAW));
 	const dropOf = (i, t) => easeOut(prog(t, T_DROP + i * 0.12, 0.6));
-	const stopsY = (i, t) =>
-		py(P[i].between_periods + (P[i].between_stops - P[i].between_periods) * dropOf(i, t));
+	const fallTo = (key) => (i, t) =>
+		py(P[i].between_periods + (P[i][key] - P[i].between_periods) * dropOf(i, t));
+	const weightedY = fallTo('between_weighted_stops');
+	const allY = fallTo('between_stops');
 	const periodsPts = P.map((p, i) => [px(i), py(p.between_periods)]);
-	const stopsPts = (t) => P.map((_, i) => [px(i), stopsY(i, t)]);
+	const ptsOf = (yOf) => (t) => P.map((_, i) => [px(i), yOf(i, t)]);
+	const weightedPts = ptsOf(weightedY);
+	const allPts = ptsOf(allY);
 	const shown = (start) => (t) => (t >= start ? 1 : 0);
-	const keyY = phone ? T - 14 : T + 4;
-	const keyX = phone ? 14 : R - 236;
+	// Desktop: the key sits in the empty band under the lines. Phone: four rows above the plot.
+	const keyX = phone ? 20 : R - 286;
+	const keyY = phone ? 78 : py(8.6);
+	const keyRow = phone ? 19 : 21;
+	const KEY = [
+		{ color: COLORS.pink, text: 'words between periods (. ? !)', at: 0 },
+		{
+			color: COLORS.chalk,
+			text: 'stops: ; and : weighted by glue rate',
+			at: T_DROP,
+		},
+		{
+			color: MUTED,
+			dash: '5 5',
+			text: phone ? 'stops: every ; and :' : 'stops: every ; and : counted',
+			at: T_DROP,
+		},
+		// A phone has no room for the label inside the gap, so the key names it
+		...(phone ? [{ area: true, text: 'pink area: glued sentences', at: T_LABELS }] : []),
+	];
 
 	layers(f, phone, (el) =>
 		[
@@ -92,7 +130,22 @@ function chart(f, { W, H, phone }) {
 				'path',
 				{ fill: COLORS.pink, 'fill-opacity': 0.32, class: 'd-paper' },
 				{
-					d: (t) => pathOf([...periodsPts, ...stopsPts(t).reverse()]) + ' Z',
+					d: (t) => pathOf([...periodsPts, ...weightedPts(t).reverse()]) + ' Z',
+				},
+			),
+			// The upper bound: every semicolon and colon counted, muted and dashed
+			el(
+				'path',
+				{
+					fill: 'none',
+					stroke: MUTED,
+					'stroke-width': 2.5,
+					'stroke-dasharray': '5 5',
+					'stroke-linejoin': 'round',
+				},
+				{
+					d: (t) => pathOf(allPts(t)),
+					opacity: shown(T_DROP),
 				},
 			),
 			el(
@@ -132,7 +185,7 @@ function chart(f, { W, H, phone }) {
 					class: 'd-flow',
 				},
 				{
-					d: (t) => pathOf(stopsPts(t)),
+					d: (t) => pathOf(weightedPts(t)),
 					opacity: shown(T_DROP),
 				},
 			),
@@ -141,83 +194,110 @@ function chart(f, { W, H, phone }) {
 					'circle',
 					{ cx: n(px(i)), r: 5.5, fill: COLORS.chalk, stroke: '#151515', 'stroke-width': 2 },
 					{
-						cy: (t) => n(stopsY(i, t)),
+						cy: (t) => n(weightedY(i, t)),
 						opacity: shown(T_DROP),
 					},
 				),
 			),
-			// On a phone the gap is narrow: two short lines fit where one long one hits the line
 			...(phone
-				? [
-						['GLUED', 25.6],
-						['SENTENCES', 23.6],
-					]
-				: [['GLUED SENTENCES', 24.4]]
-			).map(([word, v]) =>
-				label(el, phone ? px(2.5) : (px(2) + px(3)) / 2, py(v), word, {
-					font: 'display',
-					size: phone ? 13 : 16,
-					color: COLORS.paper,
-					anims: { opacity: shown(T_LABELS) },
-				}),
-			),
-			label(el, px(2), py(P[2].between_periods) - 15, `${P[2].between_periods.toFixed(1)}`, {
+				? []
+				: [
+						label(el, px(2.42), py(25.4), 'GLUED SENTENCES', {
+							font: 'display',
+							size: 15,
+							color: COLORS.paper,
+							anims: { opacity: shown(T_LABELS) },
+						}),
+					]),
+			label(el, px(2), py(P[2].between_periods) - 15, P[2].between_periods.toFixed(1), {
 				size: phone ? 14 : 16,
 				color: COLORS.pink,
 				anims: { opacity: shown(T_DRAW + DRAW * 0.3) },
 			}),
-			label(el, px(6), py(P[6].between_periods) - 15, `${P[6].between_periods.toFixed(1)}`, {
-				size: phone ? 14 : 16,
-				color: COLORS.pink,
-				anims: { opacity: shown(T_DRAW + DRAW * 0.9) },
-			}),
-			label(el, px(2), py(P[2].between_stops) + 17, `${P[2].between_stops.toFixed(1)}`, {
-				size: phone ? 14 : 16,
-				color: COLORS.chalk,
-				anims: { opacity: shown(T_LABELS) },
-			}),
-			label(el, px(6), py(P[6].between_stops) + 17, `${P[6].between_stops.toFixed(1)}`, {
-				size: phone ? 14 : 16,
-				color: COLORS.chalk,
-				anims: { opacity: shown(T_LABELS) },
-			}),
-			el('line', {
-				x1: n(keyX),
-				x2: n(keyX + 22),
-				y1: n(keyY),
-				y2: n(keyY),
-				stroke: COLORS.pink,
-				'stroke-width': 4,
-				'stroke-linecap': 'round',
-			}),
-			label(el, keyX + 30, keyY, phone ? 'periods' : 'words between periods (. ? !)', {
-				size: phone ? 13 : 14,
-				anchor: 'start',
-				weight: 600,
-			}),
-			el(
-				'line',
+			// Raised on a phone, where the climb in from 1850–99 runs close under it
+			label(
+				el,
+				px(6),
+				py(P[6].between_periods) - (phone ? 21 : 15),
+				P[6].between_periods.toFixed(1),
 				{
-					x1: n(keyX + (phone ? 110 : 0)),
-					x2: n(keyX + (phone ? 132 : 22)),
-					y1: n(keyY + (phone ? 0 : 22)),
-					y2: n(keyY + (phone ? 0 : 22)),
-					stroke: COLORS.chalk,
-					'stroke-width': 4,
-					'stroke-linecap': 'round',
+					size: phone ? 14 : 16,
+					color: COLORS.pink,
+					anims: { opacity: shown(T_DRAW + DRAW * 0.9) },
 				},
-				{ opacity: shown(T_DROP) },
+			),
+			// 1700–49: the weighted value left of its dot, above the climbing lines. The every-mark
+			// value (21.9) isn't labelled: any spot near its dot sits on a line; the alt and prose give it
+			label(
+				el,
+				px(2) - 10,
+				py(P[2].between_weighted_stops) - 2,
+				P[2].between_weighted_stops.toFixed(1),
+				{
+					size: phone ? 14 : 16,
+					color: COLORS.chalk,
+					anchor: 'end',
+					anims: { opacity: shown(T_LABELS) },
+				},
 			),
 			label(
 				el,
-				keyX + (phone ? 140 : 30),
-				keyY + (phone ? 0 : 22),
-				phone ? 'stops (adds ; :)' : 'words between stops (. ? ! ; :)',
-				{ size: phone ? 13 : 14, anchor: 'start', weight: 600, anims: { opacity: shown(T_DROP) } },
+				px(6),
+				py(P[6].between_weighted_stops) + 18,
+				P[6].between_weighted_stops.toFixed(1),
+				{
+					size: phone ? 14 : 16,
+					color: COLORS.chalk,
+					anims: { opacity: shown(T_LABELS) },
+				},
 			),
+			...KEY.flatMap((k, i) => {
+				const y = keyY + i * keyRow;
+				return [
+					k.area
+						? el(
+								'rect',
+								{
+									x: n(keyX),
+									y: n(y - 7),
+									width: 22,
+									height: 14,
+									fill: COLORS.pink,
+									'fill-opacity': 0.32,
+								},
+								{ opacity: shown(k.at) },
+							)
+						: el(
+								'line',
+								{
+									x1: n(keyX),
+									x2: n(keyX + 22),
+									y1: n(y),
+									y2: n(y),
+									stroke: k.color,
+									'stroke-width': k.dash ? 2.5 : 4,
+									'stroke-dasharray': k.dash,
+									'stroke-linecap': k.dash ? undefined : 'round',
+								},
+								{ opacity: shown(k.at) },
+							),
+					label(el, keyX + 30, y, k.text, {
+						size: phone ? 13 : 14,
+						anchor: 'start',
+						weight: 600,
+						anims: { opacity: shown(k.at) },
+					}),
+				];
+			}),
 		].join(''),
 	);
 }
 
-export const desktop = { height: 430, draw: (f) => chart(f, { W: 640, H: 430, phone: false }) };
-export const phone = { height: 420, draw: (f) => chart(f, { W: 360, H: 420, phone: true }) };
+export const desktop = withSource(
+	{ height: 462, draw: (f) => chart(f, { W: 640, H: 462, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 510, draw: (f) => chart(f, { W: 360, H: 510, phone: true }) },
+	true,
+);

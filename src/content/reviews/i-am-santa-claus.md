@@ -14,6 +14,8 @@ letterboxdAverage: 3.33
 slug: 'i-am-santa-claus'
 description: 'I really teared up when Mick Foley brought Santa to his house on Christmas Eve. This movie by far has been the one that has given me the most Christmas…'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/i-am-santa-claus/'
+heroImage: '/images/reviews/i-am-santa-claus/backdrop.webp'
+heroAlt: 'A still from I Am Santa Claus (2014)'
 poster: '/images/reviews/i-am-santa-claus/poster.webp'
 ---
 

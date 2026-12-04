@@ -69,6 +69,10 @@ const postSchema = z.object({
 	marginNotes,
 	// Slug of the research paper this post is the readable version of (src/content/papers)
 	paper: z.string().optional(),
+	// The end-of-post newsletter ask in place of the stock line, built on what the post itself
+	// says comes next (DECISIONS.md 2026-12-04). Only for a post that names a concrete follow-up;
+	// it refers back to that plan rather than restating it, and names the newsletter
+	newsletterAsk: prose.optional(),
 });
 
 const blog = defineCollection({
@@ -128,6 +132,8 @@ const reviews = defineCollection({
 	loader: glob({ base: './src/content/reviews', pattern: '**/*.md' }),
 	schema: z.object({
 		title: prose,
+		// Set by hand when "<title> (<year>) review" runs past SEO_TITLE_MAX (src/utils/review-seo-title.ts)
+		seoTitle,
 		year: z.number().int(),
 		date: z.coerce.date(),
 		rating: z.number().min(0.5).max(5).multipleOf(0.5).optional(),

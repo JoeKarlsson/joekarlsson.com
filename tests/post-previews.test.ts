@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import rehypePostPreviews from '../src/plugins/rehype-post-previews.mjs';
+import rehypePostPreviews, { previewFingerprint } from '../src/plugins/rehype-post-previews.mjs';
 import { withoutLinkPreviews } from '../src/utils/feed-html.js';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 
@@ -38,7 +38,7 @@ describe('rehype-post-previews', () => {
 
 	it('gives a post without a thumbnail the default image, drawn flat pink', async () => {
 		const html = await run('[a post](/blog/old/#part-2)');
-		expect(html).toContain('src="/images/og-default-pink.webp"');
+		expect(html).toContain('src="/images/og-default-pink-signed.webp"');
 		expect(html).toContain('data-halftone="flat"');
 	});
 
@@ -58,5 +58,21 @@ describe('rehype-post-previews', () => {
 		expect(withoutLinkPreviews(await run('[DOOM](/blog/doom/)'))).toBe(
 			'<p><a href="/blog/doom/" interestfor="peek-1" aria-describedby="peek-1" style="anchor-name:--peek-1">DOOM</a></p>',
 		);
+	});
+});
+
+describe('previewFingerprint', () => {
+	it('changes with a header, and not with the text, so a cached page re-renders only when its previews could', () => {
+		const contentDir = fs.mkdtempSync(path.join(os.tmpdir(), 'preview-fingerprint-'));
+		const post = path.join(contentDir, 'blog', 'a.md');
+		fs.mkdirSync(path.dirname(post));
+		const write = (hero: string, body: string) =>
+			fs.writeFileSync(post, `---\ntitle: A\ndate: 2026-01-01\nheroImage: ${hero}\n---\n${body}`);
+		write('/old.webp', 'Body');
+		const before = previewFingerprint(contentDir);
+		write('/old.webp', 'Edited body');
+		expect(previewFingerprint(contentDir)).toBe(before);
+		write('/new.webp', 'Edited body');
+		expect(previewFingerprint(contentDir)).not.toBe(before);
 	});
 });

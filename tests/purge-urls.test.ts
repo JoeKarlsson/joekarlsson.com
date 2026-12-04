@@ -1,6 +1,12 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
 	changedPaths,
+	hashFiles,
+	MANIFEST_NAME,
 	MAX_URLS,
 	PURGE_EVERYTHING,
 	purgeEntries,
@@ -45,5 +51,29 @@ describe('purge-urls', () => {
 
 	it('purges nothing when nothing changed', () => {
 		expect(purgeList(SITE, { 'a.webp': '1' }, { 'a.webp': '1' })).toEqual([]);
+	});
+});
+
+describe('hashFiles', () => {
+	it('hashes every built file, dot folders too, in path order, leaving out the manifest', async () => {
+		const dist = mkdtempSync(join(tmpdir(), 'purge-urls-'));
+		try {
+			mkdirSync(join(dist, 'blog', 'post'), { recursive: true });
+			mkdirSync(join(dist, '.well-known'));
+			writeFileSync(join(dist, 'index.html'), 'home');
+			writeFileSync(join(dist, 'blog', 'post', 'index.html'), 'post');
+			writeFileSync(join(dist, '.well-known', 'security.txt'), 'contact');
+			writeFileSync(join(dist, MANIFEST_NAME), '{}');
+			const sha = (text: string) => createHash('sha256').update(text).digest('hex');
+			const manifest = await hashFiles(dist);
+			expect(Object.keys(manifest)).toEqual([
+				'.well-known/security.txt',
+				'blog/post/index.html',
+				'index.html',
+			]);
+			expect(manifest['blog/post/index.html']).toBe(sha('post'));
+		} finally {
+			rmSync(dist, { recursive: true, force: true });
+		}
 	});
 });

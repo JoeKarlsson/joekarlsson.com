@@ -2,11 +2,14 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { reviewShareImage } from '../src/utils/review-share-image.mjs';
 import {
+	bestTmdbBackdrop,
 	copyOfImportedReview,
 	filmStats,
 	fromRss,
 	parseCsv,
+	plexBackground,
 	reviewToMarkdown,
 	slugFromReviewUrl,
 	stars,
@@ -127,5 +130,45 @@ describe('copyOfImportedReview', () => {
 	it('imports a rewatch with new text, and never matches a different film', () => {
 		expect(copyOfImportedReview('theater-camp-2023', 'Better the second time.', dir)).toBe(false);
 		expect(copyOfImportedReview('oddity', 'Creepy doll.', dir)).toBe(false);
+	});
+});
+
+describe('backdrop fallbacks (Joe, 2026-12-02: Holiday Ever After shared the generic card)', () => {
+	it("takes TMDB's widest textless backdrop, and none from an empty list", () => {
+		expect(
+			bestTmdbBackdrop({
+				backdrops: [
+					{ file_path: '/titled.jpg', width: 3840, iso_639_1: 'en' },
+					{ file_path: '/small.jpg', width: 1280, iso_639_1: null },
+					{ file_path: '/wide.jpg', width: 1920, iso_639_1: null },
+				],
+			}),
+		).toBe('https://image.tmdb.org/t/p/original/wide.jpg');
+		expect(bestTmdbBackdrop({ backdrops: [] })).toBeUndefined();
+	});
+
+	it("takes Plex's background image, else its art, else nothing", () => {
+		const film = (extra: object) => ({ MediaContainer: { Metadata: [extra] } });
+		expect(
+			plexBackground(
+				film({ art: '/art.jpg', Image: [{ type: 'background', url: 'https://x/bg.jpg' }] }),
+			),
+		).toBe('https://x/bg.jpg');
+		expect(plexBackground(film({ art: 'https://x/art.jpg' }))).toBe('https://x/art.jpg');
+		expect(plexBackground({ MediaContainer: {} })).toBeUndefined();
+	});
+
+	it("shares a review's backdrop, else its first frame, else its poster", () => {
+		const data = { slug: 'film', poster: '/images/reviews/film/poster.webp' };
+		const body =
+			'Text.\n\n![A](/images/reviews/film/first.webp)\n\n![B](/images/reviews/film/second.webp)';
+		expect(
+			reviewShareImage({ ...data, heroImage: '/images/reviews/film/backdrop.webp' }, body),
+		).toBe('/images/reviews/film/backdrop.webp');
+		expect(reviewShareImage(data, body)).toBe('/images/reviews/film/first.webp');
+		expect(reviewShareImage(data, 'No pictures.')).toBe('/images/reviews/film/poster.webp');
+		expect(
+			reviewShareImage({ slug: 'film' }, '![Other](/images/reviews/other/x.webp)'),
+		).toBeUndefined();
 	});
 });

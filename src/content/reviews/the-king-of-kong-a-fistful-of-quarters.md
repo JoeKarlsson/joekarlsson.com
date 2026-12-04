@@ -1,5 +1,6 @@
 ---
 title: 'The King of Kong: A Fistful of Quarters'
+seoTitle: 'The King of Kong (2007) review'
 year: 2007
 date: 2026-05-13
 rating: 4.5

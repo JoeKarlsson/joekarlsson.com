@@ -5,7 +5,7 @@ slug: 'how-i-use-ai-2026'
 description: 'How I use AI in November 2026: agents help run my house and homelab, and six layers, from CLAUDE.md down to Claude Code hooks, decide what they can touch.'
 categories: ['AI']
 tags: ['Claude Code', 'AI agents', 'CLAUDE.md', 'hooks', 'subagents', 'Home Assistant', 'homelab']
-tldr: 'A lot of my AI use runs my house and homelab. What makes that safe is a stack of six layers: rules every session reads, knowledge it reads only when a task needs it, skills, subagents, memory, and hooks at the bottom for what has to hold. When a rule keeps failing where it is, it moves down the stack, and by the third repeat it is a hook. My AI policy is four lines, and code enforces two of them.'
+tldr: 'A lot of my AI use runs my house and homelab. What makes that safe is a stack of six layers: rules every session reads, knowledge it reads only when a task needs it, skills, subagents, memory, and hooks at the bottom for what has to hold. When a rule keeps failing where it is, I move it to a layer with more teeth, and by the third repeat it is a hook. My AI policy is four lines, and code enforces two of them.'
 faq:
   - question: 'How do you use AI agents day to day?'
     answer: 'As of November 2026, besides writing and code, a lot of my Claude Code sessions run my house and homelab: morning health checks, Home Assistant alerts, Plex problems and decommissioning services.'
@@ -46,7 +46,7 @@ A bad command in a homelab deletes real things, so the house runs on a ladder. E
 
 ## The six layers
 
-![My AI setup as a stack of six layers, from the top: always-on rules ("Don't hide failures"), knowledge read on demand (design rules, read before building a page), skills (the health check, decommissioning a service), subagents (reviewers who never compare notes), memory and decisions ("Never swap the site font unasked") and, at the bottom in pink, hooks (no writes inside an immutable container). An arrow down the side says a rule that keeps failing moves down a layer.](/images/blog/how-i-use-ai-2026/layer-stack.svg)
+![My AI setup as a stack of six layers, from the top: always-on rules ("Don't hide failures"), knowledge read on demand (design rules, read before building a page), skills (the health check, decommissioning a service), subagents (reviewers who never compare notes), memory and decisions ("Never swap the site font unasked") and, at the bottom in pink, hooks (no writes inside an immutable container). An arrow down the side says a rule that keeps failing ends up a hook.](/images/blog/how-i-use-ai-2026/layer-stack.svg)
 
 ### 1. Always-on rules
 
@@ -78,7 +78,7 @@ Blocking hooks fail by blocking too much. In October the container guard made me
 
 ## How a rule moves down
 
-![Animation: an agent sends the same wrong action at my repo three times. The first time, a chat bubble says "No, not like that" and the action gets through anyway. The second time, the rule is a line in CLAUDE.md and it still gets through. The third time, the rule is a hook: a pink gate drops across the path and the action stops at it.](/images/blog/how-i-use-ai-2026/third-repeat.svg)
+![Animation: an agent sends the same wrong action at my repo three times. The first time, a chat bubble says "No, not like that" and the action gets through anyway. The second time, the rule is a line in CLAUDE.md and it still gets through. The third time, the rule is a hook: a pink gate drops across the path and the action stops at it. Paused or with motion reduced, it shows a tally: chat shipped, CLAUDE.md shipped, hook blocked.](/images/blog/how-i-use-ai-2026/third-repeat.svg)
 
 Most rules start as something I say once in chat. If I have to say it again, it goes into memory or `CLAUDE.md`. If I have to say it a third time, it becomes a hook.
 
@@ -88,7 +88,7 @@ Mitchell Hashimoto [described the same instinct](https://mitchellh.com/writing/m
 
 ## Where does a rule go: CLAUDE.md, skill or hook?
 
-When I'm about to tell an agent something for the second time, I go down six questions and stop at the first yes. They don't follow the stack's order: what a mistake would cost comes first, then what kind of rule it is.
+When I'm about to tell an agent something again, I go down six questions and stop at the first yes. They don't follow the stack's order: what a mistake would cost comes first, then what kind of rule it is.
 
 ![Flowchart for deciding where a rule goes, asked in order and stopping at the first yes. Would breaking it once cost something I can't undo, or have I said it three times? A hook. Does every session in every repo need it? The global CLAUDE.md. Is it a judgment call with a reason? Memory or DECISIONS.md. Is it steps I'd explain again? A skill. Does it need fresh eyes? A subagent. Does it only matter for one kind of task? A knowledge file with an index line. No to all of them: leave it in chat.](/images/blog/how-i-use-ai-2026/where-does-it-go.svg)
 

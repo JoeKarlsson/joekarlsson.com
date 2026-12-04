@@ -57,8 +57,7 @@ export function initPauseMotion(button: HTMLButtonElement): void {
 			});
 			document.dispatchEvent(new Event(MOTION_PAUSED_EVENT));
 		} else {
-			// Rejects when autoplay is blocked (iOS Low Power Mode) or a pause() cuts in; the frame stays still
-			pausedByButton.forEach((video) => video.play().catch(() => {}));
+			pausedByButton.forEach((video) => video.play().catch(() => {})); // rejects when autoplay is blocked (iOS Low Power Mode) or a pause() cuts in; the frame stays still
 			pausedByButton.clear();
 			document.dispatchEvent(new Event(MOTION_RESUMED_EVENT));
 		}

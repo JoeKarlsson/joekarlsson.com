@@ -36,6 +36,14 @@ describe('robots.txt', () => {
 		expect(content).toContain('Disallow: /?s=');
 	});
 
+	it('blocks only the training crawlers DECISIONS.md names (2026-12-01)', () => {
+		const groups = content.split(/\n\s*\n/).filter((group) => group.includes('User-agent:'));
+		const blocked = groups
+			.filter((group) => /^Disallow: \/$/m.test(group))
+			.flatMap((group) => [...group.matchAll(/^User-agent: (.+)$/gm)].map((m) => m[1]));
+		expect(blocked.sort()).toEqual(['Amazonbot', 'Bytespider', 'CCBot', 'meta-externalagent']);
+	});
+
 	it('references the sitemap with correct URL', () => {
 		expect(content).toMatch(/Sitemap:\s*https:\/\/www\.joekarlsson\.com\/sitemap-index\.xml/);
 	});
@@ -987,14 +995,19 @@ describe('every page', () => {
 		expect(missing).toEqual([]);
 	});
 
-	it('keeps indexable descriptions to 160 characters', () => {
-		const long = indexable
+	// Bing Webmaster Tools flagged descriptions of up to 97 characters as too short (2026-12-02).
+	// A film review's description is its one-line review, and a page canonical elsewhere isn't
+	// the one indexed, so both may be shorter.
+	it('keeps indexable descriptions between 100 and 160 characters', () => {
+		const outOfRange = indexable
 			.map(({ file, html }) => {
 				const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
-				return { file, length: description.replace(/&(#\d+|\w+);/g, 'x').length };
+				const length = description.replace(/&(#\d+|\w+);/g, 'x').length;
+				const mayBeShort = /^reviews\/./.test(file) || canonicalElsewhere(file, html);
+				return { file, length, mayBeShort };
 			})
-			.filter(({ length }) => length > 160);
-		expect(long).toEqual([]);
+			.filter(({ length, mayBeShort }) => length > 160 || (length < 100 && !mayBeShort));
+		expect(outOfRange).toEqual([]);
 	});
 
 	it('gives every indexable page its own title', () => {
@@ -1382,5 +1395,19 @@ describe('page size in markup tags', () => {
 			'<svg><g><svg><path/></svg></g></svg>',
 			'<svg></svg>',
 		]);
+	});
+});
+
+describe('end-of-post newsletter ask', () => {
+	it("asks for the post's own follow-up when the post names one (newsletterAsk)", () => {
+		const html = readDist('blog/breaking-up-with-claude-code/index.html');
+		expect(html).toMatch(/id="post-newsletter-heading"[^>]*>\s*Get the follow-up\s*</);
+		expect(html).toContain('If I write up the next round of tests');
+	});
+
+	it('keeps the stock line on a post without one', () => {
+		const html = readDist('blog/best-home-assistant-automations/index.html');
+		expect(html).toMatch(/id="post-newsletter-heading"[^>]*>\s*Works on My Machine\s*</);
+		expect(html).toContain('Get the next post by email.');
 	});
 });

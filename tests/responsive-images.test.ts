@@ -1,8 +1,13 @@
-import { mkdtempSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { addSrcsets, cacheIsFresh, hashFile } from '../src/integrations/responsive-images.mjs';
+import {
+	addSrcsets,
+	cacheIsFresh,
+	hashFile,
+	writeCacheEntry,
+} from '../src/integrations/responsive-images.mjs';
 
 const widths: Record<string, number> = {
 	'/images/a/hero.webp': 1200,
@@ -68,5 +73,24 @@ describe('cacheIsFresh', () => {
 		expect(cacheIsFresh(cached, hashFile(source))).toBe(true);
 		writeFileSync(source, 'edited bytes');
 		expect(cacheIsFresh(cached, hashFile(source))).toBe(false);
+	});
+});
+
+describe('writeCacheEntry', () => {
+	// Two builds share the cache: one must never find the copy mid-write under its real name
+	it('shows the copy and its sidecar only once both are whole', async () => {
+		const dir = mkdtempSync(join(tmpdir(), 'responsive-images-'));
+		const cached = join(dir, 'nested', 'poster.400w.webp');
+		await writeCacheEntry(cached, 'abc123', async (file: string) => {
+			writeFileSync(file, 'half');
+			expect(existsSync(cached)).toBe(false);
+			expect(cacheIsFresh(cached, 'abc123')).toBe(false);
+			writeFileSync(file, 'whole variant');
+		});
+		expect(cacheIsFresh(cached, 'abc123')).toBe(true);
+		expect(readdirSync(join(dir, 'nested')).sort()).toEqual([
+			'poster.400w.webp',
+			'poster.400w.webp.src',
+		]);
 	});
 });

@@ -8,6 +8,7 @@
 // A figure file exports `alt` (the post's alt text), and `desktop` and `phone`,
 // each { height, draw(f) }. Fails when any text overflows its box or the canvas.
 
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -87,13 +88,20 @@ if (!flag) {
 		: isPost('blog') || isPost('talks')
 			? 'blog'
 			: 'projects';
+	const written = [];
 	for (const fig of rendered) {
 		for (const [layout, , suffix] of LAYOUTS) {
 			const out = path.join(root, 'public/images', collection, slug, `${fig.name}${suffix}.svg`);
 			mkdirSync(path.dirname(out), { recursive: true });
 			writeFileSync(out, fig[layout]);
+			written.push(out);
 		}
 	}
+	// A fresh render has no JK mark, and tests/watermark.test.ts fails any diagram without one
+	execFileSync(process.execPath, [path.join(root, 'scripts/watermark-diagrams.mjs'), ...written], {
+		cwd: root,
+		stdio: 'inherit',
+	});
 }
 
 if (flag) {

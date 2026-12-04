@@ -6,6 +6,7 @@ public/
 package-lock.json
 .claude/
 .vale/styles/.vale-config/
+vale/
 brand/index.html
 brand/email-signature.html
 brand/explorations/

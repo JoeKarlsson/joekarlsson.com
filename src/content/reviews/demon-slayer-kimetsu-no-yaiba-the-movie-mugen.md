@@ -1,5 +1,6 @@
 ---
 title: 'Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train'
+seoTitle: 'Demon Slayer: Mugen Train (2020) review'
 year: 2020
 date: 2025-09-17
 rating: 2

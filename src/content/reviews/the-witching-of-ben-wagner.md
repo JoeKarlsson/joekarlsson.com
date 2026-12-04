@@ -21,6 +21,8 @@ studios: ['Leucadia Film Corporation']
 slug: 'the-witching-of-ben-wagner'
 description: 'They should’ve called this The Witching of Ben Wagner’s Dad.'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/the-witching-of-ben-wagner/'
+heroImage: '/images/reviews/the-witching-of-ben-wagner/backdrop.webp'
+heroAlt: 'A still from The Witching of Ben Wagner (1987)'
 poster: '/images/reviews/the-witching-of-ben-wagner/poster.webp'
 ---
 

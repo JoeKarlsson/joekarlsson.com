@@ -1,6 +1,7 @@
 // Semicolons per 1,000 words by 25-year period, with commas above for scale. Each dot sinks
 // into place left to right; periods with fewer than 20 books are hollow and never quoted.
 import {
+	span,
 	COLORS,
 	DATA,
 	MUTED,
@@ -12,13 +13,18 @@ import {
 	panel,
 	pathOf,
 	prog,
+	withSource,
 } from './_chart.mjs';
 
 const P = DATA.by_25yr;
 const T0 = 0.3;
 
-export const alt =
-	'Two dot charts on one time axis, by 25-year period from 1600 to 1974, medians per 1,000 words, duplicate copies removed. Semicolons fall from 10.1 in 1775-99 to 4.6 in 1900-24 and 1.8 in 1950-74, with the steepest fall after 1825. Commas, above for scale, fall less: from 85.4 to 63.1 over the same periods. Periods before 1775 have fewer than 20 books each and are drawn hollow.';
+// "1775-1799" reads as "1775–99" in the alt text
+const firstQuoted = P.find((p) => p.quoted);
+const turn = P.find((p) => p.period.startsWith('1900'));
+const last = P.at(-1);
+
+export const alt = `Two dot charts on one time axis, by 25-year period from ${P[0].period.slice(0, 4)} to ${last.period.slice(-4)}, medians per 1,000 words, duplicate copies removed. Semicolons fall from ${firstQuoted.semicolon} in ${span(firstQuoted.period)} to ${turn.semicolon} in ${span(turn.period)} and ${last.semicolon} in ${span(last.period)}, with the steepest fall after 1825. Commas, above for scale, fall less: from ${firstQuoted.comma} to ${last.comma} over the same periods. Periods before ${firstQuoted.period.slice(0, 4)} have fewer than 20 books each and are drawn hollow.`;
 
 function chart(f, { W, H, phone }) {
 	const L = phone ? 40 : 58;
@@ -30,9 +36,9 @@ function chart(f, { W, H, phone }) {
 			name: 'Commas',
 			top: phone ? 92 : 86,
 			h: phone ? 92 : 104,
-			min: 50,
+			min: 0,
 			max: 100,
-			ticks: [50, 75, 100],
+			ticks: [0, 50, 100],
 			color: COLORS.chalk,
 			quote: [7, 14],
 		},
@@ -161,5 +167,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 450, draw: (f) => chart(f, { W: 640, H: 450, phone: false }) };
-export const phone = { height: 440, draw: (f) => chart(f, { W: 360, H: 440, phone: true }) };
+export const desktop = withSource(
+	{ height: 450, draw: (f) => chart(f, { W: 640, H: 450, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 440, draw: (f) => chart(f, { W: 360, H: 440, phone: true }) },
+	true,
+);

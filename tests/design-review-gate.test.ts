@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { decide, isDesignPath } from '../scripts/design-review-gate.mjs';
+import {
+	decide,
+	diffTouchesTable,
+	isDatavizPath,
+	isDesignPath,
+} from '../scripts/design-review-gate.mjs';
 
 const empty = () => ({ reviews: [], waivers: [], blocks: {} });
 const change = { paths: ['src/components/Nav.astro', 'src/pages/404.astro'], hash: 'abc' };
@@ -14,6 +19,29 @@ describe('isDesignPath', () => {
 		expect(isDesignPath('src/pages/rss.xml.js')).toBe(false);
 		expect(isDesignPath('src/content/blog/post.md')).toBe(false);
 		expect(isDesignPath('scripts/deploy.sh')).toBe(false);
+	});
+});
+
+describe('isDatavizPath', () => {
+	it('matches figure scripts, the collage renderer and post SVGs, nothing else', () => {
+		expect(isDatavizPath('scripts/diagrams/script-vs-screen/chart-genres.mjs')).toBe(true);
+		expect(isDatavizPath('scripts/diagrams/script-vs-screen/data.json')).toBe(true);
+		expect(isDatavizPath('scripts/collage/render.mjs')).toBe(true);
+		expect(isDatavizPath('public/images/blog/script-vs-screen/chart-genres.svg')).toBe(true);
+		expect(isDatavizPath('public/images/blog/script-vs-screen/thumb-abc.webp')).toBe(false);
+		expect(isDatavizPath('public/images/logo.svg')).toBe(false);
+		expect(isDatavizPath('scripts/deploy-phases.sh')).toBe(false);
+	});
+});
+
+describe('diffTouchesTable', () => {
+	it('finds an added or removed markdown table row, not file headers or prose', () => {
+		expect(diffTouchesTable('+| Film | Kept |\n+| --- | --- |')).toBe(true);
+		expect(diffTouchesTable(' context\n-| Alien | 41% |')).toBe(true);
+		expect(diffTouchesTable('--- a/post.md\n+++ b/post.md\n+A sentence with a | pipe.')).toBe(
+			false,
+		);
+		expect(diffTouchesTable(' | Film | Kept |\n+New prose line.')).toBe(false);
 	});
 });
 

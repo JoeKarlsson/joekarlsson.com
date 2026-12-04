@@ -17,7 +17,7 @@
 	@apply mb-4 flex flex-wrap items-baseline gap-x-3.5 gap-y-1.5 text-base text-muted;
 }
 .paper-orcid {
-	@apply whitespace-nowrap text-muted no-underline hover:text-paper;
+	@apply whitespace-nowrap text-muted no-underline hover:text-paper max-md:-my-2.5 max-md:py-2.5;
 }
 .paper-orcid svg {
 	@apply mr-1 inline-block size-[15px] align-[-2px];

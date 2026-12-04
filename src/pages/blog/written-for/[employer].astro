@@ -5,9 +5,25 @@ import { getCollection } from 'astro:content';
 import PageTitle from '../../../components/PageTitle.astro';
 import PostFinder from '../../../components/PostFinder.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { PERSONAL, categorySlug, getWrittenForCounts } from '../../../utils/categories';
+import { EMPLOYERS, PERSONAL, categorySlug, getWrittenForCounts } from '../../../utils/categories';
 import { getFeedPosts } from '../../../utils/posts';
 import { MORE_LINK, PAGE_CONTAINER } from '../../../utils/ui';
+
+// Each finishes "{count} ...", so the meta description lands at 120-160 characters
+const WRITTEN_FOR_DESCRIPTIONS: Record<typeof PERSONAL | (typeof EMPLOYERS)[number], string> = {
+	Personal:
+		"posts I wrote on my own, not for an employer: my homelab, AI coding agents, side projects, career notes and whatever else I'm building at home.",
+	CData:
+		'posts I wrote for CData on MCP servers, AI agents and connecting ChatGPT, Claude and Meta AI to business data with CData Connect AI.',
+	CloudQuery:
+		'posts I wrote for CloudQuery on cloud asset inventories, governance, security and ClickHouse, first published on the CloudQuery blog.',
+	Tinybird:
+		'posts I wrote for Tinybird on real-time data: ClickHouse, Kafka event sourcing, streaming analytics, fraud detection and real-time dashboards.',
+	SingleStore:
+		'posts I wrote for SingleStore on choosing a database, sharding vs. partitioning, Node.js, key-value storage and machine learning with MindsDB.',
+	MongoDB:
+		'posts I wrote for MongoDB on aggregation pipelines vs. SQL, field-level encryption, seeding fake data, the VS Code plugin and linked lists.',
+};
 
 export async function getStaticPaths() {
 	const posts = (await getCollection('blog')).sort(
@@ -40,11 +56,7 @@ const summary = isPersonal
 
 <BaseLayout
 	title={`${isPersonal ? 'Personal posts' : `Posts written for ${name}`} | Blog | Joe Karlsson`}
-	description={
-		isPersonal
-			? `${posts.length} personal posts by Joe Karlsson.`
-			: `${posts.length} posts Joe Karlsson wrote for ${name}.`
-	}
+	description={`${posts.length} ${WRITTEN_FOR_DESCRIPTIONS[name as keyof typeof WRITTEN_FOR_DESCRIPTIONS]}`}
 	schemaType="CollectionPage"
 >
 	<div class={PAGE_CONTAINER}>

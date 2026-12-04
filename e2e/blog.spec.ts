@@ -242,6 +242,33 @@ test.describe('Individual Blog Post', () => {
 		expect(repeated).toEqual([]);
 		expect(broken).toEqual([]);
 	});
+
+	test("an enlarged diagram's handwriting points at its own copy of each letter", async ({
+		page,
+	}) => {
+		await page.goto(
+			'/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/',
+		);
+		const diagram = page
+			.locator('.prose .diagram', {
+				has: page.getByRole('img', { name: /^Two ways to get a certificate/ }),
+			})
+			.getByRole('button', { name: 'Enlarge diagram' });
+		await diagram.focus();
+		await page.keyboard.press('Enter');
+		await expect(page.locator('#image-lightbox .diagram-enlarged > svg')).toBeVisible();
+		const { letters, broken } = await page.evaluate(() => {
+			const hrefs = [...document.querySelectorAll('#image-lightbox svg use')].map((use) =>
+				use.getAttribute('href')!.slice(1),
+			);
+			return {
+				letters: hrefs.length,
+				broken: hrefs.filter((id) => !document.querySelector(`#image-lightbox #${CSS.escape(id)}`)),
+			};
+		});
+		expect(letters).toBeGreaterThan(10);
+		expect(broken).toEqual([]);
+	});
 });
 
 test.describe('Film review frame pairs', () => {

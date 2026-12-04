@@ -8,8 +8,9 @@ description: "Bechdel test results for 3,711 movie scripts: the films IMDb fans 
 categories: ['Web Dev']
 tags: ['bechdel', 'digital-humanities', 'data-analysis', 'film', 'screenplays']
 tldr: "Of 3,711 movie scripts I checked in November 2026, the films fans rate highest fail the Bechdel test (two women, talking to each other, about something other than a man) more often than the films fans rate lowest. Critics' favorites don't. Part of it is genre: the fan canon leans on war and crime films from the 1970s to the 2000s. Part of it is how fans rate: on the same films, the ones fans like more than critics do pass least. Films directed by women pass far more often, but there are too few to move the list. The gap between fans' top and bottom films closed in the 2010s."
-heroImage: '/images/blog/bechdel-test-movie-scripts/thumb-5d6d0d7a.webp'
-heroAlt: 'An 1876 engraving of a convention hall packed with men cheering and waving their hats'
+heroImage: '/images/blog/bechdel-test-movie-scripts/thumb-b87e8f15.webp'
+heroAlt: 'Teenage girls sitting in a circle on a lawn, talking with each other'
+heroVideo: '/images/blog/bechdel-test-movie-scripts/archival-a9b07147.mp4'
 faq:
   - question: 'How many movies pass the Bechdel test?'
     answer: "About half to 60%, depending on who's counting. My parser passes 62% of 3,711 screenplays. bechdeltest.com's readers pass 53% of the 2,314 of those films they've rated, and 57.5% of the 11,032 films on their site. A 2023 study of the 1,200 top-grossing films from 1980 to 2019 found 49.6%."
@@ -25,13 +26,11 @@ faq:
     answer: "Yes. By bechdeltest.com readers' verdicts on 3,711 scripts, the pass rate climbed from 36% for films of the 1970s to 63% for the 2020s, and women's share of the dialogue rose from about a quarter in the 1980s through the 2000s to 37% in the 2020s."
 ---
 
-The better fans rate a movie, the more likely it is to fail the Bechdel test, at least in the 3,711 scripts I've checked. Critics' favorites don't fail more. I ran those scripts through my own parser and checked every verdict against the people who rate films by hand on [bechdeltest.com](https://bechdeltest.com/). Among the films IMDb voters rate 8 or higher, 41% pass. Among the films they rate under 6, 61% do.
+Among the films IMDb voters rate 8 or higher, 41% pass the Bechdel test. Among the films they rate under 6, 61% do. Critics' favorites go the other way. I ran the scripts through my own parser and checked every verdict against the people who rate films by hand on [bechdeltest.com](https://bechdeltest.com/).
 
 I've always wanted to point what I do as a software engineer at my other love, which is film. My sister Laurel and I built [Bechdel Script Test](https://bechdel.joekarlsson.com/) in [2015](/blog/bechdel-test-script-parser-works/), and I rebuilt it in 2026: it reads a screenplay and checks the test's [three rules](https://dykestowatchoutfor.com/the-rule/ 'cite: Alison Bechdel, Dykes to Watch Out For, 1985'), two women, who talk to each other, about something other than a man. I'm the first to admit a computer is a clumsy way to read something as subjective as the Bechdel test. I hand-checked a lot of these results, and it's hard. I still think it's worth using what technology lets us do to look at art in new ways, especially around gender, both in front of the camera and behind it.
 
-![Dumbbell chart of five rating sites. For each, the pass rate of its lowest-rated films and its highest-rated films, by bechdeltest.com readers' verdicts. IMDb: 61% to 41%. TMDB: 59% to 47%. Letterboxd, on films I've reviewed: 65% to 43%. Metacritic: 47% to 55%. Rotten Tomatoes critics: 49% to 55%. The three fan sites slope down, the two critic sites slope up.](/images/blog/bechdel-test-movie-scripts/chart-five-sources.svg)
-
-Two things explain most of it. The fan canon leans on war and crime movies from the 1970s through the 2000s. And on the same films, the ones fans like more than critics do pass less often, which genre doesn't explain.
+![Dot chart: the share of films that pass the Bechdel test by bechdeltest.com readers' verdicts, for the films each rating site rates lowest and highest. IMDb (fans, 2,313 films): 61% of films rated under 6, 41% of films rated 8+. TMDB (fans, 2,256 films): 59% of films rated under 6, 47% of films rated 7.6+. Letterboxd (fans, only the 174 films I've reviewed, drawn dashed): 65% of films rated under 3.3, 43% of films rated 4.0+. Metacritic (critics, 2,260 films): 47% of films rated under 50, 55% of films rated 80+. Rotten Tomatoes (critics, 2,257 films): 49% of films rated under 40%, 55% of films rated 90%+.](/images/blog/bechdel-test-movie-scripts/chart-five-sources.svg)
 
 ## How many movies pass the Bechdel test
 
@@ -45,25 +44,25 @@ Every fan rating site I could check slopes the same way. bechdeltest.com keeps i
 
 The gap was widest for films from the 1980s and had closed by the 2010s.
 
-The films I review fail more often than most. By the readers' verdicts, 46% of the 174 films I've reviewed pass, against 53% across all the films, and my stars barely sort them: my 4.5- and 5-star films pass about as often as my 3-star ones. Each title below links to my review, and each score to the film's page on Bechdel Script Test and on bechdeltest.com.
+The films I review fail more often than most. By the readers' verdicts, 46% of the 174 films I've reviewed pass, against 53% across all the films, and my stars barely sort them: my 4.5- and 5-star films pass about as often as my 3-star ones. Each title below links to my review, and each score, how many of the test's three rules the film passes, to the film's page on Bechdel Script Test and on bechdeltest.com.
 
 | Film                                                  | My rating |                                                              Parser |                                                   Readers |
 | ----------------------------------------------------- | --------: | ------------------------------------------------------------------: | --------------------------------------------------------: |
-| [Fargo](/reviews/fargo-1/) (1996)                     |         5 |            [1/3](https://bechdel.joekarlsson.com/films/fargo-1996/) |           [2/3](https://bechdeltest.com/view/1852/fargo/) |
-| [Moonlight](/reviews/moonlight-2016/) (2016)          |         5 |        [1/3](https://bechdel.joekarlsson.com/films/moonlight-2016/) |       [1/3](https://bechdeltest.com/view/7421/moonlight/) |
-| [The Shining](/reviews/the-shining/) (1980)           |         5 |      [1/3](https://bechdel.joekarlsson.com/films/the-shining-1980/) |      [2/3](https://bechdeltest.com/view/930/the_shining/) |
-| [Citizen Kane](/reviews/citizen-kane/) (1941)         |         5 |     [2/3](https://bechdel.joekarlsson.com/films/citizen-kane-1941/) |    [1/3](https://bechdeltest.com/view/1266/citizen_kane/) |
-| [Toy Story 2](/reviews/toy-story-2/) (1999)           |         5 |      [1/3](https://bechdel.joekarlsson.com/films/toy-story-2-1999/) |       [1/3](https://bechdeltest.com/view/88/toy_story_2/) |
-| [Michael Clayton](/reviews/michael-clayton-2/) (2007) |         5 |  [2/3](https://bechdel.joekarlsson.com/films/michael-clayton-2007/) | [2/3](https://bechdeltest.com/view/1889/michael_clayton/) |
-| [The Big Lebowski](/reviews/the-big-lebowski/) (1998) |       4.5 | [1/3](https://bechdel.joekarlsson.com/films/the-big-lebowski-1998/) | [1/3](https://bechdeltest.com/view/505/the_big_lebowski/) |
+| [Fargo](/reviews/fargo-1/) (1996)                     |     ★★★★★ |            [1/3](https://bechdel.joekarlsson.com/films/fargo-1996/) |           [2/3](https://bechdeltest.com/view/1852/fargo/) |
+| [Moonlight](/reviews/moonlight-2016/) (2016)          |     ★★★★★ |        [1/3](https://bechdel.joekarlsson.com/films/moonlight-2016/) |       [1/3](https://bechdeltest.com/view/7421/moonlight/) |
+| [The Shining](/reviews/the-shining/) (1980)           |     ★★★★★ |      [1/3](https://bechdel.joekarlsson.com/films/the-shining-1980/) |      [2/3](https://bechdeltest.com/view/930/the_shining/) |
+| [Citizen Kane](/reviews/citizen-kane/) (1941)         |     ★★★★★ |     [2/3](https://bechdel.joekarlsson.com/films/citizen-kane-1941/) |    [1/3](https://bechdeltest.com/view/1266/citizen_kane/) |
+| [Toy Story 2](/reviews/toy-story-2/) (1999)           |     ★★★★★ |      [1/3](https://bechdel.joekarlsson.com/films/toy-story-2-1999/) |       [1/3](https://bechdeltest.com/view/88/toy_story_2/) |
+| [Michael Clayton](/reviews/michael-clayton-2/) (2007) |     ★★★★★ |  [2/3](https://bechdel.joekarlsson.com/films/michael-clayton-2007/) | [2/3](https://bechdeltest.com/view/1889/michael_clayton/) |
+| [The Big Lebowski](/reviews/the-big-lebowski/) (1998) |     ★★★★½ | [1/3](https://bechdel.joekarlsson.com/films/the-big-lebowski-1998/) | [1/3](https://bechdeltest.com/view/505/the_big_lebowski/) |
 
-I'm from Minnesota, so of course I think _Fargo_ is a perfect movie. It also fails. Marge Gunderson has more lines than anyone else in the script, 214 of them, and she never has a conversation with another woman.
+I'm from Minnesota, so of course I think _Fargo_ is a perfect movie. It also fails. Marge Gunderson has more lines than anyone else in the script, 214 of them, and every time she talks with another woman, it's about a man: she questions two sex workers about the guys they were with. That's why the readers give it 2 of 3.
 
 ![Frances McDormand as Marge Gunderson, alone in a snowy wood in her police parka and fur hat, aiming her revolver.](/images/reviews/fargo-1/backdrop.webp)
 
-_Marge Gunderson in Fargo (1996): the lead, and no other woman to talk to._
+_Marge Gunderson in Fargo (1996): the lead, and every talk with another woman is about a man._
 
-That's the kind of film the test is good at catching. _Fargo_ is built around a woman, and the script still has 23 conversations between men and none between women.
+That's the kind of film the test is good at catching. _Fargo_ is built around a woman, and my parser still finds 23 conversations between men in the script and none between two women.
 
 ![Waiting Skeleton meme: a skeleton slumped on a park bench, captioned "Marge Gunderson waiting for another woman to talk to".](/images/blog/bechdel-test-movie-scripts/meme-waiting-skeleton.webp)
 
@@ -107,9 +106,9 @@ Genre explains most of why IMDb's top films fail more than its bottom ones: abou
 
 Fans put war, crime and westerns at the top far more than critics do (30% of IMDb's 8+ films, 24% of Metacritic's 80+), and they rarely give an 8 to horror or romance, the two genres that pass most. Browse any of them on Bechdel Script Test: [war](https://bechdel.joekarlsson.com/genres/war/), [crime](https://bechdel.joekarlsson.com/genres/crime/), [horror](https://bechdel.joekarlsson.com/genres/horror/), [romance](https://bechdel.joekarlsson.com/genres/romance/) or [every genre's pass rate](https://bechdel.joekarlsson.com/genres/).
 
-Genre isn't all of it. Inside a single genre, the top-rated films still fail more: dramas, comedies and romances rated 8 or higher all pass far less than the rest of their genre.
+Genre isn't all of it. In most genres the top-rated films still fail more: dramas, comedies and romances rated 8 or higher all pass far less than the rest of their genre. Action and thrillers go the other way, and the top cells are small (19 romances, 36 action films), so every cell shows how many films it holds.
 
-![Heatmap of pass rates by genre and IMDb rating, by bechdeltest.com readers' verdicts. War: 45% at 7 to 8, 13% at 8 and up. Crime: 48%, 39%, 37%, 33%. Action: 47%, 34%, 35%, 58%. Drama: 61%, 59%, 54%, 38%. Thriller: 74%, 48%, 36%, 48%. Comedy: 61%, 57%, 61%, 32%. Romance: 65%, 62%, 74%, 32%. Horror: 78%, 76%, 64%, too few at 8 and up.](/images/blog/bechdel-test-movie-scripts/chart-genre-heatmap.svg)
+![Heatmap: share of films that pass the Bechdel test by bechdeltest.com readers' verdicts, by genre and IMDb rating. War: Under 6 too few films, 6 to 7 too few films, 7 to 8 45% of 22, 8+ 13% of 15. Crime: Under 6 48% of 31, 6 to 7 39% of 153, 7 to 8 37% of 199, 8+ 33% of 46. Action: Under 6 47% of 91, 6 to 7 34% of 224, 7 to 8 35% of 204, 8+ 58% of 36. Drama: Under 6 61% of 85, 6 to 7 59% of 389, 7 to 8 54% of 684, 8+ 38% of 150. Thriller: Under 6 74% of 50, 6 to 7 48% of 170, 7 to 8 36% of 159, 8+ 48% of 29. Comedy: Under 6 61% of 82, 6 to 7 57% of 329, 7 to 8 61% of 332, 8+ 32% of 38. Romance: Under 6 65% of 26, 6 to 7 62% of 125, 7 to 8 74% of 171, 8+ 32% of 19. Horror: Under 6 78% of 81, 6 to 7 76% of 131, 7 to 8 64% of 86, 8+ too few films.](/images/blog/bechdel-test-movie-scripts/chart-genre-heatmap.svg)
 
 Genre explains which films fans put at the top. It doesn't explain the rest.
 
@@ -117,11 +116,13 @@ Genre explains which films fans put at the top. It doesn't explain the rest.
 
 Plot every film by its Metascore and its IMDb rating, and the films above the diagonal are the ones fans like more than critics do. I split the films into quarters by that gap. The quarter fans like most over critics, films like [The Prestige](https://bechdel.joekarlsson.com/films/the-prestige-2006/), [Fight Club](https://bechdel.joekarlsson.com/films/fight-club-1999/), [Se7en](https://bechdel.joekarlsson.com/films/seven-1995/), [Gladiator](https://bechdel.joekarlsson.com/films/gladiator-2000/), [Joker](https://bechdel.joekarlsson.com/films/joker-2019/) and [The Green Mile](https://bechdel.joekarlsson.com/films/the-green-mile-1999/), passes 44% of the time. The quarter critics like most over fans, like [The Godfather](https://bechdel.joekarlsson.com/films/the-godfather-1972/), [Schindler's List](https://bechdel.joekarlsson.com/films/schindler-s-list-1994/), [GoodFellas](https://bechdel.joekarlsson.com/films/goodfellas-1990/), [The Truman Show](https://bechdel.joekarlsson.com/films/the-truman-show-1998/), [WALL·E](https://bechdel.joekarlsson.com/films/wall-e-2008/) and [No Country for Old Men](https://bechdel.joekarlsson.com/films/no-country-for-old-men-2007/), passes 59%.
 
-![Scatter chart of 2,260 films: Metascore across, IMDb rating up, each dot pink if bechdeltest.com readers say it passes and gray if it fails. A dashed diagonal marks where fans and critics agree. Films above it, which fans like more, pass less often (44% of the quarter furthest above) than films below it (59% of the quarter furthest below).](/images/blog/bechdel-test-movie-scripts/chart-fans-vs-critics.svg)
+Fight Club isn't the typical film in that first group, though. The typical one is closer to [Armageddon](https://bechdel.joekarlsson.com/films/armageddon-1998/), a 6.7 on IMDb and a 42 on Metacritic. Most of the films fans like more are films critics didn't like at all, which makes this look like the critics' split from the last section counted twice. Sorting by Metascore first rules that out. Inside every band, the third of films fans like most over critics passes less than the third critics like most: 43% against 59% under 50, 45% against 62% from 50 to 65, 48% against 62% from 65 to 80, and 50% against 59% at 80 and up.
+
+![Scatter chart of 2,260 films: Metascore across, IMDb rating up, each dot colored by whether bechdeltest.com readers say it passes the Bechdel test (1,187 pass). A diagonal marks where fans and critics agree. Two more lines mark the post's groups: the 536 films fans rate furthest above critics pass 44% of the time, the 563 films critics rate furthest above fans pass 59%. Named: Fight Club and The Prestige above the line, WALL·E and Parasite below it.](/images/blog/bechdel-test-movie-scripts/chart-fans-vs-critics.svg)
 
 _Hover or tap a dot to see the film. Every film's verdict is also on [Bechdel Script Test's film list](https://bechdel.joekarlsson.com/films/)._
 
-This one isn't genre. The films fans like more aren't heavier on war and crime than the ones critics like more, and inside dramas with no war or crime in them the gap holds, 48% against 63%. It also hasn't closed. Among films from 2010 on, the ones fans like more pass 48% of the time and the ones critics like more pass 66%.
+This one isn't genre. The films fans like more aren't heavier on war and crime than the ones critics like more, and inside dramas with no war or crime in them the gap holds, 48% against 63%. It also hasn't closed. Among films from 2010 on, the ones fans like more pass 47% of the time and the ones critics like more pass 66%.
 
 Men do most of the rating on IMDb. When IMDb still showed who voted, its page for [12 Angry Men](https://web.archive.org/web/20220912113448/https://www.imdb.com/title/tt0050083/ratings/ 'cite: IMDb, 12 Angry Men user ratings, archived September 12, 2022') said 86% of the voters who gave a gender were men, and 82% of the voters who gave an age were 18 to 44.
 
@@ -139,7 +140,7 @@ Who directs changes whether a single film passes. With a woman credited as direc
 
 A woman anywhere in the writing credits does the same: 73% pass, against 46% without one. The Pudding found the same direction in 2017, with [all-male writing teams failing about half the time](https://pudding.cool/2017/03/bechdel/ "cite: The Pudding, Hollywood's Gender Divide and its Effect on Films, March 2017").
 
-It barely moves the fans' list, though, because there are so few of those films. Women directed 4 of the 245 films rated 8 or higher. They still direct few big films: 13% of 2025's 250 top-grossing films, by the [Celluloid Ceiling report](https://womenintvfilm.sdsu.edu/wp-content/uploads/2025/12/2025-Celluloid-Ceiling-Report.pdf 'cite: Martha Lauzen, The Celluloid Ceiling, 2026 edition').[^money]
+It barely moves the fans' list, though, because there are so few of those films. Women directed 4 of the 245 scripts I have that IMDb rates 8 or higher. They still direct few big films: 13% of 2025's 250 top-grossing films, by the [Celluloid Ceiling report](https://womenintvfilm.sdsu.edu/wp-content/uploads/2025/12/2025-Celluloid-Ceiling-Report.pdf 'cite: Martha Lauzen, The Celluloid Ceiling, 2026 edition').[^money]
 
 ## The gap closed in the 2010s
 
@@ -152,13 +153,13 @@ For the decade-by-decade cut I compared 8+ films with everything under 6.5, so e
 | 2000s    | 33% (45 films) |      52% (170 films) |
 | 2010s    | 63% (43 films) |      56% (193 films) |
 
-By the 2010s the gap between IMDb's top and bottom films is gone. Only 43 films from that decade reach an 8, so their 63% could be off by about 14 points either way, but there's no sign of the 1980s gap.
+By the 2010s the gap between IMDb's top and bottom films is gone. Only 43 films from that decade reach an 8, so their 63% could be off by about 14 points either way, but there's no sign of the 1980s gap. That gap is shaky too: its 24% is 21 films and could be off by about 18 points, though even then it's far below the 63%. I left out the 1970s and 2020s because one side is too thin to compare, 9 films under 6.5 in the 1970s and 11 at 8 or higher in the 2020s.
 
 Pass rates climbed across the board too, from 36% for films of the 1970s to 63% for the 2020s. That disagrees with Duke's finding that the pass rate had been [flat near 50% since the mid-1990s](https://web.archive.org/web/20190202152340/https://researchblog.duke.edu/2017/08/04/sizing-up-hollywoods-gender-gap/ 'cite: Duke Research Blog, August 2017, archived February 2019'), and agrees with Appel and Gnambs, who found it rising through the 2010s, though my scripts aren't the same sample as either.
 
 What women get to say moved later. Their share of the words sat at about a quarter from the 1980s through the 2000s, then rose to 37% in the 2020s. Some of that is more women directing, 21% of my 2020s scripts against 1% in the 1970s. More of it is the men's films changing: in films men directed, women's share of the words went from 23% in the 2000s to 30% in the 2020s.
 
-![Line chart by release decade, 1970s to 2020s. Pass rate by my parser: 46%, 57%, 59%, 62%, 66%, 76%. Pass rate by bechdeltest.com readers: 36%, 45%, 49%, 50%, 59%, 63%. Women's share of the words in the median script: 19%, 25%, 24%, 24%, 28%, 37%.](/images/blog/bechdel-test-movie-scripts/chart-decades.svg)
+![Line chart by release decade, 1970s to 2020s. Pass rate, my parser: 46%, 57%, 59%, 62%, 66%, 76%. Pass rate, readers: 36%, 45%, 49%, 50%, 59%, 63%. Women's share of words: 19%, 25%, 24%, 24%, 28%, 37%. Scripts per decade: 1970s 189, 1980s 481, 1990s 721, 2000s 821, 2010s 888, 2020s 375.](/images/blog/bechdel-test-movie-scripts/chart-decades.svg)
 
 Take the 2020s with some salt. The scripts that go online from recent years lean toward awards-season releases, and the Celluloid Ceiling's 13% for women directors is well under my 21%.
 

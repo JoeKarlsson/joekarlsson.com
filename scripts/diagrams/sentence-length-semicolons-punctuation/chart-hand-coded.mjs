@@ -1,14 +1,38 @@
 // The hand-coded sample: the 82 semicolons and colons from English-original 1700s prose (the paper's
 // glue rates), each a paper slip that turns over, in coding order, to glue (pink: it joins two clauses) or not.
-import { COLORS, DATA, PANEL, SANS, label, layers, n, panel, prog, tornRect } from './_chart.mjs';
+import {
+	capitalized,
+	inWords,
+	COLORS,
+	DATA,
+	PANEL,
+	SANS,
+	label,
+	layers,
+	n,
+	panel,
+	prog,
+	tornRect,
+	withSource,
+} from './_chart.mjs';
 
 const CODES = DATA.hand_coded.codes;
 const T0 = 0.4;
 const EACH = 0.035;
 const FLIP = 4 / 12; // four drawings: edge-on at the middle two
 
-export const alt =
-	'Eighty-two paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of 100. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. 36 of 50 semicolons glue two clauses (72%), and 19 of 32 colons do (59%).';
+// Marks are numbered through the whole sample; the ones from translations are left out
+const SAMPLE = Math.max(...CODES.map((c) => c.n));
+const tally = (mark) => {
+	const all = CODES.filter((c) => c.mark === mark);
+	const glue = all.filter((c) => c.glue).length;
+	return `${glue} of ${all.length}`;
+};
+const rate = (mark) => {
+	const all = CODES.filter((c) => c.mark === mark);
+	return Math.round((all.filter((c) => c.glue).length / all.length) * 100);
+};
+export const alt = `${capitalized(inWords(CODES.length))} paper slips, one for each semicolon and colon from English-original 1700s prose in a random sample of ${SAMPLE}. Each turns over to pink if the mark glues two clauses that could each stand as a sentence, or dark if it separates a list, introduces a quotation, or sits in a heading or footnote. ${tally(';')} semicolons glue two clauses (${rate(';')}%), and ${tally(':')} colons do (${rate(':')}%). Coded by Claude Opus 5.5; a second Claude pass agreed on 95 of all ${SAMPLE} coded marks, ${SAMPLE - CODES.length} of which came from translations and are left out here.`;
 
 function chart(f, { W, H, phone }) {
 	const cols = phone ? 10 : 20;
@@ -69,6 +93,25 @@ function chart(f, { W, H, phone }) {
 			phone ? "doesn't (list, quote, heading)" : "doesn't: a list, a quotation, a heading",
 		],
 	];
+	// Who did the coding, so a cropped chart doesn't read as a linguist's count
+	// The agreement is on all 100 coded marks; the 18 from translations aren't among the 82 shown
+	const coderLines = phone
+		? [
+				'Coded by Claude Opus 5.5. A second Claude',
+				'pass agreed on 95 of all 100 coded marks',
+				'(18 were from translations).',
+			]
+		: [
+				'Coded by Claude Opus 5.5. A second Claude pass agreed on 95 of all 100 coded',
+				'marks (18 were from translations, so they are left out here).',
+			];
+	coderLines.forEach((line, i) =>
+		f.text(x0, keyY + (phone ? 56 : 28) + i * 18, line, {
+			size: 13,
+			anchor: 'start',
+			color: COLORS.muted,
+		}),
+	);
 
 	layers(f, phone, (el) => {
 		const out = [];
@@ -148,5 +191,11 @@ function chart(f, { W, H, phone }) {
 	});
 }
 
-export const desktop = { height: 330, draw: (f) => chart(f, { W: 640, H: 330, phone: false }) };
-export const phone = { height: 490, draw: (f) => chart(f, { W: 360, H: 490, phone: true }) };
+export const desktop = withSource(
+	{ height: 374, draw: (f) => chart(f, { W: 640, H: 374, phone: false }) },
+	false,
+);
+export const phone = withSource(
+	{ height: 566, draw: (f) => chart(f, { W: 360, H: 566, phone: true }) },
+	true,
+);

@@ -41,8 +41,8 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 		>
 			{currentPath === '/' && <span aria-hidden="true" class="nav-pill" />}
 			{/* Full name from md up, JK on phones */}
-			<Logo text="JOE KARLSSON" class="max-md:hidden" />
-			<Logo text="JK" class="md:hidden" />
+			<Logo hand="signature" class="max-md:hidden" />
+			<Logo hand="jk" class="md:hidden" />
 		</a>
 		{/* Phones, on a post: the category, minutes left and title (reading-context.ts). It
 		repeats the page's own heading, so screen readers skip it */}
@@ -156,6 +156,7 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 		z-index: -1;
 		border-radius: inherit;
 		background: #ff4fd8; /* pink */
+		/* design-ok: an inset 2px ink edge for contrast (WCAG 1.4.11), not a shadow or glow */
 		box-shadow: inset 0 0 0 2px #000;
 	}
 	/* A nav click whose page is slow to arrive: a crayon squiggle under the link (the

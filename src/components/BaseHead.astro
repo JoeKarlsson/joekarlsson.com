@@ -80,13 +80,18 @@ const PROFILE_URLS = [
 	SOCIAL_LINKS.orcid,
 ];
 
-// Same-origin pages only, minus feeds, the Markdown copies for agents and downloads
 // The nav's sections left to right, each as the paths it covers: page changes slide by them
 const navSections = NAV_LINKS.map(({ href, also = [] }) => [href, ...also]);
+// Same-origin pages only, minus feeds, the Markdown copies for agents and downloads.
+// A trailing wildcard doesn't match the bare path, so /cdn-cgi is listed in both forms.
 const SPECULATION_TARGETS = {
 	and: [
 		{ href_matches: '/*' },
-		{ not: { href_matches: ['/*.xml', '/*.md', '/*.pdf', '/*.txt', '/cdn-cgi/*'] } },
+		{
+			not: {
+				href_matches: ['/*.xml', '/*.md', '/*.pdf', '/*.txt', '/cdn-cgi', '/cdn-cgi/*'],
+			},
+		},
 	],
 };
 const SPECULATION_RULES = {
@@ -144,10 +149,10 @@ and its spoilers grow a line (CLS 0.039 on /reviews/zodiac/, 2026-11-22) */}
 
 {/* Favicon. Bump ?v= when the icons change: browsers and Cloudflare hold on to old favicons.
 public/favicon.ico has no tag: RSS readers and older clients fetch /favicon.ico directly */}
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#000000" />
 {/* The site is dark-only. Declaring it stops phone browsers (Samsung Internet, Chrome auto-dark) from inverting it when the phone is in dark mode */}
@@ -611,6 +616,9 @@ page's own scripts run. */}
 		) {
 			return;
 		}
+		// Queue events sent before the async Plausible script arrives (the 404 page's event
+		// usually does); it replays window.plausible.q on load
+		window.plausible ||= (...args) => (window.plausible.q ||= []).push(args);
 		const PLAUSIBLE_SCRIPT =
 			'https://plausible.joekarlsson.io/js/script.tagged-events.outbound-links.file-downloads.js';
 		// Trusted Types (src/integrations/script-csp.mjs): this one URL is the only script
@@ -622,7 +630,6 @@ page's own scripts run. */}
 			},
 		});
 		const s = document.createElement('script');
-		s.defer = true;
 		s.dataset.domain = 'joekarlsson.com';
 		s.src = policy ? policy.createScriptURL(PLAUSIBLE_SCRIPT) : PLAUSIBLE_SCRIPT;
 		document.head.appendChild(s);
@@ -635,7 +642,7 @@ page's own scripts run. */}
 		// hash list blocks. Nothing that breaks there is the site's own.
 		const translateProxy = location.hostname.endsWith('.translate.goog');
 		const report = (message, source) => {
-			if (reported || translateProxy || typeof window.plausible !== 'function') return;
+			if (reported || translateProxy) return;
 			reported = true;
 			window.plausible('JS Error', {
 				props: { message: String(message).slice(0, 200), source, path: location.pathname },

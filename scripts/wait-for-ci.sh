@@ -9,10 +9,13 @@ set -euo pipefail
 COMMIT_SHA="${1:?usage: wait-for-ci.sh <commit-sha>}"
 SHORT_SHA="${COMMIT_SHA:0:8}"
 
-# A run can take a few seconds to show up after a push
+# A run can take a few seconds to show up after a push. Match the SHA in the recent runs
+# rather than with --commit: GitHub's head_sha filter returned no runs for minutes while the
+# commit's CI run was already in progress, and the deploy gave up (2026-12-02)
 RUN_ID=""
 for attempt in $(seq 1 24); do
-    RUN_ID=$(gh run list --workflow CI --commit "$COMMIT_SHA" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+    RUN_ID=$(gh run list --workflow CI --limit 20 --json databaseId,headSha \
+        --jq "[.[] | select(.headSha == \"$COMMIT_SHA\")][0].databaseId // empty")
     [[ -n "$RUN_ID" ]] && break
     sleep 5
 done

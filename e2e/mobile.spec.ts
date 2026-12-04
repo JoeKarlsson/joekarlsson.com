@@ -132,6 +132,8 @@ test.describe('Phone layout', () => {
 			.locator('footer a[aria-label]')
 			.evaluateAll((all) => all.map((a) => a.getBoundingClientRect().toJSON()));
 		for (const icon of icons) expect(icon.height).toBeGreaterThanOrEqual(44);
+		const privacy = await page.locator('footer a[href="/privacy-policy/"]').boundingBox();
+		expect(privacy!.height).toBeGreaterThanOrEqual(44);
 	});
 
 	test('the homepage Shorts sit side by side, each taller than the review picture', async ({
@@ -385,8 +387,9 @@ test.describe('Phone layout', () => {
 		const nav = page.locator('header nav[aria-label="Main"]');
 		const home = page.locator('header nav > a[href="/"]');
 		await expect(nav).not.toHaveAttribute('data-context-on');
-		// Phones always show the JK logo, drawn twice (fill and wobbling outline)
-		await expect(home.getByText('JK', { exact: true }).first()).toBeVisible();
+		// Phones always show the hand-drawn JK logo (the desktop signature is hidden)
+		await expect(home.locator('svg:has(use[href="#hand-jk"])')).toBeVisible();
+		await expect(home.locator('svg:has(use[href="#hand-signature"])')).toBeHidden();
 
 		await page.evaluate(() => {
 			const body = document.querySelector('article .prose')!;

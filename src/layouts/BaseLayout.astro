@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import handLogo from '../data/hand-logo.json';
 import MarginDoodles from '../components/MarginDoodles.astro';
 import { BOXES, CHALK, CRAYON_FILTER, RINGS } from '../data/scribbles';
 import { compactPath } from '../utils/compact-path';
@@ -114,6 +115,11 @@ const spine = spineFor(Astro.url.pathname);
 		changes, so everything froze on the first frame there. The pause button and
 		reduced motion pause these (src/scripts/filter-animations.ts). */}
 		<svg width="0" height="0" class="absolute" aria-hidden="true" data-motion-filters>
+			{/* The hand-drawn logo marks, once per page: every Logo draws them with <use> */}
+			<defs>
+				<path id="hand-jk" d={handLogo.jk.d}></path>
+				<path id="hand-signature" d={handLogo.signature.d}></path>
+			</defs>
 			{/* Hovered text links and the logo outline: a fine, quick warble */}
 			<filter id="warble" x="-5%" y="-10%" width="110%" height="120%">
 				<feTurbulence type="turbulence" baseFrequency="0.035" numOctaves="2" seed="7" result="w">

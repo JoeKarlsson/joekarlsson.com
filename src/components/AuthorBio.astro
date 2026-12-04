@@ -1,8 +1,9 @@
 ---
 // The bio at the end of every post, as a poster block: a pink halftone portrait
-// (global.css, "Pink pictures") beside a solid pink panel with my name in poster type,
+// (global.css, "Pink pictures") beside a solid pink panel with my hand-signed name,
 // one sentence on what I write about, and a link to the About page.
 import { SOCIAL_LINKS } from '../consts';
+import handLogo from '../data/hand-logo.json';
 import { halftoneMode } from '../utils/halftone';
 
 const PORTRAIT = '/images/about/collage/studio.webp';
@@ -31,10 +32,21 @@ const SOCIALS = [
 		/>
 	</div>
 	<div class="grid content-end gap-3.5 bg-pink p-7 text-ink">
-		<p class="font-display text-[clamp(2.75rem,5vw,4.25rem)] leading-[0.9] uppercase">
-			Joe
-			<br />
-			Karlsson
+		{/* Signed: my hand-drawn Joe, tilted, over KARLSSON in Anton (DECISIONS.md 2026-12-02) */}
+		<p>
+			<span class="sr-only">Joe Karlsson</span>
+			<svg
+				viewBox="0 -14 490 352"
+				class="block w-full max-w-[20rem] overflow-visible font-display"
+				aria-hidden="true"
+			>
+				<g transform="rotate(-4 170 170) translate(8 -4) scale(3.45)">
+					<path d={handLogo.joe.d} fill="currentColor" />
+				</g>
+				<text x="180" y="327" font-size="80" fill="currentColor">
+					KARLSSON
+				</text>
+			</svg>
 		</p>
 		<p class="text-lg">
 			Technology is better when it's weird and it's yours. Everything I write about runs in

@@ -15,6 +15,8 @@ letterboxdAverage: 3.63
 slug: 'the-weather-underground'
 description: 'I’m treading carefully with this one given today’s political climate, but I really loved The Weather Underground. I found this after watching and loving One…'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/the-weather-underground/'
+heroImage: '/images/reviews/the-weather-underground/backdrop.webp'
+heroAlt: 'A still from The Weather Underground (2002)'
 poster: '/images/reviews/the-weather-underground/poster.webp'
 marginNotes:
   - type: aside

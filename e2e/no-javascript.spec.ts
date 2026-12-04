@@ -45,7 +45,7 @@ async function findHiddenContent(page: Page): Promise<Hidden[]> {
 			(el.closest('details:not([open])') !== null && !el.closest('summary'));
 		const screenReaderOnly = (el: Element) => {
 			const style = getComputedStyle(el);
-			return style.position === 'absolute' && (style.clip !== 'auto' || style.clipPath !== 'none');
+			return style.position === 'absolute' && style.clipPath !== 'none';
 		};
 		const found: { path: string; why: string; text: string }[] = [];
 		for (const el of main.querySelectorAll(selector)) {

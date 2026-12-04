@@ -1,5 +1,6 @@
 ---
 title: 'BloodSisters: Leather, Dykes, and Sadomasochism'
+seoTitle: 'BloodSisters (1995) review'
 year: 1995
 date: 2026-09-29
 rating: 4

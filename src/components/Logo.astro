@@ -1,42 +1,43 @@
 ---
-// The off-register logo as live Anton text: letters in --logo-fill (pink unless set), with an
-// outline in currentColor knocked up and left like a misprint. The outline boils through the
-// #warble filter (.logo-outline in motion.css); #warble-still holds it when motion is off. brand/ has the same logo as files.
+// The off-register logo in Joe's own hand (DECISIONS.md 2026-12-02): strokes in --logo-fill
+// (pink unless set), with an outline in currentColor knocked up and left like a misprint. The
+// outline boils through the #warble filter (.logo-outline in motion.css); #warble-still holds
+// it when motion is off. The marks come from src/data/hand-logo.json, which npm run brand
+// writes; BaseLayout puts each path on the page once (#hand-jk, #hand-signature) and this
+// draws it with <use>. brand/ has the same logo as files.
+import handLogo from '../data/hand-logo.json';
+
 interface Props {
-	text: 'JK' | 'JOE KARLSSON';
+	hand: 'jk' | 'signature';
 	class?: string;
 	style?: string;
 }
 
-const { text, class: className, style } = Astro.props;
-const wide = text !== 'JK';
-const [width, x, y] = wide ? [580, 290, 98] : [120, 60, 100];
+const { hand, class: className, style } = Astro.props;
+const mark = handLogo[hand];
+const signature = hand === 'signature';
+// The signature stands a little taller than the nav's caps and trims its own overhang
+// (negative margin) so the sticker stays the height it was with Anton.
+const height = signature ? 1.25 : 1.4;
 ---
 
 <svg
-	viewBox={`0 0 ${width} 110`}
-	width={wide ? '5.8em' : '1.75em'}
-	height={wide ? '1.1em' : '1.6em'}
-	class:list={['overflow-visible font-display', className]}
-	style={style}
+	viewBox={`0 0 ${mark.width} ${mark.height}`}
+	width={`${+((height * mark.width) / mark.height).toFixed(2)}em`}
+	height={`${height}em`}
+	class:list={['overflow-visible', className]}
+	style={`${signature ? 'margin-block:-0.075em;' : ''}${style ?? ''}`}
 	aria-hidden="true"
 >
-	<text x={x} y={y} text-anchor="middle" font-size="104" fill="var(--logo-fill, #ff4fd8)">
-		{text}
-	</text>
-	<text
-		x={x}
-		y={y}
-		text-anchor="middle"
-		font-size="104"
+	<use href={`#hand-${hand}`} fill="var(--logo-fill, #ff4fd8)" />
+	<use
+		href={`#hand-${hand}`}
 		class="logo-outline"
 		filter="url(#warble-still)"
 		fill="none"
 		stroke="currentColor"
-		stroke-width={wide ? 4 : 3}
+		stroke-width={signature ? 2 : 5}
 		stroke-linejoin="round"
-		transform="translate(-5 -4)"
-	>
-		{text}
-	</text>
+		transform="translate(-4 -3)"
+	/>
 </svg>

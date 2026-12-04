@@ -4,6 +4,7 @@
 
 /** The only blog categories; anything else fails the build (src/content.config.ts). */
 export const BLOG_CATEGORIES = ['Homelab', 'Web Dev', 'Career', 'AI', 'Cloud', 'Life'] as const;
+export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
 /** Employers a post can be written for (`writtenFor`), newest first. Posts without one are personal. */
 export const EMPLOYERS = ['CData', 'CloudQuery', 'Tinybird', 'SingleStore', 'MongoDB'] as const;

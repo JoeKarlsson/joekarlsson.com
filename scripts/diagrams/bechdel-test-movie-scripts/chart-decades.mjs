@@ -4,12 +4,12 @@ import { COLORS, DATA, MUTED, easeOut, label, layers, n, panel, prog, title } fr
 
 const ROWS = DATA.decades;
 const SERIES = [
-	{ key: 'parser', name: 'Pass rate, my parser', short: 'Pass, parser', color: COLORS.chalk },
-	{ key: 'readers', name: 'Pass rate, readers', short: 'Pass, readers', color: MUTED },
+	{ key: 'parser', name: 'Pass rate, my parser', short: 'Pass, parser', color: MUTED },
+	{ key: 'readers', name: 'Pass rate, readers', short: 'Pass, readers', color: COLORS.chalk },
 	{ key: 'words', name: "Women's share of words", short: "Women's words", color: COLORS.pink },
 ];
 
-export const alt = `Line chart by release decade, 1970s to 2020s. ${SERIES.map((s) => `${s.name}: ${ROWS.map((r) => `${r[s.key]}%`).join(', ')}.`).join(' ')} Films per decade: ${ROWS.map((r) => `${r.decade} ${r.n}`).join(', ')}.`;
+export const alt = `Line chart by release decade, 1970s to 2020s. ${SERIES.map((s) => `${s.name}: ${ROWS.map((r) => `${r[s.key]}%`).join(', ')}.`).join(' ')} Scripts per decade: ${ROWS.map((r) => `${r.decade} ${r.n}`).join(', ')}.`;
 
 function chart(f, { W, H, phone }) {
 	panel(f, 6, phone ? 46 : 42, W - 12, H - (phone ? 52 : 48));
@@ -34,9 +34,10 @@ function chart(f, { W, H, phone }) {
 		);
 		f.text(L - 8, y(v), `${v}%`, { size: 13, anchor: 'end', color: MUTED });
 	});
-	ROWS.forEach((r, i) =>
-		f.text(x(i), bottom + 18, phone ? r.decade.slice(2) : r.decade, { size: 13, color: MUTED }),
-	);
+	ROWS.forEach((r, i) => {
+		f.text(x(i), bottom + 18, phone ? r.decade.slice(2) : r.decade, { size: 13, color: MUTED });
+		if (!phone) f.text(x(i), bottom + 35, `${r.n} scripts`, { size: 13, color: MUTED });
+	});
 	if (phone) {
 		SERIES.forEach((s, k) => {
 			f.line(

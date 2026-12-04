@@ -1318,16 +1318,15 @@
 	},
 	"database-sharding-vs-partitioning-whats-the-difference": {
 		"picture": {
-			"photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bread_slices.jpg?width=1600",
-			"credit": "https://commons.wikimedia.org/wiki/File:Bread_slices.jpg"
+			"video": "/images/blog/database-sharding-vs-partitioning-whats-the-difference/archival-79425b23.mp4",
+			"at": 2
 		},
 		"look": "flat",
-		"alt": "Slices of bread on a plate",
-		"focus": 0.5,
+		"alt": "A clerk filing papers into a wall of labeled drawers",
 		"mark": {
 			"name": "check",
 			"at": [87, 3, 10, 17],
-			"color": "pink"
+			"color": "chalk"
 		}
 	},
 	"how-to-add-machine-learning-predictions-with-singlestore-and-mindsdb": {
@@ -2098,18 +2097,21 @@
 	},
 	"bechdel-test-movie-scripts": {
 		"picture": {
-			"photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Democratic_National_Convention,_Held_in_the_New_Merchants%27_Exchange,_in_St._Louis,_June_27th,_28th_and_29th._The_Chairman,_General_McClernand,_Announcing_the_Nomination_of_Governor_Samuel_J._Tilden_of_New_York,_As_Presidential_Candidate.jpg?width=1600",
-			"credit": "https://commons.wikimedia.org/wiki/File:Democratic_National_Convention,_Held_in_the_New_Merchants%27_Exchange,_in_St._Louis,_June_27th,_28th_and_29th._The_Chairman,_General_McClernand,_Announcing_the_Nomination_of_Governor_Samuel_J._Tilden_of_New_York,_As_Presidential_Candidate.jpg"
+			"video": "/images/blog/bechdel-test-movie-scripts/archival-a9b07147.mp4",
+			"at": 1.2
 		},
-		"look": "flat",
-		"alt": "An 1876 engraving of a convention hall packed with men cheering and waving their hats",
-		"focus": 0.85,
-		"mark": {
-			"name": "star",
-			"at": [84, 4, 12, 20],
-			"color": "chalk"
+		"look": "taped",
+		"alt": "Teenage girls sitting in a circle on a lawn, talking with each other",
+		"mark": { "name": "star", "at": [84, 4, 12, 20], "color": "chalk" }
+	},
+	"best-home-assistant-automations": {
+		"picture": {
+			"video": "/images/blog/best-home-assistant-automations/archival-533f0d39.mp4",
+			"at": 1.5
 		},
-		"motion": "boil"
+		"look": "taped",
+		"alt": "An operator at a 1950s control desk of dials, gauges and switches",
+		"mark": { "name": "asterisk", "at": [87, 3, 10, 17], "color": "chalk" }
 	},
 	"best-picture-languages": {
 		"picture": {

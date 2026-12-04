@@ -204,6 +204,12 @@
 	color: inherit;
 	text-decoration: none;
 }
+/* Phones: a 44px-tall tap target. The link is inline, so its padding doesn't move the line */
+@media (width < 48rem) {
+	.heading-self-link {
+		padding-block: 0.5rem;
+	}
+}
 @media (hover: hover) {
 	main [data-heading-link]:not(.prose *):hover {
 		@apply text-pink;
@@ -296,6 +302,14 @@
 }
 .meta-parts > * {
 	padding-left: 1.4em;
+}
+/* Phones: a link in the line (a post's category) is a 44px-tall tap target; the negative
+   margin keeps the line where it was */
+@media (width < 48rem) {
+	.meta-parts > a {
+		padding-block: 12px;
+		margin-block: -12px;
+	}
 }
 
 /* Reading progress (ArticleFrame's #reading-progress, the phone bar's .read-line) follows the

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { jkMark } from '../src/utils/watermark.mjs';
+import { jkMark, pickSpot } from '../src/utils/watermark.mjs';
 
 const svgs = (dir: string): string[] =>
 	readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
@@ -27,5 +27,46 @@ describe('JK watermark', () => {
 			(file) => readFileSync(file, 'utf8').match(/class="jk-mark"/g)?.length !== 1,
 		);
 		expect(missing).toEqual([]);
+	});
+});
+
+describe('where the watermark goes', () => {
+	const spot = (order: number, busy: number, near: number, inside: number) => ({
+		order,
+		busy,
+		near,
+		inside,
+	});
+
+	it('takes a clear spot when there is one, at the largest size first', () => {
+		const clear = spot(2, 0, 0, 0);
+		expect(
+			pickSpot([
+				() => [spot(1, 0.2, 40, 90), clear],
+				() => {
+					throw new Error('measured a smaller size it did not need');
+				},
+			]),
+		).toEqual({ spot: clear, note: null });
+	});
+
+	// The Babel Strip decades scatter: dots fill the plot, and the only empty room is the strip
+	// between the frame and the 100% gridline, where the margin always reaches one of them
+	it('in a dense chart, puts the mark in an empty tight gap instead of on the data', () => {
+		const onDot = spot(1, 0.004, 0, 3);
+		const tight = spot(5, 0.03, 12, 0);
+		const tighter = spot(4, 0.05, 30, 0);
+		expect(pickSpot([() => [onDot, spot(2, 0.2, 50, 60)], () => [onDot, tighter, tight]])).toEqual({
+			spot: tight,
+			note: 'tight spot; the mark sits close to something',
+		});
+	});
+
+	it('falls back to the least busy spot, and says so, when nothing is empty', () => {
+		const least = spot(3, 0.02, 9, 4);
+		expect(pickSpot([() => [spot(1, 0.3, 9, 50), least], () => [spot(1, 0.2, 9, 30)]])).toEqual({
+			spot: least,
+			note: 'busy 0.02; the mark covers part of the figure',
+		});
 	});
 });

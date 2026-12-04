@@ -17,8 +17,13 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -44,8 +49,13 @@ jobs:
     name: Markdown Lint
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -56,8 +66,13 @@ jobs:
     name: Spell Check
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -68,7 +83,12 @@ jobs:
     name: Voice & AI-Slop Lint
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install Vale
         run: |
           # Release assets carry the version in their name, so there is no stable latest/ URL
@@ -76,8 +96,9 @@ jobs:
           VALE_VERSION=3.23.0
           wget -q "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
           echo "cc35445a45186b8f0b01e11c01359694cf941e72cf6ab0fc44774f0e54c9d5fc  vale_${VALE_VERSION}_Linux_64-bit.tar.gz" | sha256sum -c -
-          tar -xzf "vale_${VALE_VERSION}_Linux_64-bit.tar.gz" vale
-          sudo mv vale /usr/local/bin/
+          # Unpacked outside the checkout: the repo's vale/ folder (the committed write-good style) would collide
+          tar -xzf "vale_${VALE_VERSION}_Linux_64-bit.tar.gz" -C "$RUNNER_TEMP" vale
+          sudo mv "$RUNNER_TEMP/vale" /usr/local/bin/
       - name: Download Vale packages
         run: vale sync
       - name: Lint blog voice (changed posts only)
@@ -94,8 +115,13 @@ jobs:
     name: Lint, Format & Type Check
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -109,7 +135,12 @@ jobs:
     name: Image Validation
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - run: chmod +x scripts/validate-images.sh && bash scripts/validate-images.sh
 
   links:
@@ -117,7 +148,12 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: dist
@@ -131,13 +167,23 @@ jobs:
     name: RSS & Sitemap Validation
     needs: build
     runs-on: ubuntu-latest
+    # Normally under 2 minutes; without a limit a stalled install holds the deploy for 20
+    timeout-minutes: 10
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: dist
           path: dist/
-      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      # From GitHub's cache, not Ubuntu's mirror (.github/actions/apt-install-cached)
+      - uses: $/.github/actions/apt-install-cached
+        with:
+          packages: libxml2-utils
       - run: chmod +x scripts/validate-feeds.sh && bash scripts/validate-feeds.sh
 
   accessibility:
@@ -145,8 +191,13 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -194,15 +245,37 @@ jobs:
     name: Script Policy (built site)
     needs: build
     runs-on: ubuntu-latest
+    # About 3.5 minutes; without a limit a hang holds every deploy for GitHub's 6-hour default
+    timeout-minutes: 10
+    # Playwright's image has the browsers' system libraries; --with-deps fetched ~170 apt
+    # packages a run, and a slow Azure mirror (2026-12-02) took 13 minutes and timed this out
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-resolute
+      options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      # A no-op while the image matches package-lock; after a Playwright bump it fetches the browsers
+      - run: npx playwright install chromium firefox webkit
+      # GitHub's artifact download has no deadline of its own: twice here (runs 46947852907 and
+      # 47406879051) its connection went silent and held the job to the 10-minute timeout. A
+      # healthy download takes about 20 s, so a stalled one is cut at 2 minutes and fetched again
+      - id: download-dist
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          name: dist
+          path: dist/
+      - if: steps.download-dist.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        timeout-minutes: 2
         with:
           name: dist
           path: dist/
@@ -232,8 +305,13 @@ jobs:
       matrix:
         shard: [0, 1, 2]
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -242,6 +320,13 @@ jobs:
         with:
           name: dist
           path: dist/
+      # A fresh runner's disk serves Chrome's 460 MB install slowly the first time, so the first
+      # Chrome start sometimes ran past chrome-launcher's 25 s wait for its port ("waiting for
+      # dynamic debugging port", 3 of 60 runs). Measured on 48 runners (2026-12-03): cold first
+      # starts averaged 6.5 s with one at 42 s; after this read, 1.5 s at most 5 s. The read
+      # itself has no deadline to miss.
+      - name: Read Chrome's files from disk before Lighthouse starts it
+        run: find "$(dirname "$(readlink -f "$(which google-chrome)")")" -type f -exec cat {} + > /dev/null
       - run: |
           mkdir -p .lighthouseci
           # Runners come in two speeds; scale the CPU slowdown so each simulates the same phone
@@ -266,7 +351,12 @@ jobs:
     name: Security Headers Check
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - run: chmod +x scripts/validate-caddyfile.sh && bash scripts/validate-caddyfile.sh
 
   # Runs the whole tests/ directory. This used to name two files explicitly,
@@ -276,9 +366,16 @@ jobs:
     name: Unit Tests (Vitest)
     needs: build
     runs-on: ubuntu-latest
+    # Normally under 2 minutes; without a limit a stalled install holds the deploy for 20
+    timeout-minutes: 10
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -289,17 +386,27 @@ jobs:
           path: dist/
       # tests/media-dither, media-flash and archival-clip run the scripts in scripts/media (cwebp: webp)
       - run: pip install pillow
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg webp
+      # From GitHub's cache, not Ubuntu's mirror (.github/actions/apt-install-cached)
+      - uses: $/.github/actions/apt-install-cached
+        with:
+          packages: ffmpeg webp
       # tests/animated-svg-readcheck steps an SVG's animations in headless Chromium
-      - run: npx playwright install --with-deps --only-shell chromium
+      # No --with-deps: on this image it only adds CJK and Thai fonts, after its own package
+      # list update against the mirror. A missing library fails Chromium's launch, loudly.
+      - run: npx playwright install --only-shell chromium
       - run: npx vitest run
 
   unused:
     name: Unused Dependencies & Exports
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -310,8 +417,13 @@ jobs:
     name: Security Audit
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -325,14 +437,22 @@ jobs:
     # A normal run takes 3-5 minutes; on 2026-11-17 its checkout hung on GitHub's side for
     # 30 minutes with no limit, and the deploy waited on it
     timeout-minutes: 20
+    # Playwright's image has the browsers' system libraries; --with-deps fetched ~170 apt
+    # packages a run, and a slow Azure mirror (2026-12-02) took 13 minutes and timed this out
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-resolute
+      options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      # A no-op while the image matches package-lock; after a Playwright bump it fetches the browsers
+      - run: npx playwright install chromium firefox webkit
       # The config starts its own dev server (playwright.config.ts webServer)
       - run: npm run test:e2e
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

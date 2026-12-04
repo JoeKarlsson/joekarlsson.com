@@ -32,7 +32,7 @@
 		{
 			"image": "elements/code.png",
 			"x": 1310,
-			"y": 440,
+			"y": 360,
 			"enter_at": 3.1,
 			"enter_from": "right",
 			"enter_duration": 0.6,
@@ -61,7 +61,7 @@
 			"moves": [
 				{
 					"at": 4.6,
-					"y": 440,
+					"y": 480,
 					"duration": 0.5,
 					"ease": "in"
 				}

@@ -15,7 +15,9 @@ import { SECTION_HEADING } from '../../utils/ui';
 import { isOwnPost } from '../../utils/posts';
 import { stars } from '../../../scripts/update-reviews.mjs';
 import { parseReviewUrl } from '../../utils/letterboxd-url.mjs';
+import { reviewSeoTitle } from '../../utils/review-seo-title';
 import { indexedReviewSlugs } from '../../utils/review-words.mjs';
+import { reviewShareImage } from '../../utils/review-share-image.mjs';
 import { SPOILER_FRAME_TITLE, SPOILER_MARK } from '../../plugins/rehype-spoilers.mjs';
 
 export async function getStaticPaths() {
@@ -56,12 +58,9 @@ const watched = date.toLocaleDateString('en-US', {
 	year: 'numeric',
 	timeZone: 'UTC',
 });
-const plainTitle = `${title} (${year}) review`;
-const seoTitle = parseReviewUrl(letterboxdUrl).index
-	? `${title} (${year}), rewatched ${watched}`
-	: plainTitle.length <= 45
-		? plainTitle
-		: undefined;
+const seoTitle =
+	review.data.seoTitle ??
+	reviewSeoTitle(title, year, parseReviewUrl(letterboxdUrl).index ? watched : undefined);
 
 const film = (r: CollectionEntry<'reviews'>) => parseReviewUrl(r.data.letterboxdUrl).film;
 const others = (await getCollection('reviews')).filter((r) => r.data.slug !== slug);
@@ -115,6 +114,7 @@ const mentions =
 	corrections={corrections}
 	slug={slug}
 	heroImage={heroImage}
+	shareImage={reviewShareImage(review.data, review.body)}
 	heroAlt={heroAlt}
 	heroCaption={heroCaption}
 	readingTime={words > 250 ? Math.ceil(words / 250) : undefined}
