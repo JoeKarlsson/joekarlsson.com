@@ -616,6 +616,9 @@ page's own scripts run. */}
 		) {
 			return;
 		}
+		// Queue events sent before the async Plausible script arrives (the 404 page's event
+		// usually does); it replays window.plausible.q on load
+		window.plausible ||= (...args) => (window.plausible.q ||= []).push(args);
 		const PLAUSIBLE_SCRIPT =
 			'https://plausible.joekarlsson.io/js/script.tagged-events.outbound-links.file-downloads.js';
 		// Trusted Types (src/integrations/script-csp.mjs): this one URL is the only script
@@ -627,7 +630,6 @@ page's own scripts run. */}
 			},
 		});
 		const s = document.createElement('script');
-		s.defer = true;
 		s.dataset.domain = 'joekarlsson.com';
 		s.src = policy ? policy.createScriptURL(PLAUSIBLE_SCRIPT) : PLAUSIBLE_SCRIPT;
 		document.head.appendChild(s);
@@ -640,7 +642,7 @@ page's own scripts run. */}
 		// hash list blocks. Nothing that breaks there is the site's own.
 		const translateProxy = location.hostname.endsWith('.translate.goog');
 		const report = (message, source) => {
-			if (reported || translateProxy || typeof window.plausible !== 'function') return;
+			if (reported || translateProxy) return;
 			reported = true;
 			window.plausible('JS Error', {
 				props: { message: String(message).slice(0, 200), source, path: location.pathname },
