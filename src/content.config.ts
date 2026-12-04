@@ -128,6 +128,8 @@ const reviews = defineCollection({
 	loader: glob({ base: './src/content/reviews', pattern: '**/*.md' }),
 	schema: z.object({
 		title: prose,
+		// Set by hand when "<title> (<year>) review" runs past SEO_TITLE_MAX (src/utils/review-seo-title.ts)
+		seoTitle,
 		year: z.number().int(),
 		date: z.coerce.date(),
 		rating: z.number().min(0.5).max(5).multipleOf(0.5).optional(),

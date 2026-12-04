@@ -1,5 +1,6 @@
 ---
 title: 'Holiday Ever After: A Disney World Wish Come True'
+seoTitle: 'Holiday Ever After (2026) review'
 year: 2026
 date: 2026-12-01
 rating: 0.5
