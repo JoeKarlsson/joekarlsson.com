@@ -60,8 +60,9 @@ jobs:
       - name: Close the issue when there's nothing left
         if: steps.scan.outputs.flagged == 'false' && steps.existing.outputs.number != ''
         env:
+          ISSUE_NUMBER: ${{ steps.existing.outputs.number }}
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close "${{ steps.existing.outputs.number }}" --comment "Clean scan and current guides. Closing automatically."
+        run: gh issue close "$ISSUE_NUMBER" --comment "Clean scan and current guides. Closing automatically."
 
   field:
     name: Real-visitor Core Web Vitals
@@ -102,8 +103,9 @@ jobs:
       - name: Close the issue when every metric is good again
         if: steps.crux.outputs.flagged == 'false' && steps.existing.outputs.number != ''
         env:
+          ISSUE_NUMBER: ${{ steps.existing.outputs.number }}
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close "${{ steps.existing.outputs.number }}" --comment "Every Core Web Vital is good at p75 on phone and desktop. Closing automatically."
+        run: gh issue close "$ISSUE_NUMBER" --comment "Every Core Web Vital is good at p75 on phone and desktop. Closing automatically."
 
   crossposts:
     name: Crosspost originals still exist
@@ -142,5 +144,6 @@ jobs:
       - name: Close the issue when every original is back or handled
         if: steps.originals.outputs.flagged == 'false' && steps.existing.outputs.number != ''
         env:
+          ISSUE_NUMBER: ${{ steps.existing.outputs.number }}
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close "${{ steps.existing.outputs.number }}" --comment "Every crosspost's original that answered still exists. Closing automatically."
+        run: gh issue close "$ISSUE_NUMBER" --comment "Every crosspost's original that answered still exists. Closing automatically."
