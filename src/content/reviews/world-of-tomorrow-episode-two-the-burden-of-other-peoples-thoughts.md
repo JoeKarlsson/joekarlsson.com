@@ -1,5 +1,6 @@
 ---
 title: "World of Tomorrow Episode Two: The Burden of Other People's Thoughts"
+seoTitle: 'World of Tomorrow Episode Two (2017) review'
 year: 2017
 date: 2020-01-07
 rating: 3.5
