@@ -5,8 +5,9 @@
  * every spoiler in the review (reviews/[slug].astro). A screen reader hears "Spoiler:" first.
  * A mark only counts inside one run of plain text, and never in code, where `a || b` is an or.
  *
- * A picture that gives something away is marked by its title, `![alt](/frame.webp "spoiler")`.
- * Its paragraph becomes a .spoiler-frame: the picture stays blurred under a "Show spoiler" button
+ * A picture or loop that gives something away is marked by its title,
+ * `![alt](/frame.webp "spoiler")`; a line clip, which markdown leaves as raw HTML, by a
+ * `data-spoiler` attribute on its `<video>`. Its paragraph becomes a .spoiler-frame: the picture stays blurred under a "Show spoiler" button
  * (hover doesn't show it, a picture is too big to brush past) until a click, tap or Enter shows
  * every spoiler in the review.
  *
@@ -47,13 +48,21 @@ function splitText(value) {
 
 export const SPOILER_FRAME_TITLE = 'spoiler';
 
+// A line clip is still raw HTML here, the `<video ...>` piece rehype-frames reads as is
+const RAW_SPOILER_CLIP = /^<video\b[^>]*\sdata-spoiler(?=[\s>=])/;
+const SPOILER_ATTRIBUTE = /\sdata-spoiler(?:="[^"]*")?(?=[\s>])/;
+
 const isSpoilerFrame = (child) =>
-	child.type === 'element' &&
-	child.tagName === 'img' &&
-	child.properties?.title === SPOILER_FRAME_TITLE;
+	(child.type === 'element' &&
+		(child.tagName === 'img' || child.tagName === 'video') &&
+		child.properties?.title === SPOILER_FRAME_TITLE) ||
+	(child.type === 'raw' && RAW_SPOILER_CLIP.test(child.value.trim()));
 
 function markSpoilerFrame(paragraph) {
-	for (const frame of paragraph.children.filter(isSpoilerFrame)) delete frame.properties.title;
+	for (const frame of paragraph.children.filter(isSpoilerFrame)) {
+		if (frame.type === 'raw') frame.value = frame.value.replace(SPOILER_ATTRIBUTE, '');
+		else delete frame.properties.title;
+	}
 	paragraph.properties = {
 		...paragraph.properties,
 		className: [...(paragraph.properties?.className ?? []), 'spoiler-frame'],

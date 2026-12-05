@@ -85,6 +85,36 @@ describe('rehype-spoilers', () => {
 		expect(img.properties).toHaveProperty('title', 'A caption');
 	});
 
+	it('blurs a loop titled "spoiler" and drops the title, so it is not shown as a label', () => {
+		const loop: HastNode = {
+			type: 'element',
+			tagName: 'video',
+			properties: { className: ['gif-video'], title: 'spoiler' },
+			children: [],
+		};
+		const p = el('p', loop);
+		run(el('root', p));
+		expect(p.properties).toEqual({ className: ['spoiler-frame'] });
+		expect(loop.properties).not.toHaveProperty('title');
+	});
+
+	it('blurs a raw line clip marked data-spoiler and strips the mark from its HTML', () => {
+		const open: HastNode = {
+			type: 'raw',
+			value: '<video controls data-spoiler data-label="A · 2026" src="/a.mp4"></video>',
+		};
+		const p = el('p', open);
+		run(el('root', p));
+		expect(p.properties).toEqual({ className: ['spoiler-frame'] });
+		expect(open.value).toBe('<video controls data-label="A · 2026" src="/a.mp4"></video>');
+	});
+
+	it('leaves a raw clip without data-spoiler alone', () => {
+		const p = el('p', { type: 'raw', value: '<video controls data-spoiler-free src="/a.mp4">' });
+		run(el('root', p));
+		expect(p.properties).toEqual({});
+	});
+
 	it('leaves code alone, where || is an or', () => {
 		const code = el('code', text('a ||b|| c'));
 		run(el('root', el('p', code)));

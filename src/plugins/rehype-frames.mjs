@@ -57,7 +57,7 @@ const content = (node) => node.children.filter((child) => !isBlank(child));
 const pictures = (node) => {
 	if (node?.type !== 'element' || node.tagName !== 'p') return { images: [] };
 	const children = content(node).filter((child) => !isSpoilerShow(child));
-	const clips = rawClips(children);
+	const clips = rawClips(children.filter((child) => !isSrOnly(child)));
 	if (clips) return { images: clips };
 	const isPicture = (child) => isImage(child) || isClip(child);
 	const inlineCaption = children.length > 1 && isEm(children.at(-1)) ? children.at(-1) : undefined;
