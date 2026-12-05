@@ -1,5 +1,13 @@
 [
 	{
+		"title": "The Muppet Christmas Carol",
+		"year": 1992,
+		"watched": "2026-12-04",
+		"logged": "2026-12-05",
+		"rating": 5,
+		"rewatch": true
+	},
+	{
 		"title": "Christmas Evil",
 		"year": 1980,
 		"watched": "2026-12-02",
