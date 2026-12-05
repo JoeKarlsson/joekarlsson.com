@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-04: Review captions say what's on screen and leave out where it falls in the film (no "about 40 minutes in"). Joe, on The Muppet Christmas Carol: "You put the timestamp on each of the video clips. I don't know if I like that", then yes to dropping it. Older reviews keep theirs until he asks.
 - 2026-12-04: The Babel Strip project page opens on what's new (the first second-by-second count of language in film, from the audio), embeds the live site, shows its film pages as looping clips (not stills; the site's film pages play), carries screenshots of the site's own charts and a How it's made diagram, and leaves out the analysis Nightingale will publish. Joe: "you're burying the lead again"; "we have animated pictures for all of those. I also want that."
 - 2026-12-02: The Home Assistant automations post's header is B, a looping archival clip of an operator at a 1950s control desk of dials, gauges and switches (BORAX reactor film, shot 10, FedFlix via destockd), over A (a woman arranging a dollhouse room) and C (a hand placing pieces on a wired model); it replaces the AI-looking 3D circuit-board house. Joe: "B".
 - 2026-12-02: The sharding vs partitioning post's header is A, a looping archival clip of a clerk filing papers into a wall of labeled drawers (Fiorello LaGuardia 6, shot 18, FedFlix via destockd), over the bread-slices card: each record has one drawer it belongs in, as a shard key does. Joe: "y".
