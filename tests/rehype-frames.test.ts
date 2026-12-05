@@ -41,6 +41,16 @@ describe('rehype-frames', () => {
 		);
 	});
 
+	it('keeps a spoiler line clip in its figure, blurred behind Show spoiler, with its caption', async () => {
+		const html = await render('<video controls data-spoiler src="/line.mp4"></video>\n\n_Cap_');
+		expect(html).toMatch(/^<figure class="frame">/);
+		expect(html).toContain(
+			'<div class="frame-clip"><video controls src="/line.mp4"></video></div>',
+		);
+		expect(html).toMatch(/class="spoiler-frame".*Spoiler picture: .*class="spoiler-show"/);
+		expect(html).toContain('<figcaption class="frame-caption">Cap</figcaption>');
+	});
+
 	it('gives a single picture on a review page the wide pair figure, captioned or not', async () => {
 		const fileURL = new URL('file:///site/src/content/reviews/three-colours-red.md');
 		const review = async (markdown: string) =>
