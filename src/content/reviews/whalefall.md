@@ -61,7 +61,7 @@ It's an extremely claustrophobic movie, and everything inside the whale is his b
 
 ![Jay pressed into a fold of the stomach, one hand flat against the wall, breathing through his regulator.](/images/reviews/whalefall/hand-on-the-stomach-wall.webp)
 
-_Jay, about forty minutes in. "I now know where everything is in a whale," Abrams told [The Irish Times](https://www.irishtimes.com/culture/film/2026/10/15/i-knew-id-never-seen-anything-like-it-josh-brolin-and-austin-abrams-on-whalefall/)._
+_Jay. "I now know where everything is in a whale," Abrams told [The Irish Times](https://www.irishtimes.com/culture/film/2026/10/15/i-knew-id-never-seen-anything-like-it-josh-brolin-and-austin-abrams-on-whalefall/)._
 
 What a painful experience. It's so funny. I do not think I would survive this encounter personally. I admire Austin Abrams' tenacity.
 

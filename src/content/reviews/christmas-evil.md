@@ -44,7 +44,7 @@ When he gets promoted off the assembly line, he says, "It's a lousy position. I 
 
 <video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/christmas-evil/promoted-lousy-position-poster.webp" width="1280" height="720" src="/images/reviews/christmas-evil/promoted-lousy-position.mp4" aria-label="On the Jolly Dream factory floor, Harry's coworkers tell Frank that Harry got promoted, and Harry, in a white shirt and tie, says: It's a lousy position. I miss the line."></video>
 
-_Harry's coworkers break the news of his promotion to Frank on the factory floor, about 12 minutes in._
+_Harry's coworkers break the news of his promotion to Frank on the factory floor._
 
 It's low-budget slasher schlock with a deeply nuanced character study at its heart, and it really got me into the Christmas spirit. Not joking.
 

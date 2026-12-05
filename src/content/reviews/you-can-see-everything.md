@@ -76,7 +76,7 @@ I'm going to go ahead and say it: I don't think Elizabeth Holmes belongs in pris
 
 <video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/you-can-see-everything/did-nothing-wrong-poster.webp" width="1280" height="960" src="/images/reviews/you-can-see-everything/did-nothing-wrong.mp4" aria-label="Fielder asking Holmes whether she really feels she did nothing wrong, and whether she has ever tried to deceive anyone in her life. Holmes, looking down, says she did not and has not."></video>
 
-_Fielder presses Holmes about her guilt, half an hour in._
+_Fielder presses Holmes about her guilt._
 
 I just look around at the men in Silicon Valley doing the same thing and walking free, and it's hard not to notice who ended up in a cell. She is a weird woman, and my guess is she's autistic.
 

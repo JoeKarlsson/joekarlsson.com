@@ -53,7 +53,7 @@ Jane Schoenbrun made a slasher about the exact questions I've been turning over 
 Her first two films were morose, gorgeous, desperate little cries to come out and be yourself. This one already is out, and it's having a great time. It's exuberant. It's horny. It opens on a blood geyser so gleeful I laughed out loud, and it never stops being about the same thing underneath: finding your pleasure, getting back into your own body, chasing what actually lights you up, even if what lights you up is being hunted through the woods in an 80s slasher. Coming to this off a long queer-film binge, a lot of Araki lately, it scratched the same itch [I Want Your Sex](/reviews/i-want-your-sex/) did. Go find what you want and stop apologizing for it. I needed to hear it.
 
 ![A red geyser of blood shooting up out of a dark, empty field at night.](/images/reviews/teenage-sex-and-death-at-camp-miasma/blood-geyser.webp)
-_Two minutes in._
+_The opening blood geyser shooting up out of a dark field._
 
 Nobody here gets punished for their desire. ||The queer women live.|| Cinema loves to make women and queers pay in blood for wanting pleasure, and Schoenbrun just refuses, letting them want and then survive the wanting, the way [The Handmaiden](/reviews/the-handmaiden/) did.
 
