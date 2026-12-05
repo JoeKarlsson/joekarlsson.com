@@ -15,6 +15,12 @@ describe('deploy.sh guards', () => {
 		expect(deploy).toContain(String.raw`grep -vxE 'null_resource\.(push_content|purge_cache)'`);
 	});
 
+	it("moves into its own checkout before any git call, so another repo's .env is never sourced", () => {
+		const cd = deploy.indexOf('cd "$SCRIPT_DIR"\n');
+		expect(cd).toBeGreaterThan(-1);
+		expect(cd).toBeLessThan(deploy.search(/^[^#\n]*\bgit /m));
+	});
+
 	it('requires purge credentials before deploying', () => {
 		expect(deploy).toMatch(
 			/CLOUDFLARE_ZONE_ID:-\}" \|\| -z "\$\{CLOUDFLARE_API_TOKEN:-\}" \]\]; then[\s\S]{0,400}exit 1/,

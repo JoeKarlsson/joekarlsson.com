@@ -5,10 +5,13 @@ set -euo pipefail
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 
+# This checkout's scripts, absolute so they still resolve after a cd. Every git call below reads
+# the current folder, so start in this one: run from another repo, MAIN_DIR was that repo and its
+# .env got sourced (2026-12-04, `bash <site>/deploy.sh` from the homelab checkout)
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+cd "$SCRIPT_DIR"
 # The main checkout, even when this runs from a worktree: .env and node_modules live there
 MAIN_DIR=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
-# This checkout's scripts, absolute so they still resolve after a cd
-SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 # Each phase's time against its budget, printed at the end (scripts/deploy-phases.sh)
 source "$SCRIPT_DIR/scripts/deploy-phases.sh"
 
