@@ -57,4 +57,4 @@ The boat was a rig that rowed itself along a river built across the studio floor
 ![Emmet's jug band on stage: an otter on washboard, one on a cigar-box banjo, Emmet on the washtub bass and one blowing into a jug.](/images/reviews/emmet-otters-jug-band-christmas/jug-band-on-stage.webp)
 _Emmet's jug band at the talent show, about 39 minutes in._
 
-It's not my favorite Muppet Christmas movie. I do love The Muppet Christmas Carol ([RIP Michael Caine](https://www.npr.org/2026/12/01/1112030692/michael-caine-dead)). But with [Paul Williams](https://en.wikipedia.org/wiki/Paul_Williams_%28songwriter%29) writing the songs for both, this was a fun early prototype of the heights the Muppets would reach in their later cinematic adventures.
+It's not my favorite Muppet Christmas movie. I do love [The Muppet Christmas Carol](/reviews/the-muppet-christmas-carol-2/) ([RIP Michael Caine](https://www.npr.org/2026/12/01/1112030692/michael-caine-dead)). But with [Paul Williams](https://en.wikipedia.org/wiki/Paul_Williams_%28songwriter%29) writing the songs for both, this was a fun early prototype of the heights the Muppets would reach in their later cinematic adventures.
