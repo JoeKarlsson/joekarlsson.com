@@ -230,6 +230,9 @@ fi
 # This script purges just the changed files below; tell tofu's purge_cache step
 # (cloudflare-purge.sh) not to purge the whole zone first
 export CF_PURGE_HANDLED_BY_DEPLOY=1
+# The push sends only the files that changed since the live deploy-manifest.json;
+# FORCE_DEPLOY=1 sends every file (push-content.sh in the OpenTofu service)
+if [[ "${FORCE_DEPLOY:-}" == "1" ]]; then export ASTRO_FULL_PUSH=1; fi
 # A content deploy ships content only. Plan first, and stop if the plan would change
 # anything besides the content push and purge: provision.sh.tpl, the NPM proxy host
 # and the container are infra changes, applied on purpose from $TOFU_DIR, never
