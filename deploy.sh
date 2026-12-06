@@ -191,6 +191,7 @@ fi
 # The commit this build is, so a later deploy can tell it's already live
 git rev-parse HEAD > dist/deployed-commit.txt
 node scripts/purge-urls.mjs write-manifest dist
+bash "$SCRIPT_DIR/scripts/check-dist-fits-ct.sh" dist "$TOFU_DIR/main.tf"
 
 start_phase "purge list" 10
 # What to purge after the push: compare with the manifest the live site serves. A
