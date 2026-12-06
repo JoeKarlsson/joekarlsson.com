@@ -13,6 +13,8 @@ This repo owns the blog-writing core: the craft rules and review agents every bl
 
 Generic craft (a lesson that would hold on any blog) goes here, in a joekarlsson.com worktree; a site-specific rule goes in that site's section or adapter. Renaming a core heading breaks adapters that link it, and the CData drift check reports it.
 
+Every `.claude/agents/blog-*.md` here is also linked into `~/.claude/agents` (dotfiles, `run_after_link-site-blog-agents.sh.tmpl`, on each `chezmoi apply`), so a session started in another repo can run them: on 2026-12-03 one started in the homelab repo got "Agent type not found" for four of them. They stay in this repo rather than moving to dotfiles, so this repo still owns the core and the CData drift check still reads their history here. A new or renamed `blog-*` agent is linked on the next `chezmoi apply`.
+
 ## Core files
 
 | File | What it covers | Adapters may override |

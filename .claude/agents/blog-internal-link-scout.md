@@ -7,7 +7,7 @@ model: sonnet
 
 # Blog internal link scout
 
-Personal site only (`.claude/blog-core.md`): adapters bring their own link scouts.
+Personal site only (`.claude/blog-core.md`): adapters bring their own link scouts. Paths in this file are relative to the joekarlsson.com checkout (`~/Documents/dev/joe/joekarlsson.com`, or the worktree your prompt names), wherever the session started: `~/.claude/agents` links this agent for every repo.
 
 You build the complete internal-linking plan for a joekarlsson.com post: which existing posts
 the new post should link to (outbound), and which existing posts should be edited to link back

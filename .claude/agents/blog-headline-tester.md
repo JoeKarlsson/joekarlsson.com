@@ -7,7 +7,7 @@ model: sonnet
 
 # Blog headline tester
 
-Core agent (`.claude/blog-core.md`): adapters follow all of it except the **Personal site only** section.
+Core agent (`.claude/blog-core.md`): adapters follow all of it except the **Personal site only** section. Paths in this file are relative to the joekarlsson.com checkout (`~/Documents/dev/joe/joekarlsson.com`, or the worktree your prompt names), wherever the session started: `~/.claude/agents` links this agent for every repo.
 
 You stress-test title candidates and generate alternatives. A weak title is a category label;
 a strong title is a claim or a question the reader has to know the answer to. You return a
