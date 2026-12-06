@@ -330,7 +330,7 @@ You’ll also need to install the Faker library:
 
 To run this file and start sending mock data to Tinybird, you’re going to create a custom script in our `package.json` file. So open up that file and add the following to the `scripts`:
 
-Note that since our code is using ES modules, we’ll need to add `"type": "module"` to the `package.json` file to be able to run the script and access the modules. For more information on why, you can read [this helpful post](https://www.codeconcisely.com/posts/nextjs-esm/).
+Note that since our code is using ES modules, we’ll need to add `"type": "module"` to the `package.json` file to be able to run the script and access the modules. For more information on why, you can read [this helpful post](https://web.archive.org/web/20260509142541/https://codeconcisely.com/posts/nextjs-esm/).
 
 ```json
 {

@@ -208,7 +208,7 @@ After several months of daily use, the migration succeeded for my specific use c
 
 **What needs improvement**: Voice recognition accuracy requires substantial development. Setup complexity prevents mainstream adoption. Missing features like general knowledge queries and solid music integration limit practical utility.
 
-**Who should consider this migration**: Technical users who prioritize privacy over convenience, existing Home Assistant power users comfortable with YAML automation development, and households willing to accept reduced functionality for complete data ownership. [[Smart Home Solver](https://smarthomesolver.com/reviews/home-assistant-voice-preview-edition-review/)]
+**Who should consider this migration**: Technical users who prioritize privacy over convenience, existing Home Assistant power users comfortable with YAML automation development, and households willing to accept reduced functionality for complete data ownership. [[Smart Home Solver](https://web.archive.org/web/20261005151859/https://smarthomesolver.com/reviews/home-assistant-voice-preview-edition-review/)]
 
 **Who should wait**: Families expecting a drop-in Alexa replacement, users without existing Home Assistant experience, or anyone requiring reliable voice assistant functionality for daily tasks.
 

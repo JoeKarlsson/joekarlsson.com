@@ -828,7 +828,7 @@ export const talks: Talk[] = curlEveryString([
 			'What is MongoDB, how it works, how it differs from relational databases, and how it fits into modern web apps.',
 		videos: ['8UseTYKBx0U'],
 		listen: apple('jsj-436-mongodb-basics-with-joe-karlsson/id496893300?i=1000478156934'),
-		link: 'https://javascriptjabber.com/jsj-436-mongodb-basics-with-joe-karlsson',
+		link: 'https://web.archive.org/web/20260517123343/https://topenddevs.com/podcasts/javascript-jabber/jsj-436-mongodb-basics-with-joe-karlsson',
 	},
 	{
 		title: 'Bechdel.io: How We Used MongoDB To Help Make Film More Inclusive',
@@ -906,7 +906,7 @@ export const talks: Talk[] = curlEveryString([
 			'Walking through approaches, uses, and libraries for building IoT with JavaScript.',
 		videos: ['MyuC5VdECA8'],
 		listen: apple('jsj-432-internet-of-things-iot-with-joe-karlsson/id1237401284?i=1000473635907'),
-		link: 'https://javascriptjabber.com/jsj-432-internet-of-things-iot-with-joe-karlsson',
+		link: 'https://web.archive.org/web/20261118165422/https://topenddevs.com/podcasts/javascript-jabber/jsj-432-internet-of-things-iot-with-joe-karlsson',
 	},
 	{
 		title: 'A Gentle Introduction to Building Serverless Apps',

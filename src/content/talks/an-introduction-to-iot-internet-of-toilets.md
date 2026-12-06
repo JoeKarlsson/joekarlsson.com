@@ -88,7 +88,7 @@ The 2019 versions, starting with IoT and JS(?!) at Byteconf JavaScript, were han
 - **Conf42 JavaScript 2020**, online, October 2020: [recording with chapters](https://www.youtube.com/watch?v=O7e_MQFA0tY)
 - **Nerdearla**, online, December 2020: [recording](https://www.youtube.com/watch?v=Vki0F0N_mEg)
 
-I also talked IoT and JavaScript on [JavaScript Jabber episode 432](https://javascriptjabber.com/jsj-432-internet-of-things-iot-with-joe-karlsson) in May 2020, and the [Twitch stream where I built the box](https://www.youtube.com/watch?v=7u9S0nTCwbQ) is on YouTube.
+I also talked IoT and JavaScript on [JavaScript Jabber episode 432](https://web.archive.org/web/20261118165422/https://topenddevs.com/podcasts/javascript-jabber/jsj-432-internet-of-things-iot-with-joe-karlsson) in May 2020, and the [Twitch stream where I built the box](https://www.youtube.com/watch?v=7u9S0nTCwbQ) is on YouTube.
 
 ## Slides and resources
 
