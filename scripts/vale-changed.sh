@@ -16,7 +16,9 @@ if ! command -v vale >/dev/null; then
 fi
 [ -d .vale/styles/JoeKarlsson ] || vale sync >/dev/null
 # write-good is committed, not downloaded (see .vale.ini).
-mkdir -p .vale/styles && cp -R vale/write-good .vale/styles/
+# Replace it rather than copy over it: in a worktree its files are links into the main
+# checkout's .vale/styles (.worktreeinclude), and copying through them writes there.
+mkdir -p .vale/styles && rm -rf .vale/styles/write-good && cp -R vale/write-good .vale/styles/
 # A post whose only change is its date/updatedDate line (a publish time or a freshness bump)
 # isn't an edit of the writing, so it isn't linted.
 prose_changed() {
