@@ -4,7 +4,8 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
-- 2026-12-08: Three ideas from the awesome-design-md review are in, each shown as a mockup before it ships: The Verge's "whisper vs shout" type (a huge Anton headline right beside small light text), a timeline layout for dated lists (a vertical line with a timestamp beside each entry, for a running feed or the reviews list), and Wired and Saint Laurent's restraint (square corners, hairline dividers between rows, no shadows). Joe: "take these".
+- 2026-12-08: From the awesome-design-md review, Wired and Saint Laurent's restraint is in as option 3B: finder panels, inputs and selects are square with no fill, a paper rule on top and hairline dividers between rows; buttons and nav keep their rounded sticker corners; no shadows. Joe: "3 - b".
+- 2026-12-08: The Verge's "whisper vs shout" type and a timeline layout are out: the blog list keeps its images and the reviews keep their grid. Joe: "I like what we have right now" and "I don't really need a timeline for that".
 - 2026-12-08: The site keeps a root `DESIGN.md` pointing to `brand/PINK-SCRIBBLE.md`, which gains a components-and-states table and example prompts; no YAML token block, since it would repeat `global.css` and drift. Joe: "1,2,3,4".
 - 2026-12-07: A frame picked to show a film's funny faces has to be funny: Tokyo Godfathers' faces stack shows Gin bug-eyed with the screaming baby, not Gin beaten half to death in the street. Joe: "It's weird that you picked a picture of Gin after he got beaten up within an inch of his life for the comment about how their faces are funny."
 - 2026-12-04: Review captions say what's on screen and leave out where it falls in the film (no "about 40 minutes in"). Joe, on The Muppet Christmas Carol: "You put the timestamp on each of the video clips. I don't know if I like that", then yes to dropping it. Older reviews keep theirs until he asks.
