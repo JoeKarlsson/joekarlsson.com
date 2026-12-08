@@ -19,4 +19,24 @@ The full design system is [`brand/PINK-SCRIBBLE.md`](brand/PINK-SCRIBBLE.md). Re
 | Ready-to-paste prompts                       | 13. Example prompts                     |
 | Known gaps and open questions                | 12 (Known gaps), Open questions for Joe |
 
+## Responsive behavior
+
+PINK-SCRIBBLE.md doesn't cover screen sizes, so they're here. Breakpoints are Tailwind's defaults (`sm` 40rem, `md` 48rem, `lg` 64rem); 48rem is the one that matters.
+
+- **Column:** every page uses `PAGE_CONTAINER` (`src/utils/ui.ts`): centered, at most 72rem (1152 px), 16 px gutters on phones, 28 px from `sm`. Full-bleed bands (homepage hero, tickers) run edge to edge.
+- **Under 48rem (phones):**
+  - The spine is hidden and the page gets its width (`--spine-w: 0`, `global.css`).
+  - The nav becomes the JK logo and a pink MENU button that drops the links as 44 px rows (`Header.astro`).
+  - Card walls stand straight instead of leaning.
+  - Crayon lines draw 1.5 times thicker. Heading links and in-line meta links get 44 px tap boxes.
+  - `/work` and Where to next switch to compact rows; ticker bands are hidden (`e2e/mobile.spec.ts`).
+- **48rem and up:**
+  - The section name runs up a 132 px spine on the left, and the page shifts right to make room.
+  - The nav shows the hand signature and every link (`Header.astro`).
+  - Game and demo embeds load only at 48rem wide and 32rem tall (`embed-large` in `global.css`), so a sideways phone gets a link out instead.
+- **Under 64rem:** the homepage Shorts row scrolls sideways.
+- **84rem and up:** headings show a `#` link in the margin.
+- **Touch:** with `pointer: coarse`, every tap target is at least 44 px (`global.css`, `e2e/tap-targets.spec.ts`), and hover-only effects sit inside `@media (hover: hover)`.
+- **Checked 2026-12-08:** `/`, `/blog`, `/reviews`, `/about` and `/work` don't scroll sideways at 320, 390, 1440 or 2560 px. At 2560 px the column stays 1152 px wide and the black paper fills the rest.
+
 Joe's dated verdicts in [`DECISIONS.md`](DECISIONS.md) outrank both files. Values live in `src/styles/global.css` (`@theme`) and `src/utils/ui.ts`; this file only points.
