@@ -2,13 +2,13 @@
 title: 'My Homelab Two Years Later, Every Upgrade and What It Cost'
 seoTitle: 'My Homelab Two Years Later'
 date: 2026-03-05
-updatedDate: 2026-11-12
+updatedDate: 2026-12-08
 slug: 'homelab-two-years-later'
 description: 'Two years after a $200 ThinkServer: two Dell R730s, 73 containers, metered power data, and whether a homelab pays for itself.'
 categories: ['Homelab']
 heroImage: '/images/blog/homelab-two-years-later/thumb-2d1459bb.webp'
 heroAlt: 'A man working on electronics in an equipment rack'
-tldr: 'Two years after my first homelab post, I went from a $200 ThinkServer with 15 containers to a server rack with two Dell R730s (80 cores, 256GB RAM), two NVIDIA GPUs, 10G networking, VLANs, and 73 containers managed in OpenTofu. Hardware cost about $7,400. The rack averages about 430W, roughly $47/month at $0.15/kWh. On paper it pays for itself in about 4.6 years, but that leans on one $80/month line item - take it out and break-even is over a decade. I also bought a lot more than I use.'
+tldr: 'Two years after my first homelab post, I went from a $200 ThinkServer with 15 containers to a server rack with two Dell R730s (80 cores, 256GB RAM), two NVIDIA GPUs, 10G networking, VLANs, and 73 containers managed in OpenTofu. Hardware cost about $7,400. The rack averages about 430W, roughly $47/month at $0.15/kWh. On paper it pays for itself in about 4.7 years, but that leans on one $80/month line item - take it out and break-even is over a decade. I also bought a lot more than I use.'
 corrections:
   - date: 2026-03-10
     note: "I wrote that I'd only been reading about Home Assistant before this build. I'd run it for years on its own hardware."
@@ -26,6 +26,8 @@ corrections:
     note: 'I said a MikroTik firewall list kept the old IoT gear away from the NAS. Nothing does yet.'
   - date: 2026-11-12
     note: "I stated as fact that used server RAM dried up because companies keep servers for AI. That's my guess, and the post now says so."
+  - date: 2026-12-08
+    note: 'I listed 1Password as a subscription Vaultwarden replaced. I still pay for 1Password, so the savings drop to $127 a month and break-even moves from 4.6 to 4.7 years.'
 marginNotes:
   - type: 'exhibit'
     at: 'bonded with LACP'
@@ -365,7 +367,7 @@ People always ask what this cost:
 
 The table leaves out the NAS and its drives, which I've owned for years and haven't added to since the servers arrived, plus the basement AP I added later, the cameras, and small stuff like the Coral and the Zigbee stick.
 
-### Break-even is 4.6 years, if you squint
+### Break-even is 4.7 years, if you squint
 
 I used to pay a monthly subscription for every one of these:
 
@@ -373,27 +375,26 @@ I used to pay a monthly subscription for every one of these:
 | ------------------------------------------- | ------------------------ | ------------------------ |
 | iCloud 2TB + Dropbox Plus                   | Immich + Syncthing       | ~$22                     |
 | NordVPN                                     | Tailscale                | ~$13                     |
-| 1Password                                   | Vaultwarden              | ~$4                      |
 | ChatGPT Plus                                | Ollama + llama.cpp       | $20                      |
 | Ring Protect Plus                           | Frigate                  | $12                      |
 | Security monitoring plan                    | Frigate + Home Assistant | ~$80                     |
 | Audible                                     | Audiobookshelf           | $15                      |
 | Bluehost hosting (WordPress + dedicated IP) | Astro + Caddy on homelab | ~$21                     |
-| **Total subscriptions killed**              |                          | **~$187/mo ($2,244/yr)** |
+| **Total subscriptions killed**              |                          | **~$183/mo ($2,196/yr)** |
 
 I left streaming out of this table on purpose, video and music both. I still pay for Apple Music, and "I cancelled Netflix" is a different argument that I don't want to hang a break-even number on.
 
 Two of these rows are generous. Tailscale isn't a privacy VPN like NordVPN - I just stopped needing one once I could reach my own network from anywhere. And a local 8B or 14B model isn't GPT-level. It handles tagging, summaries, and alert rewriting, and anything harder goes to Claude through the same gateway.
 
-Subtract about $47/month of electricity and $9/month for the Backblaze B2 copy of my Proxmox backups, and I'm netting about **$131/month**. That leaves out the NAS's own B2 backup and the Claude usage I mentioned, so treat it as a best case.
+Subtract about $47/month of electricity and $9/month for the Backblaze B2 copy of my Proxmox backups, and I'm netting about **$127/month**. That leaves out the NAS's own B2 backup and the Claude usage I mentioned, so treat it as a best case.
 
-**Break-even: ~4.6 years** ($7,200 in hardware, leaving out the ThinkServer I already owned, divided by $131/month).
+**Break-even: ~4.7 years** ($7,200 in hardware, leaving out the ThinkServer I already owned, divided by $127/month).
 
-That number depends a lot on one line: the $80 security monitoring plan is over 40% of the gross savings, and without it break-even stretches to more than 11 years. None of this counts my time, either.
+That number depends a lot on one line: the $80 security monitoring plan is over 40% of the gross savings, and without it break-even stretches to more than 12 years. None of this counts my time, either.
 
-![Line chart of what the homelab has saved over time against the $7,200 it cost in hardware. Netting about $131 a month (subscriptions killed, minus electricity and backups), savings cross the hardware line at about 4.6 years. Take out the $80-a-month security monitoring plan and it nets about $51 a month, crossing at about 11.8 years.](/images/blog/homelab-two-years-later/payback.svg)
+![Line chart of what the homelab has saved over time against the $7,200 it cost in hardware. Netting about $127 a month (subscriptions killed, minus electricity and backups), savings cross the hardware line at about 4.7 years. Take out the $80-a-month security monitoring plan and it nets about $47 a month, crossing at about 12.8 years.](/images/blog/homelab-two-years-later/payback-v2.svg)
 
-It may pay for itself eventually. Subscription prices keep going up - [1Password went from $2.99 to $3.99](https://www.macrumors.com/2026/02/24/1password-march-price-increase/ 'cite: Clover, MacRumors, February 2026') in March, and [Ring Protect from $10 to $12](https://ring.com/support/articles/7zvp5/Ring-Protect-Plus-1st-Gen-Information) in February - and I own my data and the hardware it runs on.
+It may pay for itself eventually. Subscription prices keep going up - [Ring Protect went from $10 to $12](https://ring.com/support/articles/7zvp5/Ring-Protect-Plus-1st-Gen-Information) in February - and I own my data and the hardware it runs on.
 
 It's a hobby, and hobbies cost money. Nobody asks a golfer to justify their club membership with a break-even analysis.
 
