@@ -390,7 +390,7 @@ Subtract about $47/month of electricity and $9/month for the Backblaze B2 copy o
 
 **Break-even: ~4.7 years** ($7,200 in hardware, leaving out the ThinkServer I already owned, divided by $127/month).
 
-That number depends a lot on one line: the $80 security monitoring plan is over 40% of the gross savings, and without it break-even stretches to more than 12 years. None of this counts my time, either.
+That number depends a lot on one line: the $80 security monitoring plan is over 40% of the gross savings, and without it break-even stretches to more than 12 years. None of this counts my time, either, or that used R730s won't last 12 years without new drives, fans or power supplies.
 
 ![Line chart of what the homelab has saved over time against the $7,200 it cost in hardware. Netting about $127 a month (subscriptions killed, minus electricity and backups), savings cross the hardware line at about 4.7 years. Take out the $80-a-month security monitoring plan and it nets about $47 a month, crossing at about 12.8 years.](/images/blog/homelab-two-years-later/payback-v2.svg)
 
