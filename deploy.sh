@@ -187,7 +187,7 @@ if [[ ! -f "$TOFU_DIR/terraform.tfvars" ]]; then
 fi
 
 # A hash of every built file, so the next deploy purges only what changed
-# (scripts/purge-urls.mjs). Written before the content hash, which then covers it.
+# (scripts/purge-urls.mjs); its hash is also the content hash below.
 # The commit this build is, so a later deploy can tell it's already live
 git rev-parse HEAD > dist/deployed-commit.txt
 node scripts/purge-urls.mjs write-manifest dist
@@ -206,10 +206,12 @@ echo "Files to purge after the push: $(grep -c . "$PURGE_LIST" || true) URL(s) (
 
 start_phase "content hash and plan" 15
 # Update site_content_hash in terraform.tfvars so tofu detects the new build.
-# Hash every built file so any change (pages, images, video) triggers a push.
-# Without this, tofu sees no trigger change and skips push_content entirely;
-# hashing only HTML once let an image-only change "deploy" without shipping.
-NEW_HASH=$(find dist -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+# It must change with any built file (pages, images, video), or tofu sees no trigger
+# change and skips push_content: hashing only HTML once let an image-only change
+# "deploy" without shipping. The manifest holds every file's path and sha256
+# (deployed-commit.txt included), so its hash does that. Hashing all of dist again
+# here re-read 760 MB in 14,000 files one at a time: up to 84 s a deploy (issue #107).
+NEW_HASH=$(sha256sum dist/deploy-manifest.json | cut -d' ' -f1)
 # Tolerate `tofu fmt` column alignment ("site_content_hash       = ..."). A
 # pattern that misses leaves the old hash in place and tofu skips the push.
 sed -i '' -E "s/^(site_content_hash[[:space:]]*=[[:space:]]*).*/\1\"$NEW_HASH\"/" "$TOFU_DIR/terraform.tfvars"
