@@ -4,6 +4,10 @@
 
 Astro v7 static site. Served by Caddy on an immutable homelab container (its ID and IP are in claude-skills, not here), managed by OpenTofu at `~/claude/opentofu/services/joekarlsson-astro/`.
 
+## Design
+
+Read `DESIGN.md` before any visual change; update it (and `brand/PINK-SCRIBBLE.md`, which it points to) in the same commit.
+
 ## Writing Content
 
 **Read `STYLE_GUIDE.md` before writing any content** (Joe's voice, prohibited language, formatting). Key rules: no em dashes (use regular dashes or rewrite); no AI-sounding words (delve, realm, comprehensive, robust, etc.); first-person singular ("I", not "we"); opinionated, specific, honest about limitations.
