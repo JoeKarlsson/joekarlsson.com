@@ -64,6 +64,9 @@ ${svg}`,
 			// Animated charts: measure their finished frame
 			document.querySelectorAll('.anim-live').forEach((layer) => layer.remove());
 			document.querySelectorAll('.anim-still').forEach((layer) => layer.removeAttribute('display'));
+			// A collage animates a full-frame grain filter; under load its frames never settle long
+			// enough for Playwright's "stable" check, so the screenshot timed out
+			document.querySelectorAll('svg').forEach((svg) => svg.pauseAnimations?.());
 			await document.fonts.ready;
 		});
 		const shot = await page.locator('svg').first().screenshot();
