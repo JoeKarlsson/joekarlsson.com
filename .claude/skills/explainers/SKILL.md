@@ -140,7 +140,9 @@ scene's timing, never in the check.
 
 `--post` into the post's image folder and reference `<name>.svg` in the markdown with real alt
 text (`![alt](/images/blog/<slug>/<name>.svg)`), under the paragraph it shows. Check it
-playing in the built post in Chromium and WebKit at 390px, and with reduced motion on. For a
+playing in the built post in Chromium and WebKit at desktop width (a phone under 640px gets
+`<name>.phone.svg`, the finished frame only, so at 390px check that the still tells the point),
+and with reduced motion on. For a
 video, `--out` at full size; a vertical cut is the
 same scene with a 1080x1920 canvas and new positions. Build the post, run the
 `motion-reviewer`, `design-reviewer` and `dataviz-reviewer` agents on it, and fix High and Medium findings.
