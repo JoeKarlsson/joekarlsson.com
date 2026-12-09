@@ -1725,7 +1725,7 @@ export const projects: Project[] = curlEveryString(
 			title: 'FollowSpot',
 			shareTitle: 'FollowSpot: A teleprompter that listens, running Whisper locally',
 			description:
-				"A voice-following teleprompter that runs in the browser and listens with a local whisper.cpp model. Read your script out loud and the highlight follows you, through flubs, skips, and ad-libs. You pick the model, the audio never leaves your machine, and the column centers over the camera lens so nobody can see your eyes reading. I built it because I can't memorize lines.",
+				"A voice-following teleprompter that runs as a Mac app or in your browser and listens with a local whisper.cpp model. Read your script out loud and the highlight follows you, through flubs, skips, and ad-libs. You pick the model, the audio never leaves your machine, and the column centers over the camera lens so nobody can see your eyes reading. I built it because I can't memorize lines.",
 			image: '/images/blog/followspot-local-whisper-teleprompter/hero.webp',
 			video: '/images/blog/followspot-local-whisper-teleprompter/demo.mp4',
 			imageAlt:
@@ -1771,7 +1771,7 @@ export const projects: Project[] = curlEveryString(
 				],
 				tagline: 'A teleprompter that listens, running Whisper on your own machine.',
 				metaDescription:
-					'A voice-following teleprompter that runs in the browser and listens with a local whisper.cpp model. Read your script out loud and the highlight follows.',
+					'A voice-following teleprompter for your Mac or browser that listens with a local whisper.cpp model. Read your script out loud and the highlight follows.',
 				intro: [
 					'Read your script out loud and the highlight follows you. Skip a sentence, flub a word, or ad-lib a little and it keeps going. Stop talking and it stops too.',
 					"The listening is a whisper.cpp model you choose, served on `127.0.0.1`, so your audio never leaves your laptop. I built it because I have the energy of a theater kid and can't memorize lines, and the prompter apps I had didn't let me pick the model or set up the screen the way I wanted.",
