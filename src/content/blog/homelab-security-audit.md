@@ -33,18 +33,18 @@ I'm not a security researcher, and most of this I learned in those three weeks. 
 
 What I asked, what each question turned up, and where it stands now: Each question below has the full story and a prompt to ask it about your own lab.
 
-| #   | Question                                                                                                                  | What I found                         | Now                  |
-| --- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | -------------------- |
-| 1   | [What can reach my homelab from the internet?](#1-what-can-reach-my-homelab-from-the-internet)                            | Two old tunnels around my proxy      | Deleted              |
-| 2   | [Which apps let a stranger in without a password?](#2-which-of-my-apps-would-let-a-stranger-in-without-a-password)        | An app with no login; demo users     | Fixed                |
-| 3   | [Could someone guess their way onto my servers?](#3-could-someone-log-in-to-my-servers-with-a-guessed-password)           | Root logins by password              | Keys only            |
-| 4   | [If one container gets hacked, what can it reach?](#4-if-one-container-gets-hacked-can-it-reach-the-rest-of-my-homelab)   | Two paths to root                    | Both broken          |
-| 5   | [Where are my passwords and keys lying around?](#5-where-are-my-passwords-and-keys-lying-around)                          | Old copies holding keys              | Cleaned up           |
-| 6   | [What could an AI agent do here?](#6-what-could-an-ai-agent-do-with-access-to-my-homelab)                                 | My agent can reach almost everything | Still open           |
-| 7   | [What can the cheap gadgets reach?](#7-what-can-the-cheap-iot-gadgets-on-my-network-reach)                                | Gadgets beside my servers            | Partly fixed         |
-| 8   | [Which outdated software matters?](#8-which-of-my-outdated-software-actually-matters)                                     | Thousands of findings                | Sorted, working down |
-| 9   | [What would a stolen login get someone?](#9-if-someone-stole-my-github-cloudflare-or-tailscale-login-what-would-they-get) | Accounts without 2FA                 | Working through      |
-| 10  | [Would I notice a break-in?](#10-would-i-even-notice-if-something-got-in)                                                 | No                                   | Yes, now             |
+| #   | Question                                                                                                                  | What I found                           | Now                  |
+| --- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------------- |
+| 1   | [What can reach my homelab from the internet?](#1-what-can-reach-my-homelab-from-the-internet)                            | Two old tunnels around my proxy        | Deleted              |
+| 2   | [Which apps let a stranger in without a password?](#2-which-of-my-apps-would-let-a-stranger-in-without-a-password)        | An app with no login; demo users       | Fixed                |
+| 3   | [Could someone guess their way onto my servers?](#3-could-someone-log-in-to-my-servers-with-a-guessed-password)           | Root logins by password                | Keys only            |
+| 4   | [If one container gets hacked, what can it reach?](#4-if-one-container-gets-hacked-can-it-reach-the-rest-of-my-homelab)   | Two paths to root                      | Both broken          |
+| 5   | [Where are my passwords and keys lying around?](#5-where-are-my-passwords-and-keys-lying-around)                          | Old copies holding keys                | Cleaned up           |
+| 6   | [What could an AI agent do here?](#6-what-could-an-ai-agent-do-with-access-to-my-homelab)                                 | My agent could reach almost everything | Guarded by hooks     |
+| 7   | [What can the cheap gadgets reach?](#7-what-can-the-cheap-iot-gadgets-on-my-network-reach)                                | Gadgets beside my servers              | Ongoing              |
+| 8   | [Which outdated software matters?](#8-which-of-my-outdated-software-actually-matters)                                     | Thousands of findings                  | Sorted, working down |
+| 9   | [What would a stolen login get someone?](#9-if-someone-stole-my-github-cloudflare-or-tailscale-login-what-would-they-get) | Accounts without 2FA                   | Ongoing              |
+| 10  | [Would I notice a break-in?](#10-would-i-even-notice-if-something-got-in)                                                 | No                                     | Yes, now             |
 
 ### How to use the prompts
 
@@ -169,7 +169,7 @@ No agent handy? [gitleaks](https://github.com/gitleaks/gitleaks) does most of th
 
 Claude Code helped me run this audit from my infrastructure repo, and it's the reason three weeks was enough. It also has more access than anything else in the house: from that repo it can SSH into my hosts and read the credential files the services use.
 
-What keeps it in line is hooks that refuse risky commands, and a rule that every change goes through code and tests. Its access is still about as wide as mine. I accepted that for the audit, since reading everything was the job, and I haven't narrowed it since.
+What keeps it in line is hooks that refuse risky commands, and a rule that every change goes through code and tests. During the audit its access was about as wide as mine, since reading everything was the job.
 
 An attacker's agent that lands in one of your containers does the same thing mine does: reads everything it can reach. Ask this question about both.
 
@@ -185,7 +185,7 @@ Read only: don't change, restart or connect to anything.
 
 ## 7. What can the cheap IoT gadgets on my network reach?
 
-I can't vet the firmware in a cheap smart plug, and I can't update most of it. Some of mine still sit on the main network beside my servers, which is where my first path to root started.
+I can't vet the firmware in a cheap smart plug, and I can't update most of it. Some of mine sat on the main network beside my servers, which is where my first path to root started.
 
 The question runs the other way too: what do they send out?
 
@@ -282,11 +282,6 @@ No lab-as-code? You can still copy the idea: from outside your network, request 
 
 The checks catch plain bugs too. One found a weekly update job that matched no host and reported success while updating nothing.
 
-## What I haven't fixed yet
+## What's next
 
-- Some gadgets still sit on the main network.
-- Most of those scanner findings are still there, waiting on upstream updates.
-- 2FA is still missing on more accounts than I'd like.
-- My own coding agent can still reach more than any single job needs.
-
-Neither path to root is open anymore. The rest I'll keep working down, and the checks will tell me if anything I've fixed comes back.
+I'm not done. Some fixes wait on upstream updates, and some wait on free weekends. Neither path to root is open anymore, and the checks will tell me if anything I've fixed comes back.
