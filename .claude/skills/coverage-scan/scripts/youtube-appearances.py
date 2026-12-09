@@ -48,6 +48,9 @@ def known_ids():
 
 def flat(url):
 	out = subprocess.run(['yt-dlp', '--flat-playlist', '--sleep-requests', '1', '-j', url], capture_output=True, text=True)
+	# A channel that never streamed has no streams tab; that's an empty list, not a failure
+	if out.returncode and 'does not have a' in out.stderr:
+		return []
 	if out.returncode and not out.stdout:
 		raise SystemExit(f'yt-dlp failed on {url}: {out.stderr.strip()[-300:]}')
 	return [json.loads(l) for l in out.stdout.splitlines() if l.strip()]

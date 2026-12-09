@@ -14,8 +14,9 @@ import { execFileSync } from 'node:child_process';
 import { LEAD_STORY, coverage, papers } from '../src/data/coverage.ts';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15';
-// 419 is Hacker News saying too many requests
-const REFUSED = new Set([401, 403, 405, 419, 429, 451, 999]);
+// 419 is Hacker News saying too many requests; 418 is Dabar's (Croatian university
+// repositories) "Confirm you're not a robot" page
+const REFUSED = new Set([401, 403, 405, 418, 419, 429, 451, 999]);
 
 const links = [LEAD_STORY, ...papers, ...coverage]
 	.map((entry) => entry.url)
