@@ -1,3 +1,7 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
 	lastmodByPath,
@@ -22,6 +26,18 @@ describe('sitemap lastmod', () => {
 		expect(dates.get('/reviews/the-long-walk-2025/')).toMatch(/^2025-10-24/);
 		expect(dates.get('/newsletter/tldr-in-tech-by-joe-karlsson-issue-22-11-29/')).toMatch(
 			/^2022-11-29/,
+		);
+	});
+
+	it('ignores a YAML comment after the date', () => {
+		const root = mkdtempSync(join(tmpdir(), 'lastmod-'));
+		for (const c of ['blog', 'reviews', 'talks', 'newsletter']) mkdirSync(join(root, c));
+		writeFileSync(
+			join(root, 'blog', 'p.md'),
+			"---\nslug: 'p'\ndate: 2026-12-15T09:00:00Z # set at publish\n---\nBody\n",
+		);
+		expect(lastmodByPath(pathToFileURL(`${root}/`)).get('/blog/p/')).toBe(
+			'2026-12-15T09:00:00.000Z',
 		);
 	});
 });

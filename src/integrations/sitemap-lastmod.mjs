@@ -12,7 +12,8 @@ const COLLECTIONS = ['blog', 'reviews', 'talks', 'newsletter'];
 const frontMatterValue = (md, key) =>
 	(md.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')
 		.match(new RegExp(`^${key}:\\s*['"]?([^'"\\n]+)`, 'm'))?.[1]
-		?.trim();
+		?.replace(/\s+#.*$/, '') // a YAML comment after the value, as Astro's parser drops it
+		.trim();
 
 /** @param {URL} contentDir @returns {Map<string, string>} /<collection>/<slug>/ -> ISO date */
 export function lastmodByPath(contentDir) {
