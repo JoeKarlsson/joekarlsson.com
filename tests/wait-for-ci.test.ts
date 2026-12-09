@@ -4,25 +4,25 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-// A stub `gh` whose first `failures` polls of the run fail like GitHub's 500s did on
-// 2026-12-09, then report a passing run. `sleep` is stubbed so the test doesn't wait.
-function runWaitForCi(failures: number) {
+// A stub `gh` whose first calls fail like GitHub's 500s and 502s did on 2026-12-09, then
+// find the run and report it passing. `sleep` is stubbed so the test doesn't wait.
+function runWaitForCi({ lookupFailures = 0, pollFailures = 0 }) {
 	const dir = mkdtempSync(join(tmpdir(), 'wait-for-ci-'));
-	const counter = join(dir, 'polls');
-	writeFileSync(counter, '0');
+	cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
+	writeFileSync(join(dir, 'list'), '0');
+	writeFileSync(join(dir, 'view'), '0');
 	writeFileSync(
 		join(dir, 'gh'),
 		`#!/bin/bash
-if [[ "$1 $2" == "run list" ]]; then echo 123; exit 0; fi
-n=$(cat "${counter}"); echo $((n + 1)) > "${counter}"
-if (( n < ${failures} )); then echo "HTTP 502: Server Error" >&2; exit 1; fi
-printf 'Build\\tcompleted\\tsuccess\\n'
+calls="${dir}/$2"; n=$(cat "$calls"); echo $((n + 1)) > "$calls"
+failures=$([[ "$2" == list ]] && echo ${lookupFailures} || echo ${pollFailures})
+if (( n < failures )); then echo "HTTP 502: Server Error" >&2; exit 1; fi
+if [[ "$2" == list ]]; then echo 123; else printf 'Build\\tcompleted\\tsuccess\\n'; fi
 `,
 	);
 	writeFileSync(join(dir, 'sleep'), '#!/bin/bash\nexit 0\n');
 	chmodSync(join(dir, 'gh'), 0o755);
 	chmodSync(join(dir, 'sleep'), 0o755);
-	cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
 	return spawnSync('bash', ['scripts/wait-for-ci.sh', 'abcdef1234567890'], {
 		encoding: 'utf8',
 		env: { ...process.env, PATH: `${dir}:${process.env.PATH}` },
@@ -33,15 +33,21 @@ const cleanups: (() => void)[] = [];
 afterEach(() => cleanups.splice(0).forEach((cleanup) => cleanup()));
 
 describe('wait-for-ci.sh', () => {
+	it('keeps looking for the run through failed API calls', () => {
+		const result = runWaitForCi({ lookupFailures: 2 });
+		expect(result.status).toBe(0);
+		expect(result.stdout).toContain('CI passed');
+	});
+
 	it('keeps polling through a few failed API calls and passes when CI does', () => {
-		const result = runWaitForCi(2);
+		const result = runWaitForCi({ pollFailures: 2 });
 		expect(result.status).toBe(0);
 		expect(result.stderr).toContain('failed (2 in a row)');
 		expect(result.stdout).toContain('CI passed');
 	});
 
 	it('stops the deploy after a minute of failed API calls', () => {
-		const result = runWaitForCi(6);
+		const result = runWaitForCi({ pollFailures: 6 });
 		expect(result.status).toBe(1);
 		expect(result.stderr).toContain("GitHub's API failed 6 polls in a row");
 	});

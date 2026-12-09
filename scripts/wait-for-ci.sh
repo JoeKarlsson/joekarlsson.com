@@ -15,7 +15,7 @@ SHORT_SHA="${COMMIT_SHA:0:8}"
 RUN_ID=""
 for attempt in $(seq 1 24); do
     RUN_ID=$(gh run list --workflow CI --limit 20 --json databaseId,headSha \
-        --jq "[.[] | select(.headSha == \"$COMMIT_SHA\")][0].databaseId // empty")
+        --jq "[.[] | select(.headSha == \"$COMMIT_SHA\")][0].databaseId // empty") || RUN_ID=""
     [[ -n "$RUN_ID" ]] && break
     sleep 5
 done
