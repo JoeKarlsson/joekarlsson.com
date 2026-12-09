@@ -25,6 +25,7 @@ export const NOT_ON_TALKS = new Set([
 	'pX0F4eJb4lM', // A Gentle Introduction to Async Await, deleted duplicate of FB4JQPUS9Bs
 	'I2yMKgKkKvk', // Moodlite, deleted duplicate of Eje1EPiiI5M
 	'CBkHaIm-K9I', // Meta Muse demo, deleted; CData's cut RxXiOeSHrBA stays
+	'tERpF2agGs8', // React Global Summit 2020's 7-hour stream; Joe's talk is cut out as s51kb1nTLzI
 	'FxeQ5eck3tw', // Atlas credit how-to, deleted (offer expired)
 ]);
 

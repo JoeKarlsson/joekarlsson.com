@@ -842,6 +842,18 @@ export const talks: Talk[] = curlEveryString([
 		...IOT,
 	},
 	{
+		title: 'Building Your First GraphQL App With React',
+		...GRAPHQL,
+		kind: 'talk',
+		event: 'React Global Summit 2020',
+		place: 'Online',
+		date: '2020-09-15',
+		description:
+			'Queries and mutations from React components with Apollo, built on InstaPosts, a little Instagram clone on MongoDB Atlas.',
+		videos: ['s51kb1nTLzI'],
+		slides: 'https://speakerdeck.com/joekarlsson/building-a-graphql-client-in-javascript',
+	},
+	{
 		title: 'The Art of Computer Science',
 		kind: 'talk',
 		event: 'PennApps XXI (keynote)',

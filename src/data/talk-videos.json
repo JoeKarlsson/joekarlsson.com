@@ -1148,5 +1148,15 @@
 		"date": "2026-11-09",
 		"durationSeconds": 3450,
 		"backup": "Talks/2019/2019-03-16 - Byteconf JavaScript 2019 - IoT and JS(!) - A Gentle Introduction to the Internet of Things/2019-03-16 - Byteconf JavaScript 2019 - IoT and JS(!) - A Gentle Introduction to the Internet of Things (original).flv"
+	},
+	{
+		"id": "s51kb1nTLzI",
+		"title": "Building Your First GraphQL App With React | React Global Summit 2020",
+		"channel": "Joe Karlsson",
+		"owner": "joe",
+		"kind": "talk",
+		"date": "2026-12-09",
+		"durationSeconds": 2527,
+		"backup": "Talks/2020/2020-09-15 - React Global Summit 2020 - Building Your First GraphQL App With React/2020-09-15 - React Global Summit 2020 - Building Your First GraphQL App With React [s51kb1nTLzI].mkv"
 	}
 ]
