@@ -4,6 +4,7 @@ seoTitle: 'Homelab Security for Beginners: 2027 Guide'
 date: 2026-12-22T09:00:00Z # set at publish, a week after the audit post
 slug: 'how-to-get-started-with-homelab-security'
 description: 'Homelab security for beginners, in five steps: phone alerts, VLANs, vulnerability scans, traffic inspection and a one-tap quarantine. A Claude prompt for each.'
+heroVideo: '/images/blog/how-to-get-started-with-homelab-security/archival-6085bfb3.mp4'
 categories: ['Homelab']
 lane: 'story'
 tldr: "Start with alerts, not security tools: an uptime checker that reaches your phone. Then put your gadgets on their own VLAN, scan what you expose, turn on your router's IPS, and set one tripwire. My version ends in a push with a Face ID Quarantine button that moves a misbehaving device onto an empty network."
@@ -20,6 +21,8 @@ faq:
     answer: 'As of December 2026, my Wazuh, Suricata, OpenCanary and responder containers use about 5.5 GB together, most of it Wazuh. Security Onion asks for 24 GB minimum for a standalone install.'
   - question: 'Should I run a honeypot at home?'
     answer: 'Run one inside your network, not on the internet. An internal decoy that nothing legitimate touches is a high-signal alarm. An internet-facing honeypot invites attackers to your home IP.'
+heroImage: '/images/blog/how-to-get-started-with-homelab-security/thumb-8f47e84a.webp'
+heroAlt: 'A night watchman in a cap walks under a wall clock and checks his wristwatch'
 ---
 
 I can't keep everything in my homelab patched. What I can do is find out fast when something goes wrong. When a device on my network acts strange, my phone tells me, and one tap quarantines it.
