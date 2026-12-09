@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 import { finishedAt, seek } from '../../../../scripts/animated-svg/page.mjs';
@@ -19,7 +20,15 @@ if (!svgPath?.endsWith('.svg') || !out?.endsWith('.jpg')) {
 	process.exit(1);
 }
 const fonts = 'family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;600;700';
-const markup = readFileSync(svgPath, 'utf8');
+// Collages (scripts/collage/) link their cut-outs as site paths, which don't resolve on a blank page,
+// and carry a finished still beside the live animation: inline the images and draw the still
+const publicDir = fileURLToPath(new URL('../../../../public', import.meta.url));
+const markup = readFileSync(svgPath, 'utf8')
+	.replace(
+		/href="(\/images\/[^"]+\.(webp|png|jpg))"/g,
+		(_, path, ext) => `href="data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${readFileSync(join(publicDir, path)).toString('base64')}"`,
+	)
+	.replace(/<g class="anim-live">[\s\S]*?<g class="anim-still" display="none">/, '<g class="anim-still">');
 const work = mkdtempSync(join(tmpdir(), 'svg-to-email-'));
 const browser = await chromium.launch();
 try {
