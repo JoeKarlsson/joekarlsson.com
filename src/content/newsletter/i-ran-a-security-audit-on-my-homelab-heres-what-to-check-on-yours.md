@@ -21,8 +21,6 @@ If you run a homelab, two habits from the audit carry over: check what each weak
 
 Scanners sweep every address, whoever owns it, and [AI is making it cheaper to exploit what they find](https://www.anthropic.com/news/disrupting-AI-espionage). I wanted to find my own mistakes before one did.
 
-[The full post](/blog/homelab-security-audit/) has all ten questions I asked, what each one turned up, and a prompt for each to paste into Claude Code (or any coding agent) and ask about your own lab. The prompts only read and report. The agent will also be confidently wrong sometimes, so treat what it tells you as a lead to check.
-
 ## Break one hop and the whole path breaks
 
 None of my SSH was open to the internet. The risk was the first hop of my first path: anything already on the network, like a hacked plug, can guess passwords as fast as it likes.
@@ -39,43 +37,9 @@ The first time I asked what could reach my lab from the internet, I found two st
 
 Ask that again after every experiment.
 
-## The gadgets I can't patch
+## All ten questions, with a prompt for each
 
-I can't vet the firmware in a cheap smart plug, and I can't update most of it. Some of mine sat on the main network beside my servers, which is where my first path to root started.
-
-The question runs the other way too: what do they send out? A cheap IR remote of mine asked for its maker's servers every few seconds, all day. Those names don't exist anymore, so every lookup failed and it asked again. If a name like that ever answers again, whoever controls it gets every gadget still asking.
-
-Name-brand gear isn't much better. Researchers at IMC 2024 found smart TVs from LG and Samsung sending traffic that matches fingerprints of what's on screen, and [LG's own documentation says its content recognition "captures frames every 10ms"](https://arxiv.org/html/2409.06203).
-
-![Two traffic charts of an LG TV's traffic to its content-recognition servers over ten minutes. Watching broadcast TV or an HDMI input, it sends a burst of about 6,000 bytes every 15 seconds. Idle, or on free streaming channels, apps or screen casting, it sends a small blip about once a minute.](/images/blog/homelab-security-audit/lg-acr-traffic.webp)
-
-_An LG TV's traffic to its content-recognition servers, ten minutes per panel, in the UK with tracking opted in. Watching broadcast TV or an HDMI input (top), it sends about 6,000 bytes every 15 seconds; idle, on free streaming channels, apps or casting (bottom), a blip about once a minute. Figure 4a from [Anselmi et al., IMC 2024](https://arxiv.org/abs/2409.06203), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)._
-
-So gadgets belong on their own network, where they reach only what they need, and the ones Home Assistant controls locally don't need the internet at all.
-
-## Thousands of CVEs, and the short list
-
-My first Trivy scan of my running images found thousands of fixable high and critical findings. A number like that is useless until you sort it.
-
-![Beeswarm on a log scale of fixable high and critical findings per app, one dot per app, Docker images only. 6 scanned apps that answer the internet held 742 findings (15%); 36 apps reachable only from home held 4,358 (85%). The internet-facing row is the short list to fix first.](/images/blog/homelab-security-audit/findings-by-exposure.svg)
-
-Two sorts did most of the work. What faces the internet, or sits on a path to root, goes to the top. And remove what nothing uses: purging unused packages cleared about two thirds of the critical CVEs inside my containers.
-
-## The agent with the most access
-
-Claude Code helped me run this audit from my infrastructure repo, and it's the reason three weeks was enough. During the audit it had more access than anything else in the house: from that repo it could SSH into my hosts and read the credential files the services use, because reading everything was the job. What keeps it in line is hooks that refuse risky commands, and a rule that every change goes through code and tests.
-
-An attacker's agent that lands in one of your containers does the same thing mine does: reads everything it can reach. Ask what your own agent can reach, and what an attacker's agent could reach from any of your containers.
-
-## Would I notice a break-in?
-
-Before this audit, no. A hacked gadget scanning its neighbors would have gone unnoticed.
-
-The rest of the audit keeps people out; this question assumes they got in. Now a tripwire, a decoy device nothing legitimate touches, pages me the moment anything touches it, and one tap on my phone moves a misbehaving device onto an empty Quarantine network. [How to get started with homelab security in 2027](/blog/how-to-get-started-with-homelab-security/) walks through building that, step by step.
-
-![An iPhone lock-screen notification from Home Assistant: a Telnet connection touched the decoy, and the device that touched it should be treated as compromised. Held down, it offers Details, Silence 1hr, a red Quarantine button and It was me. The decoy's name and the device's address are blacked out.](/images/blog/how-to-get-started-with-homelab-security/quarantine-push.webp)
-
-_The real push, from a test where I touched the tripwire from my own laptop. I blacked out the decoy's name and my laptop's address._
+[The full post](/blog/homelab-security-audit/) has all ten questions I asked, from which apps let a stranger in without a password to what an AI agent could reach and whether I'd notice a break-in (before this audit, no). Each one ends with a prompt to paste into Claude Code (or any coding agent) and ask about your own lab. The prompts only read and report. The agent will also be confidently wrong sometimes, so treat what it tells you as a lead to check.
 
 ## How I keep the fixes fixed
 
