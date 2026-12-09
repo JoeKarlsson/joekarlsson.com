@@ -70,14 +70,6 @@ export const desktop = {
 			[264, 390],
 			[274, 390],
 		]);
-		f.arrow(
-			[
-				[458, 326],
-				[458, 476],
-				[448, 476],
-			],
-			{ heads: 'none', dashed: true },
-		);
 	},
 };
 
@@ -90,11 +82,12 @@ export const phone = {
 		part(f, 'api', 16, 176, 156);
 		part(f, 'bi', 188, 176, 156);
 		part(f, 'catalog', 16, 284, 328, 48);
-		part(f, 'realtime', 16, 356, 156);
-		part(f, 'warehouse', 188, 356, 156);
-		part(f, 'bus', 16, 476, 156);
-		part(f, 'events', 188, 476, 156);
-		part(f, 'transactional', 16, 596, 156);
+		// Narrower than the other rows so the two-way arrow between them has room to read
+		part(f, 'warehouse', 16, 356, 140);
+		part(f, 'realtime', 204, 356, 140);
+		part(f, 'events', 16, 476, 156);
+		part(f, 'bus', 188, 476, 156);
+		part(f, 'transactional', 188, 596, 156);
 		f.arrow([
 			[52, 102],
 			[52, 118],
@@ -120,40 +113,31 @@ export const phone = {
 			[266, 282],
 		]);
 		f.arrow([
-			[94, 334],
-			[94, 354],
+			[86, 334],
+			[86, 354],
 		]);
 		f.arrow([
-			[266, 334],
-			[266, 354],
+			[274, 334],
+			[274, 354],
 		]);
 		f.arrow(
 			[
-				[174, 398],
-				[186, 398],
+				[158, 398],
+				[202, 398],
 			],
 			{ heads: 'both' },
 		);
 		f.arrow([
-			[186, 518],
 			[174, 518],
+			[186, 518],
 		]);
 		f.arrow([
-			[94, 474],
-			[94, 442],
+			[274, 474],
+			[274, 442],
 		]);
 		f.arrow([
-			[94, 562],
-			[94, 594],
+			[266, 562],
+			[266, 594],
 		]);
-		f.arrow(
-			[
-				[346, 308],
-				[352, 308],
-				[352, 638],
-				[174, 638],
-			],
-			{ heads: 'none', dashed: true },
-		);
 	},
 };

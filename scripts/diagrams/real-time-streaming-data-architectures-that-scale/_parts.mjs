@@ -18,7 +18,11 @@ export const P = {
 	bi: { label: ['Business', 'Intelligence'], icon: 'chart-pie' },
 	catalog: { label: 'Catalog / meta layer', icon: 'layers', stack: false },
 	apps: { label: 'Apps' },
-	platform: { label: ['Real-time', 'data platform'], icon: 'layers', kind: 'pink' },
+	platform: {
+		label: ['Real-time data platform', 'connectors · database · API'],
+		icon: 'layers',
+		kind: 'pink',
+	},
 	userApps: { label: ['User-facing', 'applications'], icon: 'app-window' },
 	models: { label: ['Machine-learning', 'models'], icon: 'sparkles' },
 };

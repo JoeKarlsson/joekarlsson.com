@@ -1,7 +1,7 @@
 import { part } from './_parts.mjs';
 
 export const alt =
-	'A real-time data streaming architecture for user-facing analytics, where the application reads from both the real-time database and the transactional database.';
+	'A real-time data streaming architecture for user-facing analytics: users call a REST API that reads from both the real-time database and the transactional database, while an event bus feeds both databases and the real-time database syncs with a data warehouse.';
 
 export const desktop = {
 	height: 440,
@@ -10,7 +10,7 @@ export const desktop = {
 		part(f, 'bus', 144, 70, 132);
 		part(f, 'realtime', 312, 16, 156);
 		part(f, 'transactional', 312, 124, 156);
-		part(f, 'warehouse', 504, 16, 128);
+		part(f, 'warehouse', 520, 16, 112);
 		part(f, 'api', 312, 232, 156);
 		part(f, 'users', 312, 340, 156);
 		f.arrow([
@@ -32,7 +32,7 @@ export const desktop = {
 		f.arrow(
 			[
 				[470, 40],
-				[502, 40],
+				[518, 40],
 			],
 			{ heads: 'both' },
 		);
@@ -48,7 +48,7 @@ export const desktop = {
 				[482, 180],
 				[470, 180],
 			],
-			{ heads: 'both', dashed: true },
+			{ heads: 'both' },
 		);
 		f.arrow(
 			[
@@ -57,7 +57,7 @@ export const desktop = {
 				[494, 80],
 				[470, 80],
 			],
-			{ heads: 'both', dashed: true },
+			{ heads: 'both' },
 		);
 	},
 };
@@ -65,29 +65,34 @@ export const desktop = {
 export const phone = {
 	height: 584,
 	draw(f) {
-		part(f, 'events', 102, 16, 156);
-		part(f, 'bus', 102, 124, 156);
-		part(f, 'realtime', 16, 248, 156);
-		part(f, 'transactional', 188, 248, 156);
-		part(f, 'warehouse', 16, 372, 156);
-		part(f, 'api', 188, 372, 156);
-		part(f, 'users', 188, 484, 156);
+		part(f, 'events', 16, 16, 156);
+		part(f, 'bus', 16, 124, 156);
+		part(f, 'warehouse', 188, 124, 156);
+		part(f, 'transactional', 16, 248, 156);
+		part(f, 'realtime', 188, 248, 156);
+		part(f, 'api', 16, 372, 328);
+		part(f, 'users', 102, 484, 156);
 		f.arrow([
-			[180, 102],
-			[180, 122],
+			[94, 102],
+			[94, 122],
 		]);
 		f.arrow([
-			[180, 210],
-			[180, 228],
-			[94, 228],
+			[94, 210],
 			[94, 246],
 		]);
 		f.arrow([
-			[180, 210],
-			[180, 228],
-			[266, 228],
-			[266, 246],
+			[174, 190],
+			[180, 190],
+			[180, 290],
+			[186, 290],
 		]);
+		f.arrow(
+			[
+				[266, 210],
+				[266, 246],
+			],
+			{ heads: 'both' },
+		);
 		f.arrow(
 			[
 				[94, 334],
@@ -95,25 +100,16 @@ export const phone = {
 			],
 			{ heads: 'both' },
 		);
-		f.arrow([
-			[266, 482],
-			[266, 458],
-		]);
 		f.arrow(
 			[
 				[266, 334],
 				[266, 370],
 			],
-			{ heads: 'both', dashed: true },
+			{ heads: 'both' },
 		);
-		f.arrow(
-			[
-				[186, 420],
-				[180, 420],
-				[180, 300],
-				[174, 300],
-			],
-			{ heads: 'both', dashed: true },
-		);
+		f.arrow([
+			[180, 482],
+			[180, 458],
+		]);
 	},
 };

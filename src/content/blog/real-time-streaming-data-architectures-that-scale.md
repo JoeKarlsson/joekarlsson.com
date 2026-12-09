@@ -8,7 +8,7 @@ description: 'The parts of a real-time streaming data architecture, why they get
 categories: ['Web Dev']
 writtenFor: 'Tinybird'
 canonicalUrl: 'https://www.tinybird.co/blog/real-time-streaming-data-architectures-that-scale'
-contentNotice: 'I wrote this for the [Tinybird blog](https://www.tinybird.co/blog/real-time-streaming-data-architectures-that-scale), where it runs under the Tinybird byline.'
+contentNotice: 'I wrote this for the [Tinybird blog](https://www.tinybird.co/blog/real-time-streaming-data-architectures-that-scale), where it runs under the Tinybird byline. The diagrams are redrawn from the originals there.'
 tldr: 'Real-time data comes down to three things: freshness, low latency and high concurrency. A streaming architecture that delivers them has six parts (sources, an event streaming platform, stream processing, a real-time database, APIs and consumers), and data volume, velocity and variety make every one of them hard to scale. I cover the four ways to scale them and five reference architectures that all build on the same base.'
 heroImage: '/images/blog/real-time-streaming-data-architectures-that-scale/thumb-88f97dcf.webp'
 heroAlt: 'Freight cars spread across the many tracks of a railroad classification yard'
@@ -187,7 +187,7 @@ There are many different permutations of real-time architectures. Yours will dep
 
 In its most basic form, a real-time data architecture stores very fresh events data, captured through an event streaming platform, and makes it available to downstream consumers, whether they have real-time needs or not.
 
-So the base architecture uses the standard event streaming platform or event bus to stream events data into three places: a transactional database, which may power general functionality for user-facing applications; a [real-time database](/blog/real-time-databases-what-developers-need-to-know/) to power [real-time analytics](https://www.tinybird.co/blog/real-time-analytics-a-definitive-guide); and a long-term data warehouse to store large datasets for business intelligence.
+So the base architecture uses the standard event streaming platform or event bus to stream events data into two places: a transactional database, which may power general functionality for user-facing applications; and a [real-time database](/blog/real-time-databases-what-developers-need-to-know/) to power [real-time analytics](https://www.tinybird.co/blog/real-time-analytics-a-definitive-guide), which syncs with a long-term data warehouse that stores large datasets for business intelligence.
 
 Each architecture after this one builds on this real-time archetype.
 
@@ -201,9 +201,9 @@ One especially common use case for real-time data is [user-facing analytics](htt
 
 The most common approach is a REST API over both the real-time database and the transactional database. The transactional database keeps handling traditional OLTP workloads such as user metadata and auth management, while the real-time database handles the OLAP workloads behind the user-facing analytics. The backend API talks to both, so customers get one smooth experience.
 
-![A real-time data streaming architecture for user-facing analytics, where the application reads from both the real-time database and the transactional database.](/images/blog/real-time-streaming-data-architectures-that-scale/user-facing-analytics.svg)
+![A real-time data streaming architecture for user-facing analytics: users call a REST API that reads from both the real-time database and the transactional database, while an event bus feeds both databases and the real-time database syncs with a data warehouse.](/images/blog/real-time-streaming-data-architectures-that-scale/user-facing-analytics.svg)
 
-For user-facing analytics, an application talks to both the real-time database (for real-time analytics) and the transactional database (for auth and user management).
+For user-facing analytics, the app's REST API talks to both the real-time database (for real-time analytics) and the transactional database (for auth and user management).
 
 ### The Real-time Machine Learning Architecture
 
@@ -241,7 +241,7 @@ Technical handoffs and network latency work against real-time streaming architec
 
 That's why integrated [real-time data platforms](https://www.tinybird.co/blog/real-time-data-platforms) showed up. Real-time data platforms combine several components of the real-time streaming data architecture into a single tool.
 
-![A real-time data streaming architecture using a real-time data platform that combines data connectors, a real-time database and an API layer in one system.](/images/blog/real-time-streaming-data-architectures-that-scale/real-time-data-platform.svg)
+![A real-time data streaming architecture built around one real-time data platform: events go into it directly and through an event bus, which also feeds a transactional database, and the platform serves user-facing applications, machine-learning models and operational automation and sends data on to a data warehouse.](/images/blog/real-time-streaming-data-architectures-that-scale/real-time-data-platform.svg)
 
 Real-time data platforms simplify real-time streaming architectures by consolidating the core components (data connectors, real-time databases, and API layers) into a single system.
 

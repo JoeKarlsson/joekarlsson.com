@@ -1,7 +1,7 @@
 import { part } from './_parts.mjs';
 
 export const alt =
-	'A real-time data streaming architecture using a real-time data platform that combines data connectors, a real-time database and an API layer in one system.';
+	'A real-time data streaming architecture built around one real-time data platform: events go into it directly and through an event bus, which also feeds a transactional database, and the platform serves user-facing applications, machine-learning models and operational automation and sends data on to a data warehouse.';
 
 export const desktop = {
 	height: 376,
@@ -9,7 +9,7 @@ export const desktop = {
 		part(f, 'userApps', 8, 8, 196);
 		part(f, 'models', 222, 8, 196);
 		part(f, 'automation', 436, 8, 196);
-		part(f, 'platform', 222, 148, 196);
+		part(f, 'platform', 210, 148, 220);
 		part(f, 'warehouse', 470, 148, 162);
 		part(f, 'events', 8, 148, 112);
 		part(f, 'bus', 40, 276, 140);
@@ -31,12 +31,12 @@ export const desktop = {
 			[534, 94],
 		]);
 		f.arrow([
-			[420, 190],
+			[432, 190],
 			[468, 190],
 		]);
 		f.arrow([
 			[122, 180],
-			[220, 180],
+			[208, 180],
 		]);
 		f.arrow([
 			[64, 234],
@@ -46,7 +46,7 @@ export const desktop = {
 			[182, 300],
 			[198, 300],
 			[198, 210],
-			[220, 210],
+			[208, 210],
 		]);
 		f.arrow([
 			[182, 330],
