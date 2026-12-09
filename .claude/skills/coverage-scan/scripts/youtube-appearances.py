@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""List YouTube videos whose title or description names Joe that aren't archived or on /talks yet.
+
+  python3 -I .claude/skills/coverage-scan/scripts/youtube-appearances.py [--out found.json]
+
+Run from the site repo root, on the home LAN (it reads the NAS's video inventory over SSH).
+Organizer uploads often leave Joe's name out of the title and put it only in the description
+(the AWS CloudQuery series, 2025), so a title search misses them; YouTube search does read
+descriptions. Candidates come from name searches plus every upload on his employers' channels;
+each one not already known is fetched in full and kept when its title or description names him.
+
+Known (skipped): src/data/talk-videos.json, talks.ts, shorts.ts, the NAS's _metadata/downloaded.txt
+and video-index.jsonl, and every YouTube link in the skill's rejected.md. Prints each hit as
+`id | channel | upload date | title` with the sentence that names him, and writes them all to --out.
+The name match is loose on purpose (other Joe Karlssons exist): every hit still needs a look.
+"""
+import argparse, json, re, subprocess, time
+from pathlib import Path
+
+NAS = ['ssh', '-o', 'BatchMode=yes', '-p', '24', 'joeKarlsson@192.168.0.182']
+NAS_META = '/volume1/data/media/My Videos/_metadata'
+SKILL = Path(__file__).resolve().parent.parent
+JOE = re.compile(r'joe\s*karl?s+on|joekarlsson', re.I)
+YOUTUBE_ID = re.compile(r'(?:youtu\.be/|[?&]v=)([\w-]{11})')
+
+EMPLOYERS = ['CloudQuery', 'env0', 'Tinybird', 'SingleStore', 'MongoDB', 'CData', 'Best Buy', 'DevLeague']
+FORMATS = ['webinar', 'podcast', 'livestream', 'interview', 'demo', 'talk', 'panel', 'workshop', 'conference']
+TOPICS = ['AWS', 'Google Cloud', 'Azure', 'Kafka', 'Postgres', 'ClickHouse', 'IoT', 'MCP', 'cloud asset inventory',
+	'developer advocate', 'DevRel', 'JavaScript', 'React', 'Node.js']
+# Employer channels small enough to read every description; MongoDB's is too big (rate limits), so only searched
+CHANNELS = ['@cloudquery', '@envzero', '@tinybird', '@SingleStore', '@CDataSoftware']
+
+
+def nas_text(name):
+	out = subprocess.run(NAS + [f'cat "{NAS_META}/{name}"'], capture_output=True, text=True, check=True)
+	return out.stdout
+
+
+def known_ids():
+	ids = {v['id'] for v in json.loads(Path('src/data/talk-videos.json').read_text())}
+	for f in ('src/data/talks.ts', 'src/data/shorts.ts'):
+		ids |= set(re.findall(r"['\"]([\w-]{11})['\"]", Path(f).read_text()))
+	ids |= {l.split()[1] for l in nas_text('downloaded.txt').splitlines() if l.startswith('youtube ')}
+	ids |= {json.loads(l).get('id') for l in nas_text('video-index.jsonl').splitlines() if l.strip()}
+	ids |= set(YOUTUBE_ID.findall((SKILL / 'rejected.md').read_text()))
+	return ids
+
+
+def flat(url):
+	out = subprocess.run(['yt-dlp', '--flat-playlist', '--sleep-requests', '1', '-j', url], capture_output=True, text=True)
+	if out.returncode and not out.stdout:
+		raise SystemExit(f'yt-dlp failed on {url}: {out.stderr.strip()[-300:]}')
+	return [json.loads(l) for l in out.stdout.splitlines() if l.strip()]
+
+
+def full_metadata(ids):
+	"""Full info for each id, 25 per yt-dlp call; waits out a rate limit and retries the batch once."""
+	for attempt in (1, 2):
+		out = subprocess.run(['yt-dlp', '-j', '--skip-download', '--ignore-errors', '--no-warnings', '--sleep-requests', '1.5']
+			+ [f'https://youtu.be/{v}' for v in ids], capture_output=True, text=True)
+		infos = {}
+		for line in out.stdout.splitlines():
+			try:
+				info = json.loads(line)
+			except ValueError:
+				continue
+			infos[info['id']] = info
+		if '429' not in out.stderr or attempt == 2:
+			return infos
+		print('  rate limited; waiting 120s', flush=True)
+		time.sleep(120)
+
+
+def main():
+	parser = argparse.ArgumentParser()
+	parser.add_argument('--out', default='youtube-appearances.json')
+	args = parser.parse_args()
+
+	known = known_ids()
+	print(f'{len(known)} known videos', flush=True)
+	queries = ['"Joe Karlsson"', 'Joe Karlson'] + [f'Joe Karlsson {w}' for w in EMPLOYERS + FORMATS + TOPICS]
+	sources = [f'ytsearch100:{q}' for q in queries]
+	sources += [f'https://www.youtube.com/{c}/{tab}' for c in CHANNELS for tab in ('videos', 'streams')]
+	candidates = {}
+	for source in sources:
+		hits = [h for h in flat(source) if h.get('id') and h['id'] not in known]
+		print(f'{source}: {len(hits)} unknown', flush=True)
+		for h in hits:
+			candidates.setdefault(h['id'], h.get('title'))
+
+	print(f'{len(candidates)} unknown videos; reading their descriptions', flush=True)
+	found, unreadable, ids = [], [], list(candidates)
+	for i in range(0, len(ids), 25):
+		batch = ids[i:i + 25]
+		infos = full_metadata(batch)
+		for v in batch:
+			info = infos.get(v)
+			if not info:
+				unreadable.append(v)
+				continue
+			text = f"{info.get('title', '')}\n{info.get('description') or ''}"
+			m = JOE.search(text)
+			if not m:
+				continue
+			hit = {'id': v, 'channel': info.get('channel'), 'date': info.get('upload_date'), 'title': info.get('title'),
+				'duration': info.get('duration_string'), 'names_joe': text[max(0, m.start() - 100):m.end() + 100].replace('\n', ' ')}
+			found.append(hit)
+			print(f"  {v} | {hit['channel']} | {hit['date']} | {hit['title']}\n      {hit['names_joe']}", flush=True)
+		Path(args.out).write_text(json.dumps(found, indent=1))
+	print(f'done: {len(found)} name Joe; {len(unreadable)} unreadable (private, removed or blocked): {" ".join(unreadable)}')
+
+
+if __name__ == '__main__':
+	main()
