@@ -1823,6 +1823,7 @@ export const projects: Project[] = curlEveryString(
 			date: '2026-10',
 			tech: ['Swift', 'macOS', 'ScreenCaptureKit', 'whisper.cpp', 'Claude'],
 			sourceUrl: 'https://github.com/JoeKarlsson/screencast-director',
+			demoUrl: 'https://screencast.joekarlsson.com/',
 			blogUrl: '/blog/screencast-director-screen-recorder/',
 			page: {
 				slug: 'screencast-director',
