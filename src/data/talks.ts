@@ -150,6 +150,46 @@ export const talks: Talk[] = curlEveryString([
 
 	// 2025
 	{
+		title: 'Five Tips for Getting Maximum Value from a Cloud Asset Inventory',
+		kind: 'demo',
+		event: 'Amazon Web Services YouTube',
+		date: '2025-10-02',
+		description:
+			'Five practical tips for getting the most out of a cloud asset inventory, from the AWS Partner series on CloudQuery. Co-presented with Keagan Mirazee from AWS.',
+		writeup: '/blog/five-tips-maximum-value-cloud-asset-inventory/',
+		videos: ['d-ln5aDzM8c'],
+	},
+	{
+		title: 'How to Design a Cloud Asset Inventory For AWS',
+		kind: 'demo',
+		event: 'Amazon Web Services YouTube',
+		date: '2025-10-02',
+		description:
+			'Designing a cloud asset inventory for AWS, from the AWS Partner series on CloudQuery. Co-presented with Keagan Mirazee from AWS.',
+		writeup: '/blog/how-to-design-cloud-asset-inventory-aws/',
+		videos: ['quxBtPGPPbc'],
+	},
+	{
+		title: 'What Is a Cloud Asset Inventory? (and Why It Matters)',
+		kind: 'demo',
+		event: 'Amazon Web Services YouTube',
+		date: '2025-10-02',
+		description:
+			'What a cloud asset inventory is and why a cloud team needs one, from the AWS Partner series on CloudQuery. Co-presented with Keagan Mirazee from AWS.',
+		writeup: '/blog/what-is-cloud-asset-inventory/',
+		videos: ['dGiHSQKSKpw'],
+	},
+	{
+		title: 'Introduction to CloudQuery',
+		kind: 'demo',
+		event: 'Amazon Web Services YouTube',
+		date: '2025-10-02',
+		description:
+			'An introduction to CloudQuery, which syncs cloud resources into SQL tables for security, cost and compliance questions, from the AWS Partner series. Co-presented with Keagan Mirazee from AWS.',
+		writeup: '/blog/introduction-to-cloudquery-aws/',
+		videos: ['PkDhLC0pafg'],
+	},
+	{
 		title: 'From Chaos to Control: How CloudQuery Makes Cloud Data AI-Ready',
 		kind: 'podcast',
 		event: 'The SoftwarePlaza IT Podcast',
@@ -178,6 +218,19 @@ export const talks: Talk[] = curlEveryString([
 		listen: apple(
 			'nurture-your-network-before-you-leverage-it-with-joe/id1231387865?i=1000710969771',
 		),
+	},
+	{
+		title: 'Improve AWS Visibility & Governance Webinar',
+		kind: 'talk',
+		event: 'CloudQuery',
+		place: 'Online',
+		// The recording went up 2025-04-14; the archived event page dates all three of these webinars 2024-12-19
+		date: '2025-04',
+		description:
+			'Getting complete visibility into AWS infrastructure across all regions and accounts: the Well-Architected Framework, tagging policies, Service Control Policies and a queryable asset inventory. Co-presented with Keagan Mirazee from AWS and Mohamed Labouardy from CloudQuery.',
+		// CloudQuery took its events pages down; this is the archived copy
+		link: 'https://web.archive.org/web/20260606073749/https://www.cloudquery.io/events/improve-aws-visibility',
+		videos: ['kD4b32VpZ74'],
 	},
 	{
 		title:
@@ -240,18 +293,6 @@ export const talks: Talk[] = curlEveryString([
 			'Managing governance, security, and regulatory compliance across multi-cloud environments with security monitoring and automated remediation workflows.',
 		// CloudQuery took its events pages down; this is the archived copy
 		link: 'https://web.archive.org/web/20260414182210/https://www.cloudquery.io/events/cloud-governance-security',
-		cover: '/images/talks/events/cloudquery-events.webp',
-	},
-	{
-		title: 'Improve AWS Visibility & Governance Webinar',
-		kind: 'talk',
-		event: 'CloudQuery',
-		place: 'Online',
-		date: '2024-12-19',
-		description:
-			'Getting complete visibility into AWS infrastructure across all regions and accounts, with resource tracking, optimization, and SQL-based querying.',
-		// CloudQuery took its events pages down; this is the archived copy
-		link: 'https://web.archive.org/web/20260606073749/https://www.cloudquery.io/events/improve-aws-visibility',
 		cover: '/images/talks/events/cloudquery-events.webp',
 	},
 	{

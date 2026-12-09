@@ -820,6 +820,16 @@
 		"backup": "Tutorials & Demos/2024/2024-06-21 - CloudQuery YouTube - What is Apache Arrow/2024-06-21 - CloudQuery YouTube - What is Apache Arrow [hVW7kflCyIQ].mkv"
 	},
 	{
+		"id": "kD4b32VpZ74",
+		"title": "How to gain full visibility into your AWS environment with CloudQuery",
+		"channel": "CloudQuery",
+		"owner": "organizer",
+		"kind": "talk",
+		"date": "2025-04-14",
+		"durationSeconds": 3478,
+		"backup": "Talks/2025/2025-04 - CloudQuery - Improve AWS Visibility & Governance Webinar/2025-04 - CloudQuery - Improve AWS Visibility & Governance Webinar [kD4b32VpZ74].mkv"
+	},
+	{
 		"id": "FlE1WI10aIo",
 		"title": "Governance Isn’t a Dirty Word: Making Policy Part of the Dev Flow with Joe Karlsson",
 		"channel": "Testkube",
@@ -828,6 +838,46 @@
 		"date": "2025-06-04",
 		"durationSeconds": 1526,
 		"backup": "Podcasts/2025/2025-06-04 - Cloud Native Testing Podcast - Governance Isn't a Dirty Word - Making Policy Part of the Dev Flow/2025-06-04 - Cloud Native Testing Podcast - Governance Isn't a Dirty Word - Making Policy Part of the Dev Flow [FlE1WI10aIo].mkv"
+	},
+	{
+		"id": "d-ln5aDzM8c",
+		"title": "Five Tips for Getting Maximum Value from a Cloud Asset Inventory | Amazon Web Services",
+		"channel": "Amazon Web Services",
+		"owner": "organizer",
+		"kind": "video",
+		"date": "2025-10-02",
+		"durationSeconds": 713,
+		"backup": "Tutorials & Demos/2025/2025-10-02 - Amazon Web Services - Five Tips for Getting Maximum Value from a Cloud Asset Inventory/2025-10-02 - Amazon Web Services - Five Tips for Getting Maximum Value from a Cloud Asset Inventory [d-ln5aDzM8c].mkv"
+	},
+	{
+		"id": "dGiHSQKSKpw",
+		"title": "What Is a Cloud Asset Inventory? (and Why It Matters) | Amazon Web Services",
+		"channel": "Amazon Web Services",
+		"owner": "organizer",
+		"kind": "video",
+		"date": "2025-10-02",
+		"durationSeconds": 587,
+		"backup": "Tutorials & Demos/2025/2025-10-02 - Amazon Web Services - What Is a Cloud Asset Inventory (and Why It Matters)/2025-10-02 - Amazon Web Services - What Is a Cloud Asset Inventory (and Why It Matters) [dGiHSQKSKpw].mkv"
+	},
+	{
+		"id": "PkDhLC0pafg",
+		"title": "Introduction to CloudQuery | Amazon Web Services",
+		"channel": "Amazon Web Services",
+		"owner": "organizer",
+		"kind": "video",
+		"date": "2025-10-02",
+		"durationSeconds": 431,
+		"backup": "Tutorials & Demos/2025/2025-10-02 - Amazon Web Services - Introduction to CloudQuery/2025-10-02 - Amazon Web Services - Introduction to CloudQuery [PkDhLC0pafg].mkv"
+	},
+	{
+		"id": "quxBtPGPPbc",
+		"title": "How to Design a Cloud Asset Inventory For AWS | Amazon Web Services",
+		"channel": "Amazon Web Services",
+		"owner": "organizer",
+		"kind": "video",
+		"date": "2025-10-02",
+		"durationSeconds": 670,
+		"backup": "Tutorials & Demos/2025/2025-10-02 - Amazon Web Services - How to Design a Cloud Asset Inventory For AWS/2025-10-02 - Amazon Web Services - How to Design a Cloud Asset Inventory For AWS [quxBtPGPPbc].mkv"
 	},
 	{
 		"id": "q-nUn0ygC-I",
