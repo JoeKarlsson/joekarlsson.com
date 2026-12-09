@@ -1,5 +1,5 @@
 export const alt =
-	'How my homelab security setup connects, in three columns. What watches: Wazuh agents on the servers, the router logs and IPS, Suricata reading a copy of the traffic, OpenCanary as a fake NAS tripwire, health checks (Prometheus, Loki, Gatus, Healthchecks) and scanners (nuclei, Trivy, testssl). Where it collects: the agents, router and Suricata feed Wazuh; the tripwire and health checks feed Alertmanager; the scanners feed a daily report. What happens: Wazuh has CrowdSec ban attackers from outside at the edge; Alertmanager emails me and has Home Assistant push to my phone, where a tripwire alert carries a Quarantine button that moves the device onto an empty network through UniFi; the daily report lands in email.';
+	'How my homelab security setup connects, in three columns. What watches: Wazuh agents on the servers, the router logs and IPS, Suricata reading a copy of the traffic, OpenCanary as a fake NAS tripwire, health checks (Prometheus, Loki, Gatus, Healthchecks) and scanners (nuclei, Trivy, testssl). Where it collects: the agents, router and Suricata feed Wazuh; the tripwire and health checks feed Alertmanager; the scanners feed a daily report. What happens: CrowdSec bans scanners it sees in the reverse proxy’s logs, and attackers Wazuh flags; Alertmanager emails me and has Home Assistant push to my phone, where a tripwire alert carries a Quarantine button that moves the device onto an empty network through UniFi; the daily report lands in email.';
 
 const H = 84;
 const GAP = 16;
@@ -54,7 +54,15 @@ export const desktop = {
 		part(f, 1, rowY(3), H * 2 + GAP, 'Alertmanager', ['decides what', 'pages me'], 'bell', 'pink');
 		part(f, 1, rowY(5), H + 20, 'Daily report', 'never a page', 'file-text', 'outline');
 
-		part(f, 2, rowY(0), H, 'CrowdSec', 'bans outsiders', 'crowdsec');
+		part(
+			f,
+			2,
+			rowY(0),
+			H + 20,
+			'CrowdSec',
+			['bans scanners from', 'proxy logs + Wazuh'],
+			'crowdsec',
+		);
 		part(
 			f,
 			2,
@@ -92,7 +100,7 @@ const PW = 320;
 const PX = 20;
 
 export const phone = {
-	height: 1040,
+	height: 1120,
 	draw(f) {
 		f.group({ x: 12, y: 40, w: 336, h: 300, label: 'What watches' });
 		const watch = [
@@ -162,37 +170,26 @@ export const phone = {
 			[180, 744],
 		]);
 
-		f.group({ x: 12, y: 770, w: 336, h: 260, label: 'What happens' });
-		f.box({
-			x: PX,
-			y: 786,
-			w: PW,
-			h: 52,
-			kind: 'chalk',
-			label: 'CrowdSec bans outsiders',
-			logo: 'crowdsec',
-			size: 15,
-		});
-		f.box({
-			x: PX,
-			y: 846,
-			w: PW,
-			h: 52,
-			kind: 'chalk',
-			label: 'Home Assistant push',
-			logo: 'homeassistant',
-			size: 15,
-		});
-		f.box({
-			x: PX,
-			y: 906,
-			w: PW,
-			h: 52,
-			kind: 'chalk',
-			label: 'Tap: device quarantined',
-			icon: 'shield-alert',
-			size: 15,
-		});
-		f.box({ x: PX, y: 966, w: PW, h: 52, kind: 'chalk', label: 'Email', icon: 'mail', size: 15 });
+		f.group({ x: 12, y: 770, w: 336, h: 340, label: 'What happens' });
+		const outcomes = [
+			['CrowdSec bans outsiders', 'from Wazuh + proxy logs', { logo: 'crowdsec' }],
+			['Home Assistant push', 'from Alertmanager', { logo: 'homeassistant' }],
+			['Tap: UniFi quarantines', 'from the push', { icon: 'shield-alert' }],
+			['Email', 'Alertmanager + daily report', { icon: 'mail' }],
+		];
+		outcomes.forEach(([label, sub, mark], i) =>
+			f.box({
+				x: PX,
+				y: 786 + i * 80,
+				w: PW,
+				h: 72,
+				kind: 'chalk',
+				label,
+				sub,
+				size: 15,
+				subSize: 14,
+				...mark,
+			}),
+		);
 	},
 };

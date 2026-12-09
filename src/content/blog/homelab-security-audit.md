@@ -122,7 +122,7 @@ No easy way to grab the files? Run `sshd -T` on each host and paste the output.
 
 This is the question that turned my list of separate problems into paths. Neither path needed anything clever, only the next hop being open.
 
-![My two paths to root, each a chain of settings that looked harmless alone. Path one: a cheap smart plug, on the same flat network as my servers, which let root log in over SSH with a password, so a hacked plug could guess its way to root on a host. That path now breaks at SSH: keys only. Path two: a media server open to the internet, running in a privileged container, so one bug in it was root on its host. That path now breaks at the container: it runs unprivileged.](/images/blog/homelab-security-audit/two-paths.svg)
+![My two paths to root, each a chain of settings that looked harmless alone, and both broken now. Path one: a cheap smart plug, on the same flat network as my servers, which let root log in over SSH with a password, so a hacked plug could have guessed its way to root on a host. Now the gadgets have their own network and SSH takes keys only. Path two: a media server open to the internet, running in a privileged container, so one bug in it was root on its host. Now the container runs unprivileged.](/images/blog/homelab-security-audit/two-paths.svg)
 
 A few other containers ran privileged too. All but one run unprivileged now, so an escape from them no longer lands as root on the host, and the last one has its reason written down.
 
@@ -273,7 +273,7 @@ My containers get rebuilt from code all the time ([why I run them that way](/blo
 
 So every fix ships with a check that proves it's still fixed.
 
-![How I keep a fix fixed: I make the fix in code, never by hand, and my containers rebuild from that code, so a fix made by hand would vanish at the next rebuild. A daily check then tests that the fix still holds: no root SSH by password, no root keys nobody recognizes, no privileged containers, no Pi taking SSH passwords. If one comes back, it warns me and I fix it in code again. A test also refuses any commit that puts a secret in a URL.](/images/blog/homelab-security-audit/fixes-stay-fixed.svg)
+![How I keep a fix fixed: I make the fix in code, never by hand, and my containers rebuild from that code, so a fix made by hand would vanish at the next rebuild. Daily checks then test that the fix still holds: no root SSH by password, no root keys nobody recognizes, no privileged containers, no Pi taking SSH passwords. If one comes back, it warns me and I fix it in code again. A test also refuses any commit that puts a secret in a URL.](/images/blog/homelab-security-audit/fixes-stay-fixed.svg)
 
 - The daily health check audits root SSH by password, root keys nobody recognizes, and privileged containers.
 - A second check warns when a Pi takes SSH passwords again.

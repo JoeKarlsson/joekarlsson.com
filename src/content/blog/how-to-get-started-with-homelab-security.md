@@ -48,7 +48,7 @@ Three things:
 
 Here's how the whole setup fits together. Don't worry about the names yet; each step below adds one piece.
 
-![How my homelab security setup connects, in three columns. What watches: Wazuh agents on the servers, the router logs and IPS, Suricata reading a copy of the traffic, OpenCanary as a fake NAS tripwire, health checks (Prometheus, Loki, Gatus, Healthchecks) and scanners (nuclei, Trivy, testssl). Where it collects: the agents, router and Suricata feed Wazuh; the tripwire and health checks feed Alertmanager; the scanners feed a daily report. What happens: Wazuh has CrowdSec ban attackers from outside at the edge; Alertmanager emails me and has Home Assistant push to my phone, where a tripwire alert carries a Quarantine button that moves the device onto an empty network through UniFi; the daily report lands in email.](/images/blog/how-to-get-started-with-homelab-security/setup-map.svg)
+![How my homelab security setup connects, in three columns. What watches: Wazuh agents on the servers, the router logs and IPS, Suricata reading a copy of the traffic, OpenCanary as a fake NAS tripwire, health checks (Prometheus, Loki, Gatus, Healthchecks) and scanners (nuclei, Trivy, testssl). Where it collects: the agents, router and Suricata feed Wazuh; the tripwire and health checks feed Alertmanager; the scanners feed a daily report. What happens: CrowdSec bans scanners it sees in the reverse proxy’s logs, and attackers Wazuh flags; Alertmanager emails me and has Home Assistant push to my phone, where a tripwire alert carries a Quarantine button that moves the device onto an empty network through UniFi; the daily report lands in email.](/images/blog/how-to-get-started-with-homelab-security/setup-map.svg)
 
 | Tool                                                                                                         | What it does                                             | Step | Free?  |
 | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ---- | ------ |
@@ -98,7 +98,7 @@ A VLAN is a separate network on the same hardware, with firewall rules between t
 
 [OPNsense](https://opnsense.org/), [pfSense](https://www.pfsense.org/) and [OpenWrt](https://openwrt.org/) all do VLANs for free on hardware you might already own. No VLANs on your router? Put the gadgets on a guest Wi-Fi network. It's cruder, but they still can't reach your other devices.
 
-![My home networks and what each one can reach. The main network holds the servers, laptops and phones, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until I tap the button, and anything on it can reach DNS only.](/images/blog/how-to-get-started-with-homelab-security/vlan-map.svg)
+![My home networks and what each one can reach. The main network holds the servers, computers, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until I tap the button, and anything on it can reach DNS only.](/images/blog/how-to-get-started-with-homelab-security/vlan-map.svg)
 
 I use UniFi. I put the gadgets on an IoT network, wrote the firewall rules, then tested them from a device on the IoT network: can I reach the servers? You shouldn't be able to.
 
@@ -181,7 +181,7 @@ A tripwire is something nothing legitimate ever touches. If anything touches it,
 
 **Mine** is [OpenCanary](https://github.com/thinkst/opencanary) posing as a backup NAS, with tempting file names, a login page, and SSH that never lets anyone in. It sits on the main network and the IoT network, since the gadgets are the likeliest thing to get hacked.
 
-![The quarantine loop. Something touches the OpenCanary tripwire, a fake backup NAS. Alertmanager pages me, and Home Assistant pushes the alert to my phone with a Quarantine button. I tap it and confirm with Face ID. A short responder script asks UniFi to move the device onto the Quarantine network, where it can reach DNS and nothing else. A Release button on the next push puts it back.](/images/blog/how-to-get-started-with-homelab-security/quarantine-loop.svg)
+![The quarantine loop. A device touches the OpenCanary tripwire, a fake backup NAS. Alertmanager pages me, and Home Assistant pushes the alert to my phone with a Quarantine button. I tap it and confirm with Face ID, and Home Assistant calls a short responder script, which asks UniFi to move that device onto the Quarantine network, where it can reach DNS and nothing else. A Release button on the next push puts it back.](/images/blog/how-to-get-started-with-homelab-security/quarantine-loop.svg)
 
 Here's how mine ends an alert:
 

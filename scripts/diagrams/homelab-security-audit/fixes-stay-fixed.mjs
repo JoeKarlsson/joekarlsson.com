@@ -1,5 +1,5 @@
 export const alt =
-	'How I keep a fix fixed: I make the fix in code, never by hand, and my containers rebuild from that code, so a fix made by hand would vanish at the next rebuild. A daily check then tests that the fix still holds: no root SSH by password, no root keys nobody recognizes, no privileged containers, no Pi taking SSH passwords. If one comes back, it warns me and I fix it in code again. A test also refuses any commit that puts a secret in a URL.';
+	'How I keep a fix fixed: I make the fix in code, never by hand, and my containers rebuild from that code, so a fix made by hand would vanish at the next rebuild. Daily checks then test that the fix still holds: no root SSH by password, no root keys nobody recognizes, no privileged containers, no Pi taking SSH passwords. If one comes back, it warns me and I fix it in code again. A test also refuses any commit that puts a secret in a URL.';
 
 const STEPS = [
 	{ label: 'Fix it', sub: ['in code, not', 'by hand'], icon: 'file-code' },
@@ -16,7 +16,7 @@ const CHECKS = [
 ];
 
 function checkList(f, { x, y, w }) {
-	f.group({ x, y, w, h: 30 + CHECKS.length * 24, label: 'The daily check looks for' });
+	f.group({ x, y, w, h: 30 + CHECKS.length * 24, label: 'The checks look for' });
 	CHECKS.forEach((c, i) =>
 		f.text(x + 16, y + 30 + i * 24, `• ${c}`, { size: 14, anchor: 'start' }),
 	);
@@ -75,7 +75,7 @@ export const phone = {
 		const step = 96;
 		STEPS.forEach((s, i) => {
 			const y = 20 + i * step;
-			f.box({ x: 50, y, w, h, kind: s.kind ?? 'chalk', size: 15, subSize: 13, ...s });
+			f.box({ x: 50, y, w, h, kind: s.kind ?? 'chalk', size: 15, subSize: 14, ...s });
 			if (i < 3)
 				f.arrow([
 					[145, y + h + 2],

@@ -1,5 +1,5 @@
 export const alt =
-	'The quarantine loop. Something touches the OpenCanary tripwire, a fake backup NAS. Alertmanager pages me, and Home Assistant pushes the alert to my phone with a Quarantine button. I tap it and confirm with Face ID. A short responder script asks UniFi to move the device onto the Quarantine network, where it can reach DNS and nothing else. A Release button on the next push puts it back.';
+	'The quarantine loop. A device touches the OpenCanary tripwire, a fake backup NAS. Alertmanager pages me, and Home Assistant pushes the alert to my phone with a Quarantine button. I tap it and confirm with Face ID, and Home Assistant calls a short responder script, which asks UniFi to move that device onto the Quarantine network, where it can reach DNS and nothing else. A Release button on the next push puts it back.';
 
 export const desktop = {
 	height: 520,
@@ -11,7 +11,7 @@ export const desktop = {
 			h: 84,
 			kind: 'chalk',
 			label: 'OpenCanary',
-			sub: 'fake NAS tripwire',
+			sub: 'a device touches it',
 			icon: 'bird',
 			size: 15,
 			stack: true,
@@ -68,6 +68,7 @@ export const desktop = {
 			[530, 268],
 			[530, 316],
 		]);
+		f.note(520, 297, 'via Home Assistant', { anchor: 'end', size: 13 });
 		f.box({
 			x: 440,
 			y: 320,
@@ -91,7 +92,7 @@ export const desktop = {
 			h: 84,
 			kind: 'chalk',
 			label: 'UniFi',
-			sub: 'moves the device',
+			sub: 'moves that device',
 			logo: 'ubiquiti',
 			size: 15,
 			stack: true,
@@ -123,12 +124,12 @@ export const phone = {
 	height: 900,
 	draw(f) {
 		const steps = [
-			['OpenCanary', 'fake NAS tripwire', 'bird', 'chalk', false],
+			['OpenCanary', 'a device touches it', 'bird', 'chalk', false],
 			['Alertmanager', 'pages me', 'bell', 'pink', false],
 			['Home Assistant', 'push to my phone', 'homeassistant', 'chalk', true],
 			['Your phone', 'tap, then Face ID', 'smartphone', 'outline', false],
 			['Responder', 'short Python script', 'python', 'pink', true],
-			['UniFi', 'moves the device', 'ubiquiti', 'chalk', true],
+			['UniFi', 'moves that device', 'ubiquiti', 'chalk', true],
 			['Quarantine', 'reaches DNS only', 'shield-alert', 'dashed', false],
 		];
 		steps.forEach(([label, sub, mark, kind, isLogo], i) => {
@@ -150,6 +151,7 @@ export const phone = {
 					[180, y + 104],
 				]);
 		});
+		f.note(190, 30 + 3 * 108 + 94, 'via Home Assistant', { size: 13 });
 		f.handwrite(20, 800, 'A Release button on the next', { arrow: [[282, 790], [300, 756], -16] });
 		f.handwrite(20, 824, 'push puts it back.');
 	},

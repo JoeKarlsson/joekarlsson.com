@@ -2,6 +2,7 @@ export const alt =
 	'How my public traffic is meant to flow: from the internet through one Cloudflare tunnel into one reverse proxy, then to the apps. CrowdSec reads the reverse proxy’s logs and bans scanners. Two old standby tunnels, now deleted, went from the internet straight to their apps and around the proxy, so nothing watched or banned anyone who came in that way.';
 
 const sizes = { size: 15, subSize: 13 };
+const phoneSizes = { size: 15, subSize: 14 };
 
 export const desktop = {
 	height: 470,
@@ -111,7 +112,7 @@ export const phone = {
 			label: 'Cloudflare tunnel',
 			sub: 'no open ports',
 			logo: 'cloudflare',
-			...sizes,
+			...phoneSizes,
 		});
 		f.arrow([
 			[116, 158],
@@ -126,7 +127,7 @@ export const phone = {
 			label: 'Reverse proxy',
 			sub: ['CrowdSec reads its', 'logs, bans scanners'],
 			icon: 'door-open',
-			...sizes,
+			...phoneSizes,
 		});
 		f.arrow([
 			[116, 268],
@@ -145,7 +146,7 @@ export const phone = {
 			label: ['2 old', 'tunnels'],
 			sub: 'deleted',
 			size: 14,
-			subSize: 13,
+			subSize: 14,
 		});
 		f.arrow(
 			[
