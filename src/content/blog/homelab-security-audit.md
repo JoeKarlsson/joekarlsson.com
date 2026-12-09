@@ -5,6 +5,7 @@ shareTitle: "I ran a security audit on my homelab. Here's what to check on yours
 date: 2026-12-15T09:00:00Z # set at publish
 slug: 'homelab-security-audit'
 description: 'A homelab security audit in ten questions: what each one turned up in my lab, and a read-only Claude prompt that asks the same question about your own setup.'
+heroVideo: '/images/blog/homelab-security-audit/archival-4c005c8e.mp4'
 categories: ['Homelab']
 tldr: 'My audit found two paths to root, each made of settings that looked harmless alone: gadgets beside servers that took root passwords, and an internet-facing app in a privileged container. A path to root is often a few small misconfigurations lined up, so check what each one connects to, and give every fix a check that warns if it comes back.'
 faq:
@@ -18,6 +19,8 @@ faq:
     answer: 'Mine took three weeks, with Claude reading configs and logs. The first three questions (what the internet can reach, which apps skip logins, how your servers accept SSH) fit in a weekend.'
   - question: 'Which CVEs should I fix first in a homelab?'
     answer: 'Fix the ones on services that face the internet first, then the ones on a path from an untrusted device to root. A scanner will list thousands; most sit on packages nothing exposes.'
+heroImage: '/images/blog/homelab-security-audit/thumb-69d3f73f.webp'
+heroAlt: 'A factory worker in overalls lowers a gauge into each cylinder of an engine block, one after another'
 ---
 
 My homelab had two easy paths to root.

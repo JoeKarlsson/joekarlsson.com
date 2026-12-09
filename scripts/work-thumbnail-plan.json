@@ -2102,7 +2102,11 @@
 		},
 		"look": "taped",
 		"alt": "Teenage girls sitting in a circle on a lawn, talking with each other",
-		"mark": { "name": "star", "at": [84, 4, 12, 20], "color": "chalk" }
+		"mark": {
+			"name": "star",
+			"at": [84, 4, 12, 20],
+			"color": "chalk"
+		}
 	},
 	"best-home-assistant-automations": {
 		"picture": {
@@ -2111,6 +2115,36 @@
 		},
 		"look": "taped",
 		"alt": "An operator at a 1950s control desk of dials, gauges and switches",
-		"mark": { "name": "asterisk", "at": [87, 3, 10, 17], "color": "chalk" }
+		"mark": {
+			"name": "asterisk",
+			"at": [87, 3, 10, 17],
+			"color": "chalk"
+		}
+	},
+	"homelab-security-audit": {
+		"picture": {
+			"video": "/images/blog/homelab-security-audit/archival-4c005c8e.mp4",
+			"at": 1.0
+		},
+		"look": "flat",
+		"alt": "A factory worker in overalls lowers a gauge into each cylinder of an engine block, one after another",
+		"mark": {
+			"name": "check",
+			"at": [87, 3, 10, 17],
+			"color": "chalk"
+		}
+	},
+	"how-to-get-started-with-homelab-security": {
+		"picture": {
+			"video": "/images/blog/how-to-get-started-with-homelab-security/archival-6085bfb3.mp4",
+			"at": 1.8
+		},
+		"look": "taped",
+		"alt": "A night watchman in a cap walks under a wall clock and checks his wristwatch",
+		"mark": {
+			"name": "bolt",
+			"at": [87, 3, 10, 17],
+			"color": "chalk"
+		}
 	}
 }
