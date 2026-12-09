@@ -64,7 +64,7 @@ export const desktop = {
 };
 
 export const phone = {
-	height: 716,
+	height: 596,
 	draw(f) {
 		part(f, 'events', 16, 16, 156);
 		part(f, 'bus', 188, 16, 156);
@@ -74,7 +74,7 @@ export const phone = {
 		part(f, 'training', 16, 376, 156);
 		part(f, 'inference', 188, 376, 156);
 		part(f, 'api', 188, 496, 156);
-		part(f, 'users', 188, 616, 156);
+		part(f, 'users', 16, 496, 156);
 		f.arrow([
 			[174, 58],
 			[186, 58],
@@ -117,8 +117,8 @@ export const phone = {
 			[266, 462],
 		]);
 		f.arrow([
-			[266, 614],
-			[266, 582],
+			[174, 538],
+			[186, 538],
 		]);
 	},
 };
