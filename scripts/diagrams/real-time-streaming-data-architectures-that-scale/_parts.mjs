@@ -1,7 +1,7 @@
 // The parts every figure in this post shares, named the same way in each (style rule 10).
 // The real-time database is pink: it's the part the post is about. Marks sit above the
 // label so "Transactional" fits a column. Systems are chalk; people are outline.
-export const H = 84;
+const H = 84;
 
 export const P = {
 	events: { label: 'Events', icon: 'activity' },
