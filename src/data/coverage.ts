@@ -173,6 +173,33 @@ export const papers: Paper[] = [
 			'Karlsson, J. (2023).” What it takes to build a real-time recommendation system.” Tinybird.',
 	},
 	{
+		title: 'AI in Fraud Detection and Security: Advancements, Hurdles and What’s Next for AI',
+		venue: 'IJGCA',
+		year: 2025,
+		// Credits the post to Tinybird, where it ran under my byline
+		url: 'https://doi.org/10.5121/ijgca.2025.16401',
+		cites: 'my real-time fraud detection post, by link',
+		context:
+			'real-time fraud detection mechanisms have become imperative in high-frequency digital transactions, as delays in detection can lead to irreversible financial losses [3]',
+		reference:
+			'[3] Tinybird, “How to build a real-time fraud detection system,” 2024. [Online]. Available: https://www.tinybird.co/blog-posts/how-to-build-a-real-time-fraud-detection-system.',
+		highlight: 'Tinybird, “How to build a real-time fraud detection system,”',
+	},
+	{
+		title:
+			'Real-Time Hybrid Optimization Models for Edge-Based Financial Risk Assessment: Integrating Deep Learning with Adaptive Regression for Low-Latency Decision Making',
+		venue: 'JBMS',
+		year: 2025,
+		// Credits the post to Tinybird, where it ran under my byline
+		url: 'https://al-kindipublisher.com/index.php/jbms/article/view/11288',
+		cites: 'my real-time fraud detection post',
+		context:
+			'Tinybird (2023) further explains that scalable fraud detection now requires architectures capable of handling rapid state changes, complex event relationships, and adaptive rules triggered by transactional context',
+		reference:
+			'[22] Tinybird. (2023). How to build a real-time fraud detection system. Retrieved from https://www.tinybird.co/blog/how-to-build-a-real-time-fraud-detection-system',
+		highlight: 'Tinybird. (2023). How to build a real-time fraud detection system.',
+	},
+	{
 		title:
 			'Secure WebSocket Based Broker and Architecture for Connecting IoT Devices and Web Based Applications',
 		venue: 'IPSI Transactions',
@@ -232,6 +259,19 @@ export const papers: Paper[] = [
 		highlight: 'Joe Karlsson. MongoDB Schema Design Best Practices.',
 	},
 	{
+		// A bachelor’s thesis at Haaga-Helia University of Applied Sciences
+		title: 'Modernin mobiilisovelluksen kehittäminen hyvien ohjelmistokehityskäytäntöjen avulla',
+		venue: 'Haaga-Helia thesis',
+		year: 2025,
+		url: 'https://www.theseus.fi/handle/10024/900893',
+		cites: 'my real-time databases post',
+		context:
+			'Tämä eroaa perinteisistä tietokannoista, joissa päivitykset tapahtuvat usein viiveellä tai tietyin aikavälein (Karlsson 2025).',
+		reference:
+			'Karlsson J. 2025. Real-time Databases: What developers need to know. Luettavissa: https://www.tinybird.co/blog-posts/real-time-databases-what-developers-need-to-know. Luettu: 12.7.2025.',
+		highlight: 'Karlsson J. 2025. Real-time Databases: What developers need to know.',
+	},
+	{
 		title: 'Izrada web aplikacije za upravljanje kalendarom djelatnika fakulteta',
 		venue: 'Pula thesis',
 		year: 2023,
@@ -265,6 +305,19 @@ export const papers: Paper[] = [
 		reference:
 			'[32] MongoDB. URL: https://www.mongodb.com/developer/article/mongodb-schema-design-best-practices/ (visited on 03/10/2022).',
 		highlight: 'https://www.mongodb.com/developer/article/mongodb-schema-design-best-practices/',
+	},
+	{
+		title: 'Optimizing Hierarchical Data Storage in MongoDB: Vertex Systems Case Study',
+		venue: 'Tampere thesis',
+		year: 2025,
+		// Credits the article to MongoDB, where it ran under my byline
+		url: 'https://trepo.tuni.fi/handle/10024/226671',
+		cites: 'my MongoDB schema design article, by link, in a master’s thesis',
+		context:
+			'Embedding is recommended when duplicated data changes infrequently and appears in only a few documents, while referencing is more suitable when the related document must be accessed independently or is referenced by many others [27].',
+		reference:
+			'27. MongoDB Schema Design: Data Modeling Best Practices | MongoDB [Internet]. [cited 2025 Mar 4]. Available from: https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/',
+		highlight: 'MongoDB Schema Design: Data Modeling Best Practices | MongoDB',
 	},
 	{
 		title: 'Machine Gaze on Women: How Everyday Machine-Vision-Technologies See Women in Films',
@@ -595,7 +648,7 @@ export const coverage: Coverage[] = [
 		date: '2024-01-04',
 		outlet: 'SchoolProjects (hudakj)',
 		title: 'A school Sudoku notebook credits my Python Sudoku generator for its cell methods',
-		url: 'https://github.com/hudakj/SchoolProjects/blob/master/SudokuFinal.ipynb',
+		url: 'https://github.com/hudakj/SchoolProjects/blob/main/SudokuFinal.ipynb',
 	},
 
 	// Threads, with their comment counts when I found them
@@ -1332,6 +1385,195 @@ export const coverage: Coverage[] = [
 		outlet: 'crm (denisjacquemin)',
 		title: 'A CRM’s MongoDB notes are “inspired by” my schema design article, rules and all',
 		url: 'https://github.com/denisjacquemin/crm/blob/HEAD/src/services/lib/mongo.md',
+	},
+
+	// Found through Search Console's and Bing's link reports and code searches, 2026-12-09
+	{
+		kind: 'writeup',
+		date: '2026-12-07',
+		outlet: 'Review Ramble',
+		title:
+			'A piece on what running AI at home really costs uses my homelab as its half-cloud example',
+		url: 'https://reviewramble.com/running-ai-at-home',
+	},
+	{
+		kind: 'newsletter',
+		date: '2026-12-06',
+		outlet: 'Home Server Guides',
+		title: 'Their daily links roundup picks my beginner homelab guide',
+		url: 'https://homeserverguides.com/posts/links/2026-12-06',
+	},
+	{
+		kind: 'writeup',
+		date: '2026-11-25',
+		outlet: 'Times of Explorer',
+		title:
+			'A Home Assistant beginner guide puts safety automations first on the strength of my list',
+		url: 'https://timesofexplorer.com/home-assistant-beginners-practical-automations',
+	},
+	{
+		kind: 'writeup',
+		date: '2026-10-18',
+		outlet: 'Local Use Cases',
+		title:
+			'A catalog of local AI builds writes up my GPU voice assistant, gotchas and quotes included',
+		url: 'https://localusecases.com/use-cases/fully-local-home-assistant-voice-assistant-on-a-gpu/',
+	},
+	{
+		kind: 'writeup',
+		date: '2026-06-24',
+		outlet: 'Altai',
+		title:
+			'A Norwegian guide to AI in the smart home lists my local voice assistant among its sources',
+		url: 'https://altai.no/guider/beste-ai-smarthus/',
+	},
+	{
+		kind: 'writeup',
+		date: '2026-06-06',
+		outlet: 'Airi Pham',
+		title: 'A first homelab build write-up links my homelab server guide',
+		url: 'https://www.phuongp.com/2026/06/06/homelab-server/',
+	},
+	{
+		kind: 'writeup',
+		date: '2026-05-22',
+		outlet: 'ITfan',
+		title: 'A Romanian beginner’s homelab guide sends readers to my homelab server guide',
+		url: 'https://itfan.ro/noutati-produse/homelab-pentru-incepatori-cum-iti-construiesti-primul-server-acasa/',
+	},
+	{
+		kind: 'writeup',
+		date: '2026-05-07',
+		outlet: 'DIYnetti',
+		title:
+			'A Finnish Home Assistant guide makes its case for Home Assistant by quoting my 2026 guide',
+		url: 'https://diynetti.fi/home-assistant-taydellinen-opas-alykotiautomaation-aloittamiseen-2026/',
+	},
+	{
+		kind: 'writeup',
+		date: '2025-07-25',
+		outlet: 'Technoyard',
+		title: 'A Nginx Proxy Manager guide cites my homelab guide on Proxmox',
+		url: 'https://technoyard.com/2025/07/25/the-step-by-step-guide-to-nginx-proxy-manager-with-cloudflare-ssl-perfect-for-your-homelab/',
+	},
+	{
+		kind: 'writeup',
+		date: '2025-06-07',
+		outlet: 'Agent IO',
+		title: 'Their homelab gateway post opens on my definition of a homelab',
+		url: 'https://agent.io/posts/homelab/',
+	},
+	{
+		kind: 'writeup',
+		date: '2024-10-30',
+		outlet: 'CyberCalm',
+		title: 'A Ukrainian piece on five things to do with an old PC links my homelab guide',
+		url: 'https://cybercalm.org/5-rechej-yaki-mozhna-zrobyty-zi-starogo-pc/',
+	},
+	{
+		kind: 'writeup',
+		date: '2023-12-10',
+		outlet: 'ReadySpace',
+		title: 'A guide to Proxmox VE alternatives cites my homelab guide',
+		url: 'https://readyspace.com/proxmox-ve-alternative/',
+	},
+	{
+		kind: 'writeup',
+		date: '2020-05-02',
+		outlet: 'rosnovsky.us',
+		title: 'A Byteconf React 2020 recap calls my serverless talk a beginner-friendly intro',
+		url: 'https://rosnovsky.us/blog/byteconf-react-2020',
+	},
+	{
+		kind: 'writeup',
+		date: '2019-07-20',
+		outlet: 'Babblesort',
+		// The blog's site is offline; the post's source is on GitHub
+		title: 'A KCDC 2019 recap names my React performance talk one of its three standouts',
+		url: 'https://github.com/Babblesort/babblesort/blob/master/src/pages/log/kcdc-2019.mdx',
+	},
+	{
+		kind: 'reuse',
+		outlet: 'OpenTacit',
+		title:
+			'A catalog of agent techniques turns my Open Knowledge Format test into one credited to me',
+		url: 'https://opentacit.com/t/split-a-bloated-claude-md-into-indexed-concept-files/',
+	},
+	{
+		kind: 'reuse',
+		outlet: 'Fractional DevRel',
+		title: 'Its DevRel resources directory lists my blog',
+		url: 'https://www.fractionaldevrel.com/resources.html',
+	},
+	{
+		kind: 'reuse',
+		outlet: 'Tom’s Reading List',
+		title: 'A reading list keeps my homelab server guide',
+		url: 'https://tbes.io/',
+	},
+	{
+		kind: 'reuse',
+		date: '2026-09-03',
+		outlet: 'Code Buddy (phuetz)',
+		title: 'A local AI coding agent’s audit cites my site on local voice assistants',
+		url: 'https://github.com/phuetz/code-buddy/blob/main/docs/reports/2026-06/AUDIT-MODE-AUTONOME.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2026-04-28',
+		outlet: 'cs-notes (MrKleenex12)',
+		title: 'Study notes on my MongoDB schema design talk',
+		url: 'https://github.com/MrKleenex12/cs-notes/blob/main/Databases/mongodb.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2026-03-27',
+		outlet: 'switch-to.eu',
+		title: 'Their content workflow notes call my blog skill the most production-tested approach',
+		url: 'https://github.com/switch-to-eu/switch-to.eu/blob/main/artfiact.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2018-12-19',
+		outlet: 'codeLibrary (juhuyoon)',
+		title: 'A React reference library links my high-performance React post',
+		url: 'https://github.com/juhuyoon/codeLibrary/blob/master/React/concepts.jsx',
+	},
+	{
+		kind: 'reuse',
+		date: '2018-05-25',
+		outlet: 'UCLAEats (UCLA DevX)',
+		title: 'A student club’s dining app lists my Sequelize cheat sheet in its resources',
+		url: 'https://github.com/ucladevx/UCLAEats-backend/blob/master/menu_backend_js/db/RESOURCES',
+	},
+	{
+		kind: 'code',
+		date: '2026-03-07',
+		outlet: 'claude-skills (ssv445)',
+		title: 'A write-blog skill credits my Claude Code blog skill post for its approval gates',
+		url: 'https://github.com/ssv445/claude-skills/blob/main/write-blog/README.md',
+	},
+	{
+		kind: 'code',
+		date: '2024-11-05',
+		outlet: 'piazza-api (Meier-Stefan)',
+		title: 'A REST API designs its schema on the advice of my MongoDB schema design talk',
+		url: 'https://github.com/Meier-Stefan/piazza-api',
+	},
+	{
+		kind: 'code',
+		date: '2024-09-01',
+		outlet: 'Wingu Sudoku (dp-perry)',
+		// The app links the generator's fork, which GitHub shows as forked from mine
+		title: 'An ad-free Sudoku app makes its boards with a fork of my Python Sudoku generator',
+		url: 'https://github.com/dp-perry/sudoku-nextjs/blob/main/src/app/about/page.tsx',
+	},
+	{
+		kind: 'code',
+		date: '2019-11-08',
+		outlet: 'Sarcasm-Detection (nimit05)',
+		title: 'A sarcasm-detection comparison uses the dataset built with my movie-script-scraper',
+		url: 'https://github.com/nimit05/Sarcasm-Detection',
 	},
 ];
 
