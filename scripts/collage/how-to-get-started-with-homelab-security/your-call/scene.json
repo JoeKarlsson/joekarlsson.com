@@ -1,0 +1,227 @@
+{
+	"canvas": {
+		"width": 1920,
+		"height": 1080,
+		"fps": 24,
+		"background_hex": "#FF4FD8",
+		"grain": 0.05
+	},
+	"cadence": {
+		"hold_frames": 2,
+		"jitter_px": 1.5,
+		"jitter_deg": 0.4,
+		"seed": 21
+	},
+	"duration": 6.8,
+	"elements": [
+		{
+			"image": "elements/tv.png",
+			"x": 720,
+			"y": 690,
+			"scale": 0.42,
+			"rotation": -1,
+			"enter_at": 0.35,
+			"enter_from": "left",
+			"enter_duration": 0.55,
+			"moves": [
+				{
+					"at": 1.0,
+					"rotation": -5,
+					"duration": 0.08
+				},
+				{
+					"at": 1.1667,
+					"rotation": 5,
+					"duration": 0.08
+				},
+				{
+					"at": 1.3333,
+					"rotation": -5,
+					"duration": 0.08
+				},
+				{
+					"at": 1.5,
+					"rotation": 5,
+					"duration": 0.08
+				},
+				{
+					"at": 1.6667,
+					"rotation": -5,
+					"duration": 0.08
+				},
+				{
+					"at": 1.8333,
+					"rotation": 5,
+					"duration": 0.08
+				},
+				{
+					"at": 2.0,
+					"rotation": -5,
+					"duration": 0.08
+				},
+				{
+					"at": 2.1667,
+					"rotation": 5,
+					"duration": 0.08
+				},
+				{
+					"at": 2.3333,
+					"rotation": -5,
+					"duration": 0.08
+				},
+				{
+					"at": 2.5,
+					"rotation": 5,
+					"duration": 0.08
+				},
+				{
+					"at": 2.6667,
+					"rotation": -5,
+					"duration": 0.08
+				},
+				{
+					"at": 2.8333,
+					"rotation": 5,
+					"duration": 0.08
+				},
+				{
+					"at": 2.9167,
+					"rotation": -3,
+					"duration": 0.08
+				},
+				{
+					"at": 3.1667,
+					"rotation": 3,
+					"duration": 0.08
+				},
+				{
+					"at": 3.4167,
+					"rotation": -3,
+					"duration": 0.08
+				},
+				{
+					"at": 3.6667,
+					"rotation": 3,
+					"duration": 0.08
+				},
+				{
+					"at": 3.9167,
+					"rotation": -3,
+					"duration": 0.08
+				},
+				{
+					"at": 4.1667,
+					"rotation": 3,
+					"duration": 0.08
+				},
+				{
+					"at": 4.4167,
+					"rotation": -3,
+					"duration": 0.08
+				},
+				{
+					"at": 4.6667,
+					"rotation": 3,
+					"duration": 0.08
+				},
+				{
+					"at": 4.9167,
+					"rotation": -3,
+					"duration": 0.08
+				},
+				{
+					"at": 5.1667,
+					"rotation": 3,
+					"duration": 0.08
+				},
+				{
+					"at": 5.4167,
+					"rotation": 0,
+					"duration": 0.08
+				}
+			],
+			"shadow": {
+				"dx": 10,
+				"dy": 12,
+				"blur": 12,
+				"opacity": 0.6
+			}
+		},
+		{
+			"image": "elements/telephone.png",
+			"x": 1480,
+			"y": 615,
+			"scale": 0.5,
+			"rotation": 2,
+			"enter_at": 1.1,
+			"enter_from": "bottom",
+			"enter_duration": 0.55,
+			"shadow": {
+				"dx": 10,
+				"dy": 12,
+				"blur": 12,
+				"opacity": 0.6
+			}
+		},
+		{
+			"image": "elements/hand-pointing.png",
+			"x": 1150,
+			"y": 795,
+			"scale": 0.55,
+			"rotation": -6,
+			"enter_at": 1.75,
+			"enter_from": "bottom",
+			"enter_duration": 0.45,
+			"moves": [
+				{
+					"at": 2.3,
+					"x": 1290,
+					"y": 755,
+					"duration": 0.15,
+					"ease": "out"
+				}
+			],
+			"shadow": {
+				"dx": 10,
+				"dy": 12,
+				"blur": 12,
+				"opacity": 0.6
+			}
+		},
+		{
+			"image": "elements/cloche.png",
+			"x": 720,
+			"y": -300,
+			"scale": 0.4,
+			"rotation": 0,
+			"enter_at": 2.6,
+			"enter_from": "top",
+			"enter_duration": 0.05,
+			"moves": [
+				{
+					"at": 2.65,
+					"y": 525,
+					"duration": 0.3,
+					"ease": "in"
+				}
+			],
+			"shadow": {
+				"dx": 10,
+				"dy": 12,
+				"blur": 12,
+				"opacity": 0.6
+			}
+		}
+	],
+	"label": {
+		"text": "YOUR CALL.",
+		"font_family": "Anton",
+		"size": 140,
+		"color": "#000000",
+		"tracking": 4,
+		"x": 960,
+		"y": 60,
+		"enter_at": 3.4,
+		"align": "center"
+	}
+}

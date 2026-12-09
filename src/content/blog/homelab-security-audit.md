@@ -82,9 +82,9 @@ No easy way to grab the files? Run `sshd -T` on each host and paste the output.
 
 ## 4. If one container gets hacked, can it reach the rest of my homelab?
 
-<!-- VISUAL B1: ONE PATH. dominoes -->
-
 This is the question that turned my list of separate problems into paths. Path one: a smart plug I can't patch, on the same network as hosts that took root passwords over SSH. Path two: a media server, open to the internet and running privileged, so a bug in it was root on the server under it. Neither path needed anything clever, only the next hop being open. A few other containers ran privileged too. All but one run unprivileged now, so an escape from them no longer lands as root on the host, and the last one has its reason written down.
+
+![Paper collage on black: a power plug tips a row of five dominoes that fall all the way into a rack server. They stand back up, a hand plucks the middle one, and the next run stops at the gap. ONE PATH.](/images/blog/homelab-security-audit/one-path.svg)
 
 When you find a weak spot, check what it connects to before you decide how much it matters.
 
@@ -137,7 +137,7 @@ I can't vet the firmware in a cheap smart plug, and I can't update most of it. S
 
 The question runs the other way too: what do they send out? A cheap IR remote of mine asks for its maker's servers every few seconds, all day. Those names don't exist anymore, so every lookup fails and it asks again. Gadgets outlive their makers' servers, and if a name like that ever answers again, whoever controls it gets every gadget still asking. Your DNS log shows you which of yours are still asking.
 
-Name-brand gear isn't much better. Researchers at IMC 2024 found smart TVs from LG and Samsung capturing what's on screen and sending fingerprints of it home, and [LG's own documentation says its content recognition "captures frames every 10ms"](https://arxiv.org/html/2409.06203 'cite: Anselmi et al., IMC 2024, quoting LG | quote: LG’s official documentation mentions that its ACR captures frames every 10ms'). My TV is an LG.
+Name-brand gear isn't much better. Researchers at IMC 2024 found smart TVs from LG and Samsung capturing what's on screen and sending fingerprints of it home, and [LG's own documentation says its content recognition "captures frames every 10ms"](https://arxiv.org/html/2409.06203 'cite: Anselmi et al., IMC 2024, quoting LG | quote: LG’s official documentation mentions that its ACR captures frames every 10ms').
 
 <!-- VISUAL B7: LG's own documentation the paper cites ([Solutions, 2023]), archived copy; or the paper's figure (CC BY 4.0, credit in caption) -->
 

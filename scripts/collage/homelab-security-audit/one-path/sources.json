@@ -1,0 +1,30 @@
+[
+	{
+		"element": "elements/plug.png",
+		"source": "https://commons.wikimedia.org/wiki/File:NEMA-AC-Power-Plugs.jpg",
+		"license": "Public domain (PD-self)",
+		"shows": "A plain three-prong power plug: the smart plug where the post's first path to root starts (not a TV: the post names a TV maker elsewhere)",
+		"derivative": "the right-hand plug cropped (sips, 1100x1000 from 820,160), lifted, toned black and white, --width 900"
+	},
+	{
+		"element": "elements/r730.png",
+		"source": "Immich, IMG_5221.HEIC, 2025-11-16 (Joe's photo)",
+		"license": "Joe's own",
+		"shows": "One of Joe's Dell PowerEdge R730s: root on the host",
+		"derivative": "copied from scripts/collage/homelab-two-years-later/receipt-keeps-printing (lifted, toned black and white, --width 900)"
+	},
+	{
+		"element": "elements/domino.png",
+		"source": "https://commons.wikimedia.org/wiki/File:Render_Dominosteine_20220613_RGBA16.png",
+		"license": "CC0",
+		"shows": "One domino: each small weak spot, used five times",
+		"derivative": "one domino cropped from the render (Apple Vision found no single subject in the whole render), 123 px wide"
+	},
+	{
+		"element": "elements/hand-reaching.png",
+		"source": "https://commons.wikimedia.org/wiki/File:Georgia_O%27Keeffe%E2%80%94Hand_and_Wheel_MET_DP233003.jpg",
+		"license": "CC0 (The Met open access, object 271582)",
+		"shows": "Alfred Stieglitz, Georgia O'Keeffe - Hand and Wheel, 1933: the one fix, plucking a domino",
+		"derivative": "copied from scripts/collage/building-a-claude-code-blog-skill-what-i-learned-systematizing-content-creation/out-of-my-head; turned 180 degrees in the scene"
+	}
+]
