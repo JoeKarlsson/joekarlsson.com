@@ -52,7 +52,7 @@
 <text x="201" y="704.3" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="18" fill="#ededed" text-anchor="middle" dominant-baseline="central">QUARANTINE</text>
 <text x="201" y="725.7" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">reaches DNS only</text>
 </g>
-<text x="190" y="448" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">via Home Assistant</text>
+<text x="190" y="448" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">via Home Assistant</text>
 <g class="d-flow">
 <path d="M179.5,107.1 Q179.1,119.6 181.3,133.2" fill="none" stroke="#ece6da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#how-to-get-started-with-homelab-security-quarantine-loop-phone-crayon-1)"/>
 <path d="M173.6,125 L180,134 L186.4,125" fill="none" stroke="#ece6da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#how-to-get-started-with-homelab-security-quarantine-loop-phone-crayon-2)"/>
