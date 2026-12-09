@@ -21,6 +21,7 @@ Seeded 2026-11-22 from third-party research: each community's own rules or submi
 - source: https://news.ycombinator.com/newsguidelines.html , https://news.ycombinator.com/newsfaq.html
 - verified: 2026-11-22
 - track record (HN Algolia, 2026-11-22): 5 joekarlsson.com submissions. My Homelab Two Years Later reached 17 points and 16 comments (2026-10-05, item 49965959). The rest stalled at 1 point: MikroTik binary API (a reader's submission, 2026-04-20), DevRel 2026, Ship the Ugly Pot, The Cognitive Case for Play (2026-11-18). A 1-point story counts as no "significant attention", so one repost is allowed.
+- HN Algolia 2026-12-09: no submission of homelab-security-audit or how-to-get-started-with-homelab-security yet.
 
 ### Show HN
 - lanes: any, only for something runnable
@@ -172,7 +173,7 @@ Reddit's "9:1" or "90/10" self-promotion ratio isn't in any current official Red
 - verified: never
 
 ### Unchecked subreddits worth reading before use
-r/homeassistant, r/devops (named in blog-new's old Distribution fit), r/ClaudeAI, r/mcp, r/Database, r/devrel, r/technicalwriting, r/creativecoding, r/proceduralgeneration, r/DigitalArt, r/AskAcademia. (r/TrueFilm has its own entry since 2026-11-24.) No rule text found 2026-11-22; verified: never.
+r/homeassistant, r/HomeNetworking (both in the homelab-security plan, 2026-12-09), r/Ubiquiti, r/devops (named in blog-new's old Distribution fit), r/ClaudeAI, r/mcp, r/Database, r/devrel, r/technicalwriting, r/creativecoding, r/proceduralgeneration, r/DigitalArt, r/AskAcademia. (r/TrueFilm has its own entry since 2026-11-24.) No rule text found 2026-11-22; verified: never.
 
 ## Forums and communities
 
@@ -393,6 +394,8 @@ r/homeassistant, r/devops (named in blog-new's old Distribution fit), r/ClaudeAI
 - **DevRel Weekly (Mary Thengvall)**: unclear. The site errored and no 2025-26 issues were found (2026-11-22).
 - **GitHub Discussions "Show and tell" in bpg/terraform-provider-proxmox and opentofu/opentofu**: quiet. Both categories exist, but every recent thread has 0 comments (checked 2026-11-23 via the GitHub API).
 - **awesome-opentofu (virtualroot)**: no fit for posts. It lists tools, courses, conference talks and podcasts; no section for single blog posts (README read 2026-11-23).
+- **tl;dr sec (Clint Gibler's security newsletter)**: no submission route found; the site offers only sponsorship and subscribe pages (search 2026-12-09).
+- **awesome-homelab (ccbikai)**: renamed to Awesome.Metrix.Bar, a list of dashboards; no place for guides or posts (GitHub API 2026-12-09).
 - **FlowingData**: unclear. A /suggest/ page exists but refused automated reads (2026-11-22).
 
 ## Added 2026-11-23 from the distribution research
