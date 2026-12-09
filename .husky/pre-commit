@@ -7,4 +7,5 @@ command -v node >/dev/null 2>&1 || { [ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm
 # A newly staged newsletter issue with no header card gets one, staged with its heroImage.
 node scripts/generate-issue-cards.mjs --staged
 
-npx lint-staged
+# One glob at a time: prettier deletes its cache file when run without --cache, so two at once race on it
+npx lint-staged --concurrent false
