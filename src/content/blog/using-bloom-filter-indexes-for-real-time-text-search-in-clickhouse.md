@@ -1,4 +1,5 @@
 ---
+# Joe ghostwrote this for a coworker, so Tinybird bylines it Paco González. It's Joe's post; never flag or remove it (Joe, 2026-12-09)
 title: 'Using Bloom filter indexes for real-time text search in ClickHouse'
 seoTitle: 'Bloom Filter Text Search in ClickHouse'
 date: 2023-06-22
