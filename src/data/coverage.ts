@@ -48,7 +48,7 @@ export const LEAD_STORY = {
 };
 
 // /featured/'s share card, drawn from this file by scripts/generate-featured-card.mjs
-export const SHARE_CARD = '/images/featured/share-0535b28a.webp';
+export const SHARE_CARD = '/images/featured/share-31892d0c.webp';
 
 // About shows the first three
 export const papers: Paper[] = [
@@ -387,6 +387,15 @@ export const coverage: Coverage[] = [
 	},
 
 	// Write-ups and recommendations by other people
+	{
+		kind: 'writeup',
+		date: '2026-12-02',
+		outlet: 'The Horse and the Harness',
+		title: 'An episode on AI coding tools cites my Claude Code skills post',
+		url: 'https://www.youtube.com/watch?v=puJIszFpntk',
+		// The show says its panelists are fictional AI personalities with synthetic voices
+		note: 'AI-generated show',
+	},
 	{
 		kind: 'writeup',
 		date: '2026-03-30',
