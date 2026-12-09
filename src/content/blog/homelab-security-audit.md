@@ -2,7 +2,7 @@
 title: "I ran a security audit on my homelab. Here's what I found and what to check on yours."
 seoTitle: 'Homelab Security Audit: What to Check'
 shareTitle: "I ran a security audit on my homelab. Here's what to check on yours."
-date: 2026-12-15T09:00:00Z # set at publish
+date: 2026-12-09T15:00:00Z
 slug: 'homelab-security-audit'
 description: 'A homelab security audit in ten questions: what each one turned up in my lab, and a read-only Claude prompt that asks the same question about your own setup.'
 heroVideo: '/images/blog/homelab-security-audit/archival-4c005c8e.mp4'
