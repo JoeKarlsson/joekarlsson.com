@@ -151,7 +151,7 @@ export const phone = {
 					[180, y + 104],
 				]);
 		});
-		f.note(190, 30 + 3 * 108 + 94, 'via Home Assistant', { size: 13 });
+		f.note(190, 30 + 3 * 108 + 94, 'via Home Assistant', { size: 14 });
 		f.handwrite(20, 800, 'A Release button on the next', { arrow: [[282, 790], [300, 756], -16] });
 		f.handwrite(20, 824, 'push puts it back.');
 	},

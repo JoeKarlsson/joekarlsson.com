@@ -82,7 +82,7 @@ export const phone = {
 					[145, y + step - 2],
 				]);
 		});
-		f.note(157, 20 + 2 * step + h + 10, 'no', { size: 13 });
+		f.note(157, 20 + 2 * step + h + 10, 'no', { size: 14 });
 		f.arrow([
 			[48, 20 + 3 * step + h / 2],
 			[24, 20 + 3 * step + h / 2],

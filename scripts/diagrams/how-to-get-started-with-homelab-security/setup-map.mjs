@@ -172,7 +172,7 @@ export const phone = {
 
 		f.group({ x: 12, y: 770, w: 336, h: 340, label: 'What happens' });
 		const outcomes = [
-			['CrowdSec bans outsiders', 'from Wazuh + proxy logs', { logo: 'crowdsec' }],
+			['CrowdSec bans scanners', 'from Wazuh + proxy logs', { logo: 'crowdsec' }],
 			['Home Assistant push', 'from Alertmanager', { logo: 'homeassistant' }],
 			['Tap: UniFi quarantines', 'from the push', { icon: 'shield-alert' }],
 			['Email', 'Alertmanager + daily report', { icon: 'mail' }],
