@@ -34,7 +34,7 @@ That's the problem CloudQuery solves.
 
 In this video, AWS Partner Solutions Architect Keegan Marazzi sits down with CloudQuery Developer Advocate Joe Karlsson to explore what CloudQuery is, what problems it solves, and how its architecture delivers unified visibility across your entire cloud infrastructure.
 
-[![Introduction to CloudQuery for AWS Video Thumbnail](/images/blog/introduction-to-cloudquery-aws/video.webp)](https://www.youtube.com/embed/dGiHSQKSKpw)
+[![Introduction to CloudQuery for AWS Video Thumbnail](/images/blog/introduction-to-cloudquery-aws/video.webp)](https://www.youtube.com/embed/PkDhLC0pafg)
 
 ## The Cloud Visibility Problem
 
