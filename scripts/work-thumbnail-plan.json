@@ -2124,7 +2124,7 @@
 	"homelab-security-audit": {
 		"picture": {
 			"video": "/images/blog/homelab-security-audit/archival-4c005c8e.mp4",
-			"at": 1.0
+			"at": 1
 		},
 		"look": "flat",
 		"alt": "A factory worker in overalls lowers a gauge into each cylinder of an engine block, one after another",
@@ -2146,5 +2146,20 @@
 			"at": [87, 3, 10, 17],
 			"color": "chalk"
 		}
+	},
+	"real-time-streaming-data-architectures-that-scale": {
+		"picture": {
+			"photo": "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_a_classification_yard_at_C_%26_NW_RR_1a34631v.jpg?width=1600",
+			"credit": "https://commons.wikimedia.org/wiki/File:View_of_a_classification_yard_at_C_%26_NW_RR_1a34631v.jpg"
+		},
+		"look": "taped",
+		"alt": "Freight cars spread across the many tracks of a railroad classification yard",
+		"focus": 0.6,
+		"mark": {
+			"name": "spiral",
+			"at": [87, 3, 10, 17],
+			"color": "chalk"
+		},
+		"motion": "boil"
 	}
 }
