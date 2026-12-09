@@ -1,5 +1,15 @@
 [
 	{
+		"id": "4klUYv3eQeE",
+		"title": "Bechdel.io",
+		"channel": "JavaScriptMN",
+		"owner": "organizer",
+		"kind": "talk",
+		"date": "2018-02-07",
+		"durationSeconds": 825,
+		"backup": "Talks/2018/2018-01-31 - JavaScriptMN - Bechdel.io (Lightning Talk)/2018-01-31 - JavaScriptMN - Bechdel.io (Lightning Talk) [4klUYv3eQeE].mkv"
+	},
+	{
 		"id": "JNs1ZvRzOYM",
 		"title": "Joe Karlsson: Building High Performance React Applications | Web Rebels 2018",
 		"channel": "Web Rebels",
@@ -460,6 +470,36 @@
 		"backup": "Talks/2020/2020-10-24 - DevFest WI 2020 - Bechdel.io - How We Used JavaScript To Help Make Film More Inclusive/2020-10-24 - DevFest WI 2020 - Bechdel.io - How We Used JavaScript To Help Make Film More Inclusive [7az78FYgwx4].mkv"
 	},
 	{
+		"id": "jKsMlA3ridY",
+		"title": "An Introduction to IoT (Internet of Toilets); Or How I Built an IoT Kitty Litter Box Using JS",
+		"channel": "Data Con LA",
+		"owner": "organizer",
+		"kind": "talk",
+		"date": "2020-11-11",
+		"durationSeconds": 1108,
+		"backup": "Talks/2020/2020 - Data Con LA 2020 - An Introduction to IoT (Internet of Toilets)/2020 - Data Con LA 2020 - An Introduction to IoT (Internet of Toilets) [jKsMlA3ridY].mkv"
+	},
+	{
+		"id": "vA13buvpico",
+		"title": "Creating a good schema design for NoSQL databases",
+		"channel": "Toro Cloud",
+		"owner": "organizer",
+		"kind": "podcast",
+		"date": "2020-11-13",
+		"durationSeconds": 309,
+		"backup": "Podcasts/2020/2020-11-11 - Coding Over Cocktails - Diving Deep Into Databases/2020-11-11 - Coding Over Cocktails - Diving Deep Into Databases [vA13buvpico].mkv"
+	},
+	{
+		"id": "DkNvIAKlYmw",
+		"title": "An Introduction To IoT (Internet of Toilets 🚽); Or How I Built an IoT Kitty Litter Box Using JS",
+		"channel": "UtahGeekEvents",
+		"owner": "organizer",
+		"kind": "talk",
+		"date": "2020-11-20",
+		"durationSeconds": 2660,
+		"backup": "Talks/2020/2020-11 - Big Mountain Data & Dev 2020 - An Introduction To IoT (Internet of Toilets)/2020-11 - Big Mountain Data & Dev 2020 - An Introduction To IoT (Internet of Toilets) [DkNvIAKlYmw].mkv"
+	},
+	{
 		"id": "4jaS_7vCi9g",
 		"title": "#React Wednesdays: MongoDB and GraphQL",
 		"channel": "Kendo UI",
@@ -490,6 +530,16 @@
 		"backup": "Talks/2020/2020-07-23 - CodeLand-Distributed - An Introduction to IoT - How I Built an IoT Kitty Litter Box Using JavaScript/2020-07-23 - CodeLand-Distributed - An Introduction to IoT - How I Built an IoT Kitty Litter Box Using JavaScript [zHvrtt5raA4].mkv"
 	},
 	{
+		"id": "OTuZg7oyWxU",
+		"title": "(mini) MinneBar: Intro to Internet of Toilets; How I Built an IoT Kitty Litter Box Using JavaScript",
+		"channel": "Minnestar",
+		"owner": "organizer",
+		"kind": "talk",
+		"date": "2021-01-15",
+		"durationSeconds": 1209,
+		"backup": "Talks/2020/2020-04-25 - (mini) Minnebar - An Introduction To IoT (Internet of Toilets)/2020-04-25 - (mini) Minnebar - An Introduction To IoT (Internet of Toilets) [OTuZg7oyWxU].mkv"
+	},
+	{
 		"id": "6bHYDUzY9j0",
 		"title": "8-Bits with Joe Karlsson! Hosted by Chloe Condon and Brandon Minnick",
 		"channel": "Microsoft Developer",
@@ -498,6 +548,26 @@
 		"date": "2021-02-10",
 		"durationSeconds": 3600,
 		"backup": "Podcasts/2021/2021-02-10 - 8 Bits (Microsoft Developer) - 8 Bits with Joe Karlsson/2021-02-10 - 8 Bits (Microsoft Developer) - 8 Bits with Joe Karlsson [6bHYDUzY9j0].mkv"
+	},
+	{
+		"id": "MQvO0fFgECY",
+		"title": "DevRel Content Channels - What’s hip, What’s cool, What’s, like, so out 😎",
+		"channel": "Community Pulse",
+		"owner": "organizer",
+		"kind": "podcast",
+		"date": "2021-03-20",
+		"durationSeconds": 2074,
+		"backup": "Podcasts/2021/2021-03-19 - Community Pulse - DevRel Content Channels - What's Hip. What's Cool. What's, Like, So Out/2021-03-19 - Community Pulse - DevRel Content Channels - What's Hip. What's Cool. What's, Like, So Out [MQvO0fFgECY].mkv"
+	},
+	{
+		"id": "t2cRjzJ2HmA",
+		"title": "MinneBar15:  The Art of Computer Science",
+		"channel": "Minnestar",
+		"owner": "organizer",
+		"kind": "talk",
+		"date": "2021-04-15",
+		"durationSeconds": 1727,
+		"backup": "Talks/2020/2020-10-08 - Minnebar 15 - The Art of Computer Science/2020-10-08 - Minnebar 15 - The Art of Computer Science [t2cRjzJ2HmA].mkv"
 	},
 	{
 		"id": "QAqK-R9HUhc",
@@ -518,6 +588,16 @@
 		"date": "2021-04-24",
 		"durationSeconds": 494,
 		"backup": "Tutorials & Demos/2021/2021-04-24 - MongoDB - MongoDB VS Code Plugin - Tips and Tricks/2021-04-24 - MongoDB - MongoDB VS Code Plugin - Tips and Tricks [g1EjixJht6g].mkv"
+	},
+	{
+		"id": "EnlJacrinzw",
+		"title": "DevOps Party Games - The Final Countdown (Americas)",
+		"channel": "DevOps Party Games",
+		"owner": "organizer",
+		"kind": "livestream",
+		"date": "2021-04-28",
+		"durationSeconds": 3638,
+		"backup": "Livestreams/2021/2021-04-28 - DevOps Party Games - The Final Countdown (Americas)/2021-04-28 - DevOps Party Games - The Final Countdown (Americas) [EnlJacrinzw].mkv"
 	},
 	{
 		"id": "UuNVpLIOHW8",
@@ -750,6 +830,16 @@
 		"backup": "Podcasts/2023/2023-05-04 - The Hacking Open Source Business Podcast - DevRel in Open Source - Strategies, Challenges, and Growth/2023-05-04 - The Hacking Open Source Business Podcast - DevRel in Open Source - Strategies, Challenges, and Growth [D7Ir_iY61LY].mkv"
 	},
 	{
+		"id": "nd9G1cmbaR0",
+		"title": "Big O Made Easy With Real World Examples and Tips",
+		"channel": "Minnestar",
+		"owner": "organizer",
+		"kind": "talk",
+		"date": "2023-05-16",
+		"durationSeconds": 2670,
+		"backup": "Talks/2023/2023-05 - Minnebar - Big O Made Easy With Real World Examples and Tips/2023-05 - Minnebar - Big O Made Easy With Real World Examples and Tips [nd9G1cmbaR0].mkv"
+	},
+	{
 		"id": "pFb91G14Clk",
 		"title": "Build your own infrastructure monitoring application",
 		"channel": "Tinybird",
@@ -758,6 +848,16 @@
 		"date": "2023-05-18",
 		"durationSeconds": 3679,
 		"backup": "Livestreams/2023/2023-05-17 - Tinybird Live Coding - Build Your Own Infrastructure Monitoring Application/2023-05-17 - Tinybird Live Coding - Build Your Own Infrastructure Monitoring Application [pFb91G14Clk].mkv"
+	},
+	{
+		"id": "LgphPBqABhE",
+		"title": "JSJ 448: MongoDB Schema Fundamentals with Joe Karlsso",
+		"channel": "Top End Devs",
+		"owner": "organizer",
+		"kind": "podcast",
+		"date": "2023-05-26",
+		"durationSeconds": 4166,
+		"backup": "Podcasts/2020/2020-09-08 - JavaScript Jabber (JSJ 448) - MongoDB Schema Fundamentals/2020-09-08 - JavaScript Jabber (JSJ 448) - MongoDB Schema Fundamentals [LgphPBqABhE].mkv"
 	},
 	{
 		"id": "FyNSOh8JQB8",
@@ -810,6 +910,16 @@
 		"backup": "Podcasts/2020/2020-09-03 - Hanselminutes with Scott Hanselman - Document Databases and Mongo/2020-09-03 - Hanselminutes with Scott Hanselman - Document Databases and Mongo [mUv4K8hRYRw].mkv"
 	},
 	{
+		"id": "g4680TXnlec",
+		"title": "Databases, Data, & Interviewing from the Perspective of a Data Expert",
+		"channel": "ApplyPass",
+		"owner": "organizer",
+		"kind": "podcast",
+		"date": "2024-04-18",
+		"durationSeconds": 1634,
+		"backup": "Podcasts/2024/2024-04-18 - Offer Town (ApplyPass) - Databases, Data, & Interviewing from the Perspective of a Data Expert/2024-04-18 - Offer Town (ApplyPass) - Databases, Data, & Interviewing from the Perspective of a Data Expert [g4680TXnlec].mkv"
+	},
+	{
 		"id": "hVW7kflCyIQ",
 		"title": "What is Apache Arrow?",
 		"channel": "CloudQuery",
@@ -818,6 +928,16 @@
 		"date": "2024-06-21",
 		"durationSeconds": 769,
 		"backup": "Tutorials & Demos/2024/2024-06-21 - CloudQuery YouTube - What is Apache Arrow/2024-06-21 - CloudQuery YouTube - What is Apache Arrow [hVW7kflCyIQ].mkv"
+	},
+	{
+		"id": "mZoebLVueIo",
+		"title": "Project Spotlight: CloudQuery",
+		"channel": "The Cloud-Native Club",
+		"owner": "organizer",
+		"kind": "talk",
+		"date": "2024-09-26",
+		"durationSeconds": 2938,
+		"backup": "Talks/2024/2024-09-26 - The Cloud-Native Club - Project Spotlight - CloudQuery/2024-09-26 - The Cloud-Native Club - Project Spotlight - CloudQuery [mZoebLVueIo].mkv"
 	},
 	{
 		"id": "kD4b32VpZ74",
@@ -838,6 +958,16 @@
 		"date": "2025-06-04",
 		"durationSeconds": 1526,
 		"backup": "Podcasts/2025/2025-06-04 - Cloud Native Testing Podcast - Governance Isn't a Dirty Word - Making Policy Part of the Dev Flow/2025-06-04 - Cloud Native Testing Podcast - Governance Isn't a Dirty Word - Making Policy Part of the Dev Flow [FlE1WI10aIo].mkv"
+	},
+	{
+		"id": "wN-VZW5NWIE",
+		"title": "From Chaos to Control: How CloudQuery Makes Cloud Data AI Ready",
+		"channel": "SoftwarePlaza",
+		"owner": "organizer",
+		"kind": "podcast",
+		"date": "2025-08-15",
+		"durationSeconds": 2955,
+		"backup": "Podcasts/2025/2025-08-18 - The SoftwarePlaza IT Podcast - From Chaos to Control - How CloudQuery Makes Cloud Data AI-Ready/2025-08-18 - The SoftwarePlaza IT Podcast - From Chaos to Control - How CloudQuery Makes Cloud Data AI-Ready [wN-VZW5NWIE].mkv"
 	},
 	{
 		"id": "d-ln5aDzM8c",

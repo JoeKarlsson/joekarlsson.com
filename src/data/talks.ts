@@ -198,7 +198,7 @@ export const talks: Talk[] = curlEveryString([
 		listen: apple(
 			'from-chaos-to-control-how-cloudquery-makes-cloud-data/id1790169619?i=1000722489800',
 		),
-		cover: '/images/talks/events/softwareplaza-it-podcast.webp',
+		videos: ['wN-VZW5NWIE'],
 	},
 	{
 		title: "Governance Isn't a Dirty Word: Making Policy Part of the Dev Flow",
@@ -258,6 +258,16 @@ export const talks: Talk[] = curlEveryString([
 		videos: ['kwcH--194dA'],
 	},
 	{
+		title: 'Project Spotlight: CloudQuery',
+		kind: 'talk',
+		event: 'The Cloud-Native Club',
+		place: 'Online',
+		date: '2024-09-26',
+		description:
+			'A walkthrough of CloudQuery, the open-source cloud asset inventory: syncing resources from every cloud into SQL for compliance, security and cost questions.',
+		videos: ['mZoebLVueIo'],
+	},
+	{
 		title: 'What is Apache Arrow?',
 		kind: 'demo',
 		event: 'CloudQuery YouTube',
@@ -303,6 +313,15 @@ export const talks: Talk[] = curlEveryString([
 		// CloudQuery took its events pages down; this is the archived copy
 		link: 'https://web.archive.org/web/20260606073749/https://www.cloudquery.io/events/improve-aws-visibility',
 		cover: '/images/talks/events/cloudquery-events.webp',
+	},
+	{
+		title: 'Databases, Data, & Interviewing from the Perspective of a Data Expert',
+		kind: 'podcast',
+		event: 'Offer Town (ApplyPass)',
+		date: '2024-04-18',
+		description:
+			'NoSQL vs SQL, the interview mistakes I see, getting real requirements from stakeholders, and choosing between offers.',
+		videos: ['g4680TXnlec'],
 	},
 	{
 		title: 'Build Real-Time Data Products over Kafka',
@@ -371,6 +390,17 @@ export const talks: Talk[] = curlEveryString([
 		event: 'The Hacking Open Source Business Podcast',
 		date: '2023-05-04',
 		videos: ['D7Ir_iY61LY'],
+	},
+	{
+		title: 'Big O Made Easy With Real World Examples and Tips',
+		kind: 'talk',
+		event: 'Minnebar',
+		place: 'Minneapolis, MN',
+		// Minnestar posted the recording 2023-05-16 and gives no session date
+		date: '2023-05',
+		description:
+			'Algorithm complexity with real-world examples: the common big O patterns and how to spot slow code before you write it.',
+		videos: ['nd9G1cmbaR0'],
 	},
 	{
 		title: 'Building a Real-Time API Speed Layer on Top of Snowflake',
@@ -566,6 +596,16 @@ export const talks: Talk[] = curlEveryString([
 		videos: ['UuNVpLIOHW8'],
 	},
 	{
+		title: 'DevOps Party Games: The Final Countdown (Americas)',
+		kind: 'livestream',
+		event: 'DevOps Party Games',
+		place: 'Online',
+		date: '2021-04-28',
+		description:
+			'The Season Two finale of the DevOps game show, with Tierney Cyren, Jessica West, Bonnie Aumann, Aaron Kalin, Anna Spysz, Dan "POP" Papandrea and Kelly Mahoney.',
+		videos: ['EnlJacrinzw'],
+	},
+	{
 		title: 'MongoDB VS Code Plugin: Tips and Tricks',
 		kind: 'demo',
 		event: 'MongoDB',
@@ -637,7 +677,7 @@ export const talks: Talk[] = curlEveryString([
 		listen: apple(
 			'devrel-content-channels-whats-hip-whats-cool-whats/id1218368182?i=1000513704689',
 		),
-		cover: '/images/talks/events/community-pulse-devrel-channels.webp',
+		videos: ['MQvO0fFgECY'],
 	},
 	{
 		title: 'DevRel and Professional Craziness',
@@ -701,7 +741,7 @@ export const talks: Talk[] = curlEveryString([
 		event: 'Coding Over Cocktails',
 		date: '2020-11-11',
 		listen: apple('diving-deep-into-databases-with-joe-karlsson/id1531450276?i=1000498062534'),
-		cover: '/images/talks/events/coding-over-cocktails.webp',
+		videos: ['vA13buvpico'],
 	},
 	{
 		title: 'MongoDB Update for November 9, 2020',
@@ -710,6 +750,16 @@ export const talks: Talk[] = curlEveryString([
 		date: '2020-11-09',
 		listen: apple('mongodb-update-for-november-9-2020/id1500452446?i=1000497762602'),
 		cover: '/images/talks/events/mongodb-podcast-update-2020-11-09.webp',
+	},
+	{
+		title: 'An Introduction To IoT (Internet of Toilets)',
+		kind: 'talk',
+		event: 'Big Mountain Data & Dev 2020',
+		place: 'Online',
+		// UtahGeekEvents posted the recording 2020-11-20 and gives no session date
+		date: '2020-11',
+		videos: ['DkNvIAKlYmw'],
+		...IOT,
 	},
 	{
 		title: 'Bechdel.io: How We Used JavaScript To Help Make Film More Inclusive',
@@ -765,6 +815,15 @@ export const talks: Talk[] = curlEveryString([
 		slides: 'https://speakerdeck.com/joekarlsson/a-gentle-introduction-to-building-serverless-apps',
 	},
 	{
+		title: 'The Art of Computer Science',
+		kind: 'talk',
+		event: 'Minnebar 15',
+		place: 'Online',
+		date: '2020-10-08',
+		videos: ['t2cRjzJ2HmA'],
+		...ART_OF_CS,
+	},
+	{
 		title: 'Building Your First GraphQL Client in JavaScript',
 		...GRAPHQL,
 		kind: 'talk',
@@ -807,7 +866,7 @@ export const talks: Talk[] = curlEveryString([
 		listen: apple(
 			'jsj-448-mongodb-schema-fundamentals-with-joe-karlsson/id496893300?i=1000490443472',
 		),
-		cover: '/images/talks/events/javascript-jabber-448.webp',
+		videos: ['LgphPBqABhE'],
 	},
 	{
 		title: 'An Introduction to IoT / How I Built an IoT Kitty Litter Box Using JavaScript',
@@ -983,7 +1042,7 @@ export const talks: Talk[] = curlEveryString([
 		title: 'An Introduction To IoT (Internet of Toilets)',
 		kind: 'talk',
 		event: '(mini) Minnebar',
-		otherRecording: 'CPyS9pwIBGg',
+		videos: ['OTuZg7oyWxU'],
 		place: 'Minneapolis, MN',
 		date: '2020-04-25',
 		description:
@@ -1106,6 +1165,16 @@ export const talks: Talk[] = curlEveryString([
 	},
 
 	// 2019
+	{
+		title: 'An Introduction To IoT (Internet of Toilets)',
+		kind: 'talk',
+		event: 'Data Con LA 2020',
+		place: 'Online',
+		// Data Con LA posted the recording 2020-11-11 and gives no session date
+		date: '2020',
+		videos: ['jKsMlA3ridY'],
+		...IOT,
+	},
 	{
 		title: 'From SQL to NoSQL: Changing Your Mindset',
 		kind: 'talk',
@@ -1591,7 +1660,7 @@ export const talks: Talk[] = curlEveryString([
 		event: 'JavaScriptMN',
 		place: 'Minneapolis, MN',
 		date: '2018-01-31',
-		otherRecording: '4W5fJTyfj1Q',
+		videos: ['4klUYv3eQeE'],
 		link: 'https://www.meetup.com/JavaScriptMN/events/sthlplyxcbpc/',
 		slides: 'https://slides.com/joekarlsson/bechdel',
 	},
