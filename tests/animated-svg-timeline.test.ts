@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { finishedAt, timeline } from '../scripts/animated-svg/page.mjs';
+import { finishedAt, inlineSiteImages, timeline } from '../scripts/animated-svg/page.mjs';
+
+describe('a collage piece linked by site path', () => {
+	it('is inlined from public/, and a path with no file is left alone', () => {
+		const out = inlineSiteImages(
+			'<image href="/favicon-16x16.png"/><image href="/images/no-such.webp"/>',
+		);
+		expect(out).toMatch(/^<image href="data:image\/png;base64,[A-Za-z0-9+/]+=*"\/>/);
+		expect(out).toContain('href="/images/no-such.webp"');
+	});
+});
 
 describe('timeline of an animated SVG', () => {
 	it('ends at the last begin + run, counting repeats and one run of a forever loop', () => {

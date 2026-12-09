@@ -2,7 +2,7 @@
 // headless Chromium with its animations paused, so a tool can step it to any time t.
 // The idea, a picture that is a pure function of time and can be checked frame by frame,
 // is Lemo-Opuscar's (core/render/page.mjs, MIT, github.com/lemomo-ai/lemo-opuscar).
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 /** The site's faces as a stylesheet URL, so text measures and looks as it does in a post. */
@@ -48,9 +48,28 @@ export function timeline(markup) {
 	return { end, loops };
 }
 
+const MIME = {
+	'.webp': 'image/webp',
+	'.png': 'image/png',
+	'.jpg': 'image/jpeg',
+	'.svg': 'image/svg+xml',
+};
+
+/**
+ * A collage's pieces are linked by site path (/images/...), which a bare page can't resolve,
+ * so they're inlined from public/ as data URIs. A path with no file there is left as is.
+ */
+export function inlineSiteImages(markup, publicDir = new URL('../../public/', import.meta.url)) {
+	return markup.replace(/href="\/([^"]+\.(webp|png|jpg|svg))"/g, (whole, path, ext) => {
+		const file = new URL(path, publicDir);
+		if (!existsSync(file)) return whole;
+		return `href="data:${MIME[`.${ext}`]};base64,${readFileSync(file).toString('base64')}"`;
+	});
+}
+
 /** Launch Chromium with the SVG inline on a bare page, animations paused at 0. */
 export async function openSvg(file, { scale = 1 } = {}) {
-	const markup = readFileSync(file, 'utf8');
+	const markup = inlineSiteImages(readFileSync(file, 'utf8'));
 	const browser = await chromium.launch();
 	const page = await browser.newPage({ deviceScaleFactor: scale });
 	await page.setContent(
