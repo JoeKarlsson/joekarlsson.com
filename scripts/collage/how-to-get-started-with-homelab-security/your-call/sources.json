@@ -1,0 +1,30 @@
+[
+	{
+		"element": "elements/tv.png",
+		"source": "https://commons.wikimedia.org/wiki/File:TV22a_portable_television_receiver,_designed_and_manufactured_by_Bush,_1950_-_Design_Museum,_Kensington_-_London_-_DSC01605.jpg",
+		"license": "CC0",
+		"shows": "A 1950 Bush TV22 television: the misbehaving gadget",
+		"derivative": "copied from scripts/collage/how-i-use-ai-2026/not-all-code (lifted, toned black and white, --width 600)"
+	},
+	{
+		"element": "elements/telephone.png",
+		"source": "https://commons.wikimedia.org/wiki/File:Telephone,_Model_3_G,_Candlestick,_Automatic_Electric_Company,_Chicago,_1918-1919,_lacquered_metal,_cast_stone,_felt_-_Museum_f%C3%BCr_Angewandte_Kunst_K%C3%B6ln_-_Cologne,_Germany_-_DSC09625.jpg",
+		"license": "CC0 (photographer Daderot)",
+		"shows": "A 1918 candlestick telephone: the push on my phone",
+		"derivative": "copied from scripts/collage/the-artists-way-review/dream-of-labor (lifted, toned black and white, --width 520)"
+	},
+	{
+		"element": "elements/hand-pointing.png",
+		"source": "https://commons.wikimedia.org/wiki/File:Georgia_O%27Keeffe%E2%80%94Hand_MET_DP232997.jpg",
+		"license": "CC0 (The Met open access, object 271592)",
+		"shows": "Alfred Stieglitz, Georgia O'Keeffe - Hand, 1918: my tap",
+		"derivative": "copied from scripts/collage/building-a-claude-code-blog-skill-what-i-learned-systematizing-content-creation/out-of-my-head"
+	},
+	{
+		"element": "elements/cloche.png",
+		"source": "https://commons.wikimedia.org/wiki/File:Glazen_stolp,_BK-NM-12209-2.jpg",
+		"license": "CC0 (Rijksmuseum BK-NM-12209-2)",
+		"shows": "A glass cloche: the quarantine",
+		"derivative": "lifted with Apple Vision, toned black and white (--tone mono --width 700), then the inside faded to 45% opacity with a 10 px solid edge kept so the gadget shows through the glass"
+	}
+]

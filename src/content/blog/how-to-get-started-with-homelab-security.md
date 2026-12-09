@@ -64,7 +64,7 @@ I use UniFi. I put the gadgets on an IoT network, wrote the firewall rules, and 
 
 Then I took devices offline that didn't need the internet. My rule: **if Home Assistant can control it on the LAN, it doesn't need the internet.** My projector's DNS lookups are refused for everything except the one media service it needs, so it's offline in every way that matters. My streaming box can reach the handful of home services it plays from, and nothing else on my network.
 
-Splitting them out is also when you see how much the gadgets talk. Mine make DNS lookups all day, and a cheap IR remote out-talks every phone and laptop in the house. That's the case for walling them off first: they talk constantly, and you can't see inside any of them.
+Splitting them out is also when you see how much the gadgets talk. Mine make DNS lookups all day, and in my DNS log a cheap IR remote out-talks my phone. That's the case for walling them off first: they talk constantly, and you can't see inside any of them.
 
 ![Dot chart of DNS lookups in 24 hours, one dot per device, for the 11 gadgets I could identify among my 40 busiest DNS clients, with my phone as a dashed reference line at 10,886. A cheap IR remote: 26,634. A streaming projector: 5,643. A soundbar: 3,834. Five music streamers: 3,588, 3,512, 2,501, 2,236, 2,164. A smart-light hub: 1,913. Two cameras: 1,563, 1,108. Only the IR remote passes the phone, but even the quietest gadget shown looks something up every 78 seconds.](/images/blog/how-to-get-started-with-homelab-security/gadget-lookups.svg)
 
@@ -110,12 +110,12 @@ The beginner version is [Canarytokens](https://canarytokens.org/), free from Thi
 
 Mine is [OpenCanary](https://github.com/thinkst/opencanary) posing as a backup NAS, with a share full of tempting file names, a login page, and SSH that accepts connections and never lets anyone in. It sits on both the main network and the IoT network, because the cheap gadgets are the likeliest thing to get compromised.
 
-<!-- A6: YOUR CALL. (collage, pink field: TV, telephone, pointing hand, glass cloche) -->
-
 The beginner version of the button: block the device in your router, Pi-hole or AdGuard. It's the same move, pressed by hand. Here's how mine ends an alert:
 
 - **From the internet:** Wazuh flags the attacker, and CrowdSec bans the address at the edge for four hours. There's no button for this; it happens on its own.
 - **From inside the house:** my phone gets a push with a Quarantine button that needs Face ID. One tap moves the device onto the empty Quarantine network from step 2. It can still look things up, so I can see what it tries to reach, and it can reach nothing else. A Release button puts it back.
+
+![Paper collage on pink: an old TV rocks as if acting up, a candlestick telephone rises beside it, a finger taps the phone, and a glass cloche drops over the TV, which keeps rocking inside. YOUR CALL.](/images/blog/how-to-get-started-with-homelab-security/your-call.svg)
 
 <!-- A8: the real push screenshot -->
 
