@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" role="img" aria-label="Beeswarm on a log scale of fixable high and critical findings per app, one dot per app, Docker images only. 6 scanned apps that answer the internet hold 742 findings (15%); 36 apps reachable only from home hold 4,358 (85%). The internet-facing row is the short list to fix first. A finding is one fixable CVE in one package of one image; three internet-facing apps outside Docker weren't scanned.">
+<defs></defs>
+<rect width="360" height="520" fill="#000000"/>
+<text x="12" y="28" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="start" dominant-baseline="central">FIX THE TOP ROW FIRST</text>
+<text x="12" y="54" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">6 apps a stranger can reach: the short list</text>
+<text x="12" y="96" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="16" font-weight="700" fill="#ff4fd8" text-anchor="start" dominant-baseline="central">Answers the internet</text>
+<text x="12" y="116" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">6 apps, 742 findings (15%)</text>
+<path d="M20,158 L344,158" fill="none" stroke="#3a3a3a" stroke-width="1" stroke-linecap="round"/>
+<circle cx="282.7" cy="158" r="5" fill="#ff4fd8"/>
+<circle cx="224.1" cy="158" r="5" fill="#ff4fd8"/>
+<circle cx="197.3" cy="158" r="5" fill="#ff4fd8"/>
+<circle cx="179.3" cy="158" r="5" fill="#ff4fd8"/>
+<circle cx="167.7" cy="158" r="5" fill="#ff4fd8"/>
+<circle cx="113.7" cy="158" r="5" fill="#ff4fd8"/>
+<text x="12" y="203" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="16" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">Home network only</text>
+<text x="12" y="223" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">36 apps, 4,358 findings (85%)</text>
+<path d="M20,265 L344,265" fill="none" stroke="#3a3a3a" stroke-width="1" stroke-linecap="round"/>
+<circle cx="319.4" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="275.4" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="275.2" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="258.3" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="253.3" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="252" cy="254" r="5" fill="#8a8a8a"/>
+<circle cx="252" cy="287" r="5" fill="#8a8a8a"/>
+<circle cx="236.6" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="235.3" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="235" cy="254" r="5" fill="#8a8a8a"/>
+<circle cx="233" cy="287" r="5" fill="#8a8a8a"/>
+<circle cx="211.8" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="209.9" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="208.4" cy="254" r="5" fill="#8a8a8a"/>
+<circle cx="205.2" cy="287" r="5" fill="#8a8a8a"/>
+<circle cx="200.5" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="199.2" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="197.9" cy="243" r="5" fill="#8a8a8a"/>
+<circle cx="190.8" cy="254" r="5" fill="#8a8a8a"/>
+<circle cx="170.3" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="166.4" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="162" cy="254" r="5" fill="#8a8a8a"/>
+<circle cx="160.5" cy="287" r="5" fill="#8a8a8a"/>
+<circle cx="155.5" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="140.8" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="138.2" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="129.3" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="125.9" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="125.9" cy="254" r="5" fill="#8a8a8a"/>
+<circle cx="113.7" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="108.6" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="102.9" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="96.4" cy="276" r="5" fill="#8a8a8a"/>
+<circle cx="96.4" cy="254" r="5" fill="#8a8a8a"/>
+<circle cx="88.6" cy="265" r="5" fill="#8a8a8a"/>
+<circle cx="49.5" cy="265" r="5" fill="#8a8a8a"/>
+<path d="M20,310 L344,310" fill="none" stroke="#a3a3a3" stroke-width="1" stroke-linecap="round"/>
+<text x="20" y="330" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">1</text>
+<text x="118.2" y="330" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">10</text>
+<text x="216.3" y="330" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">100</text>
+<text x="314.5" y="330" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">1,000</text>
+<text x="12" y="354" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Findings per app, log scale</text>
+<text x="12" y="418" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Trivy scan of my running Docker images,</text>
+<text x="12" y="436" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Dec 5, 2026. A finding: one fixable high or</text>
+<text x="12" y="454" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">critical CVE in one package of one image.</text>
+<text x="12" y="472" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">3 internet-facing apps outside Docker</text>
+<text x="12" y="490" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">weren't scanned; 2 home apps had no findings.</text>
+<g class="jk-mark" opacity="0.4" aria-hidden="true" transform="translate(325.68 483.58) scale(0.186)"><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="#ff4fd8"/><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" transform="translate(-5.6 -4.5)"/></g></svg>

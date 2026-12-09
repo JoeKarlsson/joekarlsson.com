@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Dot chart of DNS lookups in 24 hours, one dot per device, for the 11 gadgets I could identify among my 40 busiest DNS clients, with my phone as a dashed reference line at 10,886. A cheap IR remote: 26,634. A streaming projector: 5,643. A soundbar: 3,834. Five music streamers: 3,588, 3,512, 2,501, 2,236, 2,164. A smart-light hub: 1,913. Two cameras: 1,563, 1,108. Only the IR remote passes the phone, but even the quietest gadget shown looks something up every 78 seconds.">
+<defs></defs>
+<rect width="640" height="480" fill="#000000"/>
+<path d="M359.40214285714285,96 L359.40214285714285,378" stroke="#ededed" stroke-width="1.5" stroke-dasharray="3 4" fill="none"/>
+<text x="16" y="30" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="24" fill="#ededed" text-anchor="start" dominant-baseline="central">SMART GADGETS LOOK THINGS UP ALL DAY</text>
+<text x="16" y="58" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Even the quietest one here asks every 78 seconds</text>
+<text x="365.4" y="92" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">My phone: 10,886</text>
+<text x="16" y="123" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ff4fd8" text-anchor="start" dominant-baseline="central">A cheap IR remote</text>
+<path d="M200,118 L610,118" fill="none" stroke="#3a3a3a" stroke-width="1" stroke-linecap="round"/>
+<circle cx="590" cy="118" r="5" fill="#ff4fd8"/>
+<text x="578" y="123" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ff4fd8" text-anchor="end" dominant-baseline="central">26,634</text>
+<text x="16" y="169" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="start" dominant-baseline="central">A streaming projector</text>
+<path d="M200,164 L610,164" fill="none" stroke="#3a3a3a" stroke-width="1" stroke-linecap="round"/>
+<circle cx="282.6" cy="164" r="5" fill="#ededed"/>
+<text x="16" y="215" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="start" dominant-baseline="central">A soundbar</text>
+<path d="M200,210 L610,210" fill="none" stroke="#3a3a3a" stroke-width="1" stroke-linecap="round"/>
+<circle cx="256.1" cy="210" r="5" fill="#ededed"/>
+<text x="16" y="261" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="start" dominant-baseline="central">Five music streamers</text>
+<path d="M200,256 L610,256" fill="none" stroke="#3a3a3a" stroke-width="1" stroke-linecap="round"/>
+<circle cx="252.5" cy="256" r="5" fill="#ededed"/>
+<circle cx="251.4" cy="267" r="5" fill="#ededed"/>
+<circle cx="236.6" cy="256" r="5" fill="#ededed"/>
+<circle cx="232.7" cy="267" r="5" fill="#ededed"/>
+<circle cx="231.7" cy="245" r="5" fill="#ededed"/>
+<text x="16" y="307" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="start" dominant-baseline="central">A smart-light hub</text>
+<path d="M200,302 L610,302" fill="none" stroke="#3a3a3a" stroke-width="1" stroke-linecap="round"/>
+<circle cx="228" cy="302" r="5" fill="#ededed"/>
+<text x="16" y="353" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="start" dominant-baseline="central">Two cameras</text>
+<path d="M200,348 L610,348" fill="none" stroke="#3a3a3a" stroke-width="1" stroke-linecap="round"/>
+<circle cx="222.9" cy="348" r="5" fill="#ededed"/>
+<circle cx="216.2" cy="359" r="5" fill="#ededed"/>
+<text x="200" y="402" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="346.4" y="402" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">10k</text>
+<text x="492.9" y="402" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">20k</text>
+<text x="16" y="428" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">DNS lookups in 24 hours, one dot per device</text>
+<text x="16" y="446" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">My home DNS log, 24 hours to Dec 8, 2026: the 11 gadgets I could identify in its top 40 clients.</text>
+<text x="16" y="464" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">The phone count leaves out Private Relay, so the phone's real count is higher.</text>
+<g class="jk-mark" opacity="0.4" aria-hidden="true" transform="translate(578.98 385.99) scale(0.331)"><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="#ff4fd8"/><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" transform="translate(-5.6 -4.5)"/></g></svg>
