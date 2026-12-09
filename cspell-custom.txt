@@ -745,3 +745,10 @@ Metascore
 reweighting
 sook
 TMDB
+Gatus
+hotspot
+testssl
+Wazuh
+Thinkst
+Canarytoken
+Canarytokens
