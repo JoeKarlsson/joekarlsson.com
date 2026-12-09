@@ -190,7 +190,9 @@ Here's how mine ends an alert:
 
 ![Paper collage on pink: an old TV rocks as if acting up, a candlestick telephone rises beside it, a finger taps the phone, and a glass cloche drops over the TV, which keeps rocking inside. YOUR CALL.](/images/blog/how-to-get-started-with-homelab-security/your-call.svg)
 
-<!-- A8: the real push screenshot -->
+![An iPhone lock-screen notification from Home Assistant: a Telnet connection touched the decoy, and the device that touched it should be treated as compromised. Held down, it offers Details, Silence 1hr, a red Quarantine button and It was me. The decoy's name and the device's address are blacked out.](/images/blog/how-to-get-started-with-homelab-security/quarantine-push.webp)
+
+_The real push, from a test where I touched the tripwire from my own laptop. I blacked out the decoy's name and my laptop's address._
 
 I stay in the loop on purpose. An automatic quarantine that guesses wrong turns off your cameras or your lights. I tested it on my own laptop: tap Quarantine, the laptop drops off Wi-Fi, comes back on the Quarantine network and can't load a website. Tap Release and it's back within a minute.
 
