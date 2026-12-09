@@ -1,5 +1,5 @@
 export const alt =
-	'My home networks and what each one can reach. The main network holds the servers, laptops and phones, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until I tap the button, and anything on it can reach DNS only.';
+	'My home networks and what each one can reach. The main network holds the servers, computers, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until I tap the button, and anything on it can reach DNS only.';
 
 const NETS = [
 	{
@@ -28,7 +28,8 @@ const NETS = [
 		device: 'Server cards',
 		sub: 'remote control',
 		icon: 'server-cog',
-		reach: ['in: admin machines only'],
+		reach: ['admin machines only'],
+		verb: 'lets in:',
 	},
 	{
 		name: 'Quarantine',
@@ -78,8 +79,9 @@ export const desktop = {
 				...(isLogo ? { logo: mark } : { icon: mark }),
 			}),
 		);
-		f.note(34, 186, 'The main network can reach every network below.');
-		f.note(34, 208, 'Each network below can reach only what its chips name:');
+		f.note(34, 180, 'The main network can reach every network below');
+		f.note(34, 201, '(Management: admin machines only).');
+		f.note(34, 222, 'Each network below can reach only what its chips name:');
 		NETS.forEach((net, i) => {
 			const y = 256 + i * 122;
 			f.group({ x: 20, y, w: 600, h: 92, label: net.name });
@@ -94,13 +96,14 @@ export const desktop = {
 				icon: net.icon,
 				size: 14,
 			});
-			chips(f, 276, y + 8, net.reach, 612);
+			f.note(276, y + 29, net.verb ?? 'can reach:', { size: 14 });
+			chips(f, 360, y + 8, net.reach, 612);
 		});
 	},
 };
 
 export const phone = {
-	height: 1210,
+	height: 1220,
 	draw(f) {
 		f.group({ x: 12, y: 40, w: 336, h: 200, label: 'Main network' });
 		const main = [
@@ -122,10 +125,11 @@ export const phone = {
 				...(isLogo ? { logo: mark } : { icon: mark }),
 			}),
 		);
-		f.note(20, 266, 'Main reaches every network below.');
-		f.note(20, 286, 'Each one below reaches only its chips:');
+		f.note(20, 266, 'Main reaches every network below');
+		f.note(20, 286, '(Management: admin machines only).');
+		f.note(20, 306, 'Each one below reaches only its chips:');
 		NETS.forEach((net, i) => {
-			const y = 330 + i * 174;
+			const y = 340 + i * 174;
 			f.group({ x: 12, y, w: 336, h: 146, label: net.name });
 			f.box({
 				x: 24,
@@ -138,7 +142,8 @@ export const phone = {
 				icon: net.icon,
 				size: 14,
 			});
-			chips(f, 24, y + 66, net.reach, 340);
+			f.note(24, y + 87, net.verb ?? 'can reach:', { size: 14 });
+			chips(f, 106, y + 66, net.reach, 340);
 		});
 	},
 };

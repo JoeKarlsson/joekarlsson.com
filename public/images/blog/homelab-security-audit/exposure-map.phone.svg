@@ -14,8 +14,8 @@
 <g transform="rotate(0.3 126 126)">
 <path class="d-paper" d="M17.2,94.7 L31.5,95.5 L47.2,97 L63.9,96.2 L81,96.2 L96,97.2 L111.8,96.6 L127.4,96.3 L145.2,97.5 L158.7,95.3 L177.3,96.2 L191.4,95.4 L207.1,97.5 L224.1,96.2 L237.3,95.3 L235,110.6 L237,128.9 L235.9,144 L236.7,156.8 L221.2,154.5 L204.7,155 L187.6,155.1 L173.3,156.1 L156.8,156.9 L139.1,156 L125.5,154.5 L106.5,155.5 L92,154.7 L74.8,154.8 L61.4,156.8 L42.4,155.9 L27.9,157.5 L15.1,154.6 L16.1,141.6 L17.3,125.4 L16.5,106.6 Z" fill="#000000" stroke="#ededed" stroke-width="2"/>
 <svg x="30" y="112" width="28" height="28" viewBox="0 0 24 24"><g fill="#F38020"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></g></svg>
-<text x="147" y="117.6" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="18" fill="#ededed" text-anchor="middle" dominant-baseline="central">CLOUDFLARE TUNNEL</text>
-<text x="147" y="137.7" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">no open ports</text>
+<text x="147" y="116.9" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="18" fill="#ededed" text-anchor="middle" dominant-baseline="central">CLOUDFLARE TUNNEL</text>
+<text x="147" y="137.7" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">no open ports</text>
 </g>
 <g transform="rotate(-0.7 126 227)">
 <path class="d-paper" d="M15.8,188.5 L33.4,186.8 L49.1,187.5 L64.3,188.2 L80.6,189.4 L97.5,188.1 L111.8,189.2 L129.4,189.4 L142.8,187.1 L158.9,187 L177.1,186.9 L192.8,188.9 L208.2,186.6 L224.2,188.5 L237.4,186.9 L234.9,203.2 L235.2,219.4 L237.3,235.6 L235.1,250.9 L237.2,266.9 L219,266.9 L205,267.3 L187.9,266.3 L170.9,267.1 L156.6,265.2 L140.4,267.5 L124.5,265.2 L107.6,265.9 L91.5,265.5 L75.8,267.1 L59.5,265.9 L44.1,265 L27.2,265.7 L16.1,266 L15.5,249.6 L15.7,234.6 L16,218.3 L17.4,200.7 Z" fill="#ff4fd8"/>
@@ -24,9 +24,9 @@
   <path d="M13 20h9" />
   <path d="M10 12v.01" />
   <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /></g></svg>
-<text x="147" y="210.1" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="18" fill="#000000" text-anchor="middle" dominant-baseline="central">REVERSE PROXY</text>
-<text x="147" y="230.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" font-weight="600" fill="#000000" text-anchor="middle" dominant-baseline="central">CrowdSec reads its</text>
-<text x="147" y="247.2" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" font-weight="600" fill="#000000" text-anchor="middle" dominant-baseline="central">logs, bans scanners</text>
+<text x="147" y="208.8" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="18" fill="#000000" text-anchor="middle" dominant-baseline="central">REVERSE PROXY</text>
+<text x="147" y="229.6" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#000000" text-anchor="middle" dominant-baseline="central">CrowdSec reads its</text>
+<text x="147" y="247.8" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#000000" text-anchor="middle" dominant-baseline="central">logs, bans scanners</text>
 </g>
 <g transform="rotate(0.6 60 352)">
 <path class="d-paper" d="M20.4,331.3 L37.6,329.3 L51.8,330.6 L69.1,329 L85.5,330.3 L99.7,328.5 L101,345.5 L100.5,361.8 L101.6,374.5 L82.7,375.5 L66.6,374.7 L52.4,375 L36,373 L18.5,372.5 L19,358.1 L19.5,340.9 Z" fill="#000000" stroke="#ededed" stroke-width="2"/>
@@ -54,9 +54,9 @@
 </g>
 <g transform="rotate(0.5 306 135)">
 <path class="d-paper" d="M262.6,97 L277.6,96.3 L294.6,94.9 L309.7,95.7 L325.8,97.1 L341.1,95.1 L349,95.1 L351.1,112.3 L349,129 L351.5,143.1 L350.4,160.8 L351.1,172.9 L334.5,174.4 L316.7,174.8 L301,175.6 L285.8,173.6 L269.1,173 L260.9,173.9 L263.6,159.3 L261.2,140.9 L262.6,125.2 L261,108.6 Z" fill="#000000" stroke="#ece6da" stroke-width="2" stroke-dasharray="7 6"/>
-<text x="306" y="115.5" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="17" fill="#ededed" text-anchor="middle" dominant-baseline="central">2 OLD</text>
-<text x="306" y="137.6" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="17" fill="#ededed" text-anchor="middle" dominant-baseline="central">TUNNELS</text>
-<text x="306" y="157.1" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">deleted</text>
+<text x="306" y="114.9" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="17" fill="#ededed" text-anchor="middle" dominant-baseline="central">2 OLD</text>
+<text x="306" y="137" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="17" fill="#ededed" text-anchor="middle" dominant-baseline="central">TUNNELS</text>
+<text x="306" y="157.1" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">deleted</text>
 </g>
 <g class="d-flow">
 <path d="M114.8,64.7 Q113.5,79.8 115.1,94.4" fill="none" stroke="#ece6da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#homelab-security-audit-exposure-map-phone-crayon-1)"/>
