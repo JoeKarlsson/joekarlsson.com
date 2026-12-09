@@ -1,14 +1,14 @@
 ---
-title: 'Set Up Alerts Before Any Homelab Security Tool'
-seoTitle: 'Set Up Homelab Alerts First'
+title: 'How to Get Started with Homelab Security in 2027'
+seoTitle: 'Get Started with Homelab Security in 2027'
 date: 2027-01-14T09:00:00Z
-slug: 'set-up-alerts-before-any-homelab-security-tool'
-description: "I added security tools one at a time and kept going back to decide where each one's alerts went. Here's the order I'd use next time."
+slug: 'how-to-get-started-with-homelab-security-in-2027'
+description: 'Five steps for any homelab: phone alerts, VLANs, vulnerability scans, traffic inspection and a one-tap quarantine.'
 recapOf: 'how-to-get-started-with-homelab-security'
 cardPhoto: '/images/blog/how-to-get-started-with-homelab-security/archival-6085bfb3.webp'
 cardPhotoAlt: 'the shadow of a night watchman in a cap, passing under a wall clock in an archival film still'
-heroImage: '/images/newsletter/set-up-alerts-before-any-homelab-security-tool/card-b2ab649d.webp'
-heroAlt: 'Works on My Machine card for Set Up Alerts Before Any Homelab Security Tool, with the shadow of a night watchman in a cap, passing under a wall clock in an archival film still framed in a pink crayon box'
+heroImage: '/images/newsletter/how-to-get-started-with-homelab-security-in-2027/card-d866783c.webp'
+heroAlt: 'Works on My Machine card for How to Get Started with Homelab Security in 2027, with the shadow of a night watchman in a cap, passing under a wall clock in an archival film still framed in a pink crayon box'
 ---
 
 I can't keep everything in my homelab patched. What I can do is find out fast when something goes wrong. When a device on my network acts strange, my phone tells me, and one tap quarantines it.
@@ -90,13 +90,13 @@ I stay in the loop on purpose. An automatic quarantine that guesses wrong turns 
 
 ## Where to start this weekend
 
-I went in a messier order: VLANs first, then Wazuh, the tripwire and Suricata, with alerts coming together along the way. Every new tool meant going back to decide where its alerts went. Next time I'd put alerts first.
-
 1. **Alerts.** One uptime check that reaches your phone.
 2. **A wall for the gadgets.** Their own VLAN, or a guest Wi-Fi network, plus the daily new-device list.
 3. **One tripwire.** A Canarytoken on your NAS, and know which button you'd press to cut a device off.
 
 No Wazuh, no Suricata yet. Those come later, if you'll read what they send you.
+
+I went in a messier order: VLANs first, then Wazuh, the tripwire and Suricata, with alerts coming together along the way. Every new tool meant going back to decide where its alerts went. Next time I'd put alerts first.
 
 What I found when I pointed all this at my own lab is in [my homelab security audit](https://www.joekarlsson.com/blog/homelab-security-audit/).
 
