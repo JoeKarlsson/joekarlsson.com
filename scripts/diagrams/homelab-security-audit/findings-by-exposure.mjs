@@ -34,6 +34,8 @@ function swarm(vals, X, cy, r) {
 			}
 		}
 	}
+	if (placed.length !== vals.length)
+		throw new Error(`swarm placed ${placed.length} of ${vals.length} dots`);
 	return placed;
 }
 
