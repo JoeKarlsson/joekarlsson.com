@@ -76,6 +76,8 @@ Commit (`feat: Featured adds ...`), push, `npm run deploy`, and check the live /
 - what you couldn't search (a site that blocked automated visits) and leads you couldn't confirm
 - anything of his that has gone dead somewhere others still link to it, once, as an observation
 
+Save that report as `~/.local/state/health-check/reports/coverage-scan-<today as YYYY-MM-DD>.md`, even when the scan found nothing: /health-check runs this skill every 6 weeks and reads that file's date to know when the next scan is due.
+
 ## 6. Feed back into the writing
 
 The point of the list is to learn what gets Joe cited (DECISIONS.md 2026-11-22: two lanes, a reference lane built to be cited). After the report, add a short **What got picked up** section:
