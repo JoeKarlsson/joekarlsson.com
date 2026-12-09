@@ -32,8 +32,21 @@ NOT_BLOCKING=$'^Lighthouse CI( \\([0-9]+\\))?\t'
 echo "Waiting for CI run $RUN_ID on $SHORT_SHA (not for Lighthouse)..."
 # Every 10s: at 20s a deploy waited 10s on average after CI had already finished. A run takes
 # about 6 minutes, so 20 minutes means a step is stuck (as checkout was on 2026-11-17)
+# GitHub's jobs endpoint returns an occasional 500 or 502 while CI is fine; one of those stopped two
+# deploys in a row on 2026-12-09. A failed poll warns and polls again; a minute of failures stops.
+API_FAILURES=0
 for _ in $(seq 1 120); do
-    JOBS=$(gh run view "$RUN_ID" --json jobs --jq '.jobs[] | "\(.name)\t\(.status)\t\(.conclusion)"')
+    if ! JOBS=$(gh run view "$RUN_ID" --json jobs --jq '.jobs[] | "\(.name)\t\(.status)\t\(.conclusion)"'); then
+        API_FAILURES=$((API_FAILURES + 1))
+        if ((API_FAILURES >= 6)); then
+            echo "ERROR: GitHub's API failed 6 polls in a row for CI run $RUN_ID. Check githubstatus.com, then deploy again." >&2
+            exit 1
+        fi
+        echo "WARNING: polling CI run $RUN_ID failed ($API_FAILURES in a row); trying again in 10s" >&2
+        sleep 10
+        continue
+    fi
+    API_FAILURES=0
     BLOCKING=$(grep -vE "$NOT_BLOCKING" <<< "$JOBS" || true)
     FAILED=$(awk -F'\t' '$2 == "completed" && $3 != "success" && $3 != "skipped" {print "  failed: " $1 " (" $3 ")"}' <<< "$BLOCKING")
     if [[ -n "$FAILED" ]]; then
