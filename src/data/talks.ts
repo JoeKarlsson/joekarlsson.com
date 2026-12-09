@@ -3,7 +3,8 @@ import { curlEveryString } from '../utils/curly-apostrophes.mjs';
 // list /talks/ is built from. Merged from the old hand-written /talk-archive/ list, the
 // YouTube videos in talk-videos.json (the health check reads that file, so it stays as it is; a test checks
 // every video in it shows up here) and the audio-only podcast episodes on the NAS.
-// `date` is when it happened, not when it went up on YouTube: 'YYYY-MM-DD', or 'YYYY-MM' /
+// `date` is when it happened, not when it went up on YouTube (a video made for YouTube, with no
+// event, is dated by its YouTube publish date): 'YYYY-MM-DD', or 'YYYY-MM' /
 // 'YYYY' when that's all I know. `videos` are YouTube IDs, the first one is the one the card
 // plays; add more recordings of the same talk at the same event after it.
 import { roles } from './resume';
@@ -220,16 +221,12 @@ export const talks: Talk[] = curlEveryString([
 		),
 	},
 	{
-		title: 'Improve AWS Visibility & Governance Webinar',
-		kind: 'talk',
-		event: 'CloudQuery',
-		place: 'Online',
-		// The recording went up 2025-04-14; the archived event page dates all three of these webinars 2024-12-19
-		date: '2025-04',
+		title: 'How to gain full visibility into your AWS environment with CloudQuery',
+		kind: 'demo',
+		event: 'CloudQuery YouTube',
+		date: '2025-04-14',
 		description:
-			'Getting complete visibility into AWS infrastructure across all regions and accounts: the Well-Architected Framework, tagging policies, Service Control Policies and a queryable asset inventory. Co-presented with Keagan Mirazee from AWS and Mohamed Labouardy from CloudQuery.',
-		// CloudQuery took its events pages down; this is the archived copy
-		link: 'https://web.archive.org/web/20260606073749/https://www.cloudquery.io/events/improve-aws-visibility',
+			'AWS governance in practice: the Well-Architected Framework, tagging policies, Service Control Policies and a central asset inventory you can query for compliance gaps, cost anomalies and untagged resources. With Keagan Mirazee from AWS and Mohamed Labouardy from CloudQuery.',
 		videos: ['kD4b32VpZ74'],
 	},
 	{
@@ -293,6 +290,18 @@ export const talks: Talk[] = curlEveryString([
 			'Managing governance, security, and regulatory compliance across multi-cloud environments with security monitoring and automated remediation workflows.',
 		// CloudQuery took its events pages down; this is the archived copy
 		link: 'https://web.archive.org/web/20260414182210/https://www.cloudquery.io/events/cloud-governance-security',
+		cover: '/images/talks/events/cloudquery-events.webp',
+	},
+	{
+		title: 'Improve AWS Visibility & Governance Webinar',
+		kind: 'talk',
+		event: 'CloudQuery',
+		place: 'Online',
+		date: '2024-12-19',
+		description:
+			'Getting complete visibility into AWS infrastructure across all regions and accounts, with resource tracking, optimization, and SQL-based querying.',
+		// CloudQuery took its events pages down; this is the archived copy
+		link: 'https://web.archive.org/web/20260606073749/https://www.cloudquery.io/events/improve-aws-visibility',
 		cover: '/images/talks/events/cloudquery-events.webp',
 	},
 	{
