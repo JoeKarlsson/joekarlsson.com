@@ -1733,6 +1733,7 @@ export const projects: Project[] = curlEveryString(
 			date: '2026-09',
 			tech: ['JavaScript', 'whisper.cpp', 'Whisper', 'Web Audio', 'Bash'],
 			sourceUrl: 'https://github.com/JoeKarlsson/followspot',
+			demoUrl: 'https://followspot.joekarlsson.com/',
 			blogUrl: '/blog/followspot-local-whisper-teleprompter/',
 			page: {
 				slug: 'followspot',
