@@ -41,7 +41,7 @@ Put simply, data is most valuable right after it's generated.
 
 Now, there are some obvious caveats. There's no hard and fast rule for what "real-time" means. One person's real-time streaming data is another person's micro-batch. Rather than deal in absolutes, let's focus on the pillars of real-time data: freshness, latency, and concurrency.
 
-Put simply, real-time data follows these patterns:
+In practice, real-time data follows three patterns:
 
 1. **Freshness.** It's available for use as soon as it's generated. This is typically measured in milliseconds.
 2. **Low-latency.** Requests for real-time data get served as soon as they're made. This is also measured in milliseconds. Queries on data warehouse job pools have non-deterministic latency; real-time data queries should run on dedicated distributed infrastructure and return in milliseconds. That should hold even when the queries do complex filtering, aggregation, or joins.
@@ -191,7 +191,7 @@ So the base architecture uses the standard event streaming platform or event bus
 
 Each architecture after this one builds on this real-time archetype.
 
-![A basic real-time data streaming architecture: events flow into an event bus, which feeds both a real-time database and a transactional database, and the real-time database syncs with a data warehouse.](/images/blog/real-time-streaming-data-architectures-that-scale/base-architecture.webp)
+![A basic real-time data streaming architecture: events flow into an event bus, which feeds both a real-time database and a transactional database, and the real-time database syncs with a data warehouse.](/images/blog/real-time-streaming-data-architectures-that-scale/base-architecture.svg)
 
 The basic real-time streaming data architecture, where a real-time database and a transactional database process data in parallel while a data warehouse (or data lake) stores it long term.
 
@@ -201,7 +201,7 @@ One especially common use case for real-time data is [user-facing analytics](htt
 
 The most common approach is a REST API over both the real-time database and the transactional database. The transactional database keeps handling traditional OLTP workloads such as user metadata and auth management, while the real-time database handles the OLAP workloads behind the user-facing analytics. The backend API talks to both, so customers get one smooth experience.
 
-![A real-time data streaming architecture for user-facing analytics, where the application reads from both the real-time database and the transactional database.](/images/blog/real-time-streaming-data-architectures-that-scale/user-facing-analytics.webp)
+![A real-time data streaming architecture for user-facing analytics, where the application reads from both the real-time database and the transactional database.](/images/blog/real-time-streaming-data-architectures-that-scale/user-facing-analytics.svg)
 
 For user-facing analytics, an application talks to both the real-time database (for real-time analytics) and the transactional database (for auth and user management).
 
@@ -213,7 +213,7 @@ In parallel, a data warehouse (or data lake) handles long-term data storage for 
 
 This architecture supports common real-time data use cases like [real-time personalization](https://www.tinybird.co/blog/real-time-personalization) or [real-time recommendation engines](/blog/what-it-takes-to-build-a-real-time-recommendation-system/).
 
-![A real-time data streaming architecture for online machine learning, where the real-time database serves features to a model for inference and the data warehouse feeds model training.](/images/blog/real-time-streaming-data-architectures-that-scale/machine-learning.webp)
+![A real-time data streaming architecture for online machine learning, where the real-time database serves features to a model for inference and the data warehouse feeds model training.](/images/blog/real-time-streaming-data-architectures-that-scale/machine-learning.svg)
 
 Real-time databases can work as feature stores, so machine learning models can make inferences in real time.
 
@@ -227,7 +227,7 @@ In parallel, business intelligence tools keep running long-running, higher-laten
 
 One example of this approach is [real-time fraud detection](/blog/how-to-build-a-real-time-fraud-detection-system/), where transactional data streams are modeled in the real-time database and feed automation (or ML models, see above) that flags likely fraudulent transactions and stops them before they go through.
 
-![A real-time data streaming architecture for operational intelligence and automation, running alongside a batch path from the data warehouse to business intelligence.](/images/blog/real-time-streaming-data-architectures-that-scale/operational-intelligence.webp)
+![A real-time data streaming architecture for operational intelligence and automation, running alongside a batch path from the data warehouse to business intelligence.](/images/blog/real-time-streaming-data-architectures-that-scale/operational-intelligence.svg)
 
 Real-time architectures can run in parallel to batch architectures. Real-time analytics can drive operational intelligence and automation while batch analytics feeds business intelligence reports and dashboards.
 
@@ -241,7 +241,7 @@ Technical handoffs and network latency work against real-time streaming architec
 
 That's why integrated [real-time data platforms](https://www.tinybird.co/blog/real-time-data-platforms) showed up. Real-time data platforms combine several components of the real-time streaming data architecture into a single tool.
 
-![A real-time data streaming architecture using a real-time data platform that combines data connectors, a real-time database and an API layer in one system.](/images/blog/real-time-streaming-data-architectures-that-scale/real-time-data-platform.webp)
+![A real-time data streaming architecture using a real-time data platform that combines data connectors, a real-time database and an API layer in one system.](/images/blog/real-time-streaming-data-architectures-that-scale/real-time-data-platform.svg)
 
 Real-time data platforms simplify real-time streaming architectures by consolidating the core components (data connectors, real-time databases, and API layers) into a single system.
 
