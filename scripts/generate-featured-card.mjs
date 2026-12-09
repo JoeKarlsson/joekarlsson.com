@@ -34,8 +34,10 @@ const venues = [...new Set(papers.map((paper) => paper.venue))];
 // right and middle. Rows pack from the left, so placing a venue only moves the names after it. A
 // venue that would sit under the plate or off an edge tries the next-nearest name in its row,
 // then the nearest row without a venue yet.
-function buildWall({ outlets, venues }) {
+function buildWall({ outlets, venues, size }) {
 	const wall = document.querySelector('.wall');
+	wall.replaceChildren();
+	wall.style.fontSize = `${size}px`;
 	const plate = document.querySelector('.plate').getBoundingClientRect();
 	const visible = (el) => {
 		const r = el.getBoundingClientRect();
@@ -135,10 +137,16 @@ try {
 	});
 	if (!fontsLoaded)
 		throw new Error('Anton or Hanken Grotesk did not load from Google Fonts; is the network up?');
-	const shown = await page.evaluate(buildWall, { outlets, venues });
+	// The wall's names shrink until every venue fits (Joe, 2026-12-09), but no smaller than a
+	// name still reads at a glance in a feed's thumbnail
+	let shown = 0;
+	for (const size of [40, 38, 36, 34, 32]) {
+		shown = await page.evaluate(buildWall, { outlets, venues, size });
+		if (shown === venues.length) break;
+	}
 	if (shown !== venues.length)
 		throw new Error(
-			`Only ${shown} of ${venues.length} paper venues fit on the card where they can be seen`,
+			`Only ${shown} of ${venues.length} paper venues fit on the card, even with the wall at 32px`,
 		);
 
 	const card = await sharp(await page.screenshot({ type: 'png' }))

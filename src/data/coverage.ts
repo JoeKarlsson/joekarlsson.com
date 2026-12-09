@@ -48,7 +48,7 @@ export const LEAD_STORY = {
 };
 
 // /featured/'s share card, drawn from this file by scripts/generate-featured-card.mjs
-export const SHARE_CARD = '/images/featured/share-31892d0c.webp';
+export const SHARE_CARD = '/images/featured/share-befb4a07.webp';
 
 // About shows the first three
 export const papers: Paper[] = [
@@ -198,6 +198,46 @@ export const papers: Paper[] = [
 		reference:
 			'[22] Tinybird. (2023). How to build a real-time fraud detection system. Retrieved from https://www.tinybird.co/blog/how-to-build-a-real-time-fraud-detection-system',
 		highlight: 'Tinybird. (2023). How to build a real-time fraud detection system.',
+	},
+	{
+		title:
+			'Revolutionizing Real-Time Data Ingestion: A Novel Serverless Framework for Event-Driven Microservices',
+		venue: 'JCSTS',
+		year: 2025,
+		// Credits the post to Tinybird, where it ran under the Tinybird Team byline
+		url: 'https://al-kindipublisher.com/index.php/jcsts/article/view/9338',
+		cites: 'my streaming data architectures post, as the base of its problem statement',
+		context:
+			"Tinybird's analysis of their e-commerce clients revealed that modern fraud detection systems must operate within increasingly narrow time windows",
+		reference:
+			'[8] Tinybird, "Real-time streaming data architectures that scale, "21 July 2023. Available:https://www.tinybird.co/blog-posts/real-time-streaming-data-architectures-that-scale',
+		highlight: 'Tinybird, "Real-time streaming data architectures that scale, "21 July 2023.',
+	},
+	{
+		title: 'Best Practices for Migrating Legacy Financial Applications to Modern Architectures',
+		venue: 'EMSJ',
+		year: 2025,
+		// Credits the post to Tinybird, where it ran under the Tinybird Team byline
+		url: 'https://doi.org/10.59573/emsj.9(4).2025.110',
+		cites: 'my streaming data architectures post',
+		context:
+			'Real-time streaming architectures exhibit enhanced scalability features when managing large-scale data processing needs in distributed financial systems [6].',
+		reference:
+			'[6] Tinybird, "Real-time streaming data architectures that scale," 2025. [Online]. Available: https://www.tinybird.co/blog-posts/real-time-streaming-data-architectures-that-scale',
+		highlight: 'Tinybird, "Real-time streaming data architectures that scale,"',
+	},
+	{
+		title: 'Streamlining Financial Data Pipelines for Cloud-Native Indexing',
+		venue: 'IPHO',
+		year: 2025,
+		// Credits the post to Tinybird, where it ran under the Tinybird Team byline
+		url: 'https://zenodo.org/records/17637844',
+		cites: 'my streaming data architectures post',
+		context:
+			'Real-time streaming architectures pose special challenges to handle constant data streams while maintaining consistent throughput and avoiding latency degradation during peak trading times [3].',
+		reference:
+			'3. Tinybird, "Real-Time Streaming Data Architectures That Scale," 2025. Available: https://www.tinybird.co/blog-posts/real-time-streaming-data-architectures-that-scale',
+		highlight: 'Tinybird, "Real-Time Streaming Data Architectures That Scale,"',
 	},
 	{
 		title:
