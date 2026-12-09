@@ -19,7 +19,9 @@ export const P = {
 	catalog: { label: 'Catalog / meta layer', icon: 'layers', stack: false },
 	apps: { label: 'Apps' },
 	platform: {
-		label: ['Real-time data platform', 'connectors · database · API'],
+		label: ['Real-time', 'data platform'],
+		sub: 'connectors · database · API',
+		subSize: 14,
 		icon: 'layers',
 		kind: 'pink',
 	},

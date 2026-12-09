@@ -7,13 +7,13 @@ export const desktop = {
 	height: 556,
 	draw(f) {
 		part(f, 'automation', 276, 8, 170);
-		part(f, 'analysts', 470, 8, 162);
+		part(f, 'analysts', 480, 8, 152);
 		part(f, 'apps', 276, 112, 72, 36);
 		part(f, 'api', 276, 168, 170);
-		part(f, 'bi', 470, 168, 162);
+		part(f, 'bi', 480, 168, 152);
 		part(f, 'catalog', 276, 276, 356, 48);
 		part(f, 'realtime', 276, 348, 170);
-		part(f, 'warehouse', 470, 348, 162);
+		part(f, 'warehouse', 480, 348, 152);
 		part(f, 'events', 8, 456, 104);
 		part(f, 'bus', 132, 456, 120);
 		part(f, 'transactional', 276, 456, 170);
@@ -30,8 +30,8 @@ export const desktop = {
 			[400, 166],
 		]);
 		f.arrow([
-			[551, 94],
-			[551, 166],
+			[556, 94],
+			[556, 166],
 		]);
 		f.arrow([
 			[361, 254],
@@ -42,17 +42,17 @@ export const desktop = {
 			[361, 346],
 		]);
 		f.arrow([
-			[551, 254],
-			[551, 274],
+			[556, 254],
+			[556, 274],
 		]);
 		f.arrow([
-			[551, 326],
-			[551, 346],
+			[556, 326],
+			[556, 346],
 		]);
 		f.arrow(
 			[
 				[448, 374],
-				[468, 374],
+				[478, 374],
 			],
 			{ heads: 'both' },
 		);
@@ -76,11 +76,12 @@ export const desktop = {
 export const phone = {
 	height: 696,
 	draw(f) {
-		part(f, 'automation', 16, 16, 156);
-		part(f, 'analysts', 188, 16, 156);
-		part(f, 'apps', 16, 120, 72, 36);
-		part(f, 'api', 16, 176, 156);
-		part(f, 'bi', 188, 176, 156);
+		// Mirrored from desktop so the API sits over the real-time database and BI over the warehouse
+		part(f, 'analysts', 16, 16, 156);
+		part(f, 'automation', 188, 16, 156);
+		part(f, 'apps', 188, 120, 72, 36);
+		part(f, 'bi', 16, 176, 156);
+		part(f, 'api', 188, 176, 156);
 		part(f, 'catalog', 16, 284, 328, 48);
 		// Narrower than the other rows so the two-way arrow between them has room to read
 		part(f, 'warehouse', 16, 356, 140);
@@ -89,20 +90,20 @@ export const phone = {
 		part(f, 'bus', 188, 476, 156);
 		part(f, 'transactional', 188, 596, 156);
 		f.arrow([
-			[52, 102],
-			[52, 118],
+			[224, 102],
+			[224, 118],
 		]);
 		f.arrow([
-			[52, 158],
-			[52, 174],
+			[224, 158],
+			[224, 174],
 		]);
 		f.arrow([
-			[130, 102],
-			[130, 174],
+			[302, 102],
+			[302, 174],
 		]);
 		f.arrow([
-			[266, 102],
-			[266, 174],
+			[94, 102],
+			[94, 174],
 		]);
 		f.arrow([
 			[94, 262],
