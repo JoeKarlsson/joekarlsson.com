@@ -56,8 +56,6 @@ The prompts only read and report. Every one ends by telling the agent to change 
 
 ## 1. What can reach my homelab from the internet?
 
-<!-- VISUAL B6: private-window before/after screenshots (shared with section 2) -->
-
 All my public sites go through one Cloudflare tunnel into one reverse proxy. CrowdSec reads that proxy's logs and bans scanners. That's the design.
 
 ![How my public traffic is meant to flow: from the internet through one Cloudflare tunnel into one reverse proxy, then to the apps. CrowdSec reads the reverse proxy’s logs and bans scanners. Two old standby tunnels, now deleted, went from the internet straight to their apps and around the proxy, so nothing watched or banned anyone who came in that way.](/images/blog/homelab-security-audit/exposure-map.svg)
@@ -195,7 +193,9 @@ A cheap IR remote of mine asked for its maker's servers every few seconds, all d
 
 Name-brand gear isn't much better. Researchers at IMC 2024 found smart TVs from LG and Samsung sending traffic that matches fingerprints of what's on screen, and [LG's own documentation says its content recognition "captures frames every 10ms"](https://arxiv.org/html/2409.06203 'cite: Anselmi et al., IMC 2024, quoting LG | quote: LG’s official documentation mentions that its ACR captures frames every 10ms').
 
-<!-- VISUAL B7: LG's own documentation the paper cites ([Solutions, 2023]), archived copy; or the paper's figure (CC BY 4.0, credit in caption) -->
+![Two traffic charts of an LG TV's traffic to its content-recognition servers over ten minutes. Watching broadcast TV or an HDMI input, it sends a burst of up to about 6,000 bytes every 15 seconds. Idle, or on free streaming channels, apps or screen casting, it sends a small blip about once a minute.](/images/blog/homelab-security-audit/lg-acr-traffic.webp)
+
+_An LG TV's traffic to its content-recognition servers, ten minutes per panel, in the UK with tracking opted in. Top: broadcast TV and an HDMI input. Bottom: idle, free streaming channels, apps and casting. Figure 4a from [Anselmi et al., IMC 2024](https://arxiv.org/abs/2409.06203), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)._
 
 **A good answer:** gadgets live on their own network, reach only what they need, and the ones [Home Assistant](/blog/how-to-get-started-with-home-assistant/) controls locally get no internet. [How to get started with homelab security in 2027](/blog/how-to-get-started-with-homelab-security/) shows how to set that up.
 
