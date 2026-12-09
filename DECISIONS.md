@@ -221,7 +221,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Posts
 
-- 2026-12-09: Prompt blocks in posts get a one-click Copy button in their corner (mockup first). Joe: "1y".
+- 2026-12-09: Prompt blocks in posts keep the one-click Copy button every post code block already gets (BlogPost.astro); Joe said yes to copy buttons on prompts ("1y") before I found they were already there.
 - 2026-12-09: Beginner guides show how the tools wire together (diagrams of what feeds what and which network reaches which), link every tool on first mention, and end each step with a labeled Claude setup prompt; cutting data charts never cuts these. Joe, on the homelab security guide: "how do these all wire up? ... I've asked so many times".
 - 2026-12-09: The homelab security pair's charts are the gadget lookups vs a phone (dot strip) and the findings beeswarm (internet-facing vs home-only apps). Cut: the alert heatmap, the 156-rules flow, the "day one was loud" Wazuh bands and the before/after slope of Joe's fixes, and the prose behind them. A number about Joe's own setup stays only if the reader takes something away to do. Joe: "I have 156 rules in, and 16 can wake me up. What justification could that be for what someone could take away from that? ... It's a meaningless number to anybody." 2FA on GitHub, Cloudflare and Tailscale was already on before the audit.
 
