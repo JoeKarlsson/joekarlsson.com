@@ -173,7 +173,7 @@ Home Assistant]. Ask before running or changing anything.
 
 ## Step 5: Add a tripwire and a quarantine button
 
-<!-- A9: a miner's canary (margin picture, to find) -->
+![A mining foreman in a helmet lamp and breathing gear holds up a small cage with a canary in it.](/images/blog/how-to-get-started-with-homelab-security/miners-canary.webp 'margin: A canary for detecting carbon monoxide, 1928. George McCaa, US Bureau of Mines; Wikimedia Commons, public domain.')
 
 A tripwire is something nothing legitimate ever touches. If anything touches it, something on your network is looking around. It's the alert I trust most: no tuning, and so far no false alarms from my own backups.
 
