@@ -759,7 +759,7 @@ git commit -m "feat: Add blog post - {title}"
 
 Then push, run `npm run deploy`, and curl the live page to confirm (see CLAUDE.md Build & Deploy).
 
-Then run the **`distribute`** skill on the slug (employer crossposts too: it links the canonical URL and discloses the affiliation) and open its plan for Joe. Every post gets one, without asking: it's the dated calendar of social posts, video, HN, communities, curators and the day 2/7/30 checks.
+First agree on the hook with Joe (Joe, 2026-12-09: "let's agree on kind of the angle before we make a distribution plan"): run `/social` through Step 3 for the launch post only (his angle in his words, the draft, the reader review) and get his OK on its post 1. If the post already has a newsletter issue, start from its framing. Then run the **`distribute`** skill on the slug with that approved hook (employer crossposts too: it links the canonical URL and discloses the affiliation) and open its plan for Joe; every row's copy and angle builds on the hook. Every post gets one, without asking: it's the dated calendar of social posts, video, HN, communities, curators and the day 2/7/30 checks.
 
 Then save the live URL to the Wayback Machine (`curl -s -o /dev/null "https://web.archive.org/save/<url>"`), and for an employer crosspost the original's URL too. Researchers cite URLs that later die; an archived copy keeps the citation working.
 

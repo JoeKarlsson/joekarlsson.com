@@ -19,6 +19,10 @@ Read first, every run:
 - **Links Joe sends from his own accounts are tagged** so Plausible names the channel: social (`postiz-schedule.py` adds `?ref=<platform>`), the newsletter (`?ref=newsletter`) and curator pitch emails (`?ref=<curator>`). **Community posts stay untagged**: HN, Reddit, forums and Discord carry a referrer anyway and tags read as marketing there, and permanent entries (awesome lists, directories) get the clean URL.
 - **Nothing affiliate goes to a community** (gift guides read as self-promotion).
 
+## 0. Start from the approved hook
+
+After publishing, the plan is built on the hook Joe already approved for the launch post (`/social` runs first; blog-new Phase 9). Ask for it or read it from the draft in `~/claude-skills/drafts/social/`; if there isn't one, stop and get it first. Every row's copy (HN comment, Reddit body, pitch, social angles) builds on that hook and doesn't invent a new one. Why: on 2026-12-09 the plan set an "alerts, then the push" angle before Joe weighed in, and `/social` followed it into four rejected drafts. Early mode (`--early`, before the post exists) skips this step.
+
 ## 1. Read the piece and name its kind
 
 Read the source in full (frontmatter and body). Name its **kind**, which sets the routing in step 3:
