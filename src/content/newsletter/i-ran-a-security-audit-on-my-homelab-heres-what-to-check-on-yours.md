@@ -1,7 +1,7 @@
 ---
 title: "I Ran a Security Audit on My Homelab. Here's What to Check on Yours"
 seoTitle: 'What to Check in a Homelab Security Audit'
-date: 2027-01-14T08:00:00Z
+date: 2027-01-21T08:00:00Z
 slug: 'i-ran-a-security-audit-on-my-homelab-heres-what-to-check-on-yours'
 description: 'It found two easy paths to root. Neither needed anything clever, only the next hop being open, and both are closed now.'
 recapOf: 'homelab-security-audit'
