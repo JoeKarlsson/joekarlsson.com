@@ -37,10 +37,6 @@ The first time I asked what could reach my lab from the internet, I found two st
 
 Ask that again after every experiment.
 
-## All ten questions, with a prompt for each
-
-[The full post](/blog/homelab-security-audit/) has all ten questions I asked, from which apps let a stranger in without a password to what an AI agent could reach and whether I'd notice a break-in (before this audit, no). Each one ends with a prompt to paste into Claude Code (or any coding agent) and ask about your own lab. The prompts only read and report. The agent will also be confidently wrong sometimes, so treat what it tells you as a lead to check.
-
 ## How I keep the fixes fixed
 
 My containers get rebuilt from code all the time ([why I run them that way](/blog/opentofu-proxmox-immutable-homelab/)). A fix I made by hand would be gone at the next rebuild, and I'd never know. So every fix ships with a check that proves it's still fixed.
@@ -52,5 +48,9 @@ The weekly nuclei scan only reports what's new since last week, so a finding nev
 The checks catch plain bugs too. One found a weekly update job that matched no host and reported success while updating nothing.
 
 No lab-as-code? You can still copy the idea: from outside your network, request each public hostname on a schedule and fail if anything answers without asking for a login.
+
+## What's in the full post
+
+[The full post](/blog/homelab-security-audit/) has all ten questions, each with what it turned up in my lab and a prompt to paste into Claude Code (or any coding agent) and ask about your own. It also has what I cut from this email: a media app with no login whose settings page handed out its API key to anyone who asked, the cheap remote still calling servers that no longer exist, the research showing LG and Samsung TVs send fingerprints of what's on screen, and how I sorted thousands of CVEs down to a short list. The prompts only read and report. The agent will also be confidently wrong sometimes, so treat what it tells you as a lead to check.
 
 <a class="button" href="/blog/homelab-security-audit/">Read all ten questions and their prompts</a>
