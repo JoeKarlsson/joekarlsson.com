@@ -27,7 +27,9 @@ The whole look (colors, type, motion, what Joe has turned down) is on one page: 
    built or changed:
    `npm run diagrams -- <slug> --preview <scratchpad>/<slug>.html`, publish it as an
    artifact, and open it in Firefox (`open -a Firefox <url>`). Iterate until he picks.
-4. **Render**: `npm run diagrams -- <slug>`. It fails on any text that overflows its
+4. **Render**: `npm run diagrams -- <slug>`. It writes to `public/images/blog/<slug>/` only
+   once `src/content/blog/<slug>.md` exists; a slug with no post yet lands in
+   `public/images/projects/<slug>/`, so move a scratch draft in first. It fails on any text that overflows its
    box or the canvas, and on any arrow or callout that runs over text, runs
    through a box or ends buried inside one, naming the part. Fix layout, never the
    check.
