@@ -3,7 +3,7 @@ title: 'How to get started with homelab security in 2027'
 seoTitle: 'Homelab Security for Beginners: 2027 Guide'
 date: 2026-12-22T09:00:00Z # set at publish, a week after the audit post
 slug: 'how-to-get-started-with-homelab-security'
-description: 'How to get started with homelab security, in order: alerts you will see, VLANs, scans, traffic inspection, and a one-tap quarantine on your phone. With a diagram of how the tools connect and a Claude prompt for each step.'
+description: 'Homelab security for beginners, in five steps: phone alerts, VLANs, vulnerability scans, traffic inspection and a one-tap quarantine. A Claude prompt for each.'
 categories: ['Homelab']
 lane: 'story'
 tldr: "Start with alerts, not security tools: an uptime checker that reaches your phone. Then put your gadgets on their own VLAN, scan what you expose, turn on your router's IPS, and set one tripwire. My version ends in a push with a Face ID Quarantine button that moves a misbehaving device onto an empty network."
@@ -13,26 +13,26 @@ faq:
   - question: 'Do I need VLANs for homelab security?'
     answer: 'Not on day one, but they are the easiest big win. Putting smart-home gadgets on their own network means a compromised plug cannot reach your NAS. With no VLAN-capable router, a guest Wi-Fi network for the gadgets is a start.'
   - question: 'Do I need a security agent on every device?'
-    answer: "No. Most of a smart home can not run one. Watch the network instead (your router's IPS, or Suricata on a mirror port) and put agents only on the servers that can take them."
+    answer: "No. Most of a smart home can't run one. Watch the network instead (your router's IPS, or Suricata on a mirror port) and put agents only on the servers that can take them."
   - question: 'Is a Cloudflare tunnel enough to secure a homelab?'
-    answer: 'A tunnel closes inbound ports, which is the right first step. It does nothing about a device that is already inside your network, which is what the rest of this guide is for.'
+    answer: 'No. A tunnel closes inbound ports, which is the right first step. It does nothing about a device that is already inside your network, which is what the rest of this guide is for.'
   - question: 'How much RAM does homelab security monitoring take?'
-    answer: 'My Wazuh, Suricata, OpenCanary and responder containers use about 5.5 GB together, most of it Wazuh. Security Onion asks for 24 GB minimum for a standalone install.'
+    answer: 'As of December 2026, my Wazuh, Suricata, OpenCanary and responder containers use about 5.5 GB together, most of it Wazuh. Security Onion asks for 24 GB minimum for a standalone install.'
   - question: 'Should I run a honeypot at home?'
     answer: 'Run one inside your network, not on the internet. An internal decoy that nothing legitimate touches is a high-signal alarm. An internet-facing honeypot invites attackers to your home IP.'
 ---
 
 I can't keep everything in my homelab patched. What I can do is find out fast when something goes wrong. When a device on my network acts strange, my phone tells me, and one tap quarantines it.
 
-This guide builds that in five steps, starting with alerts. It works on one mini PC as well as a rack. Each step has a beginner version, the version I run, and a prompt you can paste into Claude to help you set it up. Stop at any step and you're still better off than before.
+This homelab security guide builds that in five steps, starting with alerts. It works on one mini PC as well as a rack ([no homelab yet? start here](/blog/how-to-get-started-building-a-homelab-server/)). Each step has a beginner version, the version I run, and a prompt you can paste into Claude to help you set it up. Stop at any step and you're still better off than before.
 
 ## Why I started worrying about my homelab
 
 For years I figured I was too small to be a target. Who would bother with one guy's home server?
 
-But bots don't pick targets. They sweep every address on the internet, looking for admin pages, leaked passwords and old software, and they hit whatever answers. When Unit 42 put weakly protected services on the internet, ["80% of the 320 honeypots were compromised within 24 hours"](https://unit42.paloaltonetworks.com/exposed-services-public-clouds/ 'cite: Unit 42, Palo Alto Networks, November 2021 | quote: 80% of the 320 honeypots were compromised within 24 hours').
+But bots don't pick targets. They sweep every address on the internet, looking for admin pages, leaked passwords and old software, and they hit whatever answers. When Unit 42 put weakly protected services on cloud servers, ["80% of the 320 honeypots were compromised within 24 hours"](https://unit42.paloaltonetworks.com/exposed-services-public-clouds/ 'cite: Unit 42, Palo Alto Networks, November 2021 | quote: 80% of the 320 honeypots were compromised within 24 hours').
 
-Then AI made the sweep cheaper. In late 2025, Anthropic reported an attack where ["the threat actor was able to use AI to perform 80-90% of the campaign"](https://www.anthropic.com/news/disrupting-AI-espionage 'cite: Anthropic, November 13, 2025 | quote: the threat actor was able to use AI to perform 80-90% of the campaign'), and warned that ["less experienced and resourced groups can now potentially perform large-scale attacks of this nature."](https://www.anthropic.com/news/disrupting-AI-espionage 'cite: Anthropic, November 13, 2025')
+Then AI made the sweep cheaper. In November 2025, Anthropic reported an attack where ["the threat actor was able to use AI to perform 80-90% of the campaign"](https://www.anthropic.com/news/disrupting-AI-espionage 'cite: Anthropic, November 13, 2025 | quote: the threat actor was able to use AI to perform 80-90% of the campaign'), and warned that ["Less experienced and resourced groups can now potentially perform large-scale attacks of this nature."](https://www.anthropic.com/news/disrupting-AI-espionage 'cite: Anthropic, November 13, 2025')
 
 And I host public websites from my house. Add the headlines about quantum computers someday breaking the encryption we all rely on, and I stopped feeling small and started feeling exposed.
 
@@ -62,7 +62,7 @@ Here's how the whole setup fits together. Don't worry about the names yet; each 
 | [CrowdSec](https://www.crowdsec.net/)                                                                        | Bans scanners hitting your public sites                  | 4    | Yes    |
 | [Canarytokens](https://canarytokens.org/) or [OpenCanary](https://github.com/thinkst/opencanary)             | A tripwire nothing legitimate touches                    | 5    | Yes    |
 
-One assumption before step 1: the front door is shut. Nothing port-forwarded that doesn't need to be. Remote access goes over [Tailscale](https://tailscale.com/), [WireGuard](https://www.wireguard.com/) or a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/). All my public sites go through one tunnel, so my router has zero open ports. If yours has a pile of forwards, close them tonight.
+One assumption before step 1: the front door is shut. Nothing port-forwarded that doesn't need to be. Remote access goes over [Tailscale](https://tailscale.com/), [WireGuard](https://www.wireguard.com/) or a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/networks/connectors/cloudflare-tunnel/). All my public sites go through one tunnel, so my router has zero open ports. If yours has a pile of forwards, close them tonight. Tunnels pile up too: [my audit found two old ones going around my proxy](/blog/homelab-security-audit/#1-what-can-reach-my-homelab-from-the-internet).
 
 ## Step 1: Set up alerts before any security tool
 
@@ -72,7 +72,7 @@ The smallest version takes an afternoon:
 
 1. Install an uptime checker: [Uptime Kuma](https://github.com/louislam/uptime-kuma) if you want a web page, [Gatus](https://github.com/TwiN/gatus) if you like config files.
 2. Point it at your services.
-3. Send its alerts to [Home Assistant's phone notifications](https://companion.home-assistant.io/docs/notifications/notifications-basic/) or to email.
+3. Send its alerts to [Home Assistant's](/blog/how-to-get-started-with-home-assistant/) [phone notifications](https://companion.home-assistant.io/docs/notifications/notifications-basic/) or to email.
 
 When something goes down, your phone buzzes.
 
@@ -153,7 +153,7 @@ Most of a house is gadgets that can't run security software: the TV, the speaker
 
 **The beginner version:** turn on your router's IPS. UniFi has one, [OPNsense's is built on Suricata](https://docs.opnsense.org/manual/ips.html 'cite: OPNsense documentation, Intrusion Prevention System'), and pfSense has Suricata and [Snort](https://www.snort.org/) packages.
 
-**Mine:** my switch copies its traffic onto a spare port, a cable carries that copy to a server, and [Suricata](https://suricata.io/) reads it. Suricata sends its alerts to [Wazuh](https://wazuh.com/), which also watches my servers, my router's logs and CrowdSec's bans. Wazuh is the one place security alerts collect, and it decides what's serious. Attackers from outside get banned on their own. Only the tripwire in step 5 pages me.
+**Mine:** my switch copies its traffic onto a spare port, a cable carries that copy to a server, and [Suricata](https://suricata.io/) reads it. Suricata sends its alerts to [Wazuh](https://wazuh.com/), which also watches my servers, my router's logs and CrowdSec's bans. Wazuh is the one place security alerts collect, and it decides what's serious. Attackers from outside get banned on their own. Of the security tools, only the tripwire in step 5 pages me.
 
 So you don't need an agent on every machine. The gadgets never get one; the network watches them instead.
 
@@ -175,7 +175,7 @@ Home Assistant]. Ask before running or changing anything.
 
 <!-- A9: a miner's canary (margin picture, to find) -->
 
-A tripwire is something nothing legitimate ever touches. If anything touches it, something on your network is looking around. It's the alert I trust most: no tuning, no false alarms from my own backups.
+A tripwire is something nothing legitimate ever touches. If anything touches it, something on your network is looking around. It's the alert I trust most: no tuning, and so far no false alarms from my own backups.
 
 **The beginner version** is [Canarytokens](https://canarytokens.org/), free from Thinkst: a fake file, URL or API key that emails you when someone opens it. Drop one named `passwords.xlsx` on your NAS and you have a tripwire in five minutes. For the button, block the device in your router, Pi-hole or AdGuard by hand.
 
@@ -194,7 +194,7 @@ Here's how mine ends an alert:
 
 I stay in the loop on purpose. An automatic quarantine that guesses wrong turns off your cameras or your lights. I tested it on my own laptop: tap Quarantine, the laptop drops off Wi-Fi, comes back on the Quarantine network and can't load a website. Tap Release and it's back within a minute.
 
-You don't need an automation platform for this. The open-source ones wanted 8 to 16 GB of RAM to do two jobs, so mine is a short Python script that calls tools I already run.
+You don't need an automation platform for this. The open-source ones I looked at, Shuffle and Tracecat, wanted 8 to 16 GB of RAM to do two jobs, so mine is a short Python script that calls tools I already run.
 
 **Prompt: build a tripwire and a quarantine button**
 
@@ -211,7 +211,7 @@ running anything.
 ## Where to start this weekend
 
 1. **Alerts (hear about it).** One uptime check that reaches your phone.
-2. **A wall for the gadgets (see it).** Their own VLAN, or a guest Wi-Fi network.
+2. **A wall for the gadgets.** Their own VLAN, or a guest Wi-Fi network, plus the daily new-device list (see it).
 3. **One tripwire (cut it off).** A Canarytoken on your NAS, and know which button you'd press to cut a device off.
 
 No Wazuh, no Suricata yet. Those come later, if you'll read what they send you.

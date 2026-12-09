@@ -19,7 +19,7 @@ const GRAY = '#8a8a8a';
 const LO = 0;
 const HI = Math.log10(2000);
 
-export const alt = `Beeswarm on a log scale of fixable high and critical findings per app, one dot per app, Docker images only. ${PUBLIC.length} scanned apps that answer the internet hold ${fmt(sum(PUBLIC))} findings (${pct(PUBLIC)}%); ${HOME.length} apps reachable only from home hold ${fmt(sum(HOME))} (${pct(HOME)}%). The internet-facing row is the short list to fix first. A finding is one fixable CVE in one package of one image; three internet-facing apps outside Docker weren't scanned.`;
+export const alt = `Beeswarm on a log scale of fixable high and critical findings per app, one dot per app, Docker images only. ${PUBLIC.length} scanned apps that answer the internet held ${fmt(sum(PUBLIC))} findings (${pct(PUBLIC)}%); ${HOME.length} apps reachable only from home held ${fmt(sum(HOME))} (${pct(HOME)}%). The internet-facing row is the short list to fix first. A finding is one fixable CVE in one package of one image.`;
 
 // Place dots largest first, each as close to the row's center line as it fits without overlap
 function swarm(vals, X, cy, r) {
@@ -118,15 +118,9 @@ export const desktop = {
 				size: 13,
 			},
 		);
-		f.note(
-			16,
-			402,
-			'critical CVE in one package of one image. Three internet-facing apps run outside Docker',
-			{
-				size: 13,
-			},
-		);
-		f.note(16, 420, "and weren't scanned; two home apps had no findings.", { size: 13 });
+		f.note(16, 402, 'critical CVE in one package of one image. Two home apps had no findings.', {
+			size: 13,
+		});
 	},
 };
 
@@ -139,7 +133,6 @@ export const phone = {
 		f.note(12, 418, 'Trivy scan of my running Docker images,', { size: 13 });
 		f.note(12, 436, 'Dec 5, 2026. A finding: one fixable high or', { size: 13 });
 		f.note(12, 454, 'critical CVE in one package of one image.', { size: 13 });
-		f.note(12, 472, '3 internet-facing apps outside Docker', { size: 13 });
-		f.note(12, 490, "weren't scanned; 2 home apps had no findings.", { size: 13 });
+		f.note(12, 472, '2 home apps had no findings.', { size: 13 });
 	},
 };

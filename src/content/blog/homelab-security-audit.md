@@ -4,18 +4,20 @@ seoTitle: 'Homelab Security Audit: What to Check'
 shareTitle: "I ran a security audit on my homelab. Here's what to check on yours."
 date: 2026-12-15T09:00:00Z # set at publish
 slug: 'homelab-security-audit'
-description: 'The ten questions from my homelab security audit, what each one turned up, and a read-only Claude prompt to ask each one about your own setup.'
+description: 'A homelab security audit in ten questions: what each one turned up in my lab, and a read-only Claude prompt that asks the same question about your own setup.'
 categories: ['Homelab']
-tldr: "Being small doesn't keep a homelab off the scanners. My audit found two paths to root, each made of settings that looked harmless alone: gadgets beside servers that took root passwords, and an internet-facing app in a privileged container. A path to root is often a few small misconfigurations lined up, so check what each one connects to, and give every fix a check that warns if it comes back."
+tldr: 'My audit found two paths to root, each made of settings that looked harmless alone: gadgets beside servers that took root passwords, and an internet-facing app in a privileged container. A path to root is often a few small misconfigurations lined up, so check what each one connects to, and give every fix a check that warns if it comes back.'
 faq:
   - question: 'Is a small homelab really a target for hackers?'
-    answer: "Yes. Scanners don't pick targets by size; they try every address. In Unit 42's 2021 study, 80% of 320 honeypots exposed on the internet were compromised within 24 hours."
+    answer: "Yes. Scanners don't pick targets by size; they try every address. In Unit 42's 2021 study, 80% of 320 cloud honeypots with weak passwords were compromised within 24 hours."
   - question: 'How do I start a homelab security audit?'
     answer: 'Start with what can reach your lab from the internet, then which apps skip logins, then how you log in to your servers. Those three cover the ways in. After that, check what a compromised container or gadget could reach next.'
   - question: 'Can I use Claude or another AI agent to audit my homelab?'
     answer: 'Yes, for reading configs and logs and pointing out problems. Tell it to change nothing, and check what it reports, because it makes confident mistakes. Think about what the agent itself can reach before you hand it your repo.'
+  - question: 'How long does a homelab security audit take?'
+    answer: 'Mine took three weeks, with Claude reading configs and logs. The first three questions (what the internet can reach, which apps skip logins, how your servers accept SSH) fit in a weekend.'
   - question: 'Which CVEs should I fix first in a homelab?'
-    answer: 'The ones on services that face the internet, and the ones on a path from an untrusted device to root. A scanner will list thousands; most sit on packages nothing exposes.'
+    answer: 'Fix the ones on services that face the internet first, then the ones on a path from an untrusted device to root. A scanner will list thousands; most sit on packages nothing exposes.'
 ---
 
 My homelab had two easy paths to root.
@@ -23,28 +25,28 @@ My homelab had two easy paths to root.
 - Cheap smart-home gadgets sat on the same network as servers that let root log in with a password.
 - A media server I reach from outside the house ran in a privileged container, so one bug in it would have been root on its host.
 
-None of those settings looked dangerous on its own. Lined up, they were a way in. I found both in a three-week security audit of my own setup, with Claude helping me run it.
+None of those settings looked dangerous on its own, but lined up they were a way in. I found both in a three-week homelab security audit of my own setup, with Claude helping me run it. Both are closed now, and a daily check warns me if either comes back.
 
-For years I figured I was too small to be a target. But scanners sweep the whole internet, and they don't care who owns an address. When Unit 42 put honeypots on the public internet, ["80% of the 320 honeypots were compromised within 24 hours"](https://unit42.paloaltonetworks.com/exposed-services-public-clouds/ 'cite: Unit 42, November 2021'). AI is making it cheaper to exploit whatever a scan finds. I wanted to find my own mistakes before a scanner did.
+Scanners sweep every address, whoever owns it, and [AI is making it cheaper to exploit what they find](https://www.anthropic.com/news/disrupting-AI-espionage 'cite: Anthropic, November 13, 2025'). I wanted to find my own mistakes before one did.
 
-I'm not a security researcher, and most of this I learned in those three weeks. You don't need a security background to follow along.
+Most of this I learned in those three weeks, and you don't need a security background to follow along.
 
 ## The ten questions
 
-What I asked, what each question turned up, and where it stands now: Each question below has the full story and a prompt to ask it about your own lab.
+What I asked, what each question turned up, and where it stands as of December 2026. Each question below has the full story and a prompt to ask it about your own lab.
 
-| #   | Question                                                                                                                  | What I found                           | Now                  |
-| --- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------------- |
-| 1   | [What can reach my homelab from the internet?](#1-what-can-reach-my-homelab-from-the-internet)                            | Two old tunnels around my proxy        | Deleted              |
-| 2   | [Which apps let a stranger in without a password?](#2-which-of-my-apps-would-let-a-stranger-in-without-a-password)        | An app with no login; demo users       | Fixed                |
-| 3   | [Could someone guess their way onto my servers?](#3-could-someone-log-in-to-my-servers-with-a-guessed-password)           | Root logins by password                | Keys only            |
-| 4   | [If one container gets hacked, what can it reach?](#4-if-one-container-gets-hacked-can-it-reach-the-rest-of-my-homelab)   | Two paths to root                      | Both broken          |
-| 5   | [Where are my passwords and keys lying around?](#5-where-are-my-passwords-and-keys-lying-around)                          | Old copies holding keys                | Cleaned up           |
-| 6   | [What could an AI agent do here?](#6-what-could-an-ai-agent-do-with-access-to-my-homelab)                                 | My agent could reach almost everything | Guarded by hooks     |
-| 7   | [What can the cheap gadgets reach?](#7-what-can-the-cheap-iot-gadgets-on-my-network-reach)                                | Gadgets beside my servers              | Ongoing              |
-| 8   | [Which outdated software matters?](#8-which-of-my-outdated-software-actually-matters)                                     | Thousands of findings                  | Sorted, working down |
-| 9   | [What would a stolen login get someone?](#9-if-someone-stole-my-github-cloudflare-or-tailscale-login-what-would-they-get) | Accounts without 2FA                   | Ongoing              |
-| 10  | [Would I notice a break-in?](#10-would-i-even-notice-if-something-got-in)                                                 | No                                     | Yes, now             |
+| #   | Question                                                                                                                  | What I found                           | Now                |
+| --- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------------ |
+| 1   | [What can reach my homelab from the internet?](#1-what-can-reach-my-homelab-from-the-internet)                            | Two old tunnels around my proxy        | Deleted            |
+| 2   | [Which apps let a stranger in without a password?](#2-which-of-my-apps-would-let-a-stranger-in-without-a-password)        | An app with no login; demo users       | Fixed              |
+| 3   | [Could someone guess their way onto my servers?](#3-could-someone-log-in-to-my-servers-with-a-guessed-password)           | Root logins by password                | Keys only          |
+| 4   | [If one container gets hacked, what can it reach?](#4-if-one-container-gets-hacked-can-it-reach-the-rest-of-my-homelab)   | Two paths to root                      | Both broken        |
+| 5   | [Where are my passwords and keys lying around?](#5-where-are-my-passwords-and-keys-lying-around)                          | Old copies holding keys                | Cleaned up         |
+| 6   | [What could an AI agent do here?](#6-what-could-an-ai-agent-do-with-access-to-my-homelab)                                 | My agent could reach almost everything | Guarded by hooks   |
+| 7   | [What can the cheap gadgets reach?](#7-what-can-the-cheap-iot-gadgets-on-my-network-reach)                                | Gadgets beside my servers              | Own network        |
+| 8   | [Which outdated software matters?](#8-which-of-my-outdated-software-actually-matters)                                     | Thousands of findings                  | Exposed apps first |
+| 9   | [What would a stolen login get someone?](#9-if-someone-stole-my-github-cloudflare-or-tailscale-login-what-would-they-get) | Accounts I'd never audited             | Daily change check |
+| 10  | [Would I notice a break-in?](#10-would-i-even-notice-if-something-got-in)                                                 | No                                     | Yes, now           |
 
 ### How to use the prompts
 
@@ -101,7 +103,7 @@ No repo? Paste your `docker compose` files.
 
 Machines at the heart of my lab let root log in over SSH with a password. Wazuh's hardening checklist flagged them, and they take keys only now. A few smaller boxes took SSH passwords too, until the same week.
 
-None of that SSH was open to the internet, so the risk wasn't bots. It was the first hop of my first path: anything already on the network, like a hacked plug, can guess passwords as fast as it likes.
+None of that SSH was open to the internet. The risk was the first hop of my first path: anything already on the network, like a hacked plug, can guess passwords as fast as it likes.
 
 **A good answer:** your servers only accept SSH keys, never passwords; root can't log in with a password at all; and you know who or what every key in `authorized_keys` belongs to.
 
@@ -126,7 +128,7 @@ A few other containers ran privileged too. All but one run unprivileged now, so 
 
 ![Paper collage on black: a power plug tips a row of five dominoes that fall all the way into a rack server. They stand back up, a hand plucks the middle one, and the next run stops at the gap. ONE PATH.](/images/blog/homelab-security-audit/one-path.svg)
 
-When you find a weak spot, check what it connects to before you decide how much it matters. Breaking one hop breaks the whole path.
+When you find a weak spot, check what it connects to before you decide how much it matters, since breaking one hop breaks the whole path.
 
 **A good answer:** containers run unprivileged, nothing mounts the Docker socket it doesn't need, and each container reaches only what its job needs.
 
@@ -144,7 +146,7 @@ No repo? Paste the output of `docker inspect` for each container, plus your comp
 
 ## 5. Where are my passwords and keys lying around?
 
-The secrets I'd put in the right place were fine. The problem was every copy:
+The secrets I'd put in the right place were fine. Copies of them were lying around:
 
 - Two services still had hand-made copies of their settings files, holding API keys and logins.
 - An old copy of a script had a network password typed into it.
@@ -167,9 +169,9 @@ No agent handy? [gitleaks](https://github.com/gitleaks/gitleaks) does most of th
 
 ## 6. What could an AI agent do with access to my homelab?
 
-Claude Code helped me run this audit from my infrastructure repo, and it's the reason three weeks was enough. It also has more access than anything else in the house: from that repo it can SSH into my hosts and read the credential files the services use.
+Claude Code helped me run this audit from my infrastructure repo, and it's the reason three weeks was enough. During the audit it had more access than anything else in the house: from that repo it could SSH into my hosts and read the credential files the services use, because reading everything was the job.
 
-What keeps it in line is hooks that refuse risky commands, and a rule that every change goes through code and tests. During the audit its access was about as wide as mine, since reading everything was the job.
+What keeps it in line is hooks that refuse risky commands, and a rule that every change goes through code and tests.
 
 An attacker's agent that lands in one of your containers does the same thing mine does: reads everything it can reach. Ask this question about both.
 
@@ -189,13 +191,13 @@ I can't vet the firmware in a cheap smart plug, and I can't update most of it. S
 
 The question runs the other way too: what do they send out?
 
-A cheap IR remote of mine asks for its maker's servers every few seconds, all day. Those names don't exist anymore, so every lookup fails and it asks again. Gadgets outlive their makers' servers. If a name like that ever answers again, whoever controls it gets every gadget still asking.
+A cheap IR remote of mine asked for its maker's servers every few seconds, all day. Those names don't exist anymore, so every lookup failed and it asked again. If a name like that ever answers again, whoever controls it gets every gadget still asking.
 
-Name-brand gear isn't much better. Researchers at IMC 2024 found smart TVs from LG and Samsung capturing what's on screen and sending fingerprints of it home, and [LG's own documentation says its content recognition "captures frames every 10ms"](https://arxiv.org/html/2409.06203 'cite: Anselmi et al., IMC 2024, quoting LG | quote: LG’s official documentation mentions that its ACR captures frames every 10ms').
+Name-brand gear isn't much better. Researchers at IMC 2024 found smart TVs from LG and Samsung sending traffic that matches fingerprints of what's on screen, and [LG's own documentation says its content recognition "captures frames every 10ms"](https://arxiv.org/html/2409.06203 'cite: Anselmi et al., IMC 2024, quoting LG | quote: LG’s official documentation mentions that its ACR captures frames every 10ms').
 
 <!-- VISUAL B7: LG's own documentation the paper cites ([Solutions, 2023]), archived copy; or the paper's figure (CC BY 4.0, credit in caption) -->
 
-**A good answer:** gadgets live on their own network, reach only what they need, and the ones Home Assistant controls locally get no internet. [How to get started with homelab security in 2027](/blog/how-to-get-started-with-homelab-security/) shows how to set that up.
+**A good answer:** gadgets live on their own network, reach only what they need, and the ones [Home Assistant](/blog/how-to-get-started-with-home-assistant/) controls locally get no internet. [How to get started with homelab security in 2027](/blog/how-to-get-started-with-homelab-security/) shows how to set that up.
 
 **Prompt: find gadgets talking where they shouldn't**
 
@@ -211,7 +213,7 @@ No DNS log? Export your router's client list, or Pi-hole's or AdGuard's query lo
 
 My first Trivy scan of my running images found thousands of fixable high and critical findings. A number like that is useless until you sort it.
 
-![Beeswarm on a log scale of fixable high and critical findings per app, one dot per app, Docker images only. 6 scanned apps that answer the internet hold 742 findings (15%); 36 apps reachable only from home hold 4,358 (85%). The internet-facing row is the short list to fix first. A finding is one fixable CVE in one package of one image; three internet-facing apps outside Docker weren't scanned.](/images/blog/homelab-security-audit/findings-by-exposure.svg)
+![Beeswarm on a log scale of fixable high and critical findings per app, one dot per app, Docker images only. 6 scanned apps that answer the internet held 742 findings (15%); 36 apps reachable only from home held 4,358 (85%). The internet-facing row is the short list to fix first. A finding is one fixable CVE in one package of one image.](/images/blog/homelab-security-audit/findings-by-exposure.svg)
 
 Two sorts did most of the work:
 
@@ -235,7 +237,7 @@ No scanner yet? Run `trivy image <name>` on each image you expose and paste the 
 
 A lot. My GitHub holds the code that builds every container. Cloudflare holds my DNS and the tunnel. Tailscale is the way into the house. These accounts are part of the lab, and I'd never audited them like it.
 
-Those three already had 2FA. My password manager's audit found plenty of other logins without it, though, and some were accounts that matter. I'm working through that list now, email and money first.
+Those three already had 2FA.
 
 A daily check also compares those three accounts against a baseline and warns me about new keys, devices or webhooks, which is what a takeover would add.
 
@@ -253,7 +255,7 @@ Read only: don't change, restart or connect to anything.
 
 Before this audit, no. CrowdSec banned scanners at the edge and every container sent its logs to Loki, but nothing watched what happened on each machine or inside my network. A hacked gadget scanning its neighbors would have gone unnoticed.
 
-The other nine questions are about keeping people out. This one is about what happens when that fails. Now a decoy device pages me the moment anything touches it, and one tap on my phone moves a misbehaving device onto an empty quarantine network. How I built that, step by step, is in [How to get started with homelab security in 2027](/blog/how-to-get-started-with-homelab-security/).
+The other nine questions keep people out; this one assumes they got in. Now a tripwire, a decoy device nothing legitimate touches, pages me the moment anything touches it, and one tap on my phone moves a misbehaving device onto an empty Quarantine network. How I built that, step by step, is in [How to get started with homelab security in 2027](/blog/how-to-get-started-with-homelab-security/).
 
 **A good answer:** something tells you within minutes, somewhere you'll see it, and you can cut the device off.
 
@@ -284,4 +286,4 @@ The checks catch plain bugs too. One found a weekly update job that matched no h
 
 ## What's next
 
-I'm not done. Some fixes wait on upstream updates, and some wait on free weekends. Neither path to root is open anymore, and the checks will tell me if anything I've fixed comes back.
+I'm not done. Neither path to root is open anymore, and the checks will tell me if anything I've fixed comes back.
