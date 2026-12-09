@@ -1,5 +1,19 @@
-import { describe, expect, it } from 'vitest';
-import { confirmedLicense } from '../scripts/commons-search.mjs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { confirmedLicense, getJson } from '../scripts/commons-search.mjs';
+
+describe('getJson', () => {
+	afterEach(() => vi.unstubAllGlobals());
+
+	it('throws on a MediaWiki error sent with a 200, so a rate limit never reads as no photos', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () =>
+				Response.json({ error: { code: 'maxlag', info: 'Waiting for a database server' } }),
+			),
+		);
+		await expect(getJson({ action: 'query' })).rejects.toThrow('maxlag');
+	});
+});
 
 describe('confirmedLicense', () => {
 	it('finds public-domain and CC0 templates, nested in PD-art or self too', () => {

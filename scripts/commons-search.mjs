@@ -20,12 +20,15 @@ export function confirmedLicense(wikitext) {
 	return wikitext.match(FREE_TEMPLATE)?.[1] ?? null;
 }
 
-async function getJson(params) {
+export async function getJson(params) {
 	const response = await fetch(`${API}?${new URLSearchParams({ format: 'json', ...params })}`, {
 		headers: HEADERS,
 	});
 	if (!response.ok) throw new Error(`Commons API ${response.status} for ${params.action}`);
-	return response.json();
+	const data = await response.json();
+	// MediaWiki reports errors such as maxlag with a 200; without this they read as "no photos found"
+	if (data.error) throw new Error(`Commons API error ${data.error.code}: ${data.error.info}`);
+	return data;
 }
 
 async function search(query, minWidth) {
