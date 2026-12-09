@@ -49,8 +49,6 @@ The checks catch plain bugs too. One found a weekly update job that matched no h
 
 No lab-as-code? You can still copy the idea: from outside your network, request each public hostname on a schedule and fail if anything answers without asking for a login.
 
-## What's in the full post
-
-[The full post](/blog/homelab-security-audit/) has all ten questions, each with what it turned up in my lab and a prompt to paste into Claude Code (or any coding agent) and ask about your own. It also has what I cut from this email: a media app with no login whose settings page handed out its API key to anyone who asked, the cheap remote still calling servers that no longer exist, the research showing LG and Samsung TVs send fingerprints of what's on screen, and how I sorted thousands of CVEs down to a short list. The prompts only read and report. The agent will also be confidently wrong sometimes, so treat what it tells you as a lead to check.
+[The full post](/blog/homelab-security-audit/) has all ten questions, each with a prompt you can paste into Claude Code to check your own lab, from the media app that handed out its API key to anyone who asked to the research on smart TVs that fingerprint what's on screen.
 
 <a class="button" href="/blog/homelab-security-audit/">Read all ten questions and their prompts</a>
