@@ -17,7 +17,7 @@ describe('Caddyfile', () => {
 	// Caddy matches the request path, not the index.html it serves, so a matcher of
 	// only `*.html /` left every /about/-style page without Cache-Control: browsers
 	// then guess a freshness and can keep HTML whose hashed CSS a deploy deleted.
-	it('sends no-cache on every page URL, directories included', () => {
+	it('sends the page cache headers on every page URL, directories included', () => {
 		const patterns =
 			caddyfile
 				.match(/^\s*@html path (.+)$/m)?.[1]
@@ -27,6 +27,15 @@ describe('Caddyfile', () => {
 			(path) => !patterns.some((pattern) => caddyPathMatches(pattern, path)),
 		);
 		expect(uncovered).toEqual([]);
+	});
+
+	// The edge keeps pages through a homelab outage only if stale-if-error survives:
+	// Cloudflare drops it next to no-cache, must-revalidate or s-maxage.
+	it('lets Cloudflare serve cached pages while the origin is down', () => {
+		const edge = caddyfile.match(/header @html Cloudflare-CDN-Cache-Control "([^"]+)"/)?.[1] ?? '';
+		expect(edge).toMatch(/(^|, )max-age=[1-9]\d*/);
+		expect(edge).toMatch(/stale-if-error=[1-9]\d*/);
+		expect(edge).not.toMatch(/no-cache|no-store|must-revalidate|s-maxage|proxy-revalidate/);
 	});
 
 	// Modern Web Guidance, security: violations (and deprecation and crash reports, through the

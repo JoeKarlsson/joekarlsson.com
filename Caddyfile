@@ -231,11 +231,14 @@
 	}
 	header @static Cache-Control "public, max-age=2592000"
 
-	# HTML pages: always revalidate with origin to prevent stale cache
-	# This ensures users always get fresh HTML that references current CSS/JS hashes
-	# - no-cache: must revalidate before using cached copy
-	# - s-maxage=0: CDNs must not cache (prevents the HTML/CSS mismatch bug)
-	# - must-revalidate: treat stale responses as errors
+	# HTML pages. Browsers revalidate every time (no-cache), so they never keep HTML
+	# whose hashed CSS a deploy deleted. Cloudflare's edge keeps a copy for a day and
+	# serves it for up to 30 days while the origin errors, so a homelab outage leaves
+	# cached pages up (2026-12-10 power cut). Cloudflare strips its own header before
+	# the browser; a Cache Rule makes HTML cacheable only when this header is present,
+	# and deploy.sh purges each changed page. stale-if-error is ignored next to
+	# no-cache, must-revalidate or s-maxage in the same header, and with Always Online on.
 	@html path *.html */
-	header @html Cache-Control "no-cache, s-maxage=0, must-revalidate"
+	header @html Cache-Control "no-cache"
+	header @html Cloudflare-CDN-Cache-Control "max-age=86400, stale-if-error=2592000"
 }
