@@ -9,7 +9,7 @@ Organizer uploads often leave Joe's name out of the title and put it only in the
 descriptions. Candidates come from name searches plus every upload on his employers' channels;
 each one not already known is fetched in full and kept when its title or description names him.
 
-Known (skipped): src/data/talk-videos.json, talks.ts, shorts.ts, the NAS's _metadata/downloaded.txt
+Known (skipped): src/data/talk-videos.json, talks.ts, shorts.ts, coverage.ts, the NAS's _metadata/downloaded.txt
 and video-index.jsonl, and every YouTube link in the skill's rejected.md. Prints each hit as
 `id | channel | upload date | title` with the sentence that names him, and writes them all to --out.
 The name match is loose on purpose (other Joe Karlssons exist): every hit still needs a look.
@@ -26,8 +26,9 @@ NAS_META = '/volume1/data/media/My Videos/_metadata'
 SKILL = Path(__file__).resolve().parent.parent
 JOE = re.compile(r'joe\s*karl?s+on|joekarlsson', re.I)
 YOUTUBE_ID = re.compile(r'(?:youtu\.be/|[?&]v=)([\w-]{11})')
-# His project sites; joekarlsson.com/.io/.dev, github.com/JoeKarlsson and the Substack already match JOE
-PROJECTS = ['bechdel.io', 'cropart.com']
+# His project sites; joekarlsson.com/.io/.dev, github.com/JoeKarlsson and the Substack already match JOE.
+# Not cropart.com: it's the crop-art community's site, and cropart.com.br a Brazilian publisher
+PROJECTS = ['bechdel.io']
 
 EMPLOYERS = ['CloudQuery', 'env0', 'Tinybird', 'SingleStore', 'MongoDB', 'CData', 'Best Buy', 'DevLeague']
 FORMATS = ['webinar', 'podcast', 'livestream', 'interview', 'demo', 'talk', 'panel', 'workshop', 'conference']
@@ -58,7 +59,9 @@ def known_ids():
 		ids |= set(re.findall(r"['\"]([\w-]{11})['\"]", Path(f).read_text()))
 	ids |= {l.split()[1] for l in nas_text('downloaded.txt').splitlines() if l.startswith('youtube ')}
 	ids |= {json.loads(l).get('id') for l in nas_text('video-index.jsonl').splitlines() if l.strip()}
-	ids |= set(YOUTUBE_ID.findall((SKILL / 'rejected.md').read_text()))
+	# Videos already on /featured as coverage, and leads already turned down
+	for f in (Path('src/data/coverage.ts'), SKILL / 'rejected.md'):
+		ids |= set(YOUTUBE_ID.findall(f.read_text()))
 	return ids
 
 
