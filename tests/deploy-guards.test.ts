@@ -171,6 +171,12 @@ describe('deploy.sh lock', () => {
 		expect(run.stdout).toContain('TOOK');
 		expect(run.lockLeft).toBe(false);
 	});
+
+	// curl already prints 000 for %{http_code} when it can't connect, so a fallback
+	// `|| echo "000"` reported a down route as "returned 000000"
+	it("keeps curl's own 000 when a smoke-checked route cannot connect", () => {
+		expect(deploy).not.toMatch(/%\{http_code\}[^\n]*\|\| echo "000"/);
+	});
 });
 
 describe('.gitignore', () => {
