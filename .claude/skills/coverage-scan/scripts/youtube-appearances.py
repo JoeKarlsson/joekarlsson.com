@@ -14,6 +14,11 @@ and video-index.jsonl, and every YouTube link in the skill's rejected.md. Prints
 `id | channel | upload date | title` with the sentence that names him, and writes them all to --out.
 The name match is loose on purpose (other Joe Karlssons exist): every hit still needs a look.
 
+Reading each description is the slow part (2,345 videos took about 6 hours in Dec 2026, YouTube
+throttling every batch), and nearly all of them never mention him. Each video read and found
+not to name or cite him goes in CLEARED as the scan runs, so the next scan, or a rerun after
+a stopped one, reads only videos it hasn't seen.
+
 A video can also cite his work without naming him: a description linking a project site or an
 employer post he wrote (each crosspost's canonicalUrl). Those hits are marked `cites`; they're
 coverage leads for coverage.ts, not appearances for talks.ts.
@@ -24,6 +29,7 @@ from pathlib import Path
 NAS = ['ssh', '-o', 'BatchMode=yes', '-p', '24', 'joeKarlsson@192.168.0.182']
 NAS_META = '/volume1/data/media/My Videos/_metadata'
 SKILL = Path(__file__).resolve().parent.parent
+CLEARED = Path.home() / '.local/state/coverage-scan/youtube-cleared.txt'
 JOE = re.compile(r'joe\s*karl?s+on|joekarlsson', re.I)
 YOUTUBE_ID = re.compile(r'(?:youtu\.be/|[?&]v=)([\w-]{11})')
 # His project sites; joekarlsson.com/.io/.dev, github.com/JoeKarlsson and the Substack already match JOE.
@@ -99,7 +105,10 @@ def main():
 	args = parser.parse_args()
 
 	known = known_ids()
-	print(f'{len(known)} known videos', flush=True)
+	CLEARED.parent.mkdir(parents=True, exist_ok=True)
+	cleared = set(CLEARED.read_text().split()) if CLEARED.exists() else set()
+	print(f'{len(known)} known videos, {len(cleared)} read before and cleared', flush=True)
+	known |= cleared
 	queries = ['"Joe Karlsson"', 'Joe Karlson'] + [f'Joe Karlsson {w}' for w in EMPLOYERS + FORMATS + TOPICS]
 	# YouTube search reads descriptions, so a description that only links his sites turns up too
 	queries += ['"joekarlsson.com"', '"joekarlsson.io"', '"github.com/JoeKarlsson"', 'JoeKarlsson1']
@@ -118,7 +127,9 @@ def main():
 	found, unreadable, ids = [], [], list(candidates)
 	for i in range(0, len(ids), 25):
 		batch = ids[i:i + 25]
+		print(f'  batch {i // 25 + 1} of {-(-len(ids) // 25)}', flush=True)
 		infos = full_metadata(batch)
+		clear = []
 		for v in batch:
 			info = infos.get(v)
 			if not info:
@@ -129,6 +140,7 @@ def main():
 			if not m:
 				m, kind = cites.search(text), 'cites'
 			if not m:
+				clear.append(v)
 				continue
 			hit = {'id': v, 'kind': kind, 'channel': info.get('channel'), 'date': info.get('upload_date'),
 				'title': info.get('title'), 'duration': info.get('duration_string'),
@@ -136,6 +148,8 @@ def main():
 			found.append(hit)
 			print(f"  {v} | {kind} | {hit['channel']} | {hit['date']} | {hit['title']}\n      {hit['match']}", flush=True)
 		Path(args.out).write_text(json.dumps(found, indent=1))
+		with CLEARED.open('a') as f:
+			f.writelines(f'{v}\n' for v in clear)
 	print(f'done: {len(found)} name or cite Joe; {len(unreadable)} unreadable (private, removed or blocked): {" ".join(unreadable)}')
 
 
