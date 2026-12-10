@@ -232,7 +232,7 @@
 	header @static Cache-Control "public, max-age=2592000"
 
 	# HTML pages. Browsers revalidate every time (no-cache), so they never keep HTML
-	# whose hashed CSS a deploy deleted. Cloudflare's edge keeps a copy for a day and
+	# whose hashed CSS a deploy deleted. Cloudflare's edge keeps a copy for a week and
 	# serves it for up to 30 days while the origin errors, so a homelab outage leaves
 	# cached pages up (2026-12-10 power cut). Cloudflare strips its own header before
 	# the browser; a Cache Rule makes HTML cacheable only when this header is present,
@@ -240,5 +240,5 @@
 	# no-cache, must-revalidate or s-maxage in the same header, and with Always Online on.
 	@html path *.html */
 	header @html Cache-Control "no-cache"
-	header @html Cloudflare-CDN-Cache-Control "max-age=86400, stale-if-error=2592000"
+	header @html Cloudflare-CDN-Cache-Control "max-age=604800, stale-if-error=2592000"
 }
