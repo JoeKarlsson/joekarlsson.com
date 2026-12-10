@@ -16,7 +16,7 @@ Read `DESIGN.md` before any visual change; update it (and `brand/PINK-SCRIBBLE.m
 
 ```bash
 npm run build      # Build static site to ./dist/ (local dev/preview only)
-npm run dev:url    # URL of a dev server serving THIS checkout (starts one; refuses another checkout's)
+npm run dev:url    # URL of a dev server serving THIS checkout (starts one; refuses another checkout's). Astro detaches it: run `npx astro dev stop` in this checkout before you finish
 npm run deploy     # Build + deploy via OpenTofu (tofu apply) + purge Cloudflare cache
 ./deploy.sh        # Same as npm run deploy (called directly)
 ```
@@ -63,7 +63,7 @@ Run e2e on your own port (`PORT=46xx npx playwright test ...`): without PORT the
 
 Reviews before shipping; fix each agent's High and Medium findings. Plain post and newsletter text changes skip the first two.
 
-- A new page, or a change to a layout, component, nav, form or the 404: `design-reviewer` (global, `~/.claude/agents/`) on the built page. Start `npx astro preview` (it picks a free port and prints it; another session may hold 4391) and give it those URLs and this repo. It checks the UX laws (`~/.claude/knowledge/ux-laws.md`), the AI-slop rules and the launch checklist's phone/big-screen/accessibility parts.
+- A new page, or a change to a layout, component, nav, form or the 404: `design-reviewer` (global, `~/.claude/agents/`) on the built page. Start `npx astro preview` (it picks a free port and prints it; another session may hold 4391) and give it those URLs and this repo; Astro detaches the server, so run `npx astro preview stop` in this checkout when the reviews are done. It checks the UX laws (`~/.claude/knowledge/ux-laws.md`), the AI-slop rules and the launch checklist's phone/big-screen/accessibility parts.
 - The same changes, plus any change to `src/scripts/`, `src/styles/` or `BaseHead.astro`: `web-standards-reviewer` (global) in diff mode, in parallel; give it this repo, the built `dist/` and the preview URL. It checks against Google's Modern Web Guidance (`~/.claude/knowledge/modern-web-guidance.md`, which also sets the Baseline support policy). Served headers live in `provision.sh.tpl`, so a header finding needs Joe's OK like any infra change.
 - A type change (fonts, font sizes, spacing, letter-spacing or line length in `src/styles/`, the `@theme` in `src/styles/global.css`, `astro.config.mjs` fonts, or a layout's headings and captions): `typography-reviewer` (project, `.claude/agents/`) on the built page, in parallel. It checks against 57 independent sources in `docs/typography-sources.md` and measures in Firefox, Chromium and WebKit. For a whole-site type audit, run it with "whole site".
 - A new or changed chart, data table, diagram, data graphic or animated figure in a post, newsletter issue, paper or talk: `dataviz-reviewer` (global, `~/.claude/agents/`) on the built page, before Joe sees the mockup when there is one. It checks against 81 independent sources and 193 rules in `~/.claude/knowledge/dataviz-sources.md`: chart choice, axes, labels, honest framing, sample size and method, the screenshot test (does it hold up cropped and posted alone), color on black, phones, alt text and motion, and checks every number on the figure against its data file and the post's prose.
