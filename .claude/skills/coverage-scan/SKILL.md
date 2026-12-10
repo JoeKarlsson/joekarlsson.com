@@ -45,6 +45,8 @@ Yourself, in the background, from the repo root on the home LAN: `python3 -I .cl
 
 Every hit needs a look: other Joe Karlssons exist (a tee-ball coach's podcast, Swedish athletes), and an event's promo or trailer that only lists him as a judge or speaker isn't an appearance. His appearances are talks, not coverage, so they never go in `coverage.ts`. For each real one: archive it on the NAS (`My Videos/README.md` there, "Adding a recording": the type folder by what it is, dated by when it happened, or by its YouTube publish date for a video made for YouTube), add it to `talks.ts` (or as the `videos` of an existing entry for that event), then `npm run talks:covers`, `npm run talks:videos` (or add its row to `talk-videos.json` from its `.info.json` when the NAS share isn't mounted) and `~/claude-skills/scripts/social/transcribe-videos-on-nas.py`. Add the ones turned down to `rejected.md` as `youtu.be/<id>` links so the next scan skips them. Ask Joe before archiving clip series and multi-hour event streams where he's one of many.
 
+Hits marked `cites` don't name him: their description links one of his employer posts (any crosspost's `canonicalUrl`) or a project site. Those are coverage, not appearances: verify them like any other find (step 3) and add the real ones to `coverage.ts`, usually as a `writeup` or `course`.
+
 ### Links to the site
 
 Yourself, meanwhile, check the places that already know who links the site:

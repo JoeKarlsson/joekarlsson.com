@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List YouTube videos whose title or description names Joe that aren't archived or on /talks yet.
+"""List YouTube videos whose title or description names Joe or links his work that aren't archived or on /talks yet.
 
   python3 -I .claude/skills/coverage-scan/scripts/youtube-appearances.py [--out found.json]
 
@@ -13,6 +13,10 @@ Known (skipped): src/data/talk-videos.json, talks.ts, shorts.ts, the NAS's _meta
 and video-index.jsonl, and every YouTube link in the skill's rejected.md. Prints each hit as
 `id | channel | upload date | title` with the sentence that names him, and writes them all to --out.
 The name match is loose on purpose (other Joe Karlssons exist): every hit still needs a look.
+
+A video can also cite his work without naming him: a description linking a project site or an
+employer post he wrote (each crosspost's canonicalUrl). Those hits are marked `cites`; they're
+coverage leads for coverage.ts, not appearances for talks.ts.
 """
 import argparse, json, re, subprocess, time
 from pathlib import Path
@@ -22,6 +26,8 @@ NAS_META = '/volume1/data/media/My Videos/_metadata'
 SKILL = Path(__file__).resolve().parent.parent
 JOE = re.compile(r'joe\s*karl?s+on|joekarlsson', re.I)
 YOUTUBE_ID = re.compile(r'(?:youtu\.be/|[?&]v=)([\w-]{11})')
+# His project sites; joekarlsson.com/.io/.dev, github.com/JoeKarlsson and the Substack already match JOE
+PROJECTS = ['bechdel.io', 'cropart.com']
 
 EMPLOYERS = ['CloudQuery', 'env0', 'Tinybird', 'SingleStore', 'MongoDB', 'CData', 'Best Buy', 'DevLeague']
 FORMATS = ['webinar', 'podcast', 'livestream', 'interview', 'demo', 'talk', 'panel', 'workshop', 'conference']
@@ -29,6 +35,16 @@ TOPICS = ['AWS', 'Google Cloud', 'Azure', 'Kafka', 'Postgres', 'ClickHouse', 'Io
 	'developer advocate', 'DevRel', 'JavaScript', 'React', 'Node.js']
 # Employer channels small enough to read every description; MongoDB's is too big (rate limits), so only searched
 CHANNELS = ['@cloudquery', '@envzero', '@tinybird', '@SingleStore', '@CDataSoftware']
+
+
+def post_urls():
+	"""The employer posts he wrote, from each crosspost's canonicalUrl, without scheme or www."""
+	urls = set()
+	for f in Path('src/content/blog').glob('*.md'):
+		m = re.search(r"^canonicalUrl:\s*['\"]?https?://(?:www\.)?([^'\"\s]+)", f.read_text(), re.M)
+		if m:
+			urls.add(m.group(1).rstrip('/'))
+	return urls
 
 
 def nas_text(name):
@@ -82,6 +98,10 @@ def main():
 	known = known_ids()
 	print(f'{len(known)} known videos', flush=True)
 	queries = ['"Joe Karlsson"', 'Joe Karlson'] + [f'Joe Karlsson {w}' for w in EMPLOYERS + FORMATS + TOPICS]
+	# YouTube search reads descriptions, so a description that only links his sites turns up too
+	queries += ['"joekarlsson.com"', '"joekarlsson.io"', '"github.com/JoeKarlsson"', 'JoeKarlsson1']
+	queries += [f'"{p}"' for p in PROJECTS]
+	cites = re.compile('|'.join(re.escape(u) for u in sorted(post_urls()) + PROJECTS), re.I)
 	sources = [f'ytsearch100:{q}' for q in queries]
 	sources += [f'https://www.youtube.com/{c}/{tab}' for c in CHANNELS for tab in ('videos', 'streams')]
 	candidates = {}
@@ -102,15 +122,18 @@ def main():
 				unreadable.append(v)
 				continue
 			text = f"{info.get('title', '')}\n{info.get('description') or ''}"
-			m = JOE.search(text)
+			m, kind = JOE.search(text), 'names'
+			if not m:
+				m, kind = cites.search(text), 'cites'
 			if not m:
 				continue
-			hit = {'id': v, 'channel': info.get('channel'), 'date': info.get('upload_date'), 'title': info.get('title'),
-				'duration': info.get('duration_string'), 'names_joe': text[max(0, m.start() - 100):m.end() + 100].replace('\n', ' ')}
+			hit = {'id': v, 'kind': kind, 'channel': info.get('channel'), 'date': info.get('upload_date'),
+				'title': info.get('title'), 'duration': info.get('duration_string'),
+				'match': text[max(0, m.start() - 100):m.end() + 100].replace('\n', ' ')}
 			found.append(hit)
-			print(f"  {v} | {hit['channel']} | {hit['date']} | {hit['title']}\n      {hit['names_joe']}", flush=True)
+			print(f"  {v} | {kind} | {hit['channel']} | {hit['date']} | {hit['title']}\n      {hit['match']}", flush=True)
 		Path(args.out).write_text(json.dumps(found, indent=1))
-	print(f'done: {len(found)} name Joe; {len(unreadable)} unreadable (private, removed or blocked): {" ".join(unreadable)}')
+	print(f'done: {len(found)} name or cite Joe; {len(unreadable)} unreadable (private, removed or blocked): {" ".join(unreadable)}')
 
 
 if __name__ == '__main__':
