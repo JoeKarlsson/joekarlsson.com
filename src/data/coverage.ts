@@ -48,7 +48,7 @@ export const LEAD_STORY = {
 };
 
 // /featured/'s share card, drawn from this file by scripts/generate-featured-card.mjs
-export const SHARE_CARD = '/images/featured/share-befb4a07.webp';
+export const SHARE_CARD = '/images/featured/share-3d2f18d2.webp';
 
 // About shows the first three
 export const papers: Paper[] = [
@@ -147,6 +147,20 @@ export const papers: Paper[] = [
 		reference:
 			'5. “MongoDB Schema Design Best Practices,” https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/, accessed: 2023-03-03.',
 		highlight: '“MongoDB Schema Design Best Practices,”',
+	},
+	{
+		title:
+			'Forecasting film audience ratings: A natural language processing approach to script and production data',
+		venue: 'Entertainment Computing',
+		year: 2025,
+		url: 'https://doi.org/10.1016/j.entcom.2025.101043',
+		cites:
+			'the screenplays my Bechdel Script Test collected, one of the sources of their 2,785-script dataset',
+		reference:
+			'[24] JoeKarlsson Bechdel-test (2024) URL https://github.com/JoeKarlsson/bechdel-test/tree/develop/scripts',
+		highlight: 'JoeKarlsson Bechdel-test',
+		context:
+			'Other scripts were sourced from [18], [19], [20] and GitHub repositories [21], [22], [23], [24], [25].',
 	},
 
 	{

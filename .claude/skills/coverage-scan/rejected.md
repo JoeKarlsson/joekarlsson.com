@@ -52,5 +52,4 @@ Checked 2026-12-09:
 
 Leads that looked real but couldn't be confirmed. Check each again; move it to coverage.ts or up to Turned down. The ones below need Joe: they sit behind bot checks that ask for a click or mouse movement (which agents don't solve), downloads the permission check blocks, or paywalls.
 
-- Cini and Abela 2025, "Forecasting film audience ratings: A natural language processing approach to script and production data", Entertainment Computing 55, doi 10.1016/j.entcom.2025.101043 (open access): Crossref's reference list has "Bechdel-test", author "JoeKarlsson", 2024 (reference b24). ScienceDirect shows a bot check, so the exact reference line and the sentence it supports still need reading. Open it in Joe's browser and copy reference b24.
 - Skilvul back-end bootcamp (Indonesia, Kampus Merdeka 2022), week 3 "Database Design with MongoDB": two students' notes (yazidr1/KM-skilvul, Hafizhabiyyu777) reproduce the sample user document from the schema design article. The course material itself isn't public.
