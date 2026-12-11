@@ -166,6 +166,30 @@ test.describe('Individual Blog Post', () => {
 		expect(await lighting('lighting-2').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
 	});
 
+	test('a long press on the enlarged picture pans instead of opening the image menu', async ({
+		page,
+	}) => {
+		await page.goto('/blog/why-clickhouse-should-be-your-next-database/');
+		const picture = page.locator('.prose img.cursor-zoom-in').first();
+		await picture.scrollIntoViewIfNeeded();
+		await picture.click();
+		const enlarged = page.locator('#image-lightbox img');
+		await expect(enlarged).toBeVisible();
+		await expect(enlarged).toHaveCSS('user-select', 'none');
+		// The press lands on the Close button, which the gestures skip: a synthetic pointer
+		// can't be captured, and only its type matters here
+		const menuBlocked = (pointerType: string) =>
+			enlarged.evaluate((img, type) => {
+				const close = img.closest('dialog')!.querySelector('button')!;
+				close.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: type }));
+				const menu = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+				img.dispatchEvent(menu);
+				return menu.defaultPrevented;
+			}, pointerType);
+		expect(await menuBlocked('touch')).toBe(true);
+		expect(await menuBlocked('mouse')).toBe(false);
+	});
+
 	test('a double-tap zooms the enlarged picture and a swipe down closes it', async ({ page }) => {
 		await page.goto('/blog/why-clickhouse-should-be-your-next-database/');
 		const picture = page.locator('.prose img.cursor-zoom-in').first();

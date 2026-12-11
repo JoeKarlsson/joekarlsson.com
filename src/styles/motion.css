@@ -656,10 +656,18 @@
 
 /* Swiping the enlarged picture down lets the page show through as it goes
    (lightbox-gestures.ts sets --lightbox-fade). A color, not opacity, which opening and
-   closing already animate. touch-action: none so a pinch zooms the picture, not the page. */
+   closing already animate. touch-action: none so a pinch zooms the picture, not the page.
+   No touch callout or selection on the picture: a press-and-hold before a pan opened
+   iOS's image menu (Save to Photos) instead of the drag. */
 #image-lightbox {
 	touch-action: none;
 	background-color: rgb(0 0 0 / var(--lightbox-fade, 1));
+}
+#image-lightbox,
+#image-lightbox img {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	user-select: none;
 }
 #image-lightbox::backdrop {
 	background-color: rgb(0 0 0 / var(--lightbox-fade, 1));

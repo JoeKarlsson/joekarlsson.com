@@ -102,7 +102,9 @@ export function initLightboxGestures(
 	let lastTapAt = -Infinity; // not 0: performance.now() starts near 0 when the page loads
 	let tapTimer: ReturnType<typeof setTimeout> | undefined;
 
+	let lastPointerType = 'mouse';
 	dialog.addEventListener('pointerdown', (event) => {
+		lastPointerType = event.pointerType;
 		if ((event.target as Element).closest('button') || event.button !== 0) return;
 		// A press after a tap is a drag or a double-tap, not the tap's close
 		clearTimeout(tapTimer);
@@ -211,6 +213,11 @@ export function initLightboxGestures(
 	};
 	dialog.addEventListener('pointerup', release);
 	dialog.addEventListener('pointercancel', release);
+	// A long press is the start of a pan or swipe, not a request for the image menu (Android
+	// opens it on contextmenu); a mouse's right-click keeps its menu
+	dialog.addEventListener('contextmenu', (event) => {
+		if (lastPointerType !== 'mouse') event.preventDefault();
+	});
 
 	dialog.addEventListener(
 		'wheel',
