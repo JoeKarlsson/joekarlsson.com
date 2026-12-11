@@ -29,6 +29,7 @@ export const SOCIAL_LINKS = {
 export const NEWSLETTER = {
 	name: 'Works on My Machine',
 	subscribeAction: 'https://newsletter.joekarlsson.com/subscription/form',
+	captchaChallenge: 'https://newsletter.joekarlsson.com/api/public/captcha/altcha',
 	listUuid: '3345d879-e533-438c-8d78-58c274001fd0',
 };
 

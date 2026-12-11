@@ -1,7 +1,9 @@
 ---
 // Newsletter signup form. Posts straight to self-hosted listmonk at
 // newsletter.joekarlsson.com, which double opt-ins the address and shows its own
-// "check your email" page. A plain form POST needs no CSP or CORS change.
+// "check your email" page. The submit script first fetches and solves listmonk's bot-check
+// challenge (CSP connect-src allows newsletter.joekarlsson.com for it); without JavaScript the
+// form still posts and listmonk refuses it while the bot check is on.
 import { NEWSLETTER } from '../consts';
 
 interface Props {
@@ -25,6 +27,8 @@ const isFooter = location === 'footer';
 	data-location={location}
 >
 	<input type="hidden" name="l" value={NEWSLETTER.listUuid} />
+	{/* listmonk's bot check: the submit script fills in a solved proof of work */}
+	<input type="hidden" name="altcha" value="" />
 	{/* Honeypot: listmonk rejects the submission if this is filled in */}
 	<input
 		type="text"
@@ -68,44 +72,52 @@ const isFooter = location === 'footer';
 </form>
 
 <script>
-	// Record the signup in Plausible before the browser leaves for listmonk. The
-	// callback fires once the event is sent; the timeout covers a blocked script.
+	import { NEWSLETTER } from '../consts';
+	import { solveListmonkCaptcha } from '../scripts/newsletter-captcha';
+
+	// Before the browser leaves for listmonk: solve its bot check and record the signup in
+	// Plausible, side by side. Plausible's callback fires once the event is sent; the timeout
+	// covers a blocked script.
 	type PlausibleFn = (
 		event: string,
 		options: { props?: Record<string, string>; callback?: () => void },
 	) => void;
 	for (const form of document.querySelectorAll<HTMLFormElement>('form.newsletter-signup')) {
 		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+		const captcha = form.querySelector<HTMLInputElement>('input[name="altcha"]')!;
 		form.addEventListener('submit', (e) => {
-			// A second click while the first waits on Plausible would post the address twice
-			if (form.dataset.sent) {
-				e.preventDefault();
-				return;
-			}
+			e.preventDefault();
+			// A second click while the first is solving or waiting on Plausible would post twice
+			if (form.dataset.sent) return;
 			form.dataset.sent = '1';
-			// The wait on Plausible and listmonk can run a second or more: show it's working.
+			// Solving and the wait on Plausible can run a second or more: show it's working.
 			// aria-disabled, not disabled, so keyboard focus stays on the button
 			button.setAttribute('aria-disabled', 'true');
 			button.textContent = 'Subscribing…';
-			const plausible = (window as unknown as { plausible?: PlausibleFn }).plausible;
-			if (!plausible) return;
-			e.preventDefault();
-			let done = false;
-			const go = () => {
-				if (done) return;
-				done = true;
-				form.submit();
-			};
-			plausible('Newsletter Signup', {
-				props: { location: form.dataset.location ?? 'unknown' },
-				callback: go,
+			const tracked = new Promise<void>((resolve) => {
+				const plausible = (window as unknown as { plausible?: PlausibleFn }).plausible;
+				if (!plausible) return resolve();
+				plausible('Newsletter Signup', {
+					props: { location: form.dataset.location ?? 'unknown' },
+					callback: resolve,
+				});
+				setTimeout(resolve, 1000);
 			});
-			setTimeout(go, 1000);
+			// On a failure the post goes ahead and listmonk shows the reader its own error page;
+			// reportError hands it to the site's JS Error tracking first
+			const solved = solveListmonkCaptcha(NEWSLETTER.captchaChallenge).then(
+				(payload) => {
+					captcha.value = payload ?? '';
+				},
+				(error: unknown) => reportError(error),
+			);
+			Promise.all([tracked, solved]).then(() => form.submit());
 		});
-		// Back from listmonk restores this page as it was left (bfcache), sent flag and all
+		// Back from listmonk restores this page as it was left (bfcache): sent flag, used solution and all
 		addEventListener('pageshow', (event) => {
 			if (!event.persisted) return;
 			delete form.dataset.sent;
+			captcha.value = '';
 			button.removeAttribute('aria-disabled');
 			button.textContent = 'Subscribe';
 		});

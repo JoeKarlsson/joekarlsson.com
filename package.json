@@ -69,6 +69,7 @@
 		"@astrojs/rss": "^4.0.19",
 		"@astrojs/sitemap": "^3.7.6",
 		"@tailwindcss/vite": "^4.3.4",
+		"altcha": "^3.9.0",
 		"astro": "^7.4.13",
 		"hast-util-from-html": "^2.1.0",
 		"hast-util-to-html": "^9.0.7",
