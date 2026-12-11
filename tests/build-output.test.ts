@@ -588,6 +588,29 @@ const builtPages = (readdirSync(dist, { recursive: true, encoding: 'utf-8' }) as
 	(file) => file.endsWith('.html'),
 );
 
+// Google shows about 60 characters of a title. The content schemas cap seoTitle, but pages
+// built from data (/work/ from projects.ts) skipped that check until a crawl found them.
+describe('page titles', () => {
+	it('every indexable page title fits in 60 characters', () => {
+		const decode = (text: string) =>
+			text
+				.replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+				.replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+				.replace(/&quot;/g, '"')
+				.replace(/&apos;/g, "'")
+				.replace(/&lt;/g, '<')
+				.replace(/&gt;/g, '>')
+				.replace(/&amp;/g, '&');
+		const tooLong = builtPages.flatMap((page) => {
+			const html = readDist(page);
+			if (/<meta name="robots" content="[^"]*noindex/.test(html)) return [];
+			const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+			return [...title].length > 60 ? [`${page} (${[...title].length}): ${title}`] : [];
+		});
+		expect(tooLong).toEqual([]);
+	});
+});
+
 describe('script policy and lazy media', () => {
 	// src/integrations/script-csp.mjs must run on every page and come before its first script,
 	// or that page silently loses its script policy (a meta CSP only covers what follows it)

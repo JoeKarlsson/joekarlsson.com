@@ -82,6 +82,9 @@ export interface Project {
 	title: string;
 	// Used by the share links on its /work/ page; at most 80 characters for Hacker News
 	shareTitle?: string;
+	// The browser tab and search title when `title` runs past 45 characters, so "<seoTitle> | Joe Karlsson"
+	// stays within the ~60 Google shows (tests/build-output.test.ts)
+	seoTitle?: string;
 	description: string;
 	image: string;
 	imageAlt: string;
@@ -813,6 +816,7 @@ export const projects: Project[] = curlEveryString(
 		{
 			title: 'Stupid Shit No One In Hawaii Needs and Terrible Ideas Hackathon',
 			shareTitle: 'Stupid Shit No One In Hawaii Needs Hackathon: Building things nobody needs',
+			seoTitle: 'Stupid Shit No One In Hawaii Needs Hackathon',
 			description: 'A one-day hackathon in Honolulu for projects with no value whatsoever.',
 			image: '/images/projects/stupid-hackathon-poster.webp',
 			video: '/images/projects/stupid-hackathon-montage.mp4',

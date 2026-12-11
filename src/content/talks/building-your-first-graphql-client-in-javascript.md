@@ -1,5 +1,6 @@
 ---
 title: 'Building Your First GraphQL Client in JavaScript'
+seoTitle: 'Your First GraphQL Client in JavaScript'
 date: 2020-09-15
 slug: 'building-your-first-graphql-client-in-javascript'
 description: 'My talk on GraphQL for JavaScript and React developers: what REST gets wrong, how GraphQL fixes it, and queries and mutations with Apollo. Every event and deck.'
