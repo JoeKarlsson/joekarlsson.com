@@ -42,12 +42,11 @@ echo ""
 
 # Step 1: Check for non-WebP images (PNG/JPG) that should have been converted
 echo "--- Checking for non-WebP images (PNG/JPG) ---"
-NON_WEBP=$(find "$IMAGE_DIR" -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" \) 2>/dev/null || true)
+NON_WEBP=$(find "$IMAGE_DIR" -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" \))
 if [ -n "$NON_WEBP" ]; then
   COUNT=$(echo "$NON_WEBP" | wc -l | tr -d ' ')
   echo "WARNING: Found $COUNT non-WebP image(s). These should be converted to WebP:"
-  # head closes the pipe early, which trips pipefail via EPIPE - tolerate it
-  echo "$NON_WEBP" | head -20 || true
+  echo "$NON_WEBP" | head -20 || true # head closing the pipe early trips pipefail via EPIPE
   if [ "$COUNT" -gt 20 ]; then
     echo "  ... and $((COUNT - 20)) more"
   fi
@@ -97,7 +96,7 @@ if [ "$LARGE_COUNT" -gt 0 ]; then
   # Always report the true count - a head-truncated list used to make 136
   # oversized images look like 20.
   echo "WARNING: $LARGE_COUNT image(s) over 200KB, $((LARGE_BYTES / 1048576))MB total"
-  echo -e "$LARGE_IMAGES" | sort -t'(' -k2 -rn | head -20 || true
+  echo -e "$LARGE_IMAGES" | sort -t'(' -k2 -rn | head -20 || true # head closing the pipe early trips pipefail via EPIPE
   if [ "$LARGE_COUNT" -gt 20 ]; then
     echo "  ... and $((LARGE_COUNT - 20)) more"
   fi
@@ -109,7 +108,7 @@ fi
 if [ "$OVER_MAX_COUNT" -gt 0 ]; then
   echo ""
   echo "ERROR: $OVER_MAX_COUNT image(s) exceed the ${MAX_IMAGE_KB}KB hard limit:"
-  echo -e "$OVER_MAX" || true
+  echo -e "$OVER_MAX"
   echo "  Convert animated GIFs with ./scripts/convert-gifs-to-video.sh"
   echo "  Convert stills to WebP, or raise MAX_IMAGE_KB if this is deliberate."
   ERRORS=$((ERRORS + 1))
@@ -139,7 +138,7 @@ done < <(find "$IMAGE_DIR" -type f \( -name "*.gif" -o -name "*.webp" \) -size +
 
 if [ "$ANIM_NO_MP4_COUNT" -gt 0 ]; then
 	echo "ERROR: $ANIM_NO_MP4_COUNT animation(s) at/over ${GIF_MP4_MIN_KB}KB with no .mp4 sibling:"
-	echo -e "$ANIM_NO_MP4" || true
+	echo -e "$ANIM_NO_MP4"
 	echo "  GIF:           ./scripts/convert-gifs-to-video.sh --min ${GIF_MP4_MIN_KB}"
 	echo "  Animated WebP: node scripts/convert-animated-webp-to-video.mjs --min ${GIF_MP4_MIN_KB}"
 	ERRORS=$((ERRORS + 1))
@@ -169,7 +168,7 @@ if [ -d dist ]; then
 
 	if [ "$DANGLING_COUNT" -gt 0 ]; then
 		echo "ERROR: $DANGLING_COUNT built reference(s) point at files missing from dist:"
-		echo -e "$DANGLING" || true
+		echo -e "$DANGLING"
 		echo "  If images were just converted, the Astro cache is stale:"
 		echo "  rm -rf .astro node_modules/.astro && npm run build"
 		ERRORS=$((ERRORS + 1))

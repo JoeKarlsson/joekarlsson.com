@@ -12,7 +12,7 @@ take_deploy_lock() {
         if mkdir "$lock_dir" 2>/dev/null; then
             break
         fi
-        lock_pid=$(cat "$lock_dir/pid" 2>/dev/null || true)
+        lock_pid=$(cat "$lock_dir/pid" 2>/dev/null || true) # not written yet while the other deploy is starting
         if [[ -n "$lock_pid" ]] && ! kill -0 "$lock_pid" 2>/dev/null; then
             echo "Taking over a stale deploy lock (pid $lock_pid is gone)"
             rm -rf "$lock_dir"

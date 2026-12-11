@@ -62,8 +62,12 @@ LOCK_DIR="$(git rev-parse --path-format=absolute --git-common-dir)/deploy.lock"
 # FORCE_DEPLOY=1 deploys anyway, for a fresh now-feed with nothing new to ship. Checked
 # before building, so a deploy with nothing to ship skips the build, and again under the lock.
 exit_if_already_live() {
-    local live
-    live=$(curl -sf --max-time 20 "$SITE_URL/deployed-commit.txt?deploy=$(date +%s)" | tr -dc '0-9a-f' || true)
+    local live fetch_status=0
+    live=$(curl -sf --max-time 20 "$SITE_URL/deployed-commit.txt?deploy=$(date +%s)" | tr -dc '0-9a-f') || fetch_status=$?
+    # Deploying is how a down site gets fixed, so an unreadable live commit doesn't stop it
+    if [[ "$fetch_status" -ne 0 ]]; then
+        echo "WARNING: couldn't read $SITE_URL/deployed-commit.txt (curl exit $fetch_status), so the already-live check is skipped." >&2
+    fi
     if [[ "${FORCE_DEPLOY:-}" != "1" && -n "$live" ]] && git cat-file -e "$live^{commit}" 2>/dev/null &&
         git merge-base --is-ancestor "$TARGET" "$live"; then
         echo "Already live: $SITE_URL runs ${live:0:8}, which includes ${TARGET:0:8}. Nothing to deploy (FORCE_DEPLOY=1 to deploy anyway)."
@@ -85,7 +89,7 @@ cleanup() {
     # A deploy that stopped shows how far it got and how long each step took
     if [[ -z "${DEPLOY_PHASES_PRINTED:-}" ]]; then print_phases; fi
     # The whole group: killing the subshell alone left npm and Astro building on their own
-    if [[ -n "$BUILD_PID" ]]; then kill -- "-$BUILD_PID" 2>/dev/null || true; fi
+    if [[ -n "$BUILD_PID" ]]; then kill -- "-$BUILD_PID" 2>/dev/null || true; fi # the build may have finished already
     if [[ "$LOCK_TAKEN" == "1" ]]; then rm -rf "$LOCK_DIR"; fi
     cd "$MAIN_DIR" && git worktree remove --force "$BUILD_DIR"
     rm -f "$BUILD_LOG"
@@ -299,8 +303,8 @@ IPHONE_UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/60
 echo "Verifying the homepage desktops and phones get matches this build..."
 VERIFIED=0
 for attempt in $(seq 1 12); do
-    LIVE_BODY=$(curl -s --max-time 20 "$SITE_URL/" | page_body_hash || true)
-    PHONE_BODY=$(curl -s --max-time 20 -A "$IPHONE_UA" "$SITE_URL/" | page_body_hash || true)
+    LIVE_BODY=$(curl -s --max-time 20 "$SITE_URL/" | page_body_hash || true) # a failed fetch reads as stale: retried, then the ERROR below
+    PHONE_BODY=$(curl -s --max-time 20 -A "$IPHONE_UA" "$SITE_URL/" | page_body_hash || true) # same as the desktop fetch above
     if [[ "$LIVE_BODY" == "$EXPECTED_BODY" && "$PHONE_BODY" == "$EXPECTED_BODY" ]]; then
         echo "  new build is live on desktop and phone (after ${attempt} attempt(s))"
         VERIFIED=1
@@ -328,7 +332,7 @@ fi
 FINGERPRINT=$(grep -oE '/_astro/[A-Za-z0-9_.-]+\.css' dist/index.html | head -1)
 FAILED=0
 for path in "/" "/blog/" "/about/" "/rss.xml" ${FINGERPRINT:+"$FINGERPRINT"}; do
-    CODE=$(curl -sL --max-time 20 -o /dev/null -w "%{http_code}" "$SITE_URL$path" || true)
+    CODE=$(curl -sL --max-time 20 -o /dev/null -w "%{http_code}" "$SITE_URL$path" || true) # curl prints 000 when it can't connect, reported below
     if [[ "$CODE" != "200" ]]; then
         echo "ERROR: $path returned $CODE" >&2
         FAILED=1

@@ -148,6 +148,50 @@ describe('deploy.sh api.github.com check', () => {
 	});
 });
 
+// Runs deploy.sh's already-live check with a stub curl that prints `body` and exits `status`
+function checkAlreadyLive(body: string, status: number) {
+	const start = deploy.indexOf('exit_if_already_live() {');
+	const fn = deploy.slice(start, deploy.indexOf('\n}\n', start) + 3);
+	const bin = mkdtempSync(join(tmpdir(), 'deploy-live-'));
+	try {
+		writeFileSync(join(bin, 'curl'), `#!/bin/bash\nprintf '%s' '${body}'\nexit ${status}\n`, {
+			mode: 0o755,
+		});
+		const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+		return spawnSync(
+			'bash',
+			['-c', `set -euo pipefail\n${fn}\nexit_if_already_live\necho WENT_ON`],
+			{
+				env: {
+					...process.env,
+					PATH: `${bin}:${process.env.PATH}`,
+					SITE_URL: 'https://x',
+					TARGET: head,
+				},
+				encoding: 'utf8',
+			},
+		);
+	} finally {
+		rmSync(bin, { recursive: true, force: true });
+	}
+}
+
+describe('deploy.sh already-live check', () => {
+	it('stops when the live site already runs the commit', () => {
+		const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+		const run = checkAlreadyLive(head, 0);
+		expect(run.status).toBe(0);
+		expect(run.stdout).toContain('Already live');
+		expect(run.stdout).not.toContain('WENT_ON');
+	});
+
+	it("says so when it can't read the live commit, then deploys", () => {
+		const run = checkAlreadyLive('', 7);
+		expect(run.stderr).toContain('curl exit 7');
+		expect(run.stdout).toContain('WENT_ON');
+	});
+});
+
 describe('deploy.sh lock', () => {
 	it('waits for CI before taking the lock, so a deploy never holds it through the CI wait', () => {
 		const script = readFileSync('deploy.sh', 'utf8');

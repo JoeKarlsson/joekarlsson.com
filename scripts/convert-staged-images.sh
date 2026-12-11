@@ -47,7 +47,7 @@ echo "=== Converting staged images ==="
 
 # Files carrying unstaged edits before we touch anything. Rewriting one of
 # these and staging it would sweep in changes the commit never asked for.
-DIRTY_BEFORE=$(git -c core.quotepath=false diff --name-only -- src || true)
+DIRTY_BEFORE=$(git -c core.quotepath=false diff --name-only -- src)
 
 REWRITTEN=()
 

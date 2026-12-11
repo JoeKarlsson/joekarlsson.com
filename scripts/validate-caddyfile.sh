@@ -63,7 +63,7 @@ if [ -f "$PROVISION_TEMPLATE" ]; then
     echo "OK: Caddyfile matches $PROVISION_TEMPLATE"
   else
     echo "ERROR: Caddyfile differs from $PROVISION_TEMPLATE - update both:"
-    diff <(echo "$DEPLOYED") <(caddy_lines < "$CADDYFILE") || true
+    diff <(echo "$DEPLOYED") <(caddy_lines < "$CADDYFILE") || true # shown only; diff exits 1 because they differ
     ERRORS=$((ERRORS + 1))
   fi
 else
