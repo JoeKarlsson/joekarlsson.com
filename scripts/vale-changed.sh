@@ -21,8 +21,12 @@ fi
 mkdir -p .vale/styles && rm -rf .vale/styles/write-good && cp -R vale/write-good .vale/styles/
 # A post whose only change is its date/updatedDate line (a publish time or a freshness bump)
 # isn't an edit of the writing, so it isn't linted.
+# grep -q reads from a variable, not a pipe: exiting early on a long diff sent SIGPIPE upstream,
+# and pipefail turned the match into a failure, so new posts skipped the lint.
 prose_changed() {
-  git diff -U0 "$BASE" -- "$1" | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' | grep -qvE '^[+-](date|updatedDate):'
+  local lines
+  lines=$(git diff -U0 "$BASE" -- "$1" | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ') || return 1
+  grep -qvE '^[+-](date|updatedDate):' <<<"$lines"
 }
 CHANGED=$( { git diff --name-only "$BASE" -- 'src/content/blog/*.md' 'src/content/talks/*.md' | while read -r f; do [ -f "$f" ] && prose_changed "$f" && echo "$f"; done; git ls-files --others --exclude-standard -- 'src/content/blog/*.md' 'src/content/talks/*.md'; } | sort -u)
 if [ -z "$CHANGED" ]; then
@@ -30,5 +34,6 @@ if [ -z "$CHANGED" ]; then
   exit 0
 fi
 echo "Voice lint on:"; echo "$CHANGED" | sed 's/^/  /'
-# shellcheck disable=SC2086
-vale --minAlertLevel error $CHANGED
+files=()
+while IFS= read -r f; do files+=("$f"); done <<<"$CHANGED"
+vale --minAlertLevel error "${files[@]}"
