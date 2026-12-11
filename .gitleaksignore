@@ -1,0 +1,13 @@
+# Checked by hand 2026-12-11; none is a secret.
+# A Wikimedia Commons file URL with "key" in its name
+8189b4524486aca4b373f51e52c253ca1d32e373:scripts/work-thumbnail-plan.json:generic-api-key:19
+# Ghostty keybind lines quoted in the post
+f1622b2da85a5fcc0171b3d07dab71ac1c37f13d:src/content/blog/my-development-setup-2026.md:generic-api-key:90
+f1622b2da85a5fcc0171b3d07dab71ac1c37f13d:src/content/blog/my-development-setup-2026.md:generic-api-key:92
+f1622b2da85a5fcc0171b3d07dab71ac1c37f13d:src/content/blog/my-development-setup-2026.md:generic-api-key:94
+9e55f0b6203e91296dac1611320244371733e445:src/content/blog/my-development-setup-2026.md:generic-api-key:90
+9e55f0b6203e91296dac1611320244371733e445:src/content/blog/my-development-setup-2026.md:generic-api-key:92
+9e55f0b6203e91296dac1611320244371733e445:src/content/blog/my-development-setup-2026.md:generic-api-key:94
+# Image-name-to-alt-text map; the keys are old image file names
+c284f4c558a3680c02e6a6b87b6de2967cea125a:scripts/apply-alt-text-batch2.mjs:generic-api-key:112
+90e39199ddb01fd16ba4758ae629f79669251a17:scripts/apply-alt-text-batch2.mjs:generic-api-key:112
