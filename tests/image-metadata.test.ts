@@ -10,12 +10,13 @@ const PRIVATE_TAGS = [0x010f, 0x0110, 0x8825, 0xa431];
 
 // Exif sits near the start of a file, so only its first megabyte (plus one block) is read
 const HEAD_BYTES = (1 << 20) + 6 + 65536;
+// One buffer for every file: a fresh zero-filled megabyte per image (3,700+ of them) slowed the run more than the reads
+const headBuffer = Buffer.allocUnsafe(HEAD_BYTES);
 
 function head(file: string): Buffer {
 	const fd = openSync(file, 'r');
 	try {
-		const bytes = Buffer.alloc(HEAD_BYTES);
-		return bytes.subarray(0, readSync(fd, bytes, 0, HEAD_BYTES, 0));
+		return headBuffer.subarray(0, readSync(fd, headBuffer, 0, HEAD_BYTES, 0));
 	} finally {
 		closeSync(fd);
 	}
