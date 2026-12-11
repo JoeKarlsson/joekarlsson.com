@@ -1,3 +1,4 @@
+import { stripVTControlCharacters } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import { terminalCard, terminalRuns, wrapWords } from '../src/utils/terminal-card';
 
@@ -23,9 +24,7 @@ describe('terminalCard', () => {
 			latestTitle: 'Are English sentences getting shorter? About 40% of the drop is punctuation',
 			latestUrl: 'https://joekarlsson.com/blog/are-english-sentences-getting-shorter/',
 		});
-		// Strips the terminal color codes, which start with the ESC control character
-		// eslint-disable-next-line no-control-regex
-		const plain = card.replaceAll(/\x1b\[[0-9;]*m/g, '');
+		const plain = stripVTControlCharacters(card);
 		expect(plain).toContain('run 72 containers');
 		expect(plain).toContain('72 containers, 2 Proxmox nodes, 160 threads');
 		expect(plain.replace(/\s+/g, ' ')).toContain(
