@@ -61,3 +61,30 @@ describe('validate-images.sh', () => {
 		expect(run.stdout).toContain('Empty heroImage file in src/content/blog/b.md');
 	});
 });
+
+// A find that can't read public/images used to come back empty and pass as "all WebP"
+describe('validate-images.sh with a failing find', () => {
+	it('stops instead of reporting all images as WebP', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'validate-images-find-'));
+		try {
+			mkdirSync(join(dir, 'bin'));
+			mkdirSync(join(dir, 'public/images'), { recursive: true });
+			// Fails the PNG/JPG search; every other find drops this stub's folder from PATH and runs the real one
+			writeFileSync(
+				join(dir, 'bin/find'),
+				`#!/bin/bash\ncase "$*" in *'*.png'*) echo "find: Permission denied" >&2; exit 1 ;; esac\nPATH="\${PATH#*:}" exec find "$@"\n`,
+				{ mode: 0o755 },
+			);
+			const failed = spawnSync('bash', [script], {
+				cwd: dir,
+				env: { ...process.env, PATH: `${join(dir, 'bin')}:${process.env.PATH}` },
+				encoding: 'utf8',
+			});
+			expect(failed.status).not.toBe(0);
+			expect(failed.stderr).toContain('find: Permission denied');
+			expect(failed.stdout).not.toContain('OK: All images are WebP');
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+});
