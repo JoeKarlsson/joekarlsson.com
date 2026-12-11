@@ -1,0 +1,7 @@
+# Ignored on 2026-12-11. glob 7 comes from globby 7.1.1, which pa11y-ci 5.0.0 (the latest) pins with ~7.1.1.
+# It runs only in CI's accessibility check, which passes no file patterns, so glob's `ignore` option (the
+# advisory's bypass) is never used. Look again when pa11y-ci moves off globby 7.
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-03-11
+reason = "dev-only glob 7 inside pa11y-ci 5.0.0's pinned globby ~7.1.1, called with no patterns; revisit when pa11y-ci drops globby 7"
