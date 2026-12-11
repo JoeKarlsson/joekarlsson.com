@@ -64,7 +64,10 @@ test.describe('Consistency across page types', () => {
 			page,
 		}) => {
 			await page.goto(path);
-			await expect(page.locator('#post-newsletter-heading')).toHaveText(/works on my machine/i);
+			// Posts and talks say what you get (round 3), or the post's own follow-up; the rest name the newsletter
+			await expect(page.locator('#post-newsletter-heading')).toHaveText(
+				/works on my machine|get the next post by email|get the follow-up/i,
+			);
 			await expect(page.locator('[data-share-links]')).toHaveCount(1);
 			await expect(page.getByRole('region', { name: 'About the author' })).toHaveCount(1);
 			// Keep reading, More reviews or More works, as the same pink section heading

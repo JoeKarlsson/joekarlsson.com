@@ -233,14 +233,24 @@ const captionText =
 			title: shareTitle || title,
 			noun: section === 'reviews' ? 'review' : 'post',
 		}}
-		ask={{
-			location: 'post-end',
-			nextStep: newsletterAsk,
-			blurb:
-				section === 'reviews'
-					? 'If you read this far for a movie review, you might like the rest of what I write: homelab builds, AI tools and open source, by email when I have something to\u00A0say.'
-					: 'Get the next post by email. My newsletter covers homelab builds, AI tools and open source, and it goes out when I have something to\u00A0say.',
-		}}
+		ask={
+			section === 'reviews'
+				? {
+						location: 'post-end',
+						nextStep: newsletterAsk,
+						blurb:
+							'If you read this far for a movie review, you might like the rest of what I write: homelab builds, AI tools and open source, by email when I have something to\u00A0say.',
+					}
+				: {
+						// Round 3 (DECISIONS.md 2026-12-11): what the reader gets and how often
+						location: 'post-end',
+						nextStep: newsletterAsk,
+						heading: 'Get the next post by email',
+						blurb:
+							'What I’m running at home, what I tested and what I found, and the AI tools I use every\u00A0day.',
+						facts: ['Works on My Machine', 'Every week or two', 'No link roundups'],
+					}
+		}
 		articleData={{
 			'data-post-title': title,
 			'data-post-category': categories?.[0],

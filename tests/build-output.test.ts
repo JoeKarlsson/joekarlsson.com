@@ -1351,9 +1351,16 @@ describe('end-of-post newsletter ask', () => {
 		expect(html).toContain('If I write up the next round of tests');
 	});
 
-	it('keeps the stock line on a post without one', () => {
+	it('says what you get and how often on a post without one (round 3)', () => {
 		const html = readDist('blog/best-home-assistant-automations/index.html');
+		expect(html).toMatch(/id="post-newsletter-heading"[^>]*>\s*Get the next post by email\s*</);
+		expect(html).toContain('Every week or two');
+		expect(html).not.toContain('when I have something to');
+	});
+
+	it('keeps the film-reader line on a review', () => {
+		const html = readDist('reviews/the-little-hours/index.html');
 		expect(html).toMatch(/id="post-newsletter-heading"[^>]*>\s*Works on My Machine\s*</);
-		expect(html).toContain('Get the next post by email.');
+		expect(html).toContain('If you read this far for a movie review');
 	});
 });
