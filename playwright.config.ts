@@ -53,9 +53,8 @@ export default defineConfig({
 		url: `http://localhost:${port}`,
 		// The dev toolbar adds its own h1s and buttons, which tests would count as the page's
 		env: { ASTRO_E2E: '1' },
-		// A PORT run is a session's own: a server already there is another worktree's
-		// stale build, so fail loudly instead of testing it
-		reuseExistingServer: !process.env.CI && !process.env.PORT,
+		// Each worktree serves its own build: reusing a server already on the port would test another checkout.
+		reuseExistingServer: false,
 		timeout: 120 * 1000,
 	},
 });
