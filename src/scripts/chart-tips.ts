@@ -105,7 +105,7 @@ const keyOrderOf = new WeakMap<SVGGElement, Dot[]>();
 function keyOrder(group: SVGGElement): Dot[] {
 	let found = keyOrderOf.get(group);
 	if (!found) {
-		found = [...dots(group)].sort((a, b) => a.x - b.x || a.y - b.y);
+		found = dots(group).toSorted((a, b) => a.x - b.x || a.y - b.y);
 		keyOrderOf.set(group, found);
 	}
 	return found;

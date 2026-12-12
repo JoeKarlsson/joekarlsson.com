@@ -107,7 +107,7 @@ export function reviewStats<R extends StatsReview>(all: R[], year?: number) {
 			count: releaseYears.filter((y) => y === firstRelease + i).length,
 		})),
 		// Newest decade first (DECISIONS.md)
-		decades: [...byDecade]
+		decades: Array.from(byDecade)
 			.sort(([a], [b]) => b - a)
 			.map(([decade, list]) => ({
 				decade,
