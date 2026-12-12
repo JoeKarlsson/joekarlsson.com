@@ -59,7 +59,7 @@ jobs:
           NUMBER=$(gh issue list --state open --label maintenance --json number,title \
             --jq '[.[] | select(.title == "Modern Web Guidance check") | .number] | sort | .[0] // empty')
           echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
-      - uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+      - uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         if: steps.scan.outputs.flagged == 'true'
         with:
           title: 'Modern Web Guidance check'
@@ -109,7 +109,7 @@ jobs:
           NUMBER=$(gh issue list --state open --label maintenance --json number,title \
             --jq '[.[] | select(.title == "Field speed check") | .number] | sort | .[0] // empty')
           echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
-      - uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+      - uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         if: steps.crux.outputs.flagged == 'true'
         with:
           title: 'Field speed check'
@@ -155,7 +155,7 @@ jobs:
           NUMBER=$(gh issue list --state open --label maintenance --json number,title \
             --jq '[.[] | select(.title == "Crosspost originals check") | .number] | sort | .[0] // empty')
           echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
-      - uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+      - uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         if: steps.originals.outputs.flagged == 'true'
         with:
           title: 'Crosspost originals check'
