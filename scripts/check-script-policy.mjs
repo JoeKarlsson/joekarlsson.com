@@ -41,7 +41,19 @@ async function checkEngine(engine, viewport) {
 		const where = `${engine.name()} ${viewport.width}px ${path}`;
 		const page = await context.newPage();
 		page.on('pageerror', (error) => problems.push(`${where}: script error: ${error.message}`));
-		await page.goto(base + path, { waitUntil: 'load' });
+		// A load timeout named neither the engine nor what was still loading (CI, 2026-12-12)
+		const loading = new Set();
+		page.on('request', (request) => loading.add(request.url()));
+		page.on('requestfinished', (request) => loading.delete(request.url()));
+		page.on('requestfailed', (request) => loading.delete(request.url()));
+		try {
+			await page.goto(base + path, { waitUntil: 'load' });
+		} catch (error) {
+			throw new Error(
+				`${where}: ${error.message.split('\n')[0]}; still loading: ${[...loading].join(', ') || 'nothing'}`,
+				{ cause: error },
+			);
+		}
 		// Scroll through, so lazy scripts (collages, posters, doodles) run too
 		await page.mouse.wheel(0, 6000);
 		await page.waitForTimeout(800);
