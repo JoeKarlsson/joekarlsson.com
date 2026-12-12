@@ -13,8 +13,6 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  # gh sends usage telemetry to cafe.github.com, which block mode doesn't allow
-  GH_TELEMETRY: false
   # The guides version last reviewed against; the check says when Google publishes a newer one
   MODERN_WEB_GUIDANCE: 1.0.3
   # The scanner reports usage to Google unless this is set
