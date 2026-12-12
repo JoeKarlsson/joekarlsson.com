@@ -36,6 +36,21 @@ jobs:
           fail: false
           # unauthenticated github.com checks get 503s (2026-11-29: 28 of 64 errors)
           token: ${{ secrets.GITHUB_TOKEN }}
+      # A runner network blip timed out 18 links on 9 healthy sites in one run (2026-12-12), so a
+      # link counts as broken only if it fails again a minute later
+      - name: Wait before rechecking the failed links
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          grep -oE '<https?://[^>]+>' lychee/out.md | tr -d '<>' | sort -u > lychee/failed.txt
+          sleep 60
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        id: recheck
+        if: steps.lychee.outputs.exit_code != 0
+        with:
+          args: --no-progress --config .lychee.toml lychee/failed.txt
+          output: ./lychee/recheck.md
+          fail: false
+          token: ${{ secrets.GITHUB_TOKEN }}
       # create-issue-from-file has no update-existing input - it only takes
       # issue-number - so look the open issue up ourselves. Passing an empty
       # value creates a new issue, which is what we want when none is open.
@@ -51,14 +66,14 @@ jobs:
           echo "$NUMBERS" | tail -n +2 | xargs -r -I{} \
             gh issue close {} --comment "Duplicate of #$KEEP, which this workflow now updates in place."
       - uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
-        if: steps.lychee.outputs.exit_code != 0
+        if: steps.recheck.outputs.exit_code != 0 && steps.recheck.outputs.exit_code != ''
         with:
           title: 'Broken external links detected'
-          content-filepath: ./lychee/out.md
+          content-filepath: ./lychee/recheck.md
           labels: maintenance
           issue-number: ${{ steps.existing.outputs.number }}
       - name: Close resolved link issues
-        if: steps.lychee.outputs.exit_code == 0
+        if: steps.lychee.outputs.exit_code == 0 || steps.recheck.outputs.exit_code == 0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
