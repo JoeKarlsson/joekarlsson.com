@@ -65,7 +65,7 @@ Here's how the whole setup fits together. Don't worry about the names yet; each 
 | [CrowdSec](https://www.crowdsec.net/)                                                                        | Bans scanners hitting your public sites                  | 4    | Yes    |
 | [Canarytokens](https://canarytokens.org/) or [OpenCanary](https://github.com/thinkst/opencanary)             | A tripwire nothing legitimate touches                    | 5    | Yes    |
 
-One assumption before step 1: the front door is shut. Nothing port-forwarded that doesn't need to be. Remote access goes over [Tailscale](https://tailscale.com/), [WireGuard](https://www.wireguard.com/) or a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/networks/connectors/cloudflare-tunnel/). All my public sites go through one tunnel, so my router has zero open ports. If yours has a pile of forwards, close them tonight. Tunnels pile up too: [my audit found two old ones going around my proxy](/blog/homelab-security-audit/#1-what-can-reach-my-homelab-from-the-internet).
+One assumption before step 1: the front door is shut. Nothing port-forwarded that doesn't need to be. Remote access goes over [Tailscale](https://tailscale.com/), [WireGuard](https://www.wireguard.com/) or a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/). All my public sites go through one tunnel, so my router has zero open ports. If yours has a pile of forwards, close them tonight. Tunnels pile up too: [my audit found two old ones going around my proxy](/blog/homelab-security-audit/#1-what-can-reach-my-homelab-from-the-internet).
 
 ## Step 1: Set up alerts before any security tool
 

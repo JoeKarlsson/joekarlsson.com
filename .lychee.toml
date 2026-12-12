@@ -43,6 +43,8 @@ exclude = [
   "last\\.fm",
   # 503 to any non-browser client, 200 with browser headers (verified 2026-11-22)
   "goodreads\\.com",
+  # 503 to all 101 product links in the 2026-12-12 run, 200 with browser headers that day
+  "amazon\\.com",
 
   # Slow or intermittently 5xx from CI, verified reachable 2026-07-30
   "speakerdeck\\.com",

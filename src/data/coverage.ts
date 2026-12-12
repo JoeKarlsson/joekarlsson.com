@@ -271,7 +271,7 @@ export const papers: Paper[] = [
 		venue: 'HS Düsseldorf thesis',
 		year: 2025,
 		// Names the post, not me: the reference has no author
-		url: 'https://opus4.kobv.de/opus4-hs-duesseldorf/frontdoor/index/index/docId/5272',
+		url: 'https://web.archive.org/web/20261125032706/https://opus4.kobv.de/opus4-hs-duesseldorf/frontdoor/index/index/docId/5272',
 		cites: 'my real-time recommendation system post, by title and link, in a bachelor’s thesis',
 		context:
 			'setzen viele Plattformen auf Stream-Processing-Technologien wie Apache Kafka und Flink [4]',
