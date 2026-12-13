@@ -49,6 +49,7 @@ export const FOOTER_LINKS = [
 	{ href: '/about/', label: 'About' },
 	{ href: '/resume/', label: 'Resume' },
 	{ href: '/work/', label: 'Works' },
+	{ href: '/art/', label: 'Art' },
 	{ href: '/talks/', label: 'Talks' },
 	{ href: '/reviews/', label: 'Reviews' },
 	{ href: '/featured/', label: 'Featured' },

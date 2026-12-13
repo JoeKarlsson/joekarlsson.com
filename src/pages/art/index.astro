@@ -1,0 +1,39 @@
+---
+// /art: every piece of Joe's art, newest first, with the categories as a filter row on top
+// (DECISIONS.md 2026-12-13, option B: the work comes first, a category shows up once it
+// has a piece). Linked from the footer, not the nav, until the section grows.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArtGrid from '../../components/ArtGrid.astro';
+import BlogFilterNav from '../../components/BlogFilterNav.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { ART_CATEGORIES, ART_LINE, ART_PIECES } from '../../data/art';
+import { PAGE_CONTAINER } from '../../utils/ui';
+
+const categories = ART_CATEGORIES.map(({ name, slug }) => ({
+	name,
+	slug,
+	count: ART_PIECES.filter((piece) => piece.category === slug).length,
+})).filter(({ count }) => count > 0);
+const cover = ART_PIECES[0].image;
+---
+
+<BaseLayout
+	title="Art | Joe Karlsson"
+	description="Joe Karlsson’s art, starting with crop art: pictures made of Minnesota seeds for the Minnesota State Fair."
+	image={cover.src}
+	imageAlt={cover.alt}
+	schemaType="CollectionPage"
+>
+	<div class={PAGE_CONTAINER}>
+		<PageTitle title="Art" summary={ART_LINE} />
+		<BlogFilterNav
+			label="Art categories"
+			items={categories}
+			basePath="/art/"
+			allLink
+			allHref="/art/"
+			class="mb-8"
+		/>
+		<ArtGrid eager={2} pieces={ART_PIECES} showCategory minTile="13rem" />
+	</div>
+</BaseLayout>

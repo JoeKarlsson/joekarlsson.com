@@ -1,16 +1,18 @@
 ---
-// A row of blog filter links with post counts: categories (/blog/category/) or who
-// the posts were written for (/blog/written-for/). The current one is pink and
-// underlined. `allLink` adds a leading "All" back to /blog/.
+// A row of filter links with counts: blog categories (/blog/category/), who the posts
+// were written for (/blog/written-for/) or art categories (/art/). The current one is
+// pink and underlined. `allLink` adds a leading "All" back to the section's index.
 import type { CategoryCount } from '../utils/categories';
 import { FILTER_ACTIVE, FILTER_INACTIVE, FILTER_ROW } from '../utils/ui';
 
 interface Props {
 	label: string;
 	items: CategoryCount[];
-	basePath: '/blog/category/' | '/blog/written-for/';
+	basePath: '/blog/category/' | '/blog/written-for/' | '/art/';
 	currentSlug?: string;
 	allLink?: boolean;
+	// Where "All" goes
+	allHref?: '/blog/' | '/art/';
 	// Shown before the links, e.g. "Written for"
 	heading?: string;
 	class?: string;
@@ -22,6 +24,7 @@ const {
 	basePath,
 	currentSlug,
 	allLink = false,
+	allHref = '/blog/',
 	heading,
 	class: className,
 } = Astro.props;
@@ -31,7 +34,7 @@ const {
 	{heading && <span class="text-muted">{heading}</span>}
 	{allLink && (
 		<a
-			href="/blog/"
+			href={allHref}
 			class={currentSlug ? FILTER_INACTIVE : FILTER_ACTIVE}
 			aria-current={currentSlug ? undefined : 'page'}
 		>

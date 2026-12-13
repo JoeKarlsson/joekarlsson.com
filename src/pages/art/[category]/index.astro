@@ -1,0 +1,71 @@
+---
+// One art category: one line, the pieces, then a short paragraph on the medium for
+// visitors who don't know it, with a line of links (DECISIONS.md 2026-12-13: no long
+// "About" section; the work comes first).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArtGrid from '../../../components/ArtGrid.astro';
+import BlogFilterNav from '../../../components/BlogFilterNav.astro';
+import PageTitle from '../../../components/PageTitle.astro';
+import { ART_CATEGORIES, ART_PIECES, type ArtCategory } from '../../../data/art';
+import { PAGE_CONTAINER, TEXT_LINK } from '../../../utils/ui';
+
+export function getStaticPaths() {
+	return ART_CATEGORIES.map((category) => ({
+		params: { category: category.slug },
+		props: { category },
+	}));
+}
+
+interface Props {
+	category: ArtCategory;
+}
+
+const { category } = Astro.props;
+const pieces = ART_PIECES.filter((piece) => piece.category === category.slug);
+const filters = ART_CATEGORIES.map(({ name, slug }) => ({
+	name,
+	slug,
+	count: ART_PIECES.filter((piece) => piece.category === slug).length,
+})).filter(({ count }) => count > 0);
+---
+
+<BaseLayout
+	title={`${category.name} | Joe Karlsson`}
+	description={category.line}
+	image={pieces[0].image.src}
+	imageAlt={pieces[0].image.alt}
+	schemaType="CollectionPage"
+	section={{ name: 'Art', path: '/art/' }}
+>
+	<div class={PAGE_CONTAINER}>
+		<PageTitle
+			title={category.name}
+			back={{ href: '/art/', label: 'Art' }}
+			summary={category.line}
+		/>
+		<BlogFilterNav
+			label="Art categories"
+			items={filters}
+			basePath="/art/"
+			currentSlug={category.slug}
+			allLink
+			allHref="/art/"
+			class="mb-8"
+		/>
+		<ArtGrid eager={2} pieces={pieces} minTile="13rem" />
+		<div class="mt-12 max-w-[62ch] border-t border-surface-4 pt-5">
+			<p class="mb-3 text-paper">{category.about}</p>
+			<p class="text-sm text-muted">
+				More:{' '}
+				{category.links.map((link, i) => (
+					<>
+						<a href={link.url} class={TEXT_LINK}>
+							{link.label}
+						</a>
+						{i < category.links.length - 1 ? ', ' : ''}
+					</>
+				))}
+			</p>
+		</div>
+	</div>
+</BaseLayout>

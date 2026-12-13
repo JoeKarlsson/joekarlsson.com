@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { SHARE_CARD } from '../../data/coverage';
+import { ART_PIECES } from '../../data/art';
 import { projects } from '../../data/projects';
 import { DEFAULT_OG_IMAGE, ogJpegPath } from '../../utils/og-image';
 import { gradePink } from '../../../scripts/update-reviews.mjs';
@@ -20,6 +21,9 @@ export async function getStaticPaths() {
 	// natural color (DECISIONS.md, 2026-11-15)
 	const reviewCards = reviews.flatMap((entry) => reviewShareImage(entry.data, entry.body) ?? []);
 	const reviewBackdrops = new Set(reviewCards);
+	// Art is shared whole, letterboxed on black: most pieces are portrait, and a cover crop
+	// would cut the piece apart
+	const artImages = new Set(ART_PIECES.map((piece) => piece.image.src));
 	const images = new Set<string>([
 		DEFAULT_OG_IMAGE,
 		'/images/uses/desk-2026.webp',
@@ -27,6 +31,7 @@ export async function getStaticPaths() {
 		...projects.map((p) => p.image),
 		...[...blog, ...talks, ...newsletter].flatMap((entry) => entry.data.heroImage ?? []),
 		...reviewCards,
+		...artImages,
 	]);
 	return [...images]
 		.filter((image) => !/^https?:\/\//.test(image))
@@ -39,6 +44,7 @@ export async function getStaticPaths() {
 			props: {
 				source: resolve('public', image.replace(/^\//, '')),
 				pink: reviewBackdrops.has(image),
+				whole: artImages.has(image),
 			},
 		}));
 }
@@ -48,7 +54,7 @@ export const GET: APIRoute = async ({ props }) => {
 	// animation ends on its finished state; sharp reads the first unless told
 	const { pages = 1 } = await sharp(props.source).metadata();
 	const card = sharp(props.source, { page: pages - 1 })
-		.resize(1200, 630, { fit: 'cover' })
+		.resize(1200, 630, { fit: props.whole ? 'contain' : 'cover', background: '#000000' })
 		.flatten({ background: '#000000' });
 	const jpeg = await (props.pink ? gradePink(card) : card)
 		.jpeg({ quality: 82, mozjpeg: true })

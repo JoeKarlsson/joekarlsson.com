@@ -1,0 +1,234 @@
+---
+// One art piece, in the order Joe set (DECISIONS.md 2026-12-13): his statement, the piece,
+// its facts, the references it draws on, how it was made, then more from the category.
+// It renders through ArticleFrame like every article page, with no masthead picture so the
+// statement comes first. No picture here gets data-halftone: the art shows in its colors.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleFrame from '../../../components/ArticleFrame.astro';
+import ArtGrid from '../../../components/ArtGrid.astro';
+import ImageLightbox from '../../../components/ImageLightbox.astro';
+import MetaParts from '../../../components/MetaParts.astro';
+import Scribble from '../../../components/Scribble.astro';
+import { ART_PIECES, artCategory, artPath, type ArtFigure, type ArtPiece } from '../../../data/art';
+import { MARKS } from '../../../data/scribbles';
+import { localImageSize } from '../../../utils/image-size.mjs';
+import { SITE_URL } from '../../../consts';
+import { ARTICLE_HEADING, MORE_LINK, SECTION_HEADING } from '../../../utils/ui';
+
+export function getStaticPaths() {
+	return ART_PIECES.map((piece) => ({
+		params: { category: piece.category, slug: piece.slug },
+		props: { piece },
+	}));
+}
+
+interface Props {
+	piece: ArtPiece;
+}
+
+const { piece } = Astro.props;
+const category = artCategory(piece.category);
+const categoryPath = `/art/${category.slug}/`;
+const sizeOf = async (src: string) => [src, await localImageSize(src)] as const;
+const sizes = new Map(
+	await Promise.all(
+		[piece.image, ...(piece.references ?? []), ...(piece.making ?? [])].map(({ src }) =>
+			sizeOf(src),
+		),
+	),
+);
+const more = ART_PIECES.filter((p) => p.category === piece.category && p !== piece).slice(0, 3);
+
+const sections = [
+	{ slug: 'statement', text: 'Artist statement' },
+	piece.references && { slug: 'references', text: 'References' },
+	piece.making && { slug: 'making-it', text: 'Making it' },
+].filter((section): section is { slug: string; text: string } => Boolean(section));
+
+const figureGroups: { id: string; title: string; figures?: ArtFigure[] }[] = [
+	{ id: 'references', title: 'References', figures: piece.references },
+	{ id: 'making-it', title: 'Making it', figures: piece.making },
+];
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+<BaseLayout
+	title={`${piece.title} | Joe Karlsson`}
+	description={piece.description}
+	image={piece.image.src}
+	imageAlt={piece.image.alt}
+	schemaType="VisualArtwork"
+	schemaFields={{
+		name: piece.title,
+		creator: { '@id': `${SITE_URL}/#/schema/person` },
+		image: new URL(piece.image.src, Astro.site).href,
+		dateCreated: String(piece.year),
+		artMedium: piece.materials.join(', '),
+	}}
+	section={{ name: category.name, path: categoryPath }}
+>
+	<ArticleFrame
+		title={piece.title}
+		section={{ name: category.name, path: categoryPath }}
+		toc={sections}
+		inlineToc={sections}
+		share={{ url: new URL(artPath(piece), Astro.site).href, title: piece.title, noun: 'piece' }}
+		ask={{
+			location: 'art-end',
+			blurb:
+				'If you liked this piece, you might like what I write: homelab builds, AI tools and the odd crop art project, by email when I have something to say.',
+		}}
+	>
+		<MetaParts slot="kicker" parts={[String(piece.year), category.name, piece.size]} />
+
+		<h2 id="statement" class:list={[ARTICLE_HEADING, 'mt-10']}>
+			Artist statement
+		</h2>
+		<div class="prose">
+			{piece.statement.map((paragraph) => (
+				<p>{paragraph}</p>
+			))}
+			<figure class="m-0">
+				<img
+					src={piece.image.src}
+					alt={piece.image.alt}
+					{...sizes.get(piece.image.src)}
+					sizes="(min-width: 48rem) 640px, 100vw"
+					style="max-height: min(85vh, 56rem)"
+				/>
+			</figure>
+		</div>
+
+		<dl class="mt-2 grid border-t-2 border-paper sm:grid-cols-[9rem_1fr]">
+			<dt class="pt-3 font-display text-sm tracking-[0.05em] text-muted uppercase sm:border-b sm:border-surface-4 sm:pb-3">
+				Year
+			</dt>
+			<dd class="m-0 border-b border-surface-4 py-1 text-paper sm:py-3">{piece.year}</dd>
+			{piece.size && (
+				<>
+					<dt class="pt-3 font-display text-sm tracking-[0.05em] text-muted uppercase sm:border-b sm:border-surface-4 sm:pb-3">
+						Size
+					</dt>
+					<dd class="m-0 border-b border-surface-4 py-1 text-paper sm:py-3">{piece.size}</dd>
+				</>
+			)}
+			<dt class="pt-3 font-display text-sm tracking-[0.05em] text-muted uppercase sm:border-b sm:border-surface-4 sm:pb-3">
+				Made of
+			</dt>
+			<dd class="m-0 border-b border-surface-4 py-1 text-paper sm:py-3">
+				{piece.materials.join(', ')}
+			</dd>
+			<dt class="pt-3 font-display text-sm tracking-[0.05em] text-muted uppercase sm:border-b sm:border-surface-4 sm:pb-3">
+				Shown at
+			</dt>
+			<dd class="m-0 border-b border-surface-4 py-1 text-paper sm:py-3">
+				{piece.shownAt.map((show) => (
+					<span class="block">
+						{show.text}
+						{show.links && (
+							<span class="text-muted">
+								{' ('}
+								{show.links.map((link, i) => (
+									<>
+										<a href={link.url} {...external} class="text-pink">
+											{link.label}
+										</a>
+										{i < show.links!.length - 1 ? ', ' : ''}
+									</>
+								))}
+								{')'}
+							</span>
+						)}
+					</span>
+				))}
+			</dd>
+			{piece.press && (
+				<>
+					<dt class="pt-3 font-display text-sm tracking-[0.05em] text-muted uppercase sm:border-b sm:border-surface-4 sm:pb-3">
+						Press
+					</dt>
+					<dd class="m-0 border-b border-surface-4 py-1 text-paper sm:py-3">
+						{piece.press.map((link) => (
+							<a href={link.url} {...external} class="block py-2.5 text-pink sm:py-0">
+								{link.label}
+							</a>
+						))}
+					</dd>
+				</>
+			)}
+		</dl>
+
+		{piece.quote && (
+			<div class="prose">
+				<figure class="mt-0 mb-12">
+					<blockquote class="quote !mb-0" cite={piece.quote.cite.url}>
+						<span class="quote-mark" aria-hidden="true">
+							“
+						</span>
+						<p>{piece.quote.text}</p>
+					</blockquote>
+					<figcaption class="mt-3 font-sans text-sm text-muted">
+						Me, on{' '}
+						<a href={piece.quote.cite.url} {...external}>
+							<cite>{piece.quote.cite.label}</cite>
+						</a>
+						, {piece.quote.year}
+					</figcaption>
+				</figure>
+			</div>
+		)}
+
+		{figureGroups.map(
+			({ id, title, figures }) =>
+				figures && (
+					<section class="mt-14" aria-labelledby={id}>
+						<h2 id={id} class={ARTICLE_HEADING}>
+							{title}
+						</h2>
+						<div
+							class="prose grid gap-x-4 gap-y-6"
+							style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr))"
+						>
+							{figures.map((figure) => (
+								<figure class="m-0">
+									<img
+										src={figure.src}
+										alt={figure.alt}
+										{...sizes.get(figure.src)}
+										sizes="(min-width: 48rem) 320px, 100vw"
+										loading="lazy"
+										decoding="async"
+										class="!m-0 w-full object-left"
+										style="max-height: 24rem"
+									/>
+									<figcaption>{figure.caption}</figcaption>
+								</figure>
+							))}
+						</div>
+					</section>
+				),
+		)}
+
+		{more.length > 0 && (
+			<nav slot="after" class="mt-12 md:mt-20" aria-labelledby="more-art">
+				<h2 id="more-art" class={SECTION_HEADING}>
+					More {category.name.toLowerCase()}
+				</h2>
+				<div class="relative -mt-4 mb-2 h-[clamp(70px,14vw,150px)]" aria-hidden="true">
+					<Scribble
+						{...MARKS.arrow}
+						color="#ff4fd8"
+						strokeWidth={7}
+						duration="8s"
+						class="inset-0 size-full"
+					/>
+				</div>
+				<ArtGrid pieces={more} />
+				<a href={categoryPath} class={`mt-8 inline-block ${MORE_LINK}`}>
+					All {category.name.toLowerCase()} &rarr;
+				</a>
+			</nav>
+		)}
+	</ArticleFrame>
+	<ImageLightbox />
+</BaseLayout>

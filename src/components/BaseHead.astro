@@ -32,6 +32,8 @@ interface Props {
 	paper?: { meta: [string, string][]; schema: Record<string, unknown> };
 	// What a collection page lists, as its schemaType node's mainEntity (/featured/)
 	mainEntity?: Record<string, unknown>;
+	// More properties for the schemaType node, such as a VisualArtwork's creator and medium
+	schemaFields?: Record<string, unknown>;
 }
 
 const {
@@ -53,6 +55,7 @@ const {
 	videoObjects = [],
 	paper,
 	mainEntity,
+	schemaFields,
 } = Astro.props;
 
 // Use provided canonical URL for syndicated content, otherwise generate from current path
@@ -344,12 +347,16 @@ Markdown copies for agents and downloads. */}
 							name: title,
 							description: description,
 							isPartOf: { '@id': `${SITE_URL}/#website` },
-							about: { '@id': `${SITE_URL}/#/schema/person` },
+							// An artwork is by Joe (its creator), not about him
+							...(schemaType === 'VisualArtwork'
+								? {}
+								: { about: { '@id': `${SITE_URL}/#/schema/person` } }),
 							// Google's ProfilePage rich result requires mainEntity (the Person)
 							...(schemaType === 'ProfilePage'
 								? { mainEntity: { '@id': `${SITE_URL}/#/schema/person` } }
 								: {}),
 							...(mainEntity ? { mainEntity } : {}),
+							...schemaFields,
 							inLanguage: 'en-US',
 						},
 					]

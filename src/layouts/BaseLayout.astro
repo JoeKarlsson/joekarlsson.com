@@ -28,6 +28,8 @@ interface Props {
 	paper?: { meta: [string, string][]; schema: Record<string, unknown> };
 	// What a collection page lists, as its schemaType node's mainEntity (/featured/)
 	mainEntity?: Record<string, unknown>;
+	// More properties for the schemaType node, such as a VisualArtwork's creator and medium
+	schemaFields?: Record<string, unknown>;
 	// Joe's doodles down the side margins on wide screens; off where full-width
 	// sections already run through the margins (the homepage)
 	marginDoodles?: boolean;
@@ -54,6 +56,7 @@ const {
 	videoObjects,
 	paper,
 	mainEntity,
+	schemaFields,
 	marginDoodles = true,
 	footerNewsletter = true,
 } = Astro.props;
@@ -82,6 +85,7 @@ const spine = spineFor(Astro.url.pathname);
 			videoObjects={videoObjects}
 			paper={paper}
 			mainEntity={mainEntity}
+			schemaFields={schemaFields}
 		/>
 	</head>
 	<body class="flex min-h-dvh flex-col">

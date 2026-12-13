@@ -188,23 +188,24 @@ const moreVideos = [
 	{ id: 'bIFrJJkUftA', title: 'Getting Started with SingleStore' },
 ];
 
-const cropArtUrl = 'https://www.cropart.com/joek.dir/index.htm';
-
 const cropArtPieces = [
 	{
 		title: 'Beware of Riot Dog',
+		slug: 'beware-of-riot-dog',
 		image: '/images/crop-art/riot-dog.webp',
 		alt: 'Crop art mosaic of a black riot dog running in a red bandana under the words Cave Canem Tumultum, made from white and dark seeds',
 	},
 	{
 		title: 'Seeds of Remembrance',
+		slug: 'seeds-of-remembrance',
 		image: '/images/crop-art/seeds-of-remembrance.webp',
 		alt: 'Crop art of a cat lounging against an orange sunset sky with a golden sun, made from lentils and various seeds',
 	},
 	{
 		title: '60th Anniversary of The Sound of Music',
+		slug: '60th-anniversary-of-the-sound-of-music',
 		image: '/images/crop-art/sound-of-music.webp',
-		alt: 'Crop art depicting a scene from The Sound of Music with a figure holding a wide skirt, made from dark seeds on a black background',
+		alt: 'Crop art of Captain von Trapp tearing a Nazi flag in half, made from dark and pale seeds on a black background',
 	},
 ];
 import SectionRule from '../components/SectionRule.astro';
@@ -719,9 +720,7 @@ import { LEAD_STORY } from '../data/coverage';
 						{cropArtPieces.map((piece, i) => (
 							<li class="w-56 shrink-0 snap-start sm:w-auto">
 								<a
-									href={cropArtUrl}
-									target="_blank"
-									rel="noopener noreferrer"
+									href={`/art/crop-art/${piece.slug}/`}
 									class="ring-host group relative block no-underline"
 								>
 									<span class="relative block">
@@ -746,7 +745,7 @@ import { LEAD_STORY } from '../data/coverage';
 						))}
 					</ul>
 					<p class="mt-4">
-						<a href={cropArtUrl} target="_blank" rel="noopener noreferrer" class={MORE_LINK}>
+						<a href="/art/crop-art/" class={MORE_LINK}>
 							See all crop art &rarr;
 						</a>
 					</p>

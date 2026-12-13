@@ -6,6 +6,7 @@ const SECTIONS: [segment: string, label: string][] = [
 	['about', 'About'],
 	['resume', 'Resume'],
 	['work', 'Works'],
+	['art', 'Art'],
 	['talks', 'Talks'],
 	['reviews', 'Reviews'],
 	['newsletter', 'Newsletter'],

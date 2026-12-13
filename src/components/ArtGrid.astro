@@ -1,0 +1,69 @@
+---
+// A grid of art pieces for /art, a category page and a piece's "More" row. Each artwork
+// shows whole, at its own shape, on a dark tile: never cropped and never pink, since its
+// colors are the art (DECISIONS.md 2026-12-13).
+import { ART_CATEGORIES, artPath, type ArtPiece } from '../data/art';
+import { localImageSize } from '../utils/image-size.mjs';
+
+interface Props {
+	pieces: ArtPiece[];
+	/** On /art the line under a tile names the category; elsewhere it's the fair class or show */
+	showCategory?: boolean;
+	/** Narrowest tile, so a piece's More row can run fewer, bigger tiles */
+	minTile?: '9.5rem' | '13rem';
+	/** How many tiles load at once: the first row on a phone holds a page's LCP image */
+	eager?: number;
+	class?: string;
+}
+
+const {
+	pieces,
+	showCategory = false,
+	minTile = '9.5rem',
+	eager = 0,
+	class: className,
+} = Astro.props;
+const tiles = await Promise.all(
+	pieces.map(async (piece) => ({
+		piece,
+		size: await localImageSize(piece.image.src),
+		note: showCategory
+			? `${ART_CATEGORIES.find((c) => c.slug === piece.category)?.name}, ${piece.year}`
+			: `${piece.year}, ${piece.tileNote}`,
+	})),
+);
+---
+
+<ul
+	class:list={['m-0 grid list-none gap-x-4 gap-y-7 p-0', className]}
+	style={`grid-template-columns: repeat(auto-fill, minmax(min(100%, ${minTile}), 1fr))`}
+>
+	{tiles.map(({ piece, size, note }, index) => (
+		<li class="group relative min-w-0">
+			<div class="flex aspect-[4/5] items-center justify-center rounded bg-surface-1 p-1.5">
+				<img
+					src={piece.image.src}
+					alt={piece.image.alt}
+					width={size.width}
+					height={size.height}
+					sizes={
+						minTile === '13rem'
+							? '(min-width: 48rem) 300px, 90vw'
+							: '(min-width: 48rem) 220px, 45vw'
+					}
+					loading={index < eager ? 'eager' : 'lazy'}
+					fetchpriority={index === 0 && eager > 0 ? 'high' : undefined}
+					decoding="async"
+					class="size-full object-contain"
+				/>
+			</div>
+			<a
+				href={artPath(piece)}
+				class="mt-2.5 block font-display text-xl leading-[1.05] [overflow-wrap:anywhere] text-paper uppercase no-underline group-hover:text-pink after:absolute after:inset-0"
+			>
+				{piece.title}
+			</a>
+			<span class="mt-1 block text-sm text-muted">{note}</span>
+		</li>
+	))}
+</ul>
