@@ -194,6 +194,10 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 - 2026-11-05: Consistency across the site comes first. Same column width for a post's text, the footer and the about/keep-reading blocks. Same hero treatment and video formatting on every page. The 404 page matches the rest (2026-11-10).
 - 2026-11-10: The bottom of each page shows a next step that fits that page (a featured item worth pushing there), not one list everywhere. The contact page links to no posts.
 
+## Art
+
+- 2026-12-13: Joe's art gets its own section, not a crop-art-only page: `/art` lands on all his art and its categories, each category drills down (`/art/crop-art`), then to single pieces. Until it grows, it's linked from the footer's link list, not the top nav. Joe: "I don't want it to be just crop art though, because I'm going to be posting other art I have on there as well ... slash art slash crop art ... for now, we would just put a link to my art in the footer link section".
+
 ## Images of Joe
 
 - 2026-11-09: Video thumbnails pulled from Joe's footage: face centered and whole (both eyes, top of head), Joe looking good. Smiling or explaining mid-sentence is fine there. Pick frames for that, not for "clarity". Profile photos and headshots are different: no smiling-at-camera shots (memory feedback-headshots-no-smiling-camera-shots).
