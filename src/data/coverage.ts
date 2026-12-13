@@ -1831,7 +1831,7 @@ export const coverage: Coverage[] = [
 	},
 	{
 		kind: 'code',
-		date: '2026-12',
+		date: '2026',
 		outlet: 'artzima-iac (DevArtech)',
 		title:
 			'An infrastructure decision log weighs its music server choice against my self-hosted music post',
