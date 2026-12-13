@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [compressed, uncompressed]
+        arm: [baseline, novideo]
         shard: [1, 2, 3, 4, 5, 6, 7, 8]
     container:
       image: mcr.microsoft.com/playwright:v1.66.0-resolute
@@ -32,16 +32,12 @@ jobs:
           path: dist/
           run-id: 49159158828
           github-token: ${{ github.token }}
-      - name: Loop the script-policy check
+      - name: Loop the harness
         run: |
-          FLAG=""; [ "${{ matrix.arm }}" = uncompressed ] && FLAG="-u"
-          npx serve dist -l 4321 $FLAG > /tmp/serve.log 2>&1 &
+          if [ "${{ matrix.arm }}" = novideo ]; then
+            find dist -name '*.html' -exec sed -i -e 's/<video /<div data-was-video /g' -e 's#</video>#</div>#g' {} +
+          fi
+          grep -c '<video' dist/blog/why-clickhouse-should-be-your-next-database/index.html || true
+          npx serve dist -l 4321 > /tmp/serve.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:4321/ > /dev/null 2>&1 && break; sleep 1; done
-          curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip, br' http://localhost:4321/blog/recording-setup-tour/ | grep -iE 'content-(length|encoding)|transfer'
-          fails=0
-          for i in $(seq 1 15); do
-            if ! node scripts/diag-real.mjs http://localhost:4321 > /tmp/run.log 2>&1; then
-              fails=$((fails+1)); echo "RUN $i FAILED"; grep -E "HANG-STATE|Error:" /tmp/run.log | head -5
-            else echo "RUN $i ok"; fi
-          done
-          echo "TOTAL fails=$fails of 15"
+          T=30000 timeout 1200 node scripts/diag-webkit-load.mjs http://localhost:4321 12 all
