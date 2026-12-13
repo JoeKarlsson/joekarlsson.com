@@ -48,7 +48,7 @@ export const LEAD_STORY = {
 };
 
 // /featured/'s share card, drawn from this file by scripts/generate-featured-card.mjs
-export const SHARE_CARD = '/images/featured/share-3d2f18d2.webp';
+export const SHARE_CARD = '/images/featured/share-08e28f66.webp';
 
 // About shows the first three
 export const papers: Paper[] = [
@@ -254,6 +254,31 @@ export const papers: Paper[] = [
 		highlight: 'Tinybird, "Real-Time Streaming Data Architectures That Scale,"',
 	},
 	{
+		title: 'The technological transformation of real estate: How AI is reshaping the industry',
+		venue: 'WJARR',
+		year: 2025,
+		// Credits the post to Tinybird, where it ran under the Tinybird Team byline
+		url: 'https://doi.org/10.30574/wjarr.2025.26.2.1826',
+		cites: 'my streaming data architectures post',
+		context:
+			'As explored in technical analyses of scalable real-time architectures, implementing efficient streaming data systems requires careful consideration of data volume, processing complexity, and access patterns to balance performance and cost constraints [6].',
+		reference:
+			'[6] Tinybird, "Real-time streaming data architectures that scale," 2023. [Online]. Available: https://www.tinybird.co/blog-posts/real-time-streaming-data-architectures-that-scale',
+		highlight: 'Tinybird, "Real-time streaming data architectures that scale,"',
+	},
+	{
+		// A VIT Bhopal student platform paper; the journal gives it no DOI
+		title: 'VITMeet: Connect, Collaborate, Conquer',
+		venue: 'IJARESM',
+		year: 2024,
+		url: 'https://www.researchgate.net/publication/379369751_VITMeet_Connect_Collaborate_Conquer',
+		cites: 'my MongoDB schema design article',
+		reference:
+			'[14]. https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/',
+		highlight:
+			'https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/',
+	},
+	{
 		title:
 			'Secure WebSocket Based Broker and Architecture for Connecting IoT Devices and Web Based Applications',
 		venue: 'IPSI Transactions',
@@ -418,6 +443,17 @@ export const papers: Paper[] = [
 			'22. MongoDB Schema Design Patterns. URL: https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/ (дата звернення: 25.04.2026).',
 		highlight:
 			'https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/',
+	},
+	{
+		// A bachelor’s thesis at Khmelnytskyi National University, Ukraine
+		title: 'Вебсистема для організації та контролю виконання проєктних завдань',
+		venue: 'Khmelnytskyi thesis',
+		year: 2025,
+		url: 'https://elar.khmnu.edu.ua/handle/123456789/18546',
+		cites: 'my MongoDB schema design article',
+		reference:
+			'27. MongoDB Schema Design Best Practices. URL: https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices (дата звернення 04.03.25)',
+		highlight: 'MongoDB Schema Design Best Practices.',
 	},
 	{
 		title:
@@ -1441,6 +1477,15 @@ export const coverage: Coverage[] = [
 		url: 'https://github.com/denisjacquemin/crm/blob/HEAD/src/services/lib/mongo.md',
 	},
 
+	// Found through Bing's link report, 2026-12-13
+	{
+		kind: 'writeup',
+		date: '2026-12-05',
+		outlet: 'Home Network Grid',
+		title: 'A home lab guide starts from my beginner homelab guide and borrows my power-cost math',
+		url: 'https://homenetworkgrid.com/home-lab',
+	},
+
 	// Found through Search Console's and Bing's link reports and code searches, 2026-12-09
 	{
 		kind: 'writeup',
@@ -1548,6 +1593,14 @@ export const coverage: Coverage[] = [
 	},
 	{
 		kind: 'reuse',
+		date: '2026-11-23',
+		outlet: 'Agent Casebook',
+		title:
+			'A casebook of agent setups writes up my read, propose, approve ladder for homelab health checks',
+		url: 'https://agentcasebook.net/use-case/homelab-agent-permission-ladder',
+	},
+	{
+		kind: 'reuse',
 		outlet: 'OpenTacit',
 		title:
 			'A catalog of agent techniques turns my Open Knowledge Format test into one credited to me',
@@ -1628,6 +1681,242 @@ export const coverage: Coverage[] = [
 		outlet: 'Sarcasm-Detection (nimit05)',
 		title: 'A sarcasm-detection comparison uses the dataset built with my movie-script-scraper',
 		url: 'https://github.com/nimit05/Sarcasm-Detection',
+	},
+
+	// Found through code searches, 2026-12-13
+	{
+		kind: 'course',
+		date: '2026',
+		outlet: 'CS 410 (Old Dominion University)',
+		title:
+			'An Old Dominion University course outline assigns my MongoDB schema design article as supplemental reading',
+		url: 'https://github.com/cstkennedy/course-site-mirror/blob/main/cs410/Directory/outline/index.html',
+	},
+	{
+		kind: 'course',
+		date: '2025',
+		outlet: 'Advanced Database: NoSQL (EPITA)',
+		title: 'EPITA’s NoSQL course tells students to read my MongoDB schema design article',
+		url: 'https://github.com/SkatAI/Epita_SP25_NoSQL/blob/master/docs/S02.03.mongodb-schema.en.md',
+	},
+	{
+		kind: 'course',
+		date: '2026',
+		outlet: 'Advanced databases (EPITA, winter term)',
+		title:
+			'The winter term of EPITA’s databases course links my schema design article in its MongoDB deep dive',
+		url: 'https://github.com/SkatAI/epita-mongodb/blob/master/docs/S02.03.mongodb-deep-dive.md',
+	},
+	{
+		kind: 'course',
+		date: '2026',
+		outlet: 'BUT MMI course materials (DanYellow)',
+		title:
+			'A French BUT MMI course’s NoSQL unit lists my MongoDB schema design article in its sources',
+		url: 'https://github.com/DanYellow/cours/blob/main/s5-developpement-front/sae-501/MONGODB-NOSQL.md',
+	},
+	{
+		kind: 'course',
+		date: '2022',
+		outlet: 'IABD course (Aitor Medrano)',
+		title: 'A Spanish AI and big data course’s data modeling unit links my schema design article',
+		url: 'https://github.com/aitor-medrano/iabd2223/blob/main/docs/sa/03modelado.md',
+	},
+	{
+		kind: 'course',
+		date: '2026',
+		outlet: 'Big Data course (Jose Sanchez)',
+		title: 'A Galician big data course’s MongoDB slides list my schema design article',
+		url: 'https://github.com/jfsanchez/bigdata/blob/main/docs/presentacions/mongodb/index.html',
+	},
+	{
+		kind: 'course',
+		date: '2025',
+		outlet: 'formation-mongodb (NDXDeveloper)',
+		title:
+			'A 23-chapter French MongoDB course links my schema design article in its modeling chapters',
+		url: 'https://github.com/NDXDeveloper/formation-mongodb/blob/main/04-modelisation-des-donnees/06.8-pattern-attribute.md',
+	},
+	{
+		kind: 'course',
+		date: '2023-05-10',
+		outlet: 'Wizeline Java Mid accelerator',
+		title:
+			'Wizeline’s Java bootcamp uses my schema design article as its MongoDB design reference in week 2',
+		url: 'https://github.com/Georgina-Fraire-Wizeline/BAZJAVAMID5-2023/blob/main/Semana%202/MongoDB/README.md',
+	},
+	{
+		kind: 'course',
+		date: '2025',
+		outlet: 'Epitech pool (PoC Innovation)',
+		title:
+			'PoC Innovation’s Epitech student pool links my aggregation pipeline vs SQL article in its NoSQL day',
+		url: 'https://github.com/PoCInnovation/Pool2025/blob/main/Software/day02/3%20-%20noSQL/README.md',
+	},
+	{
+		kind: 'course',
+		date: '2026',
+		outlet: 'mongodb-training (jmrenouard)',
+		title:
+			'A French MongoDB training’s query exercises cite my aggregation pipeline vs SQL article',
+		url: 'https://github.com/jmrenouard/mongodb-training/blob/main/documentation/requetesMongoDB/exercice_request_1.md',
+	},
+	{
+		kind: 'course',
+		date: '2021-06-15',
+		outlet: 'Singulars course docs',
+		title:
+			'A coding course’s Mongoose validation lesson points to my schema design article for design principles',
+		url: 'https://github.com/Singulars2021/singusaurus/blob/main/blog/2021-06-15-mongoose-validation.mdx',
+	},
+	{
+		kind: 'code',
+		date: '2026',
+		outlet: 'CEN3031P1',
+		title: 'A class team project seeds its MongoDB database with the script from my fake data post',
+		url: 'https://github.com/cen3031P1/CEN3031P1/blob/main/server/seed.js',
+	},
+	{
+		kind: 'code',
+		date: '2026',
+		outlet: 'Cloud-Project-2 (nhaajtdajt)',
+		title: 'A Vietnamese cloud course report cites my AWS Lambda Node.js 20 end-of-life post twice',
+		url: 'https://github.com/nhaajtdajt/Cloud-Project-2/blob/main/baocao_tonghop.tex',
+	},
+	{
+		kind: 'code',
+		date: '2026',
+		outlet: 'PlateMate (Generate, Northeastern)',
+		title:
+			'A Northeastern Generate studio project lists my schema design article as its data modeling resource',
+		url: 'https://github.com/GenerateNU/platemate/blob/main/docs/RESOURCES.md',
+	},
+	{
+		kind: 'code',
+		date: '2025',
+		outlet: 'FIAP Tech Challenge (FIAP-SOAT-G20)',
+		title:
+			'A FIAP student team’s customer service cites my schema design article for its MongoDB design',
+		url: 'https://github.com/FIAP-SOAT-G20/tc4-customer-service/blob/main/README.md',
+	},
+	{
+		kind: 'code',
+		date: '2021',
+		outlet: 'By your side (UPC FIB)',
+		title: 'A UPC course project’s backend README links my schema design article',
+		url: 'https://github.com/AldoFusterTurpin/By-your-side-backend/blob/main/README.md',
+	},
+	{
+		kind: 'code',
+		date: '2022',
+		outlet: 'MIT xPRO Bad Bank capstone (tjmcode)',
+		title: 'An MIT xPRO capstone’s account model cites my schema design article in its header',
+		url: 'https://github.com/tjmcode/MITxPRO-BadBankCapstone/blob/main/backend/src/models/account.model.js',
+	},
+	{
+		kind: 'code',
+		date: '2026',
+		outlet: 'BusBuddy (Bigessfour)',
+		title:
+			'A project’s done checklist is adapted from my engineer’s guide to being done, and cites Ship the Ugly Pot',
+		url: 'https://github.com/Bigessfour/BusBuddy-3/blob/master/docs/done-checklist.md',
+	},
+	{
+		kind: 'code',
+		date: '2026',
+		outlet: 'MikroTik-cli (stevekennedyuk)',
+		title:
+			'A MikroTik API command-line tool points to my binary API protocol post as its walk-through',
+		url: 'https://github.com/stevekennedyuk/MikroTik-cli/blob/main/README.md',
+	},
+	{
+		kind: 'code',
+		date: '2026-12',
+		outlet: 'artzima-iac (DevArtech)',
+		title:
+			'An infrastructure decision log weighs its music server choice against my self-hosted music post',
+		url: 'https://github.com/DevArtech/artzima-iac/blob/main/docs/decisions.md',
+	},
+	{
+		kind: 'code',
+		date: '2026',
+		outlet: 'echosync (l-moze)',
+		title: 'A Chinese real-time subtitle survey sources my GPU-accelerated subtitle generator post',
+		url: 'https://github.com/l-moze/echosync/blob/main/docs/realtime-subtitle-sota-survey-2024.md',
+	},
+	{
+		kind: 'code',
+		date: '2026',
+		outlet: 'homelab-ai (Jonnyb111)',
+		title: 'A homelab AI build’s home automation research cites my local voice assistant post',
+		url: 'https://github.com/Jonnyb111/homelab-ai/blob/main/stages/01-research/output/R23-home-automation-stack.md',
+	},
+	{
+		kind: 'code',
+		date: '2026',
+		outlet: 'non-coding-12categories-research (rozwer)',
+		title:
+			'A Japanese AI automation study names a blog workflow after me, from my Claude Code blog skill post',
+		url: 'https://github.com/rozwer/non-coding-12categories-research',
+	},
+	{
+		kind: 'reuse',
+		date: '2021',
+		outlet: 'cs (NKLCWDT)',
+		title: 'A Korean tech interview handbook cites my SingleStore sharding vs partitioning post',
+		url: 'https://github.com/NKLCWDT/cs/blob/main/Database/ClusterReplicationPartitioning.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2026',
+		outlet: 'til (ntk148v)',
+		title: 'A developer’s TIL notes summarize my MongoDB schema design article page by page',
+		url: 'https://github.com/ntk148v/til/blob/master/mongodb/mongodb-schema-design-best-practices.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2026',
+		outlet: 'Engineering Standards (CirrusLabs)',
+		title:
+			'A company’s engineering standards handbook lists my schema design article in its references',
+		url: 'https://github.com/CirrusLabs-NPD/Engineering-Standards/blob/main/REFERENCES.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2026',
+		outlet: 'Create Node App templates',
+		title:
+			'Create Node App’s Mongoose guide links my schema design article as its MongoDB best practices',
+		url: 'https://github.com/Create-Node-App/cna-templates/blob/main/extensions/nestjs-mongoose/docs/MONGOOSE_GUIDE.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2026',
+		outlet: 'certification-study-library (cterpening)',
+		title: 'A MongoDB data modeler certification study guide assigns my schema design talk video',
+		url: 'https://github.com/cterpening/certification-study-library',
+	},
+	{
+		kind: 'reuse',
+		date: '2026',
+		outlet: 'Lossless Group vocabulary',
+		title:
+			'Lossless Group’s vocabulary page on streaming data footnotes my streaming data architectures post',
+		url: 'https://github.com/lossless-group/lossless-content/blob/main/vocabulary/Streaming%20Data.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2026',
+		outlet: 'SeniorProject (bakhod1r)',
+		title: 'A system design study handbook lists my fraud detection post in its sources',
+		url: 'https://github.com/bakhod1r/SeniorProject/blob/main/System%20Design/05-sources.md',
+	},
+	{
+		kind: 'reuse',
+		date: '2026',
+		outlet: 'every-infra-dev-path (yuvalk)',
+		title: 'An infrastructure learning path links my schema design article in its databases unit',
+		url: 'https://github.com/yuvalk/every-infra-dev-path/blob/master/06-databases/README.md',
 	},
 ];
 
