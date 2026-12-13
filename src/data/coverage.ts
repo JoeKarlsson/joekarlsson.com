@@ -44,7 +44,7 @@ export const LEAD_STORY = {
 	quote: 'It’s, like, uniquely political.',
 	image: '/images/crop-art/riot-dog.webp',
 	imageAlt:
-		'Crop art mosaic reading Cave Canem Tumultum depicting the famous Greek riot dog Loukanikos running with a red bandana, made from white and dark seeds',
+		'Crop art mosaic of a black riot dog running in a red bandana under the words Cave Canem Tumultum, made from white and dark seeds',
 };
 
 // /featured/'s share card, drawn from this file by scripts/generate-featured-card.mjs
