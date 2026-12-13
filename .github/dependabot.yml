@@ -12,6 +12,10 @@ updates:
       # Drop this once both support 7.
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
+      # Playwright 1.66's WebKit hangs on load on some CI runners (#117). Its CI image tag in
+      # ci.yml moves with it.
+      - dependency-name: 'playwright'
+      - dependency-name: '@playwright/test'
     groups:
       npm-minor-and-patch:
         update-types: ['minor', 'patch']
