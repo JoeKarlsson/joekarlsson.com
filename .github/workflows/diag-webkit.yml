@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         arm: [compressed, uncompressed]
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     container:
       image: mcr.microsoft.com/playwright:v1.66.0-resolute
       options: --user 1001
@@ -38,4 +38,10 @@ jobs:
           npx serve dist -l 4321 $FLAG > /tmp/serve.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:4321/ > /dev/null 2>&1 && break; sleep 1; done
           curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip, br' http://localhost:4321/blog/recording-setup-tour/ | grep -iE 'content-(length|encoding)|transfer'
-          T=30000 timeout 1200 node scripts/diag-webkit-load.mjs http://localhost:4321 12 all
+          fails=0
+          for i in $(seq 1 15); do
+            if ! node scripts/diag-real.mjs http://localhost:4321 > /tmp/run.log 2>&1; then
+              fails=$((fails+1)); echo "RUN $i FAILED"; grep -E "HANG-STATE|Error:" /tmp/run.log | head -5
+            else echo "RUN $i ok"; fi
+          done
+          echo "TOTAL fails=$fails of 15"
