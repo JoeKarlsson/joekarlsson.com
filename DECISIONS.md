@@ -197,6 +197,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 ## Art
 
 - 2026-12-13: Joe's art gets its own section, not a crop-art-only page: `/art` lands on all his art and its categories, each category drills down (`/art/crop-art`), then to single pieces. Until it grows, it's linked from the footer's link list, not the top nav. Joe: "I don't want it to be just crop art though, because I'm going to be posting other art I have on there as well ... slash art slash crop art ... for now, we would just put a link to my art in the footer link section".
+- 2026-12-13: `/art` lands on every piece at once with the site's category filter on top (option B of `~/.local/share/claude/mockups/joekarlsson-art/`), not a door per category. Art pages get no pink filter on any picture (the art, its making-of photos, its references): they show the real art, like film frames in reviews. A piece page runs statement, piece, facts, references, making it, more crop art. Joe: "For the art page, I don't want any pink over it. I want to show the real art."
 
 ## Images of Joe
 
