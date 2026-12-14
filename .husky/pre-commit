@@ -4,6 +4,9 @@ command -v node >/dev/null 2>&1 || { [ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm
 # Runs first: it can stage rewritten markdown, which lint-staged then formats.
 ./scripts/convert-staged-images.sh
 
+# Pictures of Joe's art entering the commit get the no-AI-training field (DECISIONS.md, 2026-12-14).
+node scripts/mark-art-no-ai-training.mjs --staged
+
 # A newly staged newsletter issue with no header card gets one, staged with its heroImage.
 node scripts/generate-issue-cards.mjs --staged
 

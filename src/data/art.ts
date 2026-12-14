@@ -1,7 +1,7 @@
 // Joe's art: /art lists every piece, /art/<category>/ one category, /art/<category>/<slug>/
 // one piece. Every picture here shows in its own colors, never the site's pink (DECISIONS.md
 // 2026-12-13): the colors are the art. Statements are Joe's words; keep them word for word.
-import { LEAD_STORY } from './coverage';
+import { LEAD_STORY } from './coverage.ts';
 
 export interface ArtLink {
 	label: string;

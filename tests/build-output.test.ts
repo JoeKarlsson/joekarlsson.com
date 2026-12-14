@@ -3,6 +3,7 @@ import { filteredAreaRatio, MAX_FILTERED_AREA_PER_FIGURE } from './svg-filter-ar
 import { resolve } from 'path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import { ART_PIECES } from '../src/data/art';
 
 const dist = resolve(import.meta.dirname, '..', 'dist');
 
@@ -63,11 +64,20 @@ describe('robots.txt', () => {
 });
 
 describe("Joe's art reserved from AI training (2026-12-14)", () => {
-	it('tags the art pages, and only them, noai and tdm-reservation', () => {
-		const art = readDist('art/crop-art/beware-of-riot-dog/index.html');
-		expect(art).toContain('<meta name="robots" content="noai, noimageai"');
-		expect(art).toMatch(/<meta name="robots" content="index, follow/);
-		expect(art).toContain('<meta name="tdm-reservation" content="1"');
+	it('tags every art page, and only those, noai and tdm-reservation', () => {
+		const artPages = readdirSync(resolve(dist, 'art'), { recursive: true })
+			.map(String)
+			.filter((file) => file.endsWith('index.html'));
+		expect(artPages.length).toBeGreaterThan(ART_PIECES.length);
+		const untagged = artPages.filter((file) => {
+			const html = readDist(`art/${file}`);
+			return (
+				!html.includes('<meta name="robots" content="noai, noimageai"') ||
+				!html.includes('<meta name="tdm-reservation" content="1"') ||
+				!/<meta name="robots" content="index, follow/.test(html)
+			);
+		});
+		expect(untagged).toEqual([]);
 		const post = readDist('about/index.html');
 		expect(post).not.toContain('noai');
 		expect(post).not.toContain('tdm-reservation');
@@ -83,10 +93,14 @@ describe("Joe's art reserved from AI training (2026-12-14)", () => {
 	});
 
 	it("keeps the no-training field in the smaller copies of Joe's art", () => {
-		const variant = resolve(dist, 'images/art/crop-art/beware-of-riot-dog/piece-matched.400w.webp');
-		expect(readFileSync(variant).includes('DMI-PROHIBITED-AIMLTRAINING')).toBe(true);
-		const card = resolve(dist, 'og/images/art/crop-art/beware-of-riot-dog/piece-matched.jpg');
-		expect(readFileSync(card).includes('DMI-PROHIBITED-AIMLTRAINING')).toBe(true);
+		const copies = ART_PIECES.flatMap(({ image }) => [
+			image.src.replace(/\.webp$/, '.400w.webp'),
+			`/og${image.src.replace(/\.webp$/, '.jpg')}`,
+		]);
+		const unmarked = copies.filter(
+			(copy) => !readFileSync(resolve(dist, copy.slice(1))).includes('DMI-PROHIBITED-AIMLTRAINING'),
+		);
+		expect(unmarked).toEqual([]);
 	});
 });
 

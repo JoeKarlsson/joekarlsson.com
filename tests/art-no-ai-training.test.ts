@@ -1,31 +1,41 @@
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import {
+	allArtPictures,
+	MARK,
+	picturesToMark,
+	referencePictures,
+} from '../scripts/mark-art-no-ai-training.mjs';
 import { ART_PIECES } from '../src/data/art';
 
-// Joe's art is reserved from AI training (DECISIONS.md, 2026-12-14). Every picture of his own work
-// carries the IPTC PLUS "Data Mining: prohibited for AI/ML training" field; the references (other
-// people's work) carry nothing in his name.
-const MARK = 'DMI-PROHIBITED-AIMLTRAINING';
-const MARK_COMMAND =
-	'exiftool -overwrite_original -XMP-plus:DataMining="Prohibited for AI/ML training" -XMP-dc:Rights="© Joe Karlsson. Not licensed for AI or machine learning training." -XMP-dc:Creator="Joe Karlsson" <file>';
-const file = (src: string) => readFileSync(join('public', src));
-
+// Joe's art is reserved from AI training (DECISIONS.md, 2026-12-14). The pre-commit hook stamps
+// each new picture of his work with the IPTC PLUS no-AI-training field; these catch one it missed
+// (committed with --no-verify, or added on a machine without exiftool).
 describe('art reserved from AI training', () => {
-	const own = ART_PIECES.flatMap((piece) => [
-		piece.image.src,
-		...(piece.making ?? []).map((figure) => figure.src),
-		...(piece.shown ?? []).map((figure) => figure.src),
-	]);
-	const references = ART_PIECES.flatMap((piece) =>
-		(piece.references ?? []).map((figure) => figure.src),
-	);
+	it("marks every picture of Joe's own work (fix: node scripts/mark-art-no-ai-training.mjs)", () => {
+		expect(picturesToMark(allArtPictures())).toEqual([]);
+	});
 
-	it(`marks every picture of Joe's own work (run: ${MARK_COMMAND})`, () => {
-		expect(own.filter((src) => !file(src).includes(MARK))).toEqual([]);
+	it('covers every picture the art pages show', () => {
+		const shown = ART_PIECES.flatMap((piece) => [
+			piece.image.src,
+			...(piece.making ?? []).map((figure) => figure.src),
+			...(piece.shown ?? []).map((figure) => figure.src),
+		]);
+		const unmarked = shown.filter((src) => !readFileSync(`public${src}`).includes(MARK));
+		expect(unmarked).toEqual([]);
 	});
 
 	it("leaves other people's work, the references, without Joe's name", () => {
-		expect(references.filter((src) => file(src).includes('Joe Karlsson'))).toEqual([]);
+		const named = [...referencePictures()].filter((file) =>
+			readFileSync(file).includes('Joe Karlsson'),
+		);
+		expect(named).toEqual([]);
+	});
+
+	it('never marks a reference, and skips pictures already marked', () => {
+		const [reference] = referencePictures();
+		const [marked] = allArtPictures().filter((file) => readFileSync(file).includes(MARK));
+		expect(picturesToMark([reference, marked])).toEqual([]);
 	});
 });
