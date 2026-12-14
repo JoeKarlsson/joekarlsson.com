@@ -47,6 +47,7 @@ test.describe('art pages', () => {
 		await expect(page.locator('article .masthead-title')).toHaveText(/Beware of Riot Dog/);
 		await expect(page.getByRole('heading', { name: 'References' })).toBeVisible();
 		await expect(page.getByRole('heading', { name: 'Making it' })).toBeVisible();
+		await expect(page.getByRole('heading', { name: 'On show' })).toBeVisible();
 		await expect(page.getByRole('heading', { name: 'More crop art' })).toBeVisible();
 	});
 });

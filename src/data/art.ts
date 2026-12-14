@@ -42,6 +42,8 @@ export interface ArtPiece {
 	image: { src: string; alt: string };
 	references?: ArtFigure[];
 	making?: ArtFigure[];
+	/** On the wall at a show: the fair, the courthouse, its seed card */
+	shown?: ArtFigure[];
 	/** Search and share text */
 	description: string;
 }
@@ -129,6 +131,18 @@ export const ART_PIECES: ArtPiece[] = [
 				caption: 'The back of the board: one seed, yellow mustard, painted.',
 			},
 		],
+		shown: [
+			{
+				src: `${IMG}/geographical-center-of-north-america/fair-wall.webp`,
+				alt: 'The round piece hung on pegboard at the State Fair, with Joe’s entry card and seed card pinned under it',
+				caption: 'On the crop art wall at the 2026 State Fair.',
+			},
+			{
+				src: `${IMG}/geographical-center-of-north-america/seed-card.webp`,
+				alt: 'Seed card reading Geographical Center of North America, with the short statement and a strip of yellow mustard seed',
+				caption: 'Its seed card: the short statement and the one seed it uses.',
+			},
+		],
 		description:
 			'A round crop art piece of an old St. Paul button claiming the city was the center of North America, made of painted yellow mustard seed.',
 	},
@@ -185,6 +199,18 @@ export const ART_PIECES: ArtPiece[] = [
 				caption: 'The entry tag and seed list on the back.',
 			},
 		],
+		shown: [
+			{
+				src: `${IMG}/30th-anniversary-of-fargo/fair-wall.webp`,
+				alt: 'The Fargo piece in an ornate gold frame on pegboard at the State Fair, with Joe’s entry card and seed card under it',
+				caption: 'On the crop art wall at the 2026 State Fair.',
+			},
+			{
+				src: `${IMG}/30th-anniversary-of-fargo/seed-card.webp`,
+				alt: 'Seed card titled FARGO 30th Anniversary with a glued sample of each seed: alfalfa, black poppy, blue poppy, canola, corn husk, cranberry, Cream of Wheat, birdsfoot trefoil, yellow mustard and wild rice',
+				caption: 'Its seed card, with a sample of every seed in the piece.',
+			},
+		],
 		description:
 			'A crop art remake of the 1996 Fargo poster for the film’s 30th anniversary, trading the poster’s needlepoint for Minnesota seeds.',
 	},
@@ -238,10 +264,17 @@ export const ART_PIECES: ArtPiece[] = [
 				alt: 'The dog half done in seeds on a bare black board, held up in a living room',
 				caption: 'January 2025: the dog first, on bare black board, before the background.',
 			},
+		],
+		shown: [
 			{
 				src: `${IMG}/beware-of-riot-dog/courthouse.webp`,
 				alt: 'The framed piece on an easel at the courthouse with its exhibit label',
-				caption: 'On the wall at the courthouse, April 2025.',
+				caption: 'On an easel at the courthouse, April 2025.',
+			},
+			{
+				src: `${IMG}/beware-of-riot-dog/with-joe.webp`,
+				alt: 'Joe in a beanie and yellow sunglasses beside Beware of Riot Dog on its easel at the courthouse',
+				caption: 'Me with it at the Seeds of Justice opening, April 2025.',
 			},
 		],
 		description:
@@ -297,6 +330,13 @@ export const ART_PIECES: ArtPiece[] = [
 				caption: 'Clamped into its frame while the glue dries.',
 			},
 		],
+		shown: [
+			{
+				src: `${IMG}/60th-anniversary-of-the-sound-of-music/with-joe.webp`,
+				alt: 'Joe in a beanie and yellow sunglasses beside the framed Sound of Music piece on its easel at the courthouse',
+				caption: 'Me with it at the Seeds of Justice opening, April 2025.',
+			},
+		],
 		description:
 			'A crop art Captain von Trapp tearing the Nazi flag in half, for the film’s 60th anniversary and the Seeds of Justice show.',
 	},
@@ -328,6 +368,18 @@ export const ART_PIECES: ArtPiece[] = [
 			src: `${IMG}/seeds-of-remembrance/piece.webp`,
 			alt: 'Seed mosaic of a brown cat lying with its paws out under a big orange sun of lentils',
 		},
+		shown: [
+			{
+				src: `${IMG}/seeds-of-remembrance/fair-wall.webp`,
+				alt: 'The cat piece hung low among the natural colors entries on the State Fair crop art wall, its seed card under it',
+				caption: 'Among the natural colors entries at the 2025 State Fair.',
+			},
+			{
+				src: `${IMG}/seeds-of-remembrance/seed-card.webp`,
+				alt: 'Seed card titled Seeds of Remembrance with glued samples of wild rice, black mustard, alfalfa, flax, groats and yellow, red and brown lentils',
+				caption: 'Its seed card. The photo cuts off the bottom row.',
+			},
+		],
 		description:
 			'A crop art memorial to my cat, lying under an orange sun, made from ten seeds grown in Minnesota: wild rice, lentils, flax and more.',
 	},

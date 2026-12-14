@@ -1,6 +1,7 @@
 ---
 // One art piece, in the order Joe set (DECISIONS.md 2026-12-13): his statement, the piece,
-// its facts, the references it draws on, how it was made, then more from the category.
+// its facts, the references it draws on, how it was made, where it was shown, then more
+// from the category.
 // It renders through ArticleFrame like every article page, with no masthead picture so the
 // statement comes first. No picture here gets data-halftone: the art shows in its colors.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -32,8 +33,8 @@ const categoryPath = `/art/${category.slug}/`;
 const sizeOf = async (src: string) => [src, await localImageSize(src)] as const;
 const sizes = new Map(
 	await Promise.all(
-		[piece.image, ...(piece.references ?? []), ...(piece.making ?? [])].map(({ src }) =>
-			sizeOf(src),
+		[piece.image, ...(piece.references ?? []), ...(piece.making ?? []), ...(piece.shown ?? [])].map(
+			({ src }) => sizeOf(src),
 		),
 	),
 );
@@ -43,11 +44,13 @@ const sections = [
 	{ slug: 'statement', text: 'Artist statement' },
 	piece.references && { slug: 'references', text: 'References' },
 	piece.making && { slug: 'making-it', text: 'Making it' },
+	piece.shown && { slug: 'on-show', text: 'On show' },
 ].filter((section): section is { slug: string; text: string } => Boolean(section));
 
 const figureGroups: { id: string; title: string; figures?: ArtFigure[] }[] = [
 	{ id: 'references', title: 'References', figures: piece.references },
 	{ id: 'making-it', title: 'Making it', figures: piece.making },
+	{ id: 'on-show', title: 'On show', figures: piece.shown },
 ];
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 ---
@@ -187,7 +190,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 						</h2>
 						<div
 							class="prose grid gap-x-4 gap-y-6"
-							style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr))"
+							style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr))"
 						>
 							{figures.map((figure) => (
 								<figure class="m-0">
