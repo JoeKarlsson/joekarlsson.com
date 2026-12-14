@@ -11,6 +11,8 @@ const config: KnipConfig = {
 		'vale',
 		// pandoc is a Homebrew tool, used only by scripts/sync-paper.mjs on a local machine
 		'pandoc',
+		// exiftool is a Homebrew tool, used only by scripts/mark-art-no-ai-training.mjs in the pre-commit hook
+		'exiftool',
 		// media tests and scripts shell out to the system ffmpeg, which CI installs with apt
 		'ffmpeg',
 		'ffprobe',
