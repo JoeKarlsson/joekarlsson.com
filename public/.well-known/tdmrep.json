@@ -1,0 +1,5 @@
+[
+	{ "location": "/art/*", "tdm-reservation": 1 },
+	{ "location": "/images/art/*", "tdm-reservation": 1 },
+	{ "location": "/og/images/art/*", "tdm-reservation": 1 }
+]

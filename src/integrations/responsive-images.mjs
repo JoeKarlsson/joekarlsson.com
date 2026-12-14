@@ -171,12 +171,14 @@ export default function responsiveImages() {
 						if (!cacheIsFresh(cached, sourceHash(src))) {
 							// animated: an animated WebP (a boiling diagram thumbnail) keeps every frame;
 							// without it sharp reads only the first and the card freezes
-							await writeCacheEntry(cached, sourceHash(src), (file) =>
-								sharp(original, { animated: true })
-									.resize({ width: w })
+							// Joe's art carries its no-AI-training field (XMP) into every copy; other
+							// pictures drop their metadata, as sharp does by default
+							await writeCacheEntry(cached, sourceHash(src), (file) => {
+								const resized = sharp(original, { animated: true }).resize({ width: w });
+								return (src.startsWith('/images/art/') ? resized.keepXmp() : resized)
 									.webp({ quality: 80 })
-									.toFile(file),
-							);
+									.toFile(file);
+							});
 						}
 						copyFileSync(cached, join(distDir, variantPath(src, w)));
 					}

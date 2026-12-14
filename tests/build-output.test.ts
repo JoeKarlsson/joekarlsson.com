@@ -35,6 +35,17 @@ describe('robots.txt', () => {
 		expect(blocked.sort()).toEqual(['Amazonbot', 'Bytespider', 'CCBot', 'meta-externalagent']);
 	});
 
+	it("keeps the training crawlers it allows off Joe's art (2026-12-14)", () => {
+		const art = content.split(/\n\s*\n/).find((group) => group.includes('Disallow: /art/'));
+		expect(art).toBeDefined();
+		const agents = [...art!.matchAll(/^User-agent: (.+)$/gm)].map((m) => m[1]);
+		expect(agents.sort()).toEqual(['Applebot-Extended', 'ClaudeBot', 'GPTBot', 'Google-Extended']);
+		expect(art).toContain('Disallow: /images/art/');
+		expect(art).toContain('Disallow: /og/images/art/');
+		// A named group replaces *, so it has to keep the search-path rules too
+		expect(art).toContain('Disallow: /search/');
+	});
+
 	it('references the sitemap with correct URL', () => {
 		expect(content).toMatch(/Sitemap:\s*https:\/\/www\.joekarlsson\.com\/sitemap-index\.xml/);
 	});
@@ -48,6 +59,34 @@ describe('robots.txt', () => {
 		expect(content).not.toContain('Disallow: /blog');
 		expect(content).not.toContain('Disallow: /about');
 		expect(content).not.toContain('Disallow: /rss.xml');
+	});
+});
+
+describe("Joe's art reserved from AI training (2026-12-14)", () => {
+	it('tags the art pages, and only them, noai and tdm-reservation', () => {
+		const art = readDist('art/crop-art/beware-of-riot-dog/index.html');
+		expect(art).toContain('<meta name="robots" content="noai, noimageai"');
+		expect(art).toMatch(/<meta name="robots" content="index, follow/);
+		expect(art).toContain('<meta name="tdm-reservation" content="1"');
+		const post = readDist('about/index.html');
+		expect(post).not.toContain('noai');
+		expect(post).not.toContain('tdm-reservation');
+	});
+
+	it('serves a TDMRep file reserving the art pages and images', () => {
+		const rules = JSON.parse(readDist('.well-known/tdmrep.json'));
+		expect(rules).toEqual([
+			{ location: '/art/*', 'tdm-reservation': 1 },
+			{ location: '/images/art/*', 'tdm-reservation': 1 },
+			{ location: '/og/images/art/*', 'tdm-reservation': 1 },
+		]);
+	});
+
+	it("keeps the no-training field in the smaller copies of Joe's art", () => {
+		const variant = resolve(dist, 'images/art/crop-art/beware-of-riot-dog/piece-matched.400w.webp');
+		expect(readFileSync(variant).includes('DMI-PROHIBITED-AIMLTRAINING')).toBe(true);
+		const card = resolve(dist, 'og/images/art/crop-art/beware-of-riot-dog/piece-matched.jpg');
+		expect(readFileSync(card).includes('DMI-PROHIBITED-AIMLTRAINING')).toBe(true);
 	});
 });
 

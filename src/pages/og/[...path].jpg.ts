@@ -45,6 +45,8 @@ export async function getStaticPaths() {
 				source: resolve('public', image.replace(/^\//, '')),
 				pink: reviewBackdrops.has(image),
 				whole: artImages.has(image),
+				// Joe's art keeps its no-AI-training field (XMP) on its share card too
+				keepXmp: image.startsWith('/images/art/'),
 			},
 		}));
 }
@@ -56,7 +58,8 @@ export const GET: APIRoute = async ({ props }) => {
 	const card = sharp(props.source, { page: pages - 1 })
 		.resize(1200, 630, { fit: props.whole ? 'contain' : 'cover', background: '#000000' })
 		.flatten({ background: '#000000' });
-	const jpeg = await (props.pink ? gradePink(card) : card)
+	const graded = props.pink ? gradePink(card) : card;
+	const jpeg = await (props.keepXmp ? graded.keepXmp() : graded)
 		.jpeg({ quality: 82, mozjpeg: true })
 		.toBuffer();
 	return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg' } });

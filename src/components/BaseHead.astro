@@ -97,6 +97,10 @@ const SPECULATION_TARGETS = {
 		},
 	],
 };
+// Joe's art is reserved from AI training (DECISIONS.md, 2026-12-14), the same paths robots.txt and
+// /.well-known/tdmrep.json reserve
+const reservedFromAiTraining = Astro.url.pathname.startsWith('/art/');
+
 const SPECULATION_RULES = {
 	prefetch: [{ where: SPECULATION_TARGETS, eagerness: 'moderate' }],
 	prerender: [{ where: SPECULATION_TARGETS, eagerness: 'conservative' }],
@@ -113,6 +117,14 @@ const SPECULATION_RULES = {
 			: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 	}
 />
+{/* noai and noimageai (DeviantArt's convention, honored by few) sit in their own tag, so a strict
+parser of the standard rules above never meets them */}
+{reservedFromAiTraining && (
+	<>
+		<meta name="robots" content="noai, noimageai" />
+		<meta name="tdm-reservation" content="1" />
+	</>
+)}
 
 {/* Fonts: all four are self-hosted, so no visitor IP goes to Google. Anton, the display
 face, is inlined (11 KB): while a font file loads, Firefox lays text out in its default
