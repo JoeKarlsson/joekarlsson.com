@@ -108,7 +108,9 @@ fi
 BLOCKED=()
 if [ ${#REWRITTEN[@]} -gt 0 ]; then
 	for f in "${REWRITTEN[@]}"; do
-		if printf '%s\n' "$DIRTY_BEFORE" | grep -qxF -- "$f"; then
+		# A here-string, not printf | grep -q: under pipefail an early match on a long list
+		# SIGPIPEs printf, the test reads false and a dirty file gets staged.
+		if grep -qxF -- "$f" <<<"$DIRTY_BEFORE"; then
 			BLOCKED+=("$f")
 		else
 			git add -- "$f"
