@@ -27,6 +27,7 @@ import { roles } from '../data/resume';
 import { formatTalkDate, newestLinkedTalk } from '../data/talks';
 import { CHALK, MARKS, RINGS } from '../data/scribbles';
 import { projects } from '../data/projects';
+import { ART_PIECES, artPath } from '../data/art';
 import { getFeedPosts, isOwnPost } from '../utils/posts';
 import { halftoneMode } from '../utils/halftone';
 
@@ -188,26 +189,18 @@ const moreVideos = [
 	{ id: 'bIFrJJkUftA', title: 'Getting Started with SingleStore' },
 ];
 
+// The three pieces /about shows, read from the art section so titles, photos and alt text
+// live in one place
 const cropArtPieces = [
-	{
-		title: 'Beware of Riot Dog',
-		slug: 'beware-of-riot-dog',
-		image: '/images/crop-art/riot-dog.webp',
-		alt: 'Crop art mosaic of a black riot dog running in a red bandana under the words Cave Canem Tumultum, made from white and dark seeds',
-	},
-	{
-		title: 'Seeds of Remembrance',
-		slug: 'seeds-of-remembrance',
-		image: '/images/crop-art/seeds-of-remembrance.webp',
-		alt: 'Crop art of a cat lounging against an orange sunset sky with a golden sun, made from lentils and various seeds',
-	},
-	{
-		title: '60th Anniversary of The Sound of Music',
-		slug: '60th-anniversary-of-the-sound-of-music',
-		image: '/images/crop-art/sound-of-music.webp',
-		alt: 'Crop art of Captain von Trapp tearing a Nazi flag in half, made from dark and pale seeds on a black background',
-	},
-];
+	'beware-of-riot-dog',
+	'seeds-of-remembrance',
+	'60th-anniversary-of-the-sound-of-music',
+].map((slug) => {
+	const piece = ART_PIECES.find((p) => p.slug === slug);
+	if (!piece)
+		throw new Error(`/about names a crop art piece that isn't in src/data/art.ts: ${slug}`);
+	return piece;
+});
 import SectionRule from '../components/SectionRule.astro';
 import PaperCitations from '../components/PaperCitations.astro';
 import MetaParts from '../components/MetaParts.astro';
@@ -719,14 +712,11 @@ import { LEAD_STORY } from '../data/coverage';
 					<ul class="art-gallery -mx-4 flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pt-2 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:p-0">
 						{cropArtPieces.map((piece, i) => (
 							<li class="w-56 shrink-0 snap-start sm:w-auto">
-								<a
-									href={`/art/crop-art/${piece.slug}/`}
-									class="ring-host group relative block no-underline"
-								>
+								<a href={artPath(piece)} class="ring-host group relative block no-underline">
 									<span class="relative block">
 										<img
-											src={piece.image}
-											alt={piece.alt}
+											src={piece.image.src}
+											alt={piece.image.alt}
 											data-halftone="flat"
 											class="block aspect-4/5 w-full rounded-lg object-cover"
 											width="300"
@@ -739,7 +729,7 @@ import { LEAD_STORY } from '../data/coverage';
 									<span class:list={[ITEM_TITLE, 'mt-2 block group-hover:text-pink']}>
 										{piece.title}
 									</span>
-									<span class:list={[META, 'block']}>2025</span>
+									<span class:list={[META, 'block']}>{piece.year}</span>
 								</a>
 							</li>
 						))}
