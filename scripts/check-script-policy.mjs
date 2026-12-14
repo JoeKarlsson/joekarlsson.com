@@ -80,8 +80,9 @@ await Promise.all([
 	checkEngine(chromium, { width: 390, height: 844 }),
 	checkEngine(firefox, { width: 1440, height: 900 }),
 	// WebKit with reduced motion: with four engines sharing CI's 4 cores, the always-on boil and
-	// warble filters held its main thread past DOMContentLoaded, 27 load timeouts in 780 loads on
-	// 1.65.2 and 1.66.0 alike; reduced motion had none in 780 (microsoft/playwright#44733, #117).
+	// warble filters held its main thread past DOMContentLoaded. On 1.66.0 that was 27 load
+	// timeouts in 780 loads, and none in 780 with reduced motion (#117); Playwright's own triage
+	// saw 1.65.2 hang the same way on a short CPU (microsoft/playwright#44733).
 	// WebKit is here for the import map's integrity check, which motion doesn't touch, and
 	// Chromium and Firefox still run every motion script
 	checkEngine(webkit, { width: 390, height: 844 }, { reducedMotion: 'reduce' }),
