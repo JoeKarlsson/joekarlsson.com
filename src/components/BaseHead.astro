@@ -396,10 +396,14 @@ Markdown copies for agents and downloads. */}
 	})}
 />
 <script is:inline>
-	// Keeps "Pause motion" on across pages (src/scripts/pause-motion.ts writes it).
+	// Keeps "Pause motion" on across pages (src/scripts/pause-motion.ts writes it), and
+	// keeps a slow browser's motion paused for the session (pause-motion-when-slow.ts).
 	// Set before paint, so nothing starts moving and then stops. Storage can be blocked.
 	try {
-		if (localStorage.getItem('motion-paused') === '1') {
+		if (
+			localStorage.getItem('motion-paused') === '1' ||
+			sessionStorage.getItem('motion-slow') === '1'
+		) {
 			document.documentElement.classList.add('motion-paused');
 		}
 	} catch {

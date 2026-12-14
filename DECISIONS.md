@@ -212,6 +212,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Animation
 
+- 2026-12-14: Slow browsers get the always-on motion (boil, warble, redraw loops) paused automatically, through the same switch as the Pause motion button; WebKit spent 35-41 s reaching load on a short CPU because of it (microsoft/playwright#44733). Joe: "I mean, we can turn that off for slow browsers. I'm fine with that".
 - 2026-12-09: The YOUR CALL. scene (homelab security guide) rings its telephone before the finger taps it, so the tap reads as answering an alert, not dialing out. Joe: "2y".
 - 2026-12-02: Reduced motion fades what appears or goes (200ms) with a mouse too, not only under a finger; it replaces the mouse-stays-instant split from 04c24abf, after Modern Web Guidance 1.0.3 made the fade the reduced-motion default. Joe: "You can do the design fade, that's fine".
 - 2026-11-27: Margin doodles are bigger: Joe said many side doodles were "still way too small" (the devil, bolt, flower and tallies came out 80-110px). The size bands are now about 150-190, 200-250 and 260-330px on the longest side, still three bands so neighbours differ.

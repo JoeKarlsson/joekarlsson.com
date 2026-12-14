@@ -11,6 +11,9 @@
 export const PAUSED_CLASS = 'motion-paused';
 // Read by the inline script in BaseHead, which has to run before this module loads
 export const PAUSED_STORAGE_KEY = 'motion-paused';
+// Session storage, also read by BaseHead: '1' when pause-motion-when-slow paused a slow
+// browser; 'resumed' once the viewer turns motion back on, so it isn't paused again
+export const SLOW_STORAGE_KEY = 'motion-slow';
 // Fired on document when motion resumes, for in-view-play and still-images
 export const MOTION_RESUMED_EVENT = 'motion-resumed';
 // Fired on document when the button pauses motion, for still-images
@@ -25,7 +28,11 @@ function rememberPaused(paused: boolean): void {
 	// still works on this page, it just isn't remembered
 	try {
 		if (paused) localStorage.setItem(PAUSED_STORAGE_KEY, '1');
-		else localStorage.removeItem(PAUSED_STORAGE_KEY);
+		else {
+			localStorage.removeItem(PAUSED_STORAGE_KEY);
+			if (sessionStorage.getItem(SLOW_STORAGE_KEY) === '1')
+				sessionStorage.setItem(SLOW_STORAGE_KEY, 'resumed');
+		}
 	} catch {
 		// Not remembered; nothing else to do
 	}
@@ -33,7 +40,7 @@ function rememberPaused(paused: boolean): void {
 
 // A toggle keeps one name, "Pause motion", and aria-pressed carries the state; a name
 // that also flips to "Play motion" read as "Play motion, pressed"
-function showState(button: HTMLButtonElement, paused: boolean): void {
+export function showState(button: HTMLButtonElement, paused: boolean): void {
 	button.setAttribute('aria-pressed', String(paused));
 }
 

@@ -196,6 +196,7 @@ const spine = spineFor(Astro.url.pathname);
 			import '../scripts/in-view-play';
 			import '../scripts/load-desktop-embeds';
 			import { initPauseMotion } from '../scripts/pause-motion';
+			import { watchFrameRate } from '../scripts/pause-motion-when-slow';
 			import '../scripts/pause-offscreen-scribbles';
 			import '../scripts/scale-to-fit-embed';
 			import { initScribbleNotice } from '../scripts/scribble-notice';
@@ -206,6 +207,7 @@ const spine = spineFor(Astro.url.pathname);
 			document
 				.querySelectorAll<HTMLButtonElement>('button[data-pause-motion]')
 				.forEach(initPauseMotion);
+			watchFrameRate();
 			initStillImages();
 			initFilterAnimations();
 			initHeadingLinks();
