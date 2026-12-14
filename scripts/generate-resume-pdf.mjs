@@ -3,17 +3,28 @@
  *
  * Usage: node scripts/generate-resume-pdf.mjs
  *
- * Requires the dev or preview server to be running, OR pass a URL:
+ * Needs RESUME_EMAIL in .env. Requires the dev or preview server to be running, OR pass a URL:
  *   BASE_URL=http://localhost:4321 node scripts/generate-resume-pdf.mjs
  */
 
 import { chromium } from '@playwright/test';
 import { execSync, spawn } from 'child_process';
+import { existsSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
+
+const ENV_FILE = resolve(ROOT, '.env');
+if (existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
+
+// The email goes into the PDF only: /resume-pdf/ is served on the site, and Joe doesn't want it there
+const RESUME_EMAIL = process.env.RESUME_EMAIL;
+if (!RESUME_EMAIL) {
+	console.error('Set RESUME_EMAIL in .env: the PDF prints it into the contact block.');
+	process.exit(1);
+}
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:4321';
 
@@ -76,6 +87,18 @@ async function generate() {
 	}
 	// The template is set in the site's web fonts; print only once they've loaded
 	await page.evaluate(() => document.fonts.ready);
+	const emailFilled = await page.evaluate((email) => {
+		const slot = document.querySelector('[data-resume-email]');
+		if (!slot) return false;
+		slot.textContent = email;
+		return true;
+	}, RESUME_EMAIL);
+	if (!emailFilled) {
+		console.error(`${BASE_URL}/${PAGE}/ has no [data-resume-email] slot for the email.`);
+		await browser.close();
+		if (ownServer && server) server.kill();
+		process.exit(1);
+	}
 
 	await page.pdf({
 		path: OUT,

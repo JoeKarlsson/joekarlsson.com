@@ -232,7 +232,8 @@ function formatYearRange(start: number, end: number | null): string {
 			</div>
 			<div class="contact">
 				<div>joekarlsson.com</div>
-				<div>joekarlsson1@gmail.com</div>
+				{/* The PDF script prints Joe's email in here, so the served page never carries it */}
+				<div data-resume-email></div>
 				<div>linkedin.com/in/joekarlsson</div>
 				<div>github.com/JoeKarlsson</div>
 				<div>bsky: @joekarlsson.com</div>

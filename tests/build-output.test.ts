@@ -997,6 +997,11 @@ describe('every page', () => {
 		);
 	};
 
+	it('serves /resume-pdf/ without an email address (the PDF script prints it in)', () => {
+		const resume = pages.find(({ file }) => file === 'resume-pdf/index.html');
+		expect(resume?.html).not.toMatch(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
+	});
+
 	it('locks out Dark Reader and names the author', () => {
 		const missing = pages
 			.filter(({ file }) => file !== 'resume-pdf/index.html')
