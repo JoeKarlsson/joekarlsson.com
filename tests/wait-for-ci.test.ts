@@ -1,32 +1,42 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
+const PASSED = 'Build\tcompleted\tsuccess\t';
+const STALLED = 'E2E\tcompleted\tcancelled\tInitialize containers';
+
 // A stub `gh` whose first calls fail like GitHub's 500s and 502s did on 2026-12-09, then
-// find the run and report it passing. `sleep` is stubbed so the test doesn't wait.
-function runWaitForCi({ lookupFailures = 0, pollFailures = 0 }) {
+// find the run and report its jobs: each poll prints the next of `polls` (the last one repeats).
+// `sleep` is stubbed so the test doesn't wait.
+function runWaitForCi({ lookupFailures = 0, pollFailures = 0, polls = [PASSED] }) {
 	const dir = mkdtempSync(join(tmpdir(), 'wait-for-ci-'));
 	cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
 	writeFileSync(join(dir, 'list'), '0');
 	writeFileSync(join(dir, 'view'), '0');
+	writeFileSync(join(dir, 'rerun'), '0');
+	polls.forEach((poll, index) => writeFileSync(join(dir, `poll${index}`), `${poll}\n`));
 	writeFileSync(
 		join(dir, 'gh'),
 		`#!/bin/bash
 calls="${dir}/$2"; n=$(cat "$calls"); echo $((n + 1)) > "$calls"
 failures=$([[ "$2" == list ]] && echo ${lookupFailures} || echo ${pollFailures})
 if (( n < failures )); then echo "HTTP 502: Server Error" >&2; exit 1; fi
-if [[ "$2" == list ]]; then echo 123; else printf 'Build\\tcompleted\\tsuccess\\n'; fi
+if [[ "$2" == rerun ]]; then exit 0; fi
+if [[ "$2" == list ]]; then echo 123; exit 0; fi
+poll=$(( n - failures )); (( poll > ${polls.length - 1} )) && poll=${polls.length - 1}
+printf '%b' "$(cat "${dir}/poll$poll")"
 `,
 	);
 	writeFileSync(join(dir, 'sleep'), '#!/bin/bash\nexit 0\n');
 	chmodSync(join(dir, 'gh'), 0o755);
 	chmodSync(join(dir, 'sleep'), 0o755);
-	return spawnSync('bash', ['scripts/wait-for-ci.sh', 'abcdef1234567890'], {
+	const result = spawnSync('bash', ['scripts/wait-for-ci.sh', 'abcdef1234567890'], {
 		encoding: 'utf8',
 		env: { ...process.env, PATH: `${dir}:${process.env.PATH}` },
 	});
+	return { ...result, reruns: Number(readFileSync(join(dir, 'rerun'), 'utf8')) };
 }
 
 const cleanups: (() => void)[] = [];
@@ -50,5 +60,25 @@ describe('wait-for-ci.sh', () => {
 		const result = runWaitForCi({ pollFailures: 6 });
 		expect(result.status).toBe(1);
 		expect(result.stderr).toContain("GitHub's API failed 6 polls in a row");
+	});
+
+	it('reruns a job once when it stalled pulling its container, then passes', () => {
+		const result = runWaitForCi({ polls: [STALLED, PASSED] });
+		expect(result.reruns).toBe(1);
+		expect(result.stderr).toContain('stalled pulling its container image');
+		expect(result.status).toBe(0);
+	});
+
+	it('stops the deploy when the rerun stalls too', () => {
+		const result = runWaitForCi({ polls: [STALLED] });
+		expect(result.reruns).toBe(1);
+		expect(result.status).toBe(1);
+		expect(result.stderr).toContain('CI failed');
+	});
+
+	it('never reruns a job that failed running its tests', () => {
+		const result = runWaitForCi({ polls: ['E2E\tcompleted\tfailure\tRun Playwright tests'] });
+		expect(result.reruns).toBe(0);
+		expect(result.status).toBe(1);
 	});
 });

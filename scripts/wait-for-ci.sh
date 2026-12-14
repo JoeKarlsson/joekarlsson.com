@@ -34,9 +34,18 @@ echo "Waiting for CI run $RUN_ID on $SHORT_SHA (not for Lighthouse)..."
 # about 6 minutes, so 20 minutes means a step is stuck (as checkout was on 2026-11-17)
 # GitHub's jobs endpoint returns an occasional 500 or 502 while CI is fine; one of those stopped two
 # deploys in a row on 2026-12-09. A failed poll warns and polls again; a minute of failures stops.
+# A job that dies in "Initialize containers" never ran a test: it was pulling the Playwright image from
+# mcr.microsoft.com, which takes 20-30s but stalled past the 10-minute job timeout twice on 2026-12-14 and
+# stopped a deploy each time. Such a run gets one rerun of its failed jobs; a second stall, or any failure
+# in a later step, stops the deploy.
+STALLED_PULL_STEP="Initialize containers"
+RERUNS=0
 API_FAILURES=0
-for _ in $(seq 1 120); do
-    if ! JOBS=$(gh run view "$RUN_ID" --json jobs --jq '.jobs[] | "\(.name)\t\(.status)\t\(.conclusion)"'); then
+POLLS=0
+while ((POLLS < 120)); do
+    POLLS=$((POLLS + 1))
+    # The fourth field is the step a failed job stopped in
+    if ! JOBS=$(gh run view "$RUN_ID" --json jobs --jq '.jobs[] | "\(.name)\t\(.status)\t\(.conclusion)\t\([.steps[]? | select(.conclusion == "failure" or .conclusion == "cancelled")][0].name // "")"'); then
         API_FAILURES=$((API_FAILURES + 1))
         if ((API_FAILURES >= 6)); then
             echo "ERROR: GitHub's API failed 6 polls in a row for CI run $RUN_ID. Check githubstatus.com, then deploy again." >&2
@@ -49,6 +58,16 @@ for _ in $(seq 1 120); do
     API_FAILURES=0
     BLOCKING=$(grep -vE "$NOT_BLOCKING" <<< "$JOBS" || true)
     FAILED=$(awk -F'\t' '$2 == "completed" && $3 != "success" && $3 != "skipped" {print "  failed: " $1 " (" $3 ")"}' <<< "$BLOCKING")
+    if [[ -n "$FAILED" ]] && ((RERUNS == 0)) &&
+        ! awk -F'\t' -v step="$STALLED_PULL_STEP" '$2 == "completed" && $3 != "success" && $3 != "skipped" && $4 != step' <<< "$BLOCKING" | grep -q .; then
+        echo "WARNING: CI run $RUN_ID stalled pulling its container image (\"$STALLED_PULL_STEP\"), so no test ran; rerunning its failed jobs once:" >&2
+        echo "$FAILED" >&2
+        gh run rerun "$RUN_ID" --failed
+        RERUNS=1
+        POLLS=0 # the rerun gets its own 20 minutes
+        sleep 10
+        continue
+    fi
     if [[ -n "$FAILED" ]]; then
         echo "ERROR: CI failed on $SHORT_SHA, so the deploy stopped. Fix CI, push, and deploy again." >&2
         echo "$FAILED" >&2
