@@ -126,7 +126,7 @@ export const ART_PIECES: ArtPiece[] = [
 		],
 		making: [
 			{
-				src: `${IMG}/geographical-center-of-north-america/back-seed-list.webp`,
+				src: `${IMG}/geographical-center-of-north-america/back-seed-list-private.webp`,
 				alt: 'Back of the round board, handwritten: Geographical Center of North America, Seeds used: Yellow Mustard, with the fair entry tags',
 				caption: 'The back of the board: one seed, yellow mustard, painted.',
 			},
@@ -194,7 +194,7 @@ export const ART_PIECES: ArtPiece[] = [
 				caption: 'Partway done.',
 			},
 			{
-				src: `${IMG}/30th-anniversary-of-fargo/back-seed-list.webp`,
+				src: `${IMG}/30th-anniversary-of-fargo/back-seed-list-private.webp`,
 				alt: 'Back of the board with the fair entry tag, a seed legend card and a handwritten list of ten seeds',
 				caption: 'The entry tag and seed list on the back.',
 			},
@@ -428,7 +428,7 @@ export const ART_PIECES: ArtPiece[] = [
 				caption: 'Half done over the pencil sketch.',
 			},
 			{
-				src: `${IMG}/i-like-the-one-that-says-pronto-pup/back-seed-list.webp`,
+				src: `${IMG}/i-like-the-one-that-says-pronto-pup/back-seed-list-private.webp`,
 				alt: 'Back of the framed board with a handwritten list of eight seeds',
 				caption: 'The seed list on the back of the board.',
 			},
