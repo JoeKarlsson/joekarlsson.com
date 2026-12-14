@@ -99,7 +99,7 @@ export const ART_PIECES: ArtPiece[] = [
 			'This piece excavates St. Paul’s audacious sixty-year campaign (1850-1910) to market itself as the geographical center of North America, representing the industrialization of place-identity when cities began manufacturing their significance. Just as agriculture shifted from organic cultivation to industrial production, St. Paul transformed from a naturally positioned river town into a mechanically marketed “center,” applying mass promotion principles to geographical identity itself.',
 		],
 		image: {
-			src: `${IMG}/geographical-center-of-north-america/piece.webp`,
+			src: `${IMG}/geographical-center-of-north-america/piece-matched.webp`,
 			alt: 'Round seed mosaic of an old St. Paul button: a white North America on a blue globe, ST. PAUL in gold across it and THE CENTER OF NORTH AMERICA around the rim',
 		},
 		references: [
@@ -177,8 +177,8 @@ export const ART_PIECES: ArtPiece[] = [
 			'For the 30th anniversary I remade that poster in crop art, Minnesota’s other homespun tradition. Where the poster used a needle and thread, I used a toothpick and Elmer’s glue, with seeds grown here. The stitched border became a seed border, the credit line reads “crop art by Minnesota farmers,” and the tagline became “a homegrown classic.” It’s an homage to the poster, and a way to bring the movie back into the folk tradition its poster borrowed from.',
 		],
 		image: {
-			src: `${IMG}/30th-anniversary-of-fargo/piece.webp`,
-			alt: 'Seed mosaic in an ornate gold frame remaking the Fargo poster: FARGO in red script, crop art by Minnesota farmers, a homegrown classic 1996-2026, a car and a body in a red coat in the snow inside a patterned border',
+			src: `${IMG}/30th-anniversary-of-fargo/piece-matched.webp`,
+			alt: 'Seed mosaic remaking the Fargo poster: FARGO in red script, crop art by Minnesota farmers, a homegrown classic 1996-2026, a car and a body in a red coat in the snow inside a patterned border',
 		},
 		references: [
 			{
@@ -253,8 +253,8 @@ export const ART_PIECES: ArtPiece[] = [
 			'“Beware of Riot Dog” connects to the themes of Seeds of Justice by intertwining historical warnings and modern acts of protest, symbolizing the timeless struggle for justice. Inspired by Roman Cave Canem mosaics and riot dogs like Negro Matapacos—dogs known for instinctively siding with protesters worldwide throughout history—this piece reflects how nature instinctively sides with collective resistance. Through the Minnesota tradition of crop art, it explores the enduring power of protest, resilience, and the organic alignment of humanity and nature in the pursuit of justice. It reminds viewers that the roots of change are deeply embedded in solidarity, courage, and a shared understanding of right and wrong.',
 		],
 		image: {
-			src: `${IMG}/beware-of-riot-dog/piece.webp`,
-			alt: 'Seed mosaic in a black shadow box: a black dog in a red bandana mid-stride on a field of pale seeds, CAVE CANEM above and TUMULTUM below',
+			src: `${IMG}/beware-of-riot-dog/piece-matched.webp`,
+			alt: 'Seed mosaic of a black dog in a red bandana mid-stride on a field of pale seeds, CAVE CANEM above and TUMULTUM below',
 		},
 		references: [
 			{
@@ -323,8 +323,8 @@ export const ART_PIECES: ArtPiece[] = [
 			'“60th Anniversary of The Sound of Music” highlights the personal defiance of fascism through an iconic cinematic moment, the Captain tearing the Nazi flag in half. This seed mosaic reflects the ever-relevant struggle against authoritarianism, showing how ordinary families confront oppression. Just as justice must be nurtured to thrive, resistance begins in the home, with acts of courage that ripple through generations. By revisiting this scene, the piece serves as both a historical reflection and a call to vigilance, reminding us that standing against fascism is an enduring responsibility.',
 		],
 		image: {
-			src: `${IMG}/60th-anniversary-of-the-sound-of-music/piece.webp`,
-			alt: 'Seed mosaic in a wood frame: Captain von Trapp in a gray suit tearing a red, white and black Nazi flag in half, on a black background',
+			src: `${IMG}/60th-anniversary-of-the-sound-of-music/piece-matched.webp`,
+			alt: 'Seed mosaic of Captain von Trapp in a gray suit tearing a red, white and black Nazi flag in half, on a black background',
 		},
 		references: [
 			{
@@ -385,7 +385,7 @@ export const ART_PIECES: ArtPiece[] = [
 			'Life is fleeting and precious. Let this piece be a gentle reminder to cherish those you love, human or animal. When you go home today, take a moment to hug your pet, whisper to them your appreciation, and treasure the time you have together.',
 		],
 		image: {
-			src: `${IMG}/seeds-of-remembrance/piece.webp`,
+			src: `${IMG}/seeds-of-remembrance/piece-matched.webp`,
 			alt: 'Seed mosaic of a brown cat lying with its paws out under a big orange sun of lentils',
 		},
 		making: [
@@ -448,7 +448,7 @@ export const ART_PIECES: ArtPiece[] = [
 			'So I brought Tony to the fair. He’s in his bathrobe holding a Pronto Pup, and the line is in his accent: “I like d’one that says Pronto Pup.” Crop art has always borrowed whatever people were looking at that year, from Lillian Colton’s Nixon to cartoon characters, and memes are the pictures everybody shares right now. Making one out of seeds turns a joke that lasts a few seconds on a phone into something glued down one seed at a time.',
 		],
 		image: {
-			src: `${IMG}/i-like-the-one-that-says-pronto-pup/piece.webp`,
+			src: `${IMG}/i-like-the-one-that-says-pronto-pup/piece-matched.webp`,
 			alt: 'Seed mosaic of Tony Soprano in a bathrobe holding a Pronto Pup on a purple background, with I like d’one that says Pronto Pup lettered around him',
 		},
 		references: [
