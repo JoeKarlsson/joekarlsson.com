@@ -37,13 +37,13 @@ test.describe('art pages', () => {
 		expect(firstTile!.y).toBeLessThan(history!.y);
 	});
 
-	test('a piece page opens on the statement, then the piece, in the shared article frame', async ({
+	test('a piece page opens on the piece, then the statement, in the shared article frame', async ({
 		page,
 	}) => {
 		await page.goto(PIECE);
-		const statement = await page.locator('article .prose p').first().boundingBox();
+		const statement = await page.locator('#statement + .prose p').first().boundingBox();
 		const piece = await page.locator('article .prose figure img').first().boundingBox();
-		expect(statement!.y).toBeLessThan(piece!.y);
+		expect(piece!.y).toBeLessThan(statement!.y);
 		await expect(page.locator('article .masthead-title')).toHaveText(/Beware of Riot Dog/);
 		await expect(page.getByRole('heading', { name: 'References' })).toBeVisible();
 		await expect(page.getByRole('heading', { name: 'Making it' })).toBeVisible();

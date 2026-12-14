@@ -96,12 +96,7 @@ export const ART_PIECES: ArtPiece[] = [
 		tileNote: 'Dyed or painted',
 		shownAt: [{ text: 'Minnesota State Fair, 2026, dyed or painted seed class (amateur)' }],
 		statement: [
-			'This crop art piece excavates the forgotten promotional mythology of St. Paul, Minnesota, a city that audaciously declared itself the geographical center of North America for over six decades, from 1850 to 1910.',
-			'The work materializes this historical absurdity through agricultural medium, using the very landscape that defines continental geography to question how places construct and abandon their identities. By cultivating crops in patterns that map St. Paul’s imagined centrality, I’m creating a temporal palimpsest that layers agricultural time (seasons, growth cycles) with historical time (the rise and fall of civic boosterism) and geological time (actual continental formation).',
-			'The piece draws power from agriculture’s relationship to place-making and territorial claims. Crops literally grow from and into the land, making them ideal for exploring how communities root themselves through narrative rather than geography. The ephemeral nature of this agricultural artwork mirrors how St. Paul’s geographical claim simply withered when better maps emerged and Pierre, South Dakota offered superior coordinates.',
-			'I’m particularly fascinated by the 1893 Commercial Club contest that produced "St. Paul - The Center of North America" as a marketing slogan. This represents the industrialization of place-identity, the moment when cities began manufacturing their significance rather than discovering it. The four promotional pinback buttons from this era become archaeological artifacts of manufactured centrality.',
-			'The work’s geometry references both the agricultural grid system that organized the American landscape and the coordinate systems that ultimately disproved St. Paul’s claim. Viewers experience the piece from multiple vantage points, never able to locate a true "center," thus embodying the impossibility of St. Paul’s original assertion.',
-			'Through crop art, I’m proposing that all geographical claims are fundamentally agricultural. They require cultivation, seasonal attention, and eventual harvest or failure.',
+			'This piece excavates St. Paul’s audacious sixty-year campaign (1850-1910) to market itself as the geographical center of North America, representing the industrialization of place-identity when cities began manufacturing their significance. Just as agriculture shifted from organic cultivation to industrial production, St. Paul transformed from a naturally positioned river town into a mechanically marketed “center,” applying mass promotion principles to geographical identity itself.',
 		],
 		image: {
 			src: `${IMG}/geographical-center-of-north-america/piece.webp`,
@@ -126,6 +121,16 @@ export const ART_PIECES: ArtPiece[] = [
 		],
 		making: [
 			{
+				src: `${IMG}/geographical-center-of-north-america/painted.webp`,
+				alt: 'The round board painted as a guide before any seeds: blue globe, white continent, gold ST. PAUL, black lettering on the gold ring and a red star, with a paint bottle beside it',
+				caption: 'August 2025: the board painted as a color guide, before any seeds.',
+			},
+			{
+				src: `${IMG}/geographical-center-of-north-america/seeding.webp`,
+				alt: 'Close-up of the globe at an angle, the blue and white now covered in seeds, the gold lines and lettering in seed too',
+				caption: 'The seeds going on over the paint.',
+			},
+			{
 				src: `${IMG}/geographical-center-of-north-america/back-seed-list-private.webp`,
 				alt: 'Back of the round board, handwritten: Geographical Center of North America, Seeds used: Yellow Mustard, with the fair entry tags',
 				caption: 'The back of the board: one seed, yellow mustard, painted.',
@@ -138,8 +143,8 @@ export const ART_PIECES: ArtPiece[] = [
 				caption: 'On the crop art wall at the 2026 State Fair.',
 			},
 			{
-				src: `${IMG}/geographical-center-of-north-america/seed-card.webp`,
-				alt: 'Seed card reading Geographical Center of North America, with the short statement and a strip of yellow mustard seed',
+				src: `${IMG}/geographical-center-of-north-america/seed-card-full.webp`,
+				alt: 'Seed card held in a hand: Geographical Center of North America, the short statement and a strip of yellow mustard seed',
 				caption: 'Its seed card: the short statement and the one seed it uses.',
 			},
 		],
@@ -187,6 +192,16 @@ export const ART_PIECES: ArtPiece[] = [
 				src: `${IMG}/30th-anniversary-of-fargo/design.webp`,
 				alt: 'Digital layout of the seed version: the poster redrawn with crop art by Minnesota farmers above the title',
 				caption: 'My layout for the seed version, before any seeds.',
+			},
+			{
+				src: `${IMG}/30th-anniversary-of-fargo/sketch.webp`,
+				alt: 'The layout drawn in pencil on a bare board: the title, the car and the figure in the snow',
+				caption: 'September 2025: the layout drawn on the board in pencil.',
+			},
+			{
+				src: `${IMG}/30th-anniversary-of-fargo/painted.webp`,
+				alt: 'The board painted in flat colors as a guide: the red title, the blue and red figure, the border with its corner tiles',
+				caption: 'Painted as a color guide, so each seed has a place to go.',
 			},
 			{
 				src: `${IMG}/30th-anniversary-of-fargo/in-progress.webp`,
@@ -329,6 +344,11 @@ export const ART_PIECES: ArtPiece[] = [
 				alt: 'The finished piece in its wood frame, held by blue clamps on a rug',
 				caption: 'Clamped into its frame while the glue dries.',
 			},
+			{
+				src: `${IMG}/60th-anniversary-of-the-sound-of-music/back-seed-list-private.webp`,
+				alt: 'Back of the frame with a handwritten seed list (mustard, canola, bird’s eye trefoil, cream of wheat, alfalfa, wild rice), 65th Anniversary of the Sound of Music written beside it, and the fair entry tag taped on',
+				caption: 'The seed list and entry tag on the back.',
+			},
 		],
 		shown: [
 			{
@@ -368,6 +388,28 @@ export const ART_PIECES: ArtPiece[] = [
 			src: `${IMG}/seeds-of-remembrance/piece.webp`,
 			alt: 'Seed mosaic of a brown cat lying with its paws out under a big orange sun of lentils',
 		},
+		making: [
+			{
+				src: `${IMG}/seeds-of-remembrance/sketch.webp`,
+				alt: 'Pencil sketch of a cat lying with its paws out on a white canvas, a pencil beside it',
+				caption: 'September 2024: the pencil sketch.',
+			},
+			{
+				src: `${IMG}/seeds-of-remembrance/stage-fur.webp`,
+				alt: 'The cat’s dark fur filled in with black seeds on the bare canvas, the whiskers in gold',
+				caption: 'The dark fur first, in black seed.',
+			},
+			{
+				src: `${IMG}/seeds-of-remembrance/stage-sky.webp`,
+				alt: 'The piece nearly finished: the cat in brown and black seeds, an orange lentil sky and a pale sun, a strip of canvas still bare',
+				caption: 'Nearly done: the sky in orange lentils.',
+			},
+			{
+				src: `${IMG}/seeds-of-remembrance/back-seed-list-private.webp`,
+				alt: 'Back of the dark wood frame with a handwritten list: Joe Karlsson, 2024, Seeds Used, wild rice, black mustard, alfalfa, millet, wheat berries, flax, groats, yellow lentils, red lentils, brown lentils',
+				caption: 'The seed list on the back of the frame.',
+			},
+		],
 		shown: [
 			{
 				src: `${IMG}/seeds-of-remembrance/fair-wall.webp`,
@@ -375,9 +417,9 @@ export const ART_PIECES: ArtPiece[] = [
 				caption: 'Among the natural colors entries at the 2025 State Fair.',
 			},
 			{
-				src: `${IMG}/seeds-of-remembrance/seed-card.webp`,
-				alt: 'Seed card titled Seeds of Remembrance with glued samples of wild rice, black mustard, alfalfa, flax, groats and yellow, red and brown lentils',
-				caption: 'Its seed card. The photo cuts off the bottom row.',
+				src: `${IMG}/seeds-of-remembrance/seed-card-full.webp`,
+				alt: 'Seed card held in a hand, titled Seeds of Remembrance with a cat and a bee, and glued samples of wild rice, black mustard, alfalfa, millet, wheat berries, flax, groats and yellow, red and brown lentils',
+				caption: 'Its seed card, with a sample of all ten seeds.',
 			},
 		],
 		description:
@@ -423,6 +465,11 @@ export const ART_PIECES: ArtPiece[] = [
 				caption: 'My pattern: the frame flattened into a few seed colors.',
 			},
 			{
+				src: `${IMG}/i-like-the-one-that-says-pronto-pup/sketch.webp`,
+				alt: 'Pencil sketch of Tony holding a Pronto Pup on a white canvas, with the lettering drawn to his upper left',
+				caption: 'October 2024: the pencil sketch on canvas.',
+			},
+			{
 				src: `${IMG}/i-like-the-one-that-says-pronto-pup/in-progress.webp`,
 				alt: 'Tony half done in black and gold seeds over a pencil sketch, the lettering started in yellow',
 				caption: 'Half done over the pencil sketch.',
@@ -431,6 +478,13 @@ export const ART_PIECES: ArtPiece[] = [
 				src: `${IMG}/i-like-the-one-that-says-pronto-pup/back-seed-list-private.webp`,
 				alt: 'Back of the framed board with a handwritten list of eight seeds',
 				caption: 'The seed list on the back of the board.',
+			},
+		],
+		shown: [
+			{
+				src: `${IMG}/i-like-the-one-that-says-pronto-pup/seed-card.webp`,
+				alt: 'Seed card held in a hand, titled I like the one that says Pronto Pup, with glued samples of Cream of Wheat, flax, alfalfa, millet, black poppy seeds, white quinoa and wild rice',
+				caption: 'Its seed card, with a sample of each seed.',
 			},
 		],
 		description:
@@ -442,6 +496,30 @@ export function artCategory(slug: string): ArtCategory {
 	const category = ART_CATEGORIES.find((c) => c.slug === slug);
 	if (!category) throw new Error(`No art category "${slug}"`);
 	return category;
+}
+
+/**
+ * The pieces a piece's "More" row links to: others in its category from the same year
+ * first, then newer ones (nearest year first), then older ones, newest first.
+ */
+export function morePieces(
+	piece: ArtPiece,
+	count = 3,
+	pieces: ArtPiece[] = ART_PIECES,
+): ArtPiece[] {
+	const rank = (other: ArtPiece) =>
+		other.year === piece.year ? 0 : other.year > piece.year ? 1 : 2;
+	return pieces
+		.filter((other) => other.category === piece.category && other !== piece)
+		.map((other, index) => ({ other, index }))
+		.sort(
+			(a, b) =>
+				rank(a.other) - rank(b.other) ||
+				(rank(a.other) === 1 ? a.other.year - b.other.year : b.other.year - a.other.year) ||
+				a.index - b.index,
+		)
+		.slice(0, count)
+		.map(({ other }) => other);
 }
 
 export function artPath(piece: ArtPiece): string {

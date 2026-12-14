@@ -1,16 +1,23 @@
 ---
-// One art piece, in the order Joe set (DECISIONS.md 2026-12-13): his statement, the piece,
-// its facts, the references it draws on, how it was made, where it was shown, then more
-// from the category.
-// It renders through ArticleFrame like every article page, with no masthead picture so the
-// statement comes first. No picture here gets data-halftone: the art shows in its colors.
+// One art piece, in the order Joe set (DECISIONS.md, Art): the piece, his statement, its
+// facts, the references it draws on, how it was made, where it was shown, then more from
+// the category, same year first.
+// It renders through ArticleFrame like every article page, with no masthead picture: the
+// piece itself opens the page. No picture here gets data-halftone: the art shows in its colors.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ArticleFrame from '../../../components/ArticleFrame.astro';
 import ArtGrid from '../../../components/ArtGrid.astro';
 import ImageLightbox from '../../../components/ImageLightbox.astro';
 import MetaParts from '../../../components/MetaParts.astro';
 import Scribble from '../../../components/Scribble.astro';
-import { ART_PIECES, artCategory, artPath, type ArtFigure, type ArtPiece } from '../../../data/art';
+import {
+	ART_PIECES,
+	artCategory,
+	morePieces,
+	artPath,
+	type ArtFigure,
+	type ArtPiece,
+} from '../../../data/art';
 import { MARKS } from '../../../data/scribbles';
 import { localImageSize } from '../../../utils/image-size.mjs';
 import { SITE_URL } from '../../../consts';
@@ -38,7 +45,7 @@ const sizes = new Map(
 		),
 	),
 );
-const more = ART_PIECES.filter((p) => p.category === piece.category && p !== piece).slice(0, 3);
+const more = morePieces(piece);
 
 const sections = [
 	{ slug: 'statement', text: 'Artist statement' },
@@ -84,6 +91,18 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 	>
 		<MetaParts slot="kicker" parts={[String(piece.year), category.name, piece.size]} />
 
+		<div class="prose mt-10">
+			<figure class="m-0">
+				<img
+					src={piece.image.src}
+					alt={piece.image.alt}
+					{...sizes.get(piece.image.src)}
+					sizes="(min-width: 48rem) 640px, 100vw"
+					class="!mt-0 object-left"
+					style="max-height: min(85vh, 56rem)"
+				/>
+			</figure>
+		</div>
 		<h2 id="statement" class:list={[ARTICLE_HEADING, 'mt-10']}>
 			Artist statement
 		</h2>
@@ -91,18 +110,9 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 			{piece.statement.map((paragraph) => (
 				<p>{paragraph}</p>
 			))}
-			<figure class="m-0">
-				<img
-					src={piece.image.src}
-					alt={piece.image.alt}
-					{...sizes.get(piece.image.src)}
-					sizes="(min-width: 48rem) 640px, 100vw"
-					style="max-height: min(85vh, 56rem)"
-				/>
-			</figure>
 		</div>
 
-		<dl class="mt-2 grid border-t-2 border-paper sm:grid-cols-[9rem_1fr]">
+		<dl class="mt-10 grid border-t-2 border-paper sm:grid-cols-[9rem_1fr]">
 			<dt class="pt-3 font-display text-sm tracking-[0.05em] text-muted uppercase sm:border-b sm:border-surface-4 sm:pb-3">
 				Year
 			</dt>
@@ -189,22 +199,29 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 							{title}
 						</h2>
 						<div
-							class="prose grid gap-x-4 gap-y-6"
-							style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr))"
+							class="prose grid gap-x-4"
+							style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr))"
 						>
+							{/* Each figure spans two rows of the grid (picture, caption) through subgrid, so the
+							captions in a row line up whatever shape the pictures are. The space between rows is the
+							caption's padding: a row gap on the parent would be added to the subgrid's tracks too, and
+							prose's figure margin outranks m-0. The picture sits in a div because Firefox sizes a
+							subgrid row too tall around a bare loaded img */}
 							{figures.map((figure) => (
-								<figure class="m-0">
-									<img
-										src={figure.src}
-										alt={figure.alt}
-										{...sizes.get(figure.src)}
-										sizes="(min-width: 48rem) 320px, 100vw"
-										loading="lazy"
-										decoding="async"
-										class="!m-0 w-full object-left"
-										style="max-height: 24rem"
-									/>
-									<figcaption>{figure.caption}</figcaption>
+								<figure class="row-span-2 !m-0 grid grid-rows-subgrid">
+									<div class="self-end">
+										<img
+											src={figure.src}
+											alt={figure.alt}
+											{...sizes.get(figure.src)}
+											sizes="(min-width: 48rem) 320px, 100vw"
+											loading="lazy"
+											decoding="async"
+											class="!m-0 w-full object-left-bottom"
+											style="max-height: 24rem"
+										/>
+									</div>
+									<figcaption class="pb-6">{figure.caption}</figcaption>
 								</figure>
 							))}
 						</div>
