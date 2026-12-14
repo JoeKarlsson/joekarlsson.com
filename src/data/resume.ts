@@ -168,6 +168,7 @@ export const highlights = curlEveryString([
 	'100+ conference talks, workshops and podcasts since 2019, including a keynote at MongoDB World',
 	'Ranked #1 on "10 Must-Follow Developers on TikTok"; 25K+ followers, 844K+ likes',
 	'Hackathon organizer: co-organized "Stupid Shit No One In Hawaii Needs" (2016), sponsored by GitHub & Frontend Masters',
+	'Open source: 175+ merged pull requests to Viam, CData, CloudQuery, MongoDB, Tinybird and SingleStore repos, mostly docs and developer experience',
 	'Published on the CData, CloudQuery, Tinybird, SingleStore and MongoDB developer blogs, The New Stack, Medium and DEV Community',
 ]);
 
