@@ -28,9 +28,9 @@ const PAGES = [
 
 const problems = [];
 /** Loads every page in one engine at one width, adding what the policy blocked to problems */
-async function checkEngine(engine, viewport) {
+async function checkEngine(engine, viewport, options = {}) {
 	const browser = await engine.launch();
-	const context = await browser.newContext({ viewport });
+	const context = await browser.newContext({ viewport, ...options });
 	await context.addInitScript(() => {
 		window.__violations = [];
 		document.addEventListener('securitypolicyviolation', (event) =>
@@ -79,7 +79,12 @@ await Promise.all([
 	checkEngine(chromium, { width: 1440, height: 900 }),
 	checkEngine(chromium, { width: 390, height: 844 }),
 	checkEngine(firefox, { width: 1440, height: 900 }),
-	checkEngine(webkit, { width: 390, height: 844 }),
+	// WebKit with reduced motion: with four engines sharing CI's 4 cores, the always-on boil and
+	// warble filters held its main thread past DOMContentLoaded, 27 load timeouts in 780 loads on
+	// 1.65.2 and 1.66.0 alike; reduced motion had none in 780 (microsoft/playwright#44733, #117).
+	// WebKit is here for the import map's integrity check, which motion doesn't touch, and
+	// Chromium and Firefox still run every motion script
+	checkEngine(webkit, { width: 390, height: 844 }, { reducedMotion: 'reduce' }),
 ]);
 
 if (problems.length) {

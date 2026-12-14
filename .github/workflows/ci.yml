@@ -294,7 +294,7 @@ jobs:
     # Playwright's image has the browsers' system libraries; --with-deps fetched ~170 apt
     # packages a run, and a slow Azure mirror (2026-12-02) took 13 minutes and timed this out
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-resolute
+      image: mcr.microsoft.com/playwright:v1.66.0-resolute
       options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -515,7 +515,7 @@ jobs:
     # Playwright's image has the browsers' system libraries; --with-deps fetched ~170 apt
     # packages a run, and a slow Azure mirror (2026-12-02) took 13 minutes and timed this out
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-resolute
+      image: mcr.microsoft.com/playwright:v1.66.0-resolute
       options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
