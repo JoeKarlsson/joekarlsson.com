@@ -57,6 +57,14 @@ describe('watchFrameRate', () => {
 		expect(sessionStorage.getItem(SLOW_STORAGE_KEY)).toBeNull();
 	});
 
+	it('leaves motion alone in a browser driven by automation, however slow', async () => {
+		vi.stubGlobal('navigator', { ...navigator, webdriver: true });
+		runFrames(120);
+		watchFrameRate();
+		await new Promise((resolve) => setTimeout(resolve, 50));
+		expect(document.documentElement.classList).not.toContain(PAUSED_CLASS);
+	});
+
 	it("doesn't pause again once the viewer resumes with the button", async () => {
 		initPauseMotion(button);
 		runFrames(120);

@@ -47,7 +47,10 @@ function pauseForSlowness(): void {
 }
 
 export function watchFrameRate(): void {
+	// Not under automation (E2E, the Script Policy check, Pa11y): a busy CI runner averaged
+	// under 20 fps and paused motion mid-test, so whether a test saw motion hung on the load
 	if (
+		navigator.webdriver ||
 		isMotionPaused() ||
 		matchMedia('(prefers-reduced-motion: reduce)').matches ||
 		readSlowFlag() === 'resumed'
