@@ -664,7 +664,7 @@ Final human review before moving on. Verify each item:
 - [ ] No trailing qualifiers (very, quite, basically, essentially)?
 - [ ] Would Joe actually say this out loud?
 - [ ] All images have descriptive alt text?
-- [ ] TL;DR present in frontmatter `tldr:` (and NOT duplicated as a body blockquote)?
+- [ ] TL;DR present in frontmatter `tldr:` (and NOT duplicated as a body blockquote)? Does its first sentence say what Joe built or did, with no thesis slogan (STYLE_GUIDE.md **Thesis on the first screen**)?
 - [ ] At least 2 internal links to other joekarlsson.com posts?
 - [ ] Target keyword appears in title, slug, description, and first paragraph?
 - [ ] Meta description is under 160 characters?

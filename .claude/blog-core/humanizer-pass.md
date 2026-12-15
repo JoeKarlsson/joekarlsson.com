@@ -55,4 +55,5 @@ Tags: `[performed candor]`, `[staged reveal]`, `[quotable closer]`, `[X-not-Y]`,
 
 - Run it with the Skill tool on `src/content/blog/{slug}.md` from `/blog-new` Phase 3; the draft summary says which steps ran.
 - Voice sample: `src/content/talks/an-introduction-to-iot-internet-of-toilets.md` (2020, written before Joe used AI for writing).
-- Also locked: the front matter (`tldr`, `faq`, `marginNotes`), meme images and their alt text, `cite:` and `quote:` link titles, and footnote markers.
+- The `tldr` and the `faq` answers are prose the reader sees first: the humanizer reviews them like the body (their facts stay). Joe, 2026-12-15, on a TL;DR that opened "AI gadgets are the next wave of devices, and the box is the least interesting part": "How did this AI slop get through."
+- Also locked: the rest of the front matter (`marginNotes`, questions, titles), meme images and their alt text, `cite:` and `quote:` link titles, and footnote markers.

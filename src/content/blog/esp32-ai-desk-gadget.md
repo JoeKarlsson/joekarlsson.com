@@ -11,7 +11,7 @@ tags:
 heroImage: '/images/blog/esp32-ai-desk-gadget/thumb-8d057bf7.webp'
 heroVideo: '/images/blog/esp32-ai-desk-gadget/radar-header-cb7c45a8.mp4'
 heroAlt: 'The Dragon Ball radar face on my ESP32 board in my hand, orange blips glowing on a green grid while it thinks'
-tldr: "AI gadgets are the next wave of devices, and the box is the least interesting part: what matters is whose agent is on the other end of the microphone. A $40 Waveshare ESP32 board runs either Meta's Muse or my own Hermes agent, depending on the firmware I flash. I split my agents by trust: Muse gets my Meta data, Hermes on my homelab gets my house, Claude Code gets my work. Self-hosting costs more and is less polished, and I'm still not sure these gadgets beat a watch app. The post covers the build, the reskin prompts and running the voice on your own GPU."
+tldr: "I built my own AI agent gadget out of a $40 Waveshare ESP32 board, about $50 with the case. It runs Meta's Muse or my own self-hosted Hermes agent, depending on which firmware I flash. This post shows how to build one, how to run its voice on your own GPU, and how to reskin it with a prompt (mine looks like the Dragon Ball radar). It also covers how I split my agents between Meta, my homelab and Claude Code."
 faq:
   - question: 'Do I need Meta Muse to build an ESP32 AI desk gadget?'
     answer: "No. The Waveshare board runs Meta's Muse Gadget SDK firmware or the community Hermes Gadget firmware, which talks to a Hermes Agent server you run yourself. You flash whichever one you want over USB."
@@ -43,7 +43,7 @@ Meta started selling the [Muse Charm](https://about.fb.com/news/2026/12/meet-mus
 
 My ESP32 AI desk gadget is a [Waveshare ESP32-S3-Touch-AMOLED-1.75C](https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm), a round ESP32 board with a touch screen and two microphones. Flash Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) onto it (Muse is the AI agent in Meta's apps) and it's a Muse gadget. Flash the community [Hermes Gadget](https://github.com/Adolanium/hermes-gadget-sdk) firmware and it talks to [Hermes Agent](https://github.com/NousResearch/hermes-agent), the open-source agent from Nous Research, running on my homelab with models I pick, my MCP servers and [Home Assistant](/blog/how-to-get-started-with-home-assistant/).
 
-I think the box is the least interesting part of an AI gadget. What matters is whose agent is on the other end of the microphone, and with open firmware, you get to pick. I picked my own for my house.
+With open firmware, you get to pick whose agent is on the other end of the microphone. I picked my own for my house.
 
 ## Everyone is building an AI gadget
 
