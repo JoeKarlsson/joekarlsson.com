@@ -38,7 +38,7 @@ Meta started selling the [Muse Charm](https://about.fb.com/news/2026/12/meet-mus
 <video controls playsinline preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/demo-cover-d2609f7a.webp" width="720" height="1280" src="/images/blog/esp32-ai-desk-gadget/demo.mp4" aria-label="Me holding the round board with its green radar face, asking what lights are on in the house, and it answering that the office and upstairs lights are on">
   <track kind="captions" srclang="en" label="English" src="/images/blog/esp32-ai-desk-gadget/demo.vtt" />
 </video>
-<figcaption>The demo I posted on Instagram. Sound on.</figcaption>
+<figcaption>I ask which lights are on, and it answers out loud. Sound on.</figcaption>
 </figure>
 
 My ESP32 AI desk gadget is a [Waveshare ESP32-S3-Touch-AMOLED-1.75C](https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm), a round ESP32 board with a touch screen and two microphones. Flash Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) onto it (Muse is the AI agent in Meta's apps) and it's a Muse gadget. Flash the community [Hermes Gadget](https://github.com/Adolanium/hermes-gadget-sdk) firmware and it talks to [Hermes Agent](https://github.com/NousResearch/hermes-agent), the open-source agent from Nous Research, running on my homelab with models I pick, my MCP servers and [Home Assistant](/blog/how-to-get-started-with-home-assistant/).
@@ -103,7 +103,7 @@ The part I enjoy most is that I can make it look like mine. A friend said the ro
 
 <figure>
 <video playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/radar-thinking-poster.webp" width="720" height="720" src="/images/blog/esp32-ai-desk-gadget/radar-thinking.mp4" aria-label="The radar face on the board in my hand while Hermes thinks: orange blips glow and drift over a green grid with the word Thinking"></video>
-<figcaption>The radar while Hermes thinks.</figcaption>
+<figcaption>While Hermes works on an answer, a ping ring sweeps the grid.</figcaption>
 </figure>
 
 The radar changes with what the agent is doing. Blips drift while it waits, ripples follow your voice, a ping ring sweeps while it thinks, and a flare fires when the answer lands.
@@ -114,7 +114,7 @@ The other face I kept is a white pixel cat on black, from the [Pet Cats Pack](ht
 
 <figure>
 <video playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/cat-listening-poster.webp" width="720" height="720" src="/images/blog/esp32-ai-desk-gadget/cat-listening.mp4" aria-label="The white pixel cat face on the board in my hand, listening, with a green ring and the words Lift your finger to send"></video>
-<figcaption>The cat, listening.</figcaption>
+<figcaption>The cat sits up while you hold the screen and talk.</figcaption>
 </figure>
 
 Before I landed on the cat, I had an agent draw a bunch of mascots: two mice, Tux the penguin, a black cat called Inky, a halftone cat and a cat made of shapes, each with a talking version.

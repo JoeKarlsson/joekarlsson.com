@@ -235,6 +235,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Posts
 
+- 2026-12-15: The humanizer covers every line a reader sees: TL;DR, FAQ answers, captions, alt text, margin notes, the newsletter ask. Captions are a plain sentence about what's happening, never stub labels like "The cat, listening." Joe: "Why would the humanizer skip the TLDR?... the little figure diagrams below them... They're always read so badly."
 - 2026-12-15: A post's TL;DR says plainly what Joe built or did and what the post shows, never a thesis slogan; the humanizer reviews the TL;DR and FAQ answers (they were locked). Joe: "The TLDR is like explaining what the post is about quickly. I built a agent gadget for $50. I'm going to show you how".
 - 2026-12-15: The post-end newsletter ask drops "No link roundups" from its MetaParts line, which now reads "Works on My Machine | Every week or two" (reverses that part of 2026-12-11). Joe: "why do we have no link roundups in there? I might have link roundups in there... It feels like a weird detail to put in there".
 - 2026-12-15: Memes no longer have to be tied to a fact or line from the post: a funny observation, a side tangent or a riff on an idea in the post all count, as long as it's a real joke on the post's topic (STYLE_GUIDE.md Memes, blog-new, import-cdata-posts). Joe: "having the meme be directly tied to like a piece in the post doesn't really always make sense".

@@ -8,10 +8,14 @@ Before Joe first sees the draft, and again after every round of edits, before ea
 
 ## Locked
 
-- Every heading's wording, the primary keyword's words and position in the intro (the sentence around them can change), tables, images and their alt text, code blocks, every link and URL, and any structure the site requires (adapters list theirs).
+- Every heading's wording, the primary keyword's words and position in the intro (the sentence around them can change), tables, images, code blocks, every link and URL, and any structure the site requires (adapters list theirs).
 - Facts, numbers, dates, hedges, quotes and citations. Add no new claims.
 - Length: net word count stays flat or goes down.
 - Every section. A scoped pass touches only the sections it was given. Before reporting, list the headings before and after the pass; a heading missing afterward is a failure to fix, never a cut. (2026-11-18: a scoped pass on a CData post deleted the whole limits section next to the one it was editing, and it reached the Word build before anyone noticed.)
+
+## Every line a reader sees is in scope
+
+The pass covers everything a reader can see, not only the body: the TL;DR, FAQ answers, figure and video captions (`figcaption`), image and video alt text, margin-note words, the newsletter ask line and meme captions. Their facts stay; their wording is the job like any paragraph's. A caption says what's happening or why it matters in a plain sentence, never a stub label ("The cat, listening.") or a restatement of the picture. Why: Joe, 2026-12-15: "Why would the humanizer skip the TLDR?... it should also... do like the little figure diagrams below them. They're always read so badly... They better be doing like the FAQs and other stuff."
 
 ## Unlocked: rhythm is the job
 
@@ -55,5 +59,4 @@ Tags: `[performed candor]`, `[staged reveal]`, `[quotable closer]`, `[X-not-Y]`,
 
 - Run it with the Skill tool on `src/content/blog/{slug}.md` from `/blog-new` Phase 3; the draft summary says which steps ran.
 - Voice sample: `src/content/talks/an-introduction-to-iot-internet-of-toilets.md` (2020, written before Joe used AI for writing).
-- The `tldr` and the `faq` answers are prose the reader sees first: the humanizer reviews them like the body (their facts stay). Joe, 2026-12-15, on a TL;DR that opened "AI gadgets are the next wave of devices, and the box is the least interesting part": "How did this AI slop get through."
-- Also locked: the rest of the front matter (`marginNotes`, questions, titles), meme images and their alt text, `cite:` and `quote:` link titles, and footnote markers.
+- In scope on this site (see **Every line a reader sees is in scope**): `tldr`, `faq` answers, `heroAlt`, `newsletterAsk`, `marginNotes` text, figcaptions and alt text. Locked: `title`, `seoTitle`, `shareTitle`, `description` (SEO-reviewed), FAQ questions, `cite:` and `quote:` link titles, and footnote markers.
