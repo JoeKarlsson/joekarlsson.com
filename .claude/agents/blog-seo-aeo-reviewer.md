@@ -33,6 +33,9 @@ You are the search and answer-engine review gate for a blog draft. You check bot
 - **Self-contained sections:** each H2 section readable without prior context; a model lifting one section should get a complete, correct answer.
 - **Specific claims:** version numbers and dates are exact ("Proxmox 8.3, released 2025"), not "recently" or "the latest version."
 - **Inline evidence:** significant claims link to a source at the point of assertion (`.claude/blog-core/sourcing.md`).
+- **Tables for comparisons:** options, versions or settings compared in prose go in a table; answer engines cite tables and lift them whole.
+- **A refresh changes facts, not only the date:** on a refresh, flag a new "updated" date when the body's versions, steps, limits or examples didn't change. Across five engines, refreshed or rewritten pages took about two-thirds of AI citations, new pages about one in ten, and date-only changes about one in ten ([AirOps, Dec. 2026](https://www.airops.com/research/what-happened-in-ai-search-in-2026)). For a new post, check whether refreshing an existing post on the topic would serve better.
+- **Self-ranked "best X" lists:** a listicle ranking the author's own product or project first is a weakening lever: Google's AI Mode and AI Overviews cited brand-published "best of" lists far less in late 2026 than in January (same source). Flag one that is the post's main bet for AI answers; an honest head-to-head with stated criteria holds up better.
 
 ## Closing check
 
