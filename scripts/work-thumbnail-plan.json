@@ -2211,11 +2211,11 @@
 	},
 	"esp32-ai-desk-gadget": {
 		"picture": {
-			"video": "/images/blog/esp32-ai-desk-gadget/radar-header-cb7c45a8.mp4",
+			"video": "/images/blog/esp32-ai-desk-gadget/archival-3f2b2dc6.mp4",
 			"at": 1.5
 		},
 		"look": "taped",
-		"alt": "The Dragon Ball radar face on my ESP32 board in my hand, orange blips glowing on a green grid while it thinks",
+		"alt": "A girl in a 1950s toy store working the controls of a tin toy robot",
 		"mark": {
 			"name": "asterisk",
 			"at": [87, 3, 10, 17],

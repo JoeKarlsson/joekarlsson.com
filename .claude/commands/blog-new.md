@@ -367,6 +367,7 @@ When the draft names a concrete next step (a test round, a build, a part two), a
 - Specific numbers: CPU models, RAM amounts, versions, costs
 - End with a real conclusion, not "In conclusion..."
 - Include internal links to related joekarlsson.com posts (from Phase 2b)
+- **Product links go to Amazon.** When a post links to a physical thing a reader can buy (a board, a cable, a camera), link its Amazon listing (`https://www.amazon.com/dp/<ASIN>`) instead of the maker's page. `src/plugins/rehype-amazon-affiliate.mjs` adds Joe's Associates tag and `rel="sponsored"`, and the layout adds the disclosure; newsletter issues drop the tag for email. If you can't find the right listing, ask Joe for it. Docs, repos and software stay plain links. Joe, 2026-12-15: "if we do have links to things, we prefer Amazon with affiliate links on them".
 
 ### Distribution fit: Hacker News and Reddit
 

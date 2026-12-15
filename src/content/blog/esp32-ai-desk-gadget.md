@@ -8,9 +8,9 @@ description: "Build a $40 ESP32 AI desk gadget that runs Meta's Muse or your own
 categories: ['Homelab', 'AI']
 tags:
   ['ESP32', 'Hermes Agent', 'Meta Muse', 'self-hosted', 'Home Assistant', 'AI agents', 'hardware']
-heroImage: '/images/blog/esp32-ai-desk-gadget/thumb-8d057bf7.webp'
-heroVideo: '/images/blog/esp32-ai-desk-gadget/radar-header-cb7c45a8.mp4'
-heroAlt: 'The Dragon Ball radar face on my ESP32 board in my hand, orange blips glowing on a green grid while it thinks'
+heroImage: '/images/blog/esp32-ai-desk-gadget/thumb-aa18d426.webp'
+heroVideo: '/images/blog/esp32-ai-desk-gadget/archival-3f2b2dc6.mp4'
+heroAlt: 'A girl in a 1950s toy store working the controls of a tin toy robot'
 tldr: "I built my own AI agent gadget out of a $40 Waveshare ESP32 board, about $50 with the case. It runs Meta's Muse or my own self-hosted Hermes agent, depending on which firmware I flash. This post shows how to build one, how to run its voice on your own GPU, and how to reskin it with a prompt (mine looks like the Dragon Ball radar). It also covers how I split my agents between Meta, my homelab and Claude Code."
 faq:
   - question: 'Do I need Meta Muse to build an ESP32 AI desk gadget?'
@@ -41,7 +41,7 @@ Meta started selling the [Muse Charm](https://about.fb.com/news/2026/12/meet-mus
 <figcaption>I ask which lights are on, and it answers out loud. Sound on.</figcaption>
 </figure>
 
-My ESP32 AI desk gadget is a [Waveshare ESP32-S3-Touch-AMOLED-1.75C](https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm), a round ESP32 board with a touch screen and two microphones. Flash Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) onto it (Muse is the AI agent in Meta's apps) and it's a Muse gadget. Flash the community [Hermes Gadget](https://github.com/Adolanium/hermes-gadget-sdk) firmware and it talks to [Hermes Agent](https://github.com/NousResearch/hermes-agent), the open-source agent from Nous Research, running on my homelab with models I pick, my MCP servers and [Home Assistant](/blog/how-to-get-started-with-home-assistant/).
+My ESP32 AI desk gadget is a [Waveshare ESP32-S3-Touch-AMOLED-1.75C](https://www.amazon.com/dp/B0GGY19TF9), a round ESP32 board with a touch screen and two microphones. Flash Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) onto it (Muse is the AI agent in Meta's apps) and it's a Muse gadget. Flash the community [Hermes Gadget](https://github.com/Adolanium/hermes-gadget-sdk) firmware and it talks to [Hermes Agent](https://github.com/NousResearch/hermes-agent), the open-source agent from Nous Research, running on my homelab with models I pick, my MCP servers and [Home Assistant](/blog/how-to-get-started-with-home-assistant/).
 
 With open firmware, you get to pick whose agent is on the other end of the microphone. I picked my own for my house.
 
@@ -55,7 +55,7 @@ I love messing around with hardware projects, and I have to admit the Muse gadge
 
 ## A $40 board, and you pick the agent
 
-Waveshare lists the [1.75C](https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm) at about $40. I paid about $50 for a kit with the case, and you could 3D print one instead. Check that yours comes with a speaker; some listings only have the pads for one. It's not the same product as the Charm, which comes with [a year of 5G](https://www.mobileworldlive.com/devices/meta-prices-muse-charm-at-299-with-a-year-of-5g 'cite: Mobile World Live, December 2026'), while mine sits on my Wi-Fi. For something that lives on my desk, I don't miss it.
+The [1.75C](https://www.amazon.com/dp/B0GGY19TF9) runs about $40. I paid about $50 for a kit with the case, and you could 3D print one instead. Check that yours comes with a speaker; some listings only have the pads for one. It's not the same product as the Charm, which comes with [a year of 5G](https://www.mobileworldlive.com/devices/meta-prices-muse-charm-at-299-with-a-year-of-5g 'cite: Mobile World Live, December 2026'), while mine sits on my Wi-Fi. For something that lives on my desk, I don't miss it.
 
 The firmware decides who you're talking to. Muse firmware sends your voice to Meta's cloud, and Meta's agent answers. Hermes Gadget firmware sends it to the Hermes server on my homelab, which turns the speech into text on my own GPU, answers with the model I pick and my MCP servers, and sends the reply back as audio.
 
