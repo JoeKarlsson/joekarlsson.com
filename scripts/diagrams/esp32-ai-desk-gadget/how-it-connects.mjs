@@ -41,7 +41,7 @@ export const phone = {
 		f.box({ x: 70, y: 122, w: 220, h: 70, ...HERMES });
 		f.arrow([[180, 194], [180, 232]], { heads: 'both' });
 		f.box({ x: 70, y: 234, w: 220, h: 70, ...MODEL });
-		f.group({ x: 24, y: 340, w: 312, h: 190, label: 'GPU box, via HA' });
+		f.group({ x: 24, y: 340, w: 312, h: 190, label: 'GPU box, via Home Assistant' });
 		f.box({ x: 44, y: 366, w: 272, h: 70, ...WHISPER });
 		f.box({ x: 44, y: 446, w: 272, h: 70, ...KOKORO });
 		f.group({ x: 24, y: 566, w: 312, h: 190, label: 'MCP servers' });

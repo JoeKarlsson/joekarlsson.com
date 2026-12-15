@@ -43,7 +43,7 @@ export const phone = {
 		f.note(142, 114, 'Muse', { size: 15, anchor: 'end' });
 		f.note(142, 132, 'firmware', { size: 15, anchor: 'end' });
 		f.arrow([[216, 96], [216, 315]], { heads: 'both' });
-		f.note(224, 114, 'Hermes', { size: 15 });
+		f.note(224, 114, 'Hermes Gadget', { size: 15 });
 		f.note(224, 132, 'firmware', { size: 15 });
 		f.handwrite(226, 186, 'Flash one', { size: 17 });
 		f.handwrite(226, 208, 'or the other', { size: 17 });

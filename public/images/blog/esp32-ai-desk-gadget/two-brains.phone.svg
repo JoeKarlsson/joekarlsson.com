@@ -47,7 +47,7 @@
 </g>
 <text x="142" y="114" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="end" dominant-baseline="central">Muse</text>
 <text x="142" y="132" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="end" dominant-baseline="central">firmware</text>
-<text x="224" y="114" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Hermes</text>
+<text x="224" y="114" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Hermes Gadget</text>
 <text x="224" y="132" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">firmware</text>
 <g class="d-flow">
 <path d="M151.2,94.7 Q150.2,146 150.4,198.8" fill="none" stroke="#ece6da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#esp32-ai-desk-gadget-two-brains-phone-crayon-1)"/>
