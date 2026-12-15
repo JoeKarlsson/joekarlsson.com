@@ -24,6 +24,7 @@ import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { postImageToWebp } from './cdata-image.mjs';
 import { toMarkdown } from './cdata-markdown.mjs';
 import { fetchPublic } from './public-fetch.mjs';
 
@@ -33,9 +34,8 @@ const IMG_DIR = path.join(ROOT, 'public/images/blog');
 const ORIGIN = 'https://www.cdata.com';
 const UA =
 	'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
-// Same defaults as convert-images-to-webp.mjs
+// Same quality as convert-images-to-webp.mjs
 const QUALITY = 82;
-const MAX_WIDTH = 1920;
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -215,10 +215,9 @@ async function downloadWebp(src, dest, { hero = false } = {}) {
 	if (!res.ok) throw new Error(`${res.status} fetching ${src}`);
 	const buf = Buffer.from(await res.arrayBuffer());
 	if (hero) return heroCanvas(buf).then((img) => img.toFile(dest));
-	let img = sharp(buf);
-	const { width } = await img.metadata();
-	if (width && width > MAX_WIDTH) img = img.resize({ width: MAX_WIDTH });
-	await img.webp({ quality: QUALITY }).toFile(dest);
+	const { image, frames } = await postImageToWebp(buf);
+	await image.toFile(dest);
+	console.log(`  ${path.basename(dest)}: ${frames === 1 ? 'still' : `${frames} frames`}`);
 }
 
 // CData heroes are small transparent line art drawn for a white page; on this
