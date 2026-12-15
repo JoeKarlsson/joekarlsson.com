@@ -1,6 +1,7 @@
 ---
 title: 'Meta wants $299 for an AI gadget. I built one for $40 and picked whose agent hears me'
-seoTitle: 'ESP32 AI Desk Gadget: Run Muse or Hermes for $40'
+seoTitle: 'ESP32 AI Desk Gadget for $40: Muse or Hermes'
+shareTitle: 'Meta wants $299 for an AI gadget. I built one for $40 and picked the agent'
 date: 2026-12-15T15:42:03Z
 slug: 'esp32-ai-desk-gadget'
 description: "Build a $40 ESP32 AI desk gadget that runs Meta's Muse or your own self-hosted Hermes agent, one at a time. Why I pick the agent, and how to build one."
