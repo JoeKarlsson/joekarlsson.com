@@ -252,7 +252,7 @@ Joe's posts tell stories from things that actually happened to him. A draft that
 Include memes where they fit naturally. Make them with the **Meme generation step** below, which enforces format rotation. Memes should:
 
 - Be placed at natural breaks between major sections
-- Reference the actual content (not generic tech memes)
+- Riff on the post's topic: a funny observation, a tangent or a riff on an idea in it. They don't have to restate a fact from the post (not generic tech memes either)
 - Use the same humor style as Joe's writing (self-deprecating, specific, honest)
 - Be saved to the post's image directory and included with descriptive alt text
 - Aim for 2-4 memes per long post, 1-2 per short post
@@ -397,7 +397,7 @@ My track record so far (HN Algolia, 2026-11-22): five joekarlsson.com submission
 - **Every number must be internally consistent.** HN will multiply your watts by 24 and compare the result to your kWh. It will check core counts against Intel ARK and add up your cost tables. Before shipping, recompute every derived number in the post (totals, averages, break-even, per-month vs per-year) and make sure the spec numbers match the vendor's spec sheet. Cores are not threads.
 - **Concede the obvious objection in the post itself.** Every topic has its standard top comment. For homelabs it's "you could do this on a $150 mini PC" and "the power bill makes this a loss". For self-hosting it's "your time isn't free" and "what about backups?". For AI it's "a bigger hosted model would do this better". One plain paragraph that answers it (or concedes it) takes that comment away. Answer it in a normal sentence ("Yes, a couple of mini PCs would run most of this"), don't label it ("The obvious objection:").
 - **Be careful with anything that sounds like piracy, security theater or astroturfing.** "Replaced Netflix with Plex plus the \*arr stack" invites a thread about piracy instead of your post. Frame media in terms of what you own, or leave it out. Disclose employer ties and sponsorships up front.
-- **Keep the memes, and make them earn it.** Memes are part of Joe's voice and stay in HN- and Reddit-bound posts too. Don't recommend cutting them. On these audiences, each meme has to joke about a specific finding in the post, land after the point instead of replacing it, and not echo the header above it (STYLE_GUIDE.md **Memes**). Keep them out of the first screen so the opening is substance.
+- **Keep the memes, and make them earn it.** Memes are part of Joe's voice and stay in HN- and Reddit-bound posts too. Don't recommend cutting them. On these audiences, each meme has to belong to the post's topic, land after the point instead of replacing it, and not echo the header above it (STYLE_GUIDE.md **Memes**). Keep them out of the first screen so the opening is substance.
 - **Headers are the skim layer.** HN and Reddit readers scan the headers before deciding whether to read. Use plain labels or claims that contain the answer ("Desktop GPUs don't fit in a 2U server"), never teasers. Top posts in this space use headers like "The hardware", "Step 4. Backup" and "Immich is actually great". See STYLE_GUIDE.md **Headers**.
 - **Open with substance, not a warm-up.** Readers decide within one screen. The first paragraph should state the claim or the headline number, not "Look, when I wrote..." throat-clearing. Use the TL;DR box for the numbers.
 - **Date-sensitive claims need dates.** Prices, versions and "currently running" lists go stale. Write "as of <month year>" and link the primary source. A retired project in your "what I run" list (for example, Readarr was retired in June 2025) signals the post is out of date.
@@ -454,7 +454,7 @@ For each, give the paragraph (its first words), what it is, why it proves or sha
 
 ### Meme generation step (format rotation is mandatory)
 
-Memes are a step, not an afterthought. Run this after the draft text exists, so the jokes point at real lines in the post, and before you show the draft.
+Memes are a step, not an afterthought. Run this after the draft text exists, so the jokes riff on what the post is actually about, and before you show the draft.
 
 Past posts leaned on the same few formats over and over (Drake alone showed up six times), and pitches kept circling the same handful of favorites. The rules below exist to stop both.
 
@@ -482,11 +482,11 @@ It prints 40 formats picked at random from about 275 (ImgFlip's top 100 plus mem
 - **Make the joke generally funny.** Captions are about an experience any developer recognizes (agents, docs bloat, "I'll just add one more line"), not Joe's config details or his own numbers. Why: he rejected a set of pitches as "way too specific about my setup."
 - **Vary the joke structure, not only the template.** Two "reject this, pick that" comparisons in one post count as a repeat even with different templates. A set of 5 pitches spans at least 4 structures (a choice, an escalation, a plan going wrong, a reaction, a sameness, persistence, a mislabel...).
 
-**4. Start from the joke, then find the format.** First write the joke in one plain sentence about a feeling a reader of the post would recognize ("you build five custom faces before the thing does anything useful"). Only then look through the sample for a format whose one-line meaning (step 2) is that same feeling, with the same roles: the speaker, the other party, the thing being picked, dropped or feared. Never take a format first and fill its slots with facts from the post.
+**4. Start from the joke, then find the format.** First write the joke in one plain sentence about a feeling a reader of the post would recognize ("you build five custom faces before the thing does anything useful"). It can be an observation, a tangent or a riff on the post's idea; it never hangs on a detail of Joe's own setup (his model bill, his service names, his numbers) that only matters to his use case. Joe, 2026-12-15: "you get really stuck on facts that no one gives a fuck about that are like very dependent on my use case". Only then look through the sample for a format whose one-line meaning (step 2) is that same feeling, with the same roles: the speaker, the other party, the thing being picked, dropped or feared. Never take a format first and fill its slots with facts from the post.
 
 **The meaning test, for each pitch:** write "Format means: ... / My joke means: ...". If the two lines don't say the same thing, drop the pitch, however neatly the captions fit the slots. Then ask: would someone who knows this meme but hasn't read the post get it from the image alone? No: drop it. Why: on the ESP32 gadget post (2026-12-15) a We Are Not the Same meme compared two of Joe's own agents (no one for the speaker to flex over) and a Distracted Mother meme put "my Hermes model bill" in the pool (a bill isn't something you used to love and now neglect). Both fit their slots and meant nothing. Joe: "wildly unconnected to ... how memes work."
 
-**5. Pitch rendered memes, not text.** Generate each pitch (step 6) into the scratchpad, put them on an HTML page with the line each one jokes about, open it in the browser, then use AskUserQuestion (multiSelect) to let Joe pick by number. Offer at least 5 ideas, each with a different format. Under each, show the meaning test lines. A caption described in a question box can't be judged; both failed memes above were picked from text.
+**5. Pitch rendered memes, not text.** Generate each pitch (step 6) into the scratchpad, put them on an HTML page with the section each one sits in, open it in the browser, then use AskUserQuestion (multiSelect) to let Joe pick by number. Offer at least 5 ideas, each with a different format. Under each, show the meaning test lines. A caption described in a question box can't be judged; both failed memes above were picked from text.
 
 Write out the joke's mapping before you render it: "The joke is X. The slots are A, B, C. So A gets ..., B gets ..., C gets ...". If the mapping feels forced, the format is wrong; pick another from the sample. While mapping:
 
@@ -677,7 +677,7 @@ Final human review before moving on. Verify each item:
 - [ ] HN/Reddit (if targeted): title is plain and specific with no colon-label, and works pasted unchanged as the HN title?
 - [ ] HN/Reddit (if targeted): every derived number recomputed (totals, W vs kWh, per-month vs per-year), and spec numbers match the vendor sheet?
 - [ ] HN/Reddit (if targeted): the obvious top-comment objection is named and answered in the post?
-- [ ] Memes: each one jokes about a real finding, doesn't echo its header, and isn't in the first screen?
+- [ ] Memes: each one is a real joke on the post's topic (an observation, tangent or riff, not a restated fact), doesn't echo its header, and isn't in the first screen?
 - [ ] Reference lane: the title names the concept, with no year and no "I"?
 - [ ] Reference lane: one sentence in the first 100 words defines the concept and still makes sense quoted on its own?
 - [ ] Reference lane: each rule or pattern is named and has its own heading?

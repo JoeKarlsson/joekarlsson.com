@@ -71,11 +71,11 @@ Read each section aloud. Would you keep reading if this showed up in your RSS fe
 
 ### Memes
 
-Memes are part of how I write. They go in every post where one fits, including posts I'm sending to Hacker News or Reddit. I'm not cutting them to look more serious. A good meme is a joke about something the post actually found, and that's the same kind of humor that works everywhere else in my writing.
+Memes are part of how I write. They go in every post where one fits, including posts I'm sending to Hacker News or Reddit. I'm not cutting them to look more serious. A good meme is a joke the post's subject sets up: a funny observation, a side tangent, or a riff on an idea in it. It doesn't have to restate a fact from the post.
 
 What makes a meme earn its spot:
 
-- **It's about a real line in the post.** The Anakin/Padme one about config drift works because the post just showed 31 threads drifting back to `performance`. A generic "servers go brrr" meme could go in anyone's post, so it doesn't go in mine.
+- **It riffs on the post's world, it doesn't summarize it.** A funny observation, a tangent, or a riff on an idea the post raises all count. Pinning every meme to a specific fact from the post isn't how memes work and usually kills the joke (2026-12-15). It still has to belong to this post's topic: a generic "servers go brrr" could go in anyone's post. And it never hangs on a detail of my own setup that only matters to me (my bill, my service names, my numbers): the reader has to get the joke without knowing my house.
 - **The joke means what the format means.** Every format has a meaning people already know (a flex, a betrayal, a plan going wrong, dropping the old thing for the shiny one). The joke has to be that meaning, with the same roles, or it isn't a joke even when the captions fit the panels. Someone who knows the meme should get it from the image alone.
 - **It lands after the point, not instead of it.** The paragraph makes the claim with the numbers. The meme is the reaction. If the meme is the only place a fact shows up, the fact needs to be in the text too.
 - **It doesn't repeat the header right above it.** If the header already says "Cheap to buy, expensive to run," a meme that says the same thing is an echo, not a joke. Give it a different angle or move it.

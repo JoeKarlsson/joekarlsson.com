@@ -106,7 +106,7 @@ The part I enjoy most is that I can make it look like mine. A friend said the ro
 <figcaption>The radar while Hermes thinks.</figcaption>
 </figure>
 
-The radar changes with what the agent is doing. Blips drift while it waits, ripples follow your voice, a ping ring sweeps while it thinks, and a flare fires when the answer lands. My first try was a scouter, the HUD Vegeta wears over one eye, which is the wrong gadget.
+The radar changes with what the agent is doing. Blips drift while it waits, ripples follow your voice, a ping ring sweeps while it thinks, and a flare fires when the answer lands.
 
 ![Two radar screens from the firmware's desktop preview: the idle screen saying "Hi, I'm Hermes" and a big 09:41 clock](/images/blog/esp32-ai-desk-gadget/radar-screens.webp)
 

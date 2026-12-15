@@ -88,7 +88,7 @@ Follow the skill's workflow through step 3, its preview (`npm run diagrams -- <s
 
 ## 6. Memes, where a joke fits
 
-Run `/blog-new`'s **Meme generation step** (format rotation, a fresh `templates` sample, never a format from memory or the off-the-table list) for 1-2 memes per post. Each one jokes about a specific line in the post and sits after the point it's about, never in the first screen. If no joke fits, skip it and say so. The joke is never on CData, its customers or Joe's coworkers.
+Run `/blog-new`'s **Meme generation step** (format rotation, a fresh `templates` sample, never a format from memory or the off-the-table list) for 1-2 memes per post. Each one riffs on the post's topic (a funny observation, a tangent, an idea in it; it doesn't have to restate a fact) and sits at a section break, never in the first screen. If no joke fits, skip it and say so. The joke is never on CData, its customers or Joe's coworkers.
 
 ## 7. Thumbnail in the site's look
 
