@@ -509,13 +509,13 @@ jobs:
   e2e:
     name: E2E Tests (Playwright)
     runs-on: ubuntu-latest
-    # Split in two: one job's tests took 226-280s, and with an uncached image pull (22s
+    # Split in three (two left shard 2 at 228s of tests on 2026-12-15): one job's tests took 226-280s, and with an uncached image pull (22s
     # cached, 215s cold on 2026-12-15) it was the run's last job and put the deploy's CI
     # wait over its 480s budget on 10 deploys from 2026-12-04 to 12-15
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     # A normal run takes 3-5 minutes; on 2026-11-17 its checkout hung on GitHub's side for
     # 30 minutes with no limit, and the deploy waited on it
     timeout-minutes: 20
@@ -536,7 +536,7 @@ jobs:
       # A no-op while the image matches package-lock; after a Playwright bump it fetches the browsers
       - run: npx playwright install chromium firefox webkit
       # The config starts its own dev server (playwright.config.ts webServer)
-      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/2
+      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
         with:
