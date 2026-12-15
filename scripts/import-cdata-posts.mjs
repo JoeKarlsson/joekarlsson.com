@@ -81,8 +81,8 @@ async function openPage(page, url) {
 
 async function listAuthorPosts(page) {
 	await openPage(page, `${ORIGIN}/blog/author/${author}/?pageSize=48`);
-	await page.waitForSelector('.blog-cta a', { timeout: 30000 });
-	const hrefs = await page.$$eval('.blog-cta a', (as) => as.map((a) => a.href));
+	await page.waitForSelector('.blog_tile a.stretched-link', { timeout: 30000 });
+	const hrefs = await page.$$eval('.blog_tile a.stretched-link', (as) => as.map((a) => a.href));
 	return [...new Set(hrefs.map(normalizeUrl))];
 }
 
