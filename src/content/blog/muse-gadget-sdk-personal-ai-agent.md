@@ -47,7 +47,7 @@ I built a tiny, ridiculously cute gadget for my AI agent, and I want to show you
 
 A Muse gadget is a small device that gives your Muse agent a face, a microphone, and a speaker. [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) is Meta's personal AI agent, launched in September 2026. It runs in Meta's cloud and works across your apps on your behalf. The [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) is the open-source firmware and tooling for building hardware that talks to it, on ESP32 boards (low-cost Wi-Fi microcontrollers) or on Linux devices like a Raspberry Pi.
 
-The gadget doesn't run a model. It records what you say, sends it to your agent, and shows the answer. That makes it a different kind of ESP32-S3 AI agent: the chip handles the mic, screen, and speaker, and the agent loop runs in Muse. Because of that, the gadget gets every tool and connector your agent already has, and you set up nothing on the device.
+The gadget doesn't run a model. It records what you say, sends it to your agent, and shows the answer. That makes it a different kind of ESP32-S3 AI agent: the chip handles the mic, screen, and speaker, and the agent loop runs in Muse. Because of that, the gadget gets every tool and connector your agent already has, from work tools over MCP to Meta's own apps like Instagram and Threads, and you set up nothing on the device.
 
 ![The Muse gadget sends a voice note or text to the Muse agent and shows the answer. The agent does the thinking: it reaches GitHub, Jira, Asana and Google Analytics through the Connect AI MCP server, and Instagram and Threads through its built-in Meta apps.](/images/blog/muse-gadget-sdk-personal-ai-agent/face-for-agent.svg)
 

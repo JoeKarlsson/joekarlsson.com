@@ -81,10 +81,16 @@ const label = (x, y, text, size, anchor, fill) =>
 /** The moving pieces at one state: the live layer starts here, the still layer stays here. */
 function pieces(L, s, anim = {}) {
 	const { sonnet: b, haiku: h } = L;
-	const cross = `M${b.x + 10} ${b.y + 8} L${b.x + b.w - 10} ${b.y + b.h - 8} M${b.x + b.w - 10} ${b.y + 8} L${b.x + 10} ${b.y + b.h - 8}`;
+	// The cross covers the logo only, so the name under it stays readable
+	const top = b.y + 5;
+	const bottom = b.y + b.h * 0.42;
+	const half = (bottom - top) * 1.1;
+	const mid = b.x + b.w / 2;
+	const cross = `M${mid - half} ${top} L${mid + half} ${bottom} M${mid + half} ${top} L${mid - half} ${bottom}`;
 	return [
 		`<g opacity="${s.fade}">${anim.fade ?? ''}`,
-		`<path d="${cross}" fill="none" stroke="${COLORS.pink}" stroke-width="5" stroke-linecap="round" opacity="${s.down}">${anim.down ?? ''}</path>`,
+		// An ink edge under the pink cross: pink alone is 2.3:1 on the light box
+		`<g opacity="${s.down}">${anim.down ?? ''}<path d="${cross}" fill="none" stroke="${COLORS.ink}" stroke-width="9" stroke-linecap="round"/><path d="${cross}" fill="none" stroke="${COLORS.pink}" stroke-width="5" stroke-linecap="round"/></g>`,
 		`<g opacity="${s.downLabel}">${anim.downLabel ?? ''}${label(b.x + b.w / 2, L.downY, 'unavailable', L.size, 'middle', COLORS.pink)}</g>`,
 		`<rect x="${h.x - 6}" y="${h.y - 6}" width="${h.w + 12}" height="${h.h + 12}" rx="6" fill="none" stroke="${COLORS.pink}" stroke-width="3" opacity="${s.haiku}">${anim.haiku ?? ''}</rect>`,
 		`<g opacity="${s.done}">${anim.done ?? ''}${L.closing.map(([x, y, text, anchor]) => label(x, y, text, L.size + 1, anchor, COLORS.paper)).join('')}</g>`,

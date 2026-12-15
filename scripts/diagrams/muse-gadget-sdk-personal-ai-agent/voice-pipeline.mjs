@@ -15,30 +15,30 @@ export const desktop = {
 	draw(f) {
 		// Built like CData's original: the reply leaves the agent, then the gadget gets it spoken
 		const at = (step) => 0.2 + step * STEP;
-		f.appear(at(0), () => f.box({ x: 4, y: 50, w: 190, h: 120, stack: true, ...MUSE }));
+		f.appear(at(0), () => f.box({ x: 4, y: 50, w: 170, h: 120, stack: true, ...MUSE }));
 		f.appear(at(1), () => {
 			f.arrow(
 				[
-					[196, 110],
-					[221, 110],
+					[176, 110],
+					[227, 110],
 				],
 				{ draw: at(1) },
 			);
-			f.note(208, 36, 'reply as text', { anchor: 'middle' });
+			f.note(201, 36, 'reply as text', { anchor: 'middle' });
 		});
 		f.appear(at(2), () =>
-			f.box({ x: 225, y: 50, w: 190, h: 120, stack: true, sub: 'speaker plays it', ...GADGET }),
+			f.box({ x: 229, y: 50, w: 170, h: 120, stack: true, sub: 'speaker plays it', ...GADGET }),
 		);
-		f.appear(at(3), () => f.box({ x: 446, y: 50, w: 190, h: 120, stack: true, ...TTS }));
+		f.appear(at(3), () => f.box({ x: 456, y: 50, w: 170, h: 120, stack: true, ...TTS }));
 		f.appear(at(4), () => {
 			f.arrow(
 				[
-					[417, 110],
-					[442, 110],
+					[401, 110],
+					[452, 110],
 				],
 				{ heads: 'both', draw: at(4) },
 			);
-			f.note(430, 36, 'text in, audio back', { anchor: 'middle' });
+			f.note(426, 36, 'text in, audio back', { anchor: 'middle' });
 		});
 	},
 };
