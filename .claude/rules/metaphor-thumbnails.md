@@ -6,9 +6,9 @@ A new post's thumbnail (its `heroImage`, so also its header and og:image) is a p
 
 Read the post and name its one idea in plain words, then find a physical, pre-digital thing that does the same job. Existing picks: a switchboard for MCP routing, a Morse key for a chat protocol, a toll gate for an AI gateway. Check `scripts/work-thumbnail-plan.json` so you don't reuse an object. Write down 3-4 candidate objects or scenes before searching. Literal tech (servers, screens, logos, robots, stock "AI brain" art) is out.
 
-## 2. Search Wikimedia Commons
+## 2. Search the public-domain libraries
 
-Commons is the only source: the test requires a `commons.wikimedia.org` credit, and only **Public domain** or **CC0** files qualify (no CC BY, no CC BY-SA). Search each candidate:
+Search past Commons too: the feed was getting stuck in one source (Joe, 2026-12-15: "we're getting a little stuck in this one resource"). The credit can be the item's page in any library in `docs/public-domain-sources.md` (`tests/work-thumbnails.test.ts` holds the host list; add a library to both). Only **Public domain**, **CC0**, "no known restrictions" or US federal works qualify (no CC BY, no CC BY-SA). Commons has a search script that checks licenses for you:
 
 ```bash
 node scripts/commons-search.mjs telephone switchboard operator   # one candidate per search; --min-width 1200 by default
@@ -16,7 +16,7 @@ node scripts/commons-search.mjs telephone switchboard operator   # one candidate
 
 It keeps hits whose search metadata says public domain or CC0, then reads each file page and drops any without a public-domain or CC0 license template, since the search metadata alone can be wrong. Each line is the template, the size and the Commons page, with a download URL under it.
 
-Old photos (archives, museums, Library of Congress, NASA, US government) are usually public domain and take the pink filter well. If Commons comes up short, browse the other libraries in `docs/public-domain-sources.md`, then find the same picture's copy on Commons. Prefer one strong subject with clear contrast: busy scenes turn to mud at 300px.
+Old photos (archives, museums, Library of Congress, NASA, US government) are usually public domain and take the pink filter well. Search a candidate in two or three libraries (the Library of Congress, museum open-access APIs, Europeana's national archives) before settling, and check the license on the item's own page. Prefer one strong subject with clear contrast: busy scenes turn to mud at 300px.
 
 Download the best 3-4 into the scratchpad from their download URLs, Read them, and pick one.
 
@@ -59,4 +59,4 @@ The script downloads the photo into `media-sources/work-thumbnails/`, writes `th
 
 Every card boils (`"motion": "boil"`): the photo holds still while the mark and tape boil on the site's 0.5s loop, an animated WebP of about 35-120 KB. A post whose point is a short clip of its own (a reaction GIF, a demo) can play it instead: `"picture": { "video": "...", "at": 2.8, "until": 4.3 }, "motion": "clip"`, at most about 2 seconds since a clip is ~200 KB. Use a chalk mark on bright photos; pink marks vanish into the pink. The build gives every animated card a still for reduced motion and the pause button, and post pages show that still inside the live boiling-paper frame.
 
-Show Joe the card, the metaphor in one line ("a toll gate: every request pays at one gate"), and the Commons link.
+Show Joe the card, the metaphor in one line ("a toll gate: every request pays at one gate"), and the item's page in its library.

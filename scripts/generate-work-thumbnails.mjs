@@ -6,7 +6,8 @@
  * Every card is a picture, never text. scripts/work-thumbnail-plan.json says, per post, which
  * picture and how to treat it:
  * - picture: one of
- *     { "photo": "<Wikimedia Commons file URL>", "credit": "<Commons page URL>" }  public domain only
+ *     { "photo": "<image file URL>", "credit": "<the item's page in a library from docs/public-domain-sources.md>" }
+ *       public domain or CC0 only
  *     { "image": "/images/blog/..." }    a meme or photo already in the post
  *     { "video": "/images/blog/....mp4", "at": 1.2 }   a frame from a reaction GIF (shipped as MP4)
  * - look: "flat" (pink and black, the site's filter, no dots), "taped" (flat pink, printed and taped onto
@@ -33,7 +34,7 @@
  * The cards are already pink, so the site's live pink pass skips them:
  * see isPretreatedThumbnail() in src/utils/halftone.ts, which keys on the thumb-<hash>.webp name.
  *
- * Commons photos are downloaded once into media-sources/work-thumbnails/ (git-ignored).
+ * Photos are downloaded once into media-sources/work-thumbnails/ (git-ignored), and again when the URL changes.
  *
  * A taped card's print is tilted and taped, but a post's masthead shows its picture flat
  * (DECISIONS.md, round 4 C), so each taped entry also gets a still flat copy,
@@ -96,7 +97,14 @@ async function download(url, file) {
 async function pictureBuffer(slug, picture) {
 	if (picture.photo) {
 		const file = join(CACHE, `${slug}.jpg`);
-		if (!existsSync(file)) await download(picture.photo, file);
+		// The cache is keyed by slug, so a new photo for the same post must not reuse the old file
+		const source = `${file}.url`;
+		// A file cached before the .url record existed is trusted, so a full run doesn't refetch them all
+		const cachedUrl = existsSync(source) ? readFileSync(source, 'utf8') : null;
+		if (!existsSync(file) || (cachedUrl !== null && cachedUrl !== picture.photo)) {
+			await download(picture.photo, file);
+		}
+		if (cachedUrl !== picture.photo) writeFileSync(source, picture.photo);
 		return readFileSync(file);
 	}
 	if (picture.image) return readFileSync(join(ROOT, 'public', picture.image));

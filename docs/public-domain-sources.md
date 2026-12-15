@@ -2,7 +2,7 @@
 
 Where to find pictures the site can use without paying or asking: post pictures, margin portraits, explainer cut-outs and metaphor thumbnails. Most are public domain or CC0, so they need no license link (the margin caption can't hold one).
 
-**Thumbnails still need a Commons file**, because `tests/work-thumbnails.test.ts` requires a `commons.wikimedia.org` credit. Most public-domain images from the Met, the Library of Congress, NASA, the National Gallery of Art and the Smithsonian are mirrored on Commons: when you find one elsewhere, search Commons for its title or object number and use that copy.
+**Thumbnails can come from any library on this page.** A thumbnail's credit is the item's own page, and `tests/work-thumbnails.test.ts` keeps a list of these libraries' hosts: add a new library there too.
 
 ## Checking the license
 
@@ -31,6 +31,7 @@ In the caption, link the file's own page so the source is traceable.
 
 ## More libraries worth trying
 
+- [Nationaal Archief](https://www.nationaalarchief.nl/onderzoeken/fotocollectie) (Dutch National Archives): Anefo press photos 1945-1989, everyday Dutch life. Search through Europeana (`DATA_PROVIDER` "National Archives of the Netherlands"); the item page says "Nationaal Archief, CC0" when it's free, and its full-size file is the thumbnail URL with `/thumb/` swapped for `/default/`.
 - [Openverse](https://openverse.org): one search across Commons, Europeana, the Met, the Smithsonian, Flickr and dozens more. Filter to CC0 and public domain. A good first stop.
 - [Art Institute of Chicago](https://www.artic.edu/collection?is_public_domain=1): `api.artic.edu/api/v1/artworks/search` (no key). Public domain works are CC0.
 - [Cleveland Museum of Art](https://www.clevelandart.org/open-access): `openaccess-api.clevelandart.org/api/artworks/?cc0=1` (no key).
