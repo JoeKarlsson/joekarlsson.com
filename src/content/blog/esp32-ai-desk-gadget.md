@@ -8,8 +8,9 @@ description: "Build a $40 ESP32 AI desk gadget that runs Meta's Muse or your own
 categories: ['Homelab', 'AI']
 tags:
   ['ESP32', 'Hermes Agent', 'Meta Muse', 'self-hosted', 'Home Assistant', 'AI agents', 'hardware']
-heroImage: "/images/blog/esp32-ai-desk-gadget/thumb-94857fa3.webp"
-heroAlt: "A woman in a fur stole speaks through an ear trumpet into the ear of someone in a donkey mask, 1920"
+heroImage: "/images/blog/esp32-ai-desk-gadget/thumb-8d057bf7.webp"
+heroVideo: '/images/blog/esp32-ai-desk-gadget/radar-header-cb7c45a8.mp4'
+heroAlt: "The Dragon Ball radar face on my ESP32 board in my hand, orange blips glowing on a green grid while it thinks"
 tldr: "AI gadgets are the next wave of devices, and the box is the least interesting part: what matters is whose agent is on the other end of the microphone. A $40 Waveshare ESP32 board runs either Meta's Muse or my own Hermes agent, depending on the firmware I flash. I split my agents by trust: Muse gets my Meta data, Hermes on my homelab gets my house, Claude Code gets my work. Self-hosting costs more and is less polished, and I'm still not sure these gadgets beat a watch app. The post covers the build, the reskin prompts and running the voice on your own GPU."
 faq:
   - question: 'Do I need Meta Muse to build an ESP32 AI desk gadget?'
@@ -28,13 +29,13 @@ faq:
     answer: "Hermes Agent is Nous Research's open-source AI agent that you run on your own server. In this build it handles the voice, calls the models you pick and your MCP servers, and answers through the board."
   - question: 'How much does it cost to run?'
     answer: 'The board is a one-time $40. With Muse, Meta pays for the model. With Hermes you pay for whatever models your server calls, and that bill is why I cut back how often I use it.'
-mastheadImage: "/images/blog/esp32-ai-desk-gadget/masthead-c9d675bd.webp"
+mastheadImage: '/images/blog/esp32-ai-desk-gadget/masthead-c9d675bd.webp'
 ---
 
 Meta started selling the [Muse Charm](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/ 'cite: Meta, December 2026') in December 2026 for $299: a pocket-sized device you talk to Meta's AI through. Mine is a $40 board that looks like a Dragon Ball radar and answers from a server in my house, not Meta's.
 
 <figure>
-<video controls playsinline preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/demo-poster.webp" width="720" height="1280" src="/images/blog/esp32-ai-desk-gadget/demo.mp4" aria-label="Me holding the round board with its green radar face, asking what lights are on in the house, and it answering that the office and upstairs lights are on">
+<video controls playsinline preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/demo-cover-d2609f7a.webp" width="720" height="1280" src="/images/blog/esp32-ai-desk-gadget/demo.mp4" aria-label="Me holding the round board with its green radar face, asking what lights are on in the house, and it answering that the office and upstairs lights are on">
   <track kind="captions" srclang="en" label="English" src="/images/blog/esp32-ai-desk-gadget/demo.vtt" />
 </video>
 <figcaption>The demo I posted on Instagram. Sound on.</figcaption>
@@ -72,8 +73,6 @@ Here's how I use agents right now. Each one gets a scope, and they stay in their
 
 It's been nice having different agents that specialize in different things, with different scopes at different levels. What keeps it split is trust. I still don't know how comfortable I am giving all of my personal data to one tech company. So I've been splitting it up, and keeping my most personal data with the agents I host myself. It's the same reason I [rebuilt my smart home to stay private](/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/).
 
-![We Are Not the Same meme: Meta's agent gets my Marketplace listings on the gravestone, my homelab agent gets my house on the dirt, and a smirking guy saying we are not the same](/images/blog/esp32-ai-desk-gadget/meme-we-are-not-the-same.webp)
-
 That's also the downside of the split. I don't trust Meta with my data, so I don't give Muse the information that would make it useful in my life, which sucks.
 
 ## How I pick the agent
@@ -95,8 +94,6 @@ The other job is my homelab. I ask it whether anything is down, and when somethi
 Muse is better at being a product. The firmware experience was much better on Meta's side, it works out of the box, and Meta pays for the model. Hermes is a lot less polished, and I pay for every call.
 
 That second part adds up. I've cut back on Hermes lately because it got expensive to run: every question is model calls on my bill. I still use it every day for the smart home and homelab health.
-
-![Mother Ignoring Kid Drowning meme: me playing with the happy kid labeled a new radar face while my model bill sinks in the pool](/images/blog/esp32-ai-desk-gadget/meme-mother-ignoring-kid.webp)
 
 Both are fine, though. If you trust Meta, Muse on this board is the easy path. If you don't, Hermes gets you the same little device with your own models behind it, and you pay for that in money and setup.
 

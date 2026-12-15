@@ -2211,17 +2211,15 @@
 	},
 	"esp32-ai-desk-gadget": {
 		"picture": {
-			"photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mrs._Guilford_Dudley_of_Nashville_with_ear_trumpet,_talking_into_ear_of_Democratic_donkey,_played_by_Mrs._Mary_Semple_Scott_in_skit_at_1920_National_American_Woman_Suffrage_Association_in_LCCN95507721.jpg?width=1600",
-			"credit": "https://commons.wikimedia.org/wiki/File:Mrs._Guilford_Dudley_of_Nashville_with_ear_trumpet,_talking_into_ear_of_Democratic_donkey,_played_by_Mrs._Mary_Semple_Scott_in_skit_at_1920_National_American_Woman_Suffrage_Association_in_LCCN95507721.jpg"
+			"video": "/images/blog/esp32-ai-desk-gadget/radar-header-cb7c45a8.mp4",
+			"at": 1.5
 		},
 		"look": "taped",
-		"alt": "A woman in a fur stole speaks through an ear trumpet into the ear of someone in a donkey mask, 1920",
-		"focus": 0.1,
+		"alt": "The Dragon Ball radar face on my ESP32 board in my hand, orange blips glowing on a green grid while it thinks",
 		"mark": {
 			"name": "asterisk",
 			"at": [87, 3, 10, 17],
 			"color": "chalk"
-		},
-		"motion": "boil"
+		}
 	}
 }
