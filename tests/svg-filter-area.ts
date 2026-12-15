@@ -22,3 +22,27 @@ export function filteredAreaRatio(svg: string): number {
 	for (const [, id] of svg.matchAll(/filter="url\(#([^)]+)\)"/g)) total += regions.get(id) ?? 0;
 	return total / figureArea;
 }
+
+/**
+ * The page without each animated figure's still copy: an animated figure carries its
+ * moving parts (.anim-live) and the finished frame (.anim-still) side by side, and
+ * motion.css shows only one of them, so counting both doubles the cost.
+ */
+export function withoutStillCopies(html: string): string {
+	let out = '';
+	let from = 0;
+	for (;;) {
+		const start = html.indexOf('<g class="anim-still"', from);
+		if (start === -1) return out + html.slice(from);
+		out += html.slice(from, start);
+		const tags = /<g\b|<\/g>/g;
+		tags.lastIndex = start;
+		let depth = 0;
+		for (let tag = tags.exec(html); tag; tag = tags.exec(html)) {
+			depth += tag[0] === '</g>' ? -1 : 1;
+			if (depth === 0) break;
+		}
+		if (depth !== 0) throw new Error(`Unclosed anim-still group at ${start}`);
+		from = tags.lastIndex;
+	}
+}

@@ -1,5 +1,9 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'fs';
-import { filteredAreaRatio, MAX_FILTERED_AREA_PER_FIGURE } from './svg-filter-area';
+import {
+	filteredAreaRatio,
+	MAX_FILTERED_AREA_PER_FIGURE,
+	withoutStillCopies,
+} from './svg-filter-area';
 import { resolve } from 'path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
@@ -1214,7 +1218,7 @@ describe('performance guards', () => {
 					html.match(/<(?:img|video)\b[^>]*data-halftone/g)?.length ?? 0,
 				'autoplaying clips':
 					html.match(/<video\b[^>]*(?:\sautoplay|data-autoplay-in-view)/g)?.length ?? 0,
-				'filtered SVG elements': html.match(/filter="url\(/g)?.length ?? 0,
+				'filtered SVG elements': withoutStillCopies(html).match(/filter="url\(/g)?.length ?? 0,
 				'boiling SVG elements':
 					html.match(/class="[^"]*\b(?:d-flow|d-callout|d-paper|redraw|redraw-strokes)\b/g)
 						?.length ?? 0,
