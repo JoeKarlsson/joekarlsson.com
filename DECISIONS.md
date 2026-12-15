@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-15: The post-end newsletter ask drops "No link roundups" from its MetaParts line, which now reads "Works on My Machine | Every week or two" (reverses that part of 2026-12-11). Joe: "why do we have no link roundups in there? I might have link roundups in there... It feels like a weird detail to put in there".
 - 2026-12-08: From the awesome-design-md review, Wired and Saint Laurent's restraint is in as option 3B: finder panels, inputs and selects are square with no fill, a paper rule on top and hairline dividers between rows; buttons and nav keep their rounded sticker corners; no shadows. Joe: "3 - b".
 - 2026-12-08: The Verge's "whisper vs shout" type and a timeline layout are out: the blog list keeps its images and the reviews keep their grid. Joe: "I like what we have right now" and "I don't really need a timeline for that".
 - 2026-12-08: The site keeps a root `DESIGN.md` pointing to `brand/PINK-SCRIBBLE.md`, which gains a components-and-states table and example prompts; no YAML token block, since it would repeat `global.css` and drift. Joe: "1,2,3,4".
