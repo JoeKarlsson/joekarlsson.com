@@ -39,6 +39,7 @@ import {
 } from '../../../utils/review-stats';
 import diaryData from '../../../data/letterboxd-diary.json';
 import { stars } from '../../../../scripts/update-reviews.mjs';
+import { SOCIAL_LINKS } from '../../../consts';
 
 export async function getStaticPaths() {
 	const years = reviewYears((await getCollection('reviews')).map((e) => e.data));
@@ -696,9 +697,24 @@ const milestones = [
 			</section>
 		)}
 
-		<a href="/reviews/" class={MORE_LINK}>
-			All {all.length} reviews
-		</a>
+		<p class="flex flex-wrap gap-x-6">
+			<a href="/reviews/" class={MORE_LINK}>
+				All {all.length} reviews
+			</a>
+			{[
+				['Letterboxd', SOCIAL_LINKS.letterboxd],
+				['Plex', SOCIAL_LINKS.plex],
+			].map(([label, href]) => (
+				<a
+					href={href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class={`${MORE_LINK} plausible-event-name=Stats+Social+Click plausible-event-platform=${label}`}
+				>
+					Me on {label}
+				</a>
+			))}
+		</p>
 	</div>
 
 	<script type="application/json" id="review-stats-films" set:html={jsonForScript(films)} />

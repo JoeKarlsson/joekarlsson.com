@@ -27,6 +27,7 @@ export const SECTIONS = curlEveryString([
 		heading: 'Everywhere else',
 		links: [
 			{ label: 'Letterboxd', meta: 'Film reviews', href: SOCIAL_LINKS.letterboxd },
+			{ label: 'Plex', meta: "What I'm watching", href: SOCIAL_LINKS.plex },
 			{ label: 'TikTok', meta: '@joekarlsson', href: SOCIAL_LINKS.tiktok },
 			{ label: 'Reddit', meta: 'Lurking & commenting', href: SOCIAL_LINKS.reddit },
 			{ label: 'Last.fm', meta: "What I'm listening to", href: SOCIAL_LINKS.lastfm },

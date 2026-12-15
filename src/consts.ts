@@ -16,6 +16,7 @@ export const SOCIAL_LINKS = {
 	twitch: 'https://www.twitch.tv/joe_karlsson',
 	lastfm: 'https://www.last.fm/user/Hells_Satans',
 	letterboxd: 'https://letterboxd.com/joekarlsson/',
+	plex: 'https://watch.plex.tv/u/joekarlsson',
 	reddit: 'https://www.reddit.com/user/joekarlsson',
 	medium: 'https://medium.com/@joekarlsson',
 	npm: 'https://www.npmjs.com/~joekarlsson',
