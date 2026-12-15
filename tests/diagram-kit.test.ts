@@ -251,6 +251,41 @@ describe('boxes that colour in and draw on', () => {
 		expect(Number(pen[1]) * Number(pen[2])).toBeGreaterThanOrEqual(1.6);
 	});
 
+	it('pops any part on at its moment, arrows included, and holds; a phone gets it still', () => {
+		const draw = (width: number) => {
+			const f = createFigure({ id: `appear-${width}`, width, height: 200 });
+			f.box({ x: 10, y: 20, w: 140, h: 60, kind: 'pink', label: 'Gadget', icon: 'mic' });
+			f.appear(1, () => {
+				f.box({ x: 200, y: 20, w: 140, h: 60, kind: 'chalk', label: 'Agent', logo: 'meta' });
+				f.arrow(
+					[
+						[152, 50],
+						[196, 50],
+					],
+					{ heads: 'both' },
+				);
+				f.note(160, 110, 'back: the answer');
+			});
+			return { f, svg: f.toString('appear') };
+		};
+		const { f, svg } = draw(640);
+		expect(f.issues).toEqual([]);
+		expect(svg).not.toContain('{{build');
+		// One wrapper on the boxes layer (box and note) and one on the lines layer (the arrow)
+		const shows = [
+			...svg.matchAll(
+				/<g visibility="hidden"><animate attributeName="visibility" calcMode="discrete" values="hidden;visible"[^>]*fill="freeze"\/>/g,
+			),
+		];
+		expect(shows).toHaveLength(2);
+		expect(svg.indexOf('AGENT')).toBeGreaterThan(shows[0].index!);
+		expect(svg.match(/class="anim-still" display="none"/g)).toHaveLength(2);
+
+		const phone = draw(360).svg;
+		expect(phone).not.toContain('<animate');
+		expect(phone).toContain('AGENT');
+	});
+
 	it('only colours in outline boxes', () => {
 		const f = createFigure({ id: 'build-box-kind', width: 640, height: 200 });
 		f.box({ x: 20, y: 20, w: 140, h: 60, kind: 'pink', label: 'Picked', colourIn: 0.5 });

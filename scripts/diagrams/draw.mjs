@@ -943,6 +943,27 @@ export function createFigure({ id, width, height, hand = 'joe' }) {
 		drawMark();
 		target.push('</g></g></g>');
 	}
+	/**
+	 * Everything draw() adds, on any layer and of any kind (pink and chalk boxes with their
+	 * logos, notes, arrows), pops on at seconds into the figure, for a figure that builds up
+	 * part by part like a slide. An arrow inside can still draw: on, from that moment.
+	 */
+	function appear(at, draw) {
+		const before = Object.fromEntries(Object.entries(layers).map(([name, l]) => [name, l.length]));
+		draw();
+		buildEnd = Math.max(buildEnd, at);
+		for (const [name, layer] of Object.entries(layers)) {
+			const added = layer.splice(before[name]).join('');
+			if (!added) continue;
+			const shown = buildToken('visibility', (t) => (t < at ? 'hidden' : 'visible'));
+			layer.push(
+				animates
+					? `<g class="anim-live"><g visibility="hidden">${shown}${added}</g></g><g class="anim-still" display="none">${added}</g>`
+					: added,
+			);
+		}
+	}
+
 	/** Wraps what drawMark draws so it fades in at begin. */
 	function fadeIn(live, begin, drawMark) {
 		if (!live) return drawMark();
@@ -1231,6 +1252,7 @@ export function createFigure({ id, width, height, hand = 'joe' }) {
 		barChart,
 		lineChart,
 		buildLayers,
+		appear,
 		fadeIn,
 		line,
 		dot,

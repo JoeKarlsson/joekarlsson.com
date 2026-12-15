@@ -174,6 +174,10 @@ Copy `scripts/diagrams/doom-mcp-server/go-to-walk.mjs`, the first one Joe approv
   being there from the start. Keep the order outline, then colour, then words (DECISIONS
   2026-11-27): handwritten callouts wait for the last box or arrow on their own. With
   handwriting the builds loop with it; without, they play once and hold like a chart.
+- `f.appear(seconds, () => { ... })`: everything drawn inside pops on at that moment, any kind
+  of part (pink and chalk boxes with logos, notes, arrows, which can still `draw:` on), for a
+  figure that builds up part by part like CData's originals
+  (`muse-gadget-sdk-personal-ai-agent/`). Phones get the finished figure.
 - `f.legend(items)`: `['pink', 'label']` or `['logo:cdata', 'label']`.
 - `f.raw(markup)`: SVG markup on top of everything, for an animated figure's moving
   pieces (`doom-mcp-server/go-to-walk.mjs`: SMIL stepped at 12 fps, with the
