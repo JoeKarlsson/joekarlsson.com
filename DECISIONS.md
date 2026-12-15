@@ -235,6 +235,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Posts
 
+- 2026-12-15: The gadget post drops the mascot-concepts sheet (Reel Mouse, Tux, Inky, the halftone and shapes cats): they were prototypes and don't go in a post. Joe: "Get rid of this sheet. This is awful. These were just like prototypes, but they look so bad".
 - 2026-12-15: Links to physical products a reader can buy go to the Amazon listing (the site adds the affiliate tag), not the maker's page; the ESP32 gadget and Muse posts link the Waveshare board on Amazon. The gadget post's header is B, a 1950s toy-store clip of a girl working the controls of a tin toy robot (Universal Newsreel via FedFlix/destockd), over A (the robot walking alone) and Joe's own radar footage. Joe: "we prefer Amazon with affiliate links on them"; "For the hero image, go with B".
 - 2026-12-15: The humanizer covers every line a reader sees: TL;DR, FAQ answers, captions, alt text, margin notes, the newsletter ask. Captions are a plain sentence about what's happening, never stub labels like "The cat, listening." Joe: "Why would the humanizer skip the TLDR?... the little figure diagrams below them... They're always read so badly."
 - 2026-12-15: A post's TL;DR says plainly what Joe built or did and what the post shows, never a thesis slogan; the humanizer reviews the TL;DR and FAQ answers (they were locked). Joe: "The TLDR is like explaining what the post is about quickly. I built a agent gadget for $50. I'm going to show you how".

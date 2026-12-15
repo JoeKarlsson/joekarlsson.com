@@ -117,11 +117,7 @@ The other face I kept is a white pixel cat on black, from the [Pet Cats Pack](ht
 <figcaption>The cat sits up while you hold the screen and talk.</figcaption>
 </figure>
 
-Before I landed on the cat, I had an agent draw a bunch of mascots: two mice, Tux the penguin, a black cat called Inky, a halftone cat and a cat made of shapes, each with a talking version.
-
-![A grid of mascot faces I tried and dropped: Reel Mouse, 3-D Glasses Mouse, Tux, Inky, Halftone Cat and Shapes Cat, each idle and talking](/images/blog/esp32-ai-desk-gadget/mascot-concepts.webp)
-
-Each one started as a prompt. The agent writes the drawing code, so a new face is cheap. Some ideas: a homelab health gauge that turns red when something's down, a focus timer, a pet that gets upset when an alert fires, or a ring with the day's weather and calendar. I'd treat it like a new box of Legos or a small art project. Give it cute little animations that fit your personality and see what sticks.
+Each face starts as a prompt. The agent writes the drawing code, so a new face is cheap. Some ideas: a homelab health gauge that turns red when something's down, a focus timer, a pet that gets upset when an alert fires, or a ring with the day's weather and calendar. I'd treat it like a new box of Legos or a small art project. Give it cute little animations that fit your personality and see what sticks.
 
 ## How to build an ESP32 AI desk gadget
 
