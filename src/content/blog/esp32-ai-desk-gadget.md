@@ -8,9 +8,9 @@ description: "Build a $40 ESP32 AI desk gadget that runs Meta's Muse or your own
 categories: ['Homelab', 'AI']
 tags:
   ['ESP32', 'Hermes Agent', 'Meta Muse', 'self-hosted', 'Home Assistant', 'AI agents', 'hardware']
-heroImage: "/images/blog/esp32-ai-desk-gadget/thumb-8d057bf7.webp"
+heroImage: '/images/blog/esp32-ai-desk-gadget/thumb-8d057bf7.webp'
 heroVideo: '/images/blog/esp32-ai-desk-gadget/radar-header-cb7c45a8.mp4'
-heroAlt: "The Dragon Ball radar face on my ESP32 board in my hand, orange blips glowing on a green grid while it thinks"
+heroAlt: 'The Dragon Ball radar face on my ESP32 board in my hand, orange blips glowing on a green grid while it thinks'
 tldr: "AI gadgets are the next wave of devices, and the box is the least interesting part: what matters is whose agent is on the other end of the microphone. A $40 Waveshare ESP32 board runs either Meta's Muse or my own Hermes agent, depending on the firmware I flash. I split my agents by trust: Muse gets my Meta data, Hermes on my homelab gets my house, Claude Code gets my work. Self-hosting costs more and is less polished, and I'm still not sure these gadgets beat a watch app. The post covers the build, the reskin prompts and running the voice on your own GPU."
 faq:
   - question: 'Do I need Meta Muse to build an ESP32 AI desk gadget?'
