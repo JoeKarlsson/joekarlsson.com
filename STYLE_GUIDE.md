@@ -76,6 +76,7 @@ Memes are part of how I write. They go in every post where one fits, including p
 What makes a meme earn its spot:
 
 - **It's about a real line in the post.** The Anakin/Padme one about config drift works because the post just showed 31 threads drifting back to `performance`. A generic "servers go brrr" meme could go in anyone's post, so it doesn't go in mine.
+- **The joke means what the format means.** Every format has a meaning people already know (a flex, a betrayal, a plan going wrong, dropping the old thing for the shiny one). The joke has to be that meaning, with the same roles, or it isn't a joke even when the captions fit the panels. Someone who knows the meme should get it from the image alone.
 - **It lands after the point, not instead of it.** The paragraph makes the claim with the numbers. The meme is the reaction. If the meme is the only place a fact shows up, the fact needs to be in the text too.
 - **It doesn't repeat the header right above it.** If the header already says "Cheap to buy, expensive to run," a meme that says the same thing is an echo, not a joke. Give it a different angle or move it.
 - **Rotate formats.** Run `python3 scripts/make-meme.py used` before picking, and pitch only formats from a fresh `make-meme.py templates` sample, never the same few favorites. Anything I've used 3+ times or in the last 5 meme posts is off the table. Never repeat a format within a post.

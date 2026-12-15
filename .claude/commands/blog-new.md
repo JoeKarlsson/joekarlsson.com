@@ -472,7 +472,7 @@ It prints how often each format appears across every post, which formats the 5 m
 python3 scripts/make-meme.py templates
 ```
 
-It prints 40 formats picked at random from about 275 (ImgFlip's top 100 plus memegen.link's catalog), different every run, with the off-the-table ones already left out. Each line has the id to pass to `make`, the number of text slots, `panels` when the script knows where its text goes, and a Know Your Meme link. Open the link for any format you don't know cold, so the joke uses the format the way people actually read it.
+It prints 40 formats picked at random from about 275 (ImgFlip's top 100 plus memegen.link's catalog), different every run, with the off-the-table ones already left out. Each line has the id to pass to `make`, the number of text slots, `panels` when the script knows where its text goes, and a Know Your Meme link. Open the Know Your Meme link for **every** format you pitch, including ones you think you know, and write down its meaning in one line: who is speaking, to whom, and what feeling it carries ("We Are Not the Same: the speaker flexes over someone doing the same thing worse"; "Distracted Boyfriend: dropping what you have for something shinier").
 
 **3. Rotation rules. These are hard rules, not suggestions.**
 
@@ -482,15 +482,19 @@ It prints 40 formats picked at random from about 275 (ImgFlip's top 100 plus mem
 - **Make the joke generally funny.** Captions are about an experience any developer recognizes (agents, docs bloat, "I'll just add one more line"), not Joe's config details or his own numbers. Why: he rejected a set of pitches as "way too specific about my setup."
 - **Vary the joke structure, not only the template.** Two "reject this, pick that" comparisons in one post count as a repeat even with different templates. A set of 5 pitches spans at least 4 structures (a choice, an escalation, a plan going wrong, a reaction, a sameness, persistence, a mislabel...).
 
-**4. Pitch before you generate.** Offer at least 5 ideas, each with a different format, and use AskUserQuestion (multiSelect) to let Joe pick. For each idea give the section it goes in, the format, the exact caption for every slot, and one line on why that format fits the joke.
+**4. Start from the joke, then find the format.** First write the joke in one plain sentence about a feeling a reader of the post would recognize ("you build five custom faces before the thing does anything useful"). Only then look through the sample for a format whose one-line meaning (step 2) is that same feeling, with the same roles: the speaker, the other party, the thing being picked, dropped or feared. Never take a format first and fill its slots with facts from the post.
 
-Write out the joke's mapping before you pitch it: "The joke is X. The slots are A, B, C. So A gets ..., B gets ..., C gets ...". If the mapping feels forced, the format is wrong; pick another from the sample. While mapping:
+**The meaning test, for each pitch:** write "Format means: ... / My joke means: ...". If the two lines don't say the same thing, drop the pitch, however neatly the captions fit the slots. Then ask: would someone who knows this meme but hasn't read the post get it from the image alone? No: drop it. Why: on the ESP32 gadget post (2026-12-15) a We Are Not the Same meme compared two of Joe's own agents (no one for the speaker to flex over) and a Distracted Mother meme put "my Hermes model bill" in the pool (a bill isn't something you used to love and now neglect). Both fit their slots and meant nothing. Joe: "wildly unconnected to ... how memes work."
+
+**5. Pitch rendered memes, not text.** Generate each pitch (step 6) into the scratchpad, put them on an HTML page with the line each one jokes about, open it in the browser, then use AskUserQuestion (multiSelect) to let Joe pick by number. Offer at least 5 ideas, each with a different format. Under each, show the meaning test lines. A caption described in a question box can't be judged; both failed memes above were picked from text.
+
+Write out the joke's mapping before you render it: "The joke is X. The slots are A, B, C. So A gets ..., B gets ..., C gets ...". If the mapping feels forced, the format is wrong; pick another from the sample. While mapping:
 
 - **One item per slot.** When the joke compares two things and the format shows them on separate panels, each goes on its own panel, never "A vs B" squeezed into one.
 - **Check for captions baked into the image.** Some formats already carry their punchline (They're The Same Picture's yellow subtitle). Look at the blank template first (the `image` the script downloads, or the format's Know Your Meme page) and leave that slot empty instead of writing the punchline twice.
 - **Short and concrete.** A few words per slot. A sentence-long caption kills the joke.
 
-**5. Generate locally.** No ImgFlip credentials needed; the script downloads the blank template and captions it with Pillow.
+**6. Generate locally.** No ImgFlip credentials needed; the script downloads the blank template and captions it with Pillow.
 
 ```bash
 # Captions in the format's own panels, in slot order, tilt included (formats marked "panels")
@@ -515,7 +519,7 @@ python3 scripts/make-meme.py make --template <id> --style impact \
 
 With `panels`, pass fewer captions than slots to leave the last ones empty (a baked-in punchline). Text color flips to white with an outline on dark backgrounds. **Open every generated meme with the Read tool and look at it** before placing it: fix text that lands on the wrong panel, captions that wrap badly, or text that's hard to read, then regenerate.
 
-**6. Name the format in the alt text**, e.g. `![Left Exit 12 Off Ramp meme: ...]`. The audit in step 1 only counts formats it can find in alt text, so an unnamed format never gets rotated out.
+**7. Name the format in the alt text**, e.g. `![Left Exit 12 Off Ramp meme: ...]`. The audit in step 1 only counts formats it can find in alt text, so an unnamed format never gets rotated out.
 
 Write the draft to `src/content/blog/{slug}.md` so subsequent phases can grep and edit the file directly.
 
