@@ -762,3 +762,9 @@ PSRAM
 Espressif
 usbmodem
 microcontrollers
+Jony
+Legos
+Luiz
+Melo
+screenless
+Vegeta

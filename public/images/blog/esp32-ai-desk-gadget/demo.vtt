@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00.000 --> 00:04.240
+But I can ask you questions like, what lights are on in the house right now?
+
+00:05.080 --> 00:07.240
+The office and upstairs lights are on.
+
+00:07.640 --> 00:11.920
+I just built a Dragon Ball scanner that talks to my server.
+
+00:12.340 --> 00:16.840
+And it will go through and query my Hermes server at home.
+
+00:18.040 --> 00:21.060
+I have it hooked up to all my MCP servers at home.
+
+00:21.180 --> 00:24.160
+So I can ask a question about work, what I need to do that day.
+
+00:24.600 --> 00:27.060
+I can have it fix things on my server at home.
+
+00:27.060 --> 00:30.200
+Or control my smart home all from this little device.
+
+00:30.400 --> 00:35.660
+I added some custom firmware to animate it and make it look like a Dragon Ball Z Dragon Ball scanner.
+
+00:36.040 --> 00:39.700
+I made a bunch of custom faces for it in different states, which I think is amazing.
+
+00:40.620 --> 00:42.620
+But yeah, I don't know. I'm just proud of it.
+
+00:42.960 --> 00:47.640
+OpenAI is working on a hardware device too, with whatever that guy from Apple.
+
+00:47.920 --> 00:50.720
+A hardware or screenless speaker that can move with you.
+
+00:50.840 --> 00:52.500
+That's exactly what this thing is.
+
+00:52.820 --> 00:54.980
+It's called a Waveshare ESP32.
+
+00:54.980 --> 00:57.640
+Yeah, you can order that online for like 50 bucks it looks like.
+
+00:57.940 --> 00:59.240
+I think you can probably find it cheaper.
+
+00:59.340 --> 01:00.100
+You can get the raw board.
+
+01:00.220 --> 01:03.400
+I wanted the case for it, but you could 3D print a case for that no problem.
+
+01:03.980 --> 01:07.280
+The raw boards are cheaper if you want to go looking for it.
+
+01:07.500 --> 01:12.320
+Muse is coming out with these little gadgets, which you can connect up to.
+
+01:12.320 --> 01:17.980
+But like I prefer these because they're just with Hermes server, it's all self-hosted.
+
+01:18.160 --> 01:20.340
+And I control the AI models it's going through.
+
+01:20.460 --> 01:28.540
+Yeah, I mean, I have my Hermes server like hermetically sealed off on here and have very careful permission set up with what it has access to do.
+
+01:29.380 --> 01:31.520
+But yeah, this is a new interface for playing around with it.
+
+01:31.680 --> 01:32.600
+So good luck out there.
