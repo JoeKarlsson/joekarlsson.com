@@ -140,7 +140,7 @@ From that point, Muse can reach every data source you've configured in Connect A
 
 ## What to ask Muse once it's connected
 
-Once the connector is live, Muse can pull answers from your work data in plain language. The examples below depend on which sources you've connected in Connect AI. Each query only works if you have that specific connector set up and authenticated. Starting points by role:
+Once the connector is live, Muse can pull answers from your work data in plain language. The examples below depend on which sources you've connected in Connect AI. Each query only works if you have that specific connector set up and authenticated. You can also ask these from a [$40 desk gadget](/blog/muse-gadget-sdk-personal-ai-agent/). Starting points by role:
 
 ### Sales (requires Salesforce)
 

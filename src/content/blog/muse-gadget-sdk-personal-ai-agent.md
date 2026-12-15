@@ -88,7 +88,7 @@ If a step fails, the SDK's [ESP32 README](https://github.com/facebookincubator/m
 
 ## Connect your Muse gadget to your work data
 
-A stock gadget can already answer from your work tools. Muse reaches outside services through connectors, and it accepts [custom connectors](https://www.meta.com/help/superintelligence/1687253048996149/), including servers that speak the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro), the open standard for giving AI agents tools and data. Add one to your Muse account and the app, the desktop, and the gadget can all use it.
+A stock gadget can already answer from your work tools. Muse reaches outside services through [connectors](/blog/best-mcp-servers-chatgpt-meta-muse/), and it accepts [custom connectors](https://www.meta.com/help/superintelligence/1687253048996149/), including servers that speak the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro), the open standard for giving AI agents tools and data. Add one to your Muse account and the app, the desktop, and the gadget can all use it.
 
 Any MCP server you add to Muse works with the gadget, whether it's one you build, one your tools already offer, or a hosted one. For my work tools I used [CData Connect AI's MCP server](https://docs.cloud.cdata.com/en/API/MCP), which puts GitHub, Jira, Asana, and Google Analytics 4 (GA4) behind one connection. The steps for that are in [how to connect your business apps to Meta Muse](/blog/connect-business-apps-meta-muse/).
 
@@ -149,7 +149,7 @@ Rules:
 - Ask me before you flash, then read the serial log to confirm it boots.
 ```
 
-The fork with my changes isn't public yet. Until it is, clone Meta's SDK and give a coding agent the primer above. You bring your own SDK token, and nothing in the repo contains one.
+Clone Meta's SDK and give a coding agent the primer above. You bring your own SDK token, and nothing in the repo contains one.
 
 To build and flash it yourself, with the board plugged in:
 
@@ -186,9 +186,9 @@ The first time mine talked, I asked it "what's two plus two?" and heard the answ
 
 ![Giving the gadget a voice: the Muse agent sends its reply to the gadget as text. The gadget sends that text to a text-to-speech service, a cloud API or Piper on your own machine, gets audio back, and its speaker plays the reply.](/images/blog/muse-gadget-sdk-personal-ai-agent/voice-pipeline.svg)
 
-My fork's voice code is written for [Home Assistant](https://www.home-assistant.io/), which I already run, so it sends replies to Home Assistant's Piper voice. For any other service, primer item 3 is all your coding agent needs. If you run Home Assistant with a Piper voice set up:
+My voice code is written for [Home Assistant](https://www.home-assistant.io/), which I already run, so it sends replies to [Home Assistant's Piper voice](/blog/local-voice-ai-home-assistant-gpu/). For any other service, primer item 3 is all your coding agent needs. If you run Home Assistant with a Piper voice set up:
 
-1. Flash firmware with the voice code: my fork once it's public, or your agent's build of primer item 3.
+1. Flash your agent's build of primer item 3, which adds the voice code.
 2. Create a [long-lived access token](https://www.home-assistant.io/docs/authentication/) only for the gadget, so you can revoke it without touching anything else.
 3. Send these three lines over the serial console, the same way you sent your token (type each line, including the leading `>`). The board stores them, so they never end up in a build:
 

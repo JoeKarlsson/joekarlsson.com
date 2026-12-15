@@ -98,7 +98,7 @@ The [governance controls](https://www.cdata.com/ai/capabilities/governance/) tha
 
 The teams deploying AI agents most sustainably follow a predictable sequence, and none of them start at autonomous.
 
-Start **read-only**. No write paths, no approval flows, no side effects. Most teams stay there longer than they planned. Read-only already covers most of what they built the agent for: the BI tickets thin out and the repeat Slack questions stop.
+Start **read-only**. [No write paths](/blog/add-ai-agent-guardrails-mcp/), no approval flows, no side effects. Most teams stay there longer than they planned. Read-only already covers most of what they built the agent for: the BI tickets thin out and the repeat Slack questions stop.
 
 The next step is human-approved writes. The agent proposes an action and a human approves before anything executes: a Salesforce record staged for review, a dbt job queued but not run, a Slack draft waiting for a thumbs-up. Running a month of these before enabling automation means the trust comes from real decisions. For the access control mechanics behind each stage, [managing data permissions for AI agents](https://www.cdata.com/blog/managing-data-permissions-enterprise-ai-agents) covers the governance detail.
 

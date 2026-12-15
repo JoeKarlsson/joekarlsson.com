@@ -76,7 +76,7 @@ There is no single "local voice assistant" you install. You wire together three 
 
 **Speech-to-Text**: [faster-whisper](https://github.com/SYSTRAN/faster-whisper) - a CTranslate2 reimplementation of OpenAI's Whisper that runs substantially faster on the same hardware, especially with CUDA. This listens to your voice and produces text. Worth knowing: HA also has [Speech-to-Phrase](https://www.home-assistant.io/integrations/stt/), a newer close-ended STT model that runs on a Raspberry Pi 4 and responds nearly instantly. If you don't have a GPU and want low latency, it's worth considering - the tradeoff is that it only recognizes a predefined set of phrases rather than open-ended speech.
 
-**Text-to-Speech**: [Piper](https://github.com/rhasspy/piper) - completely offline, runs on a potato if needed, and sounds like an actual person if you pick the right voice model. The `en_US-libritts-high` voice sounds good enough that my guests have asked if I got a new Alexa.
+**Text-to-Speech**: [Piper](https://github.com/rhasspy/piper) - completely offline, runs on a potato if needed, and sounds like an actual person if you pick the right voice model. The `en_US-libritts-high` voice sounds good enough that my guests have asked if I got a new Alexa. I also pointed [a $40 ESP32 gadget at this same Piper voice](/blog/muse-gadget-sdk-personal-ai-agent/).
 
 **Conversation Agent**: [Ollama](https://ollama.com/) - local LLM inference. This is the actual intelligence layer. It takes the transcribed text, figures out what you wanted, and returns a response or triggers HA actions.
 

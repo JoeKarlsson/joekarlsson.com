@@ -1,5 +1,5 @@
 ---
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Skill, AskUserQuestion
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Skill, Agent, AskUserQuestion
 argument-hint: [optional post URL(s) to re-import]
 description: Crosspost Joe's new CData blog articles (cdata.com/blog/author/joe-karlsson/) into src/content/blog with canonical URLs and local WebP images, then review the slug, humanize the prose in Joe's voice, redraw the diagrams in the site style, add memes, draw a metaphor thumbnail and pitch ten optional animations, all on one review page before it ships. Skips posts already imported.
 ---
@@ -64,6 +64,8 @@ Read each post in full, then set:
 - **Image alt text**: `grep -o '!\[[^]]*' <file>` and fix any that are still stubs by looking at the image. Also grep for `cms.cdata.com`. Any hit is an image the importer failed to download.
 - **Dropped embeds**: the importer prints `dropped embed, re-add by hand if needed: <src>` for every iframe. Re-add a YouTube video as a linked thumbnail (`[![alt](/images/blog/{slug}/video-thumbnail.webp)](https://www.youtube.com/watch?v=<id>)`, thumbnail from `img.youtube.com/vi/<id>/maxresdefault.jpg` as WebP). A CMS widget that only works on CData (like the Muse API-key generator) gets a link to the original post where the text refers to it.
 - **Links to other crossposts**: a link to a CData post that's already crossposted here (its URL is some post's `canonicalUrl`) should point at the local `/blog/{slug}` instead.
+- **Internal links**: run one `blog-internal-link-scout` agent per post, in parallel, for links both ways (Joe, 2026-12-15). Outbound: up to about 5 links from the new post to strong topical matches on this site, each on words already in the sentence. Inbound: sentences in existing posts that should link to the new one. Add both. A crosspost's added links are the one place it may differ from CData's page, so list them on the review page (step 9, section 2).
+- **CData placeholders**: drop editor notes and stand-ins left on CData's page (`[ADD: ...]`, "isn't public yet", "once it's public") and rewrite the sentence to read as finished; report the original's leftover to Joe with the step 11 list. Fill-ins a reader types (`<port>`, `<your token>`) stay.
 - **Structure**: skim for anything the converter flattened, like a run of `**Label:** ...` pairs collapsed into one paragraph (turn it into a list), or stray HTML. Runs of bold-led step paragraphs ("**Sign up.** ...", "**Add your first app.** ...") become numbered lists.
 
 ## 4. Humanize the prose in Joe's voice

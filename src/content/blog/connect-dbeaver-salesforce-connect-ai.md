@@ -60,7 +60,7 @@ Dani Moran, a Technical Account Manager at CData who uses DBeaver for prospect d
 
 > "Sometimes I need to test some code with a filter/parameter, and I don't know the appropriate values to filter for offhand, and DBeaver's GUI makes diving for that a lot easier."
 
-AI agents hit the same problem. They [guess picklist values](https://www.cdata.com/blog/build-salesforce-applications-using-claude-code-and-mcp) when nobody shows them the real ones. On a write, the app may reject the bad value. On a read, the query runs without errors and misses records, and nothing in the output flags it.
+AI agents hit the same problem. They [guess picklist values](https://www.cdata.com/blog/build-salesforce-applications-using-claude-code-and-mcp) when nobody shows them the real ones. On a write, the app may reject the bad value. On a read, [the query runs without errors and misses records](/blog/ai-gateway-data-access-layer/), and nothing in the output flags it.
 
 ## How to connect DBeaver to Salesforce and your other apps with Connect AI
 
@@ -155,10 +155,10 @@ Then build the filter from the result. You have three options, depending on how 
 
 ## Hand the same connection to an AI agent
 
-The [Connect AI MCP server](https://docs.cloud.cdata.com/en/API/MCP) gives an agent the same apps you explored in DBeaver. [MCP](https://modelcontextprotocol.io/) is the open standard that AI apps use to call outside tools, and any MCP client can use the server. This example uses Claude Code.
+The [Connect AI MCP server](https://docs.cloud.cdata.com/en/API/MCP) gives an agent the same apps you explored in DBeaver. [MCP](https://modelcontextprotocol.io/) is the open standard that AI apps use to call outside tools, and [any MCP client can use the server](/blog/connect-business-apps-meta-muse/). This example uses Claude Code.
 
 - **What it can reach:** the same apps on your Connect AI account, with the same email and token you used for DBeaver.
-- **What it can do:** adding `?ops=` to the server URL [limits the agent to the tools you list](https://docs.cloud.cdata.com/en/API/MCP). The list below allows only the tools that look up catalogs, schemas, tables, and columns, plus `queryData`, which runs `SELECT` queries only, so the agent can read but not write.
+- **What it can do:** adding `?ops=` to the server URL [limits the agent to the tools you list](https://docs.cloud.cdata.com/en/API/MCP). The list below allows only the tools that look up catalogs, schemas, tables, and columns, plus `queryData`, which runs `SELECT` queries only, [so the agent can read but not write](/blog/add-ai-agent-guardrails-mcp/).
 
 Save this as `mcp.json`:
 

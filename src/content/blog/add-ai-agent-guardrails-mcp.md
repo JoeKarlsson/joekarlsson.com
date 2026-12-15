@@ -144,7 +144,7 @@ The gateway also gives you:
 
 ![The agent sends a request with its virtual key to Connect AI’s LLM Gateway, which runs a Priority Failover rule. The gateway passes it to Claude Sonnet, which is unavailable, so the same request bounces back and goes to Claude Haiku. Haiku’s answer returns through the gateway to the agent, which kept the same request and the same key.](/images/blog/add-ai-agent-guardrails-mcp/failover.svg)
 
-Plenty of AI gateways do routing, logs, and budgets. For me, the part that matters more is what data the agent can touch, and that's the next three steps.
+Plenty of [AI gateways](/blog/litellm-vs-cdata-connect-ai/) do routing, logs, and budgets. For me, the part that matters more is [what data the agent can touch](/blog/ai-gateway-data-access-layer/), and that's the next three steps.
 
 ## Step 3: Limit the agent to read-only MCP tools
 
@@ -156,7 +156,7 @@ The MCP server takes an `ops` parameter that narrows the tools it offers. Uncomm
 CDATA_MCP_URL=https://mcp.cloud.cdata.com/mcp?ops=get_catalogs,get_schemas,get_tables,get_columns,get_instructions,queryData
 ```
 
-The quickstart reloads `.env` without a restart, within a second or two, and the header drops to six tools, all read-only. (The MCP docs' example URL also keeps `search_context`, a read-only tool that helps the agent find tables.) If you ask the agent to delete customer 1004, it tells you it has no tool for that.
+The quickstart reloads `.env` without a restart, within a second or two, and the header drops to six tools, all read-only. (The MCP docs' example URL also keeps `search_context`, a read-only tool that helps the agent find tables.) If you ask the agent to delete customer 1004, it tells you it has no tool for that. Read-only tools still let an agent guess at field values, so [check what a field holds in DBeaver](/blog/connect-dbeaver-salesforce-connect-ai/) before you point the agent at it.
 
 ![The chat page header showing six read-only tools, listed by name](/images/blog/add-ai-agent-guardrails-mcp/tools-six.webp)
 
@@ -186,7 +186,7 @@ While I built the demo, Claude declined to query personal data when I asked for 
 
 ## Step 5: Scope the agent to the user it runs as
 
-The agent signs in to Connect AI with your PAT, so it has exactly your access to each connection. (For the governance picture, see [AI agent data governance](https://www.cdata.com/blog/ai-agent-data-governance).)
+The agent signs in to Connect AI with your PAT, so it has [exactly your access to each connection](/blog/ai-gateway-for-developers/). (For the governance picture, see [AI agent data governance](https://www.cdata.com/blog/ai-agent-data-governance).)
 
 On the `DemoCustomers` connection's [**Permissions**](https://docs.cloud.cdata.com/en/Permissions) tab, uncheck **Select** on your user's row and save. Then ask about customer 1004 again. (Permissions add up, so this works only if no role or policy also gives you Select.)
 
