@@ -753,3 +753,12 @@ Thinkst
 Canarytoken
 Canarytokens
 Immerok
+picklist
+Dani
+unticked
+Waveshare
+AMOLED
+PSRAM
+Espressif
+usbmodem
+microcontrollers

@@ -2161,5 +2161,52 @@
 			"color": "chalk"
 		},
 		"motion": "boil"
+	},
+	"connect-dbeaver-salesforce-connect-ai": {
+		"picture": {
+			"photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Grabill_-_Washing_and_panning_gold.jpg?width=1600",
+			"credit": "https://commons.wikimedia.org/wiki/File:Grabill_-_Washing_and_panning_gold.jpg"
+		},
+		"look": "flat",
+		"alt": "Three prospectors crouch by a stream and peer into a gold pan, Rockerville, Dakota, 1889",
+		"focus": 0.2,
+		"inset": 6,
+		"mark": {
+			"name": "oval",
+			"at": [45, 52, 18, 18],
+			"color": "chalk"
+		},
+		"motion": "boil"
+	},
+	"add-ai-agent-guardrails-mcp": {
+		"picture": {
+			"photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Treasury_Dept.,_Ofc._of_U.S._Treasuer._National_Bank_Redeption_Agency_paying_tellers_cage,_(1914)_LCCN2016852690.jpg?width=1600",
+			"credit": "https://commons.wikimedia.org/wiki/File:Treasury_Dept.,_Ofc._of_U.S._Treasuer._National_Bank_Redeption_Agency_paying_tellers_cage,_(1914)_LCCN2016852690.jpg"
+		},
+		"look": "taped",
+		"alt": "A bank teller at work inside a wire-mesh paying teller's cage in 1914",
+		"focus": 0.55,
+		"inset": 7,
+		"mark": {
+			"name": "cross",
+			"at": [87, 3, 10, 17],
+			"color": "chalk"
+		},
+		"motion": "boil"
+	},
+	"muse-gadget-sdk-personal-ai-agent": {
+		"picture": {
+			"photo": "https://openaccess-cdn.clevelandart.org/1972.285/1972.285_print.jpg",
+			"credit": "https://www.clevelandart.org/art/1972.285"
+		},
+		"look": "flat",
+		"alt": "A painted green parrot with a black collar perches on a leafy branch, India, about 1820",
+		"focus": 0.38,
+		"mark": {
+			"name": "spiral",
+			"at": [5, 5, 10, 17],
+			"color": "chalk"
+		},
+		"motion": "boil"
 	}
 }
