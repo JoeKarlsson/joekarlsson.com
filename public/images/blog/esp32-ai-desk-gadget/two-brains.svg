@@ -32,7 +32,7 @@
   <line x1="6" x2="6.01" y1="6" y2="6" />
   <line x1="6" x2="6.01" y1="18" y2="18" /></g></svg>
 <text x="474" y="248.3" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#000000" text-anchor="middle" dominant-baseline="central">HERMES AGENT</text>
-<text x="474" y="272.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="600" fill="#000000" text-anchor="middle" dominant-baseline="central">my models</text>
+<text x="474" y="272.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="600" fill="#000000" text-anchor="middle" dominant-baseline="central">picks the model</text>
 </g>
 <g transform="rotate(0.9 367 384)">
 <path class="d-paper" d="M283.3,333.7 L296.7,335.5 L313.9,333.5 L329.3,334.5 L346.9,334.4 L361.1,335.4 L377.1,335.1 L394.2,334.7 L409.3,333 L425.3,333.3 L441.5,332.9 L453.5,332.5 L452.3,350.8 L451.5,364.9 L452.9,381.2 L452.9,397.3 L450.6,413.9 L452.2,430.1 L450.6,434.1 L436.5,434 L418.6,434.8 L404.2,434.2 L387,435 L372.1,432.5 L356.1,434 L338.8,434.6 L324.9,433.9 L309.2,435.1 L293.3,433.4 L282.3,434.4 L283.5,417.2 L282.4,400.7 L283.2,386.2 L283.1,368.7 L282.6,355.1 L282.4,336.7 Z" fill="#ece6da"/>
@@ -46,8 +46,8 @@
 <text x="543" y="401" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#000000" text-anchor="middle" dominant-baseline="central">MCP SERVERS</text>
 </g>
 <text x="104" y="82" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Muse firmware</text>
-<text x="184" y="244" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Hermes Gadget</text>
-<text x="184" y="280" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">firmware</text>
+<text x="184" y="226" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Hermes Gadget</text>
+<text x="184" y="244" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">firmware</text>
 <g class="d-flow">
 <path d="M89.5,147.8 Q88.8,122.2 87.9,95.2 M88.2,93.9 Q194,94.6 298.3,95.8" fill="none" stroke="#ece6da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#esp32-ai-desk-gadget-two-brains-desktop-crayon-1)"/>
 <path d="M288,101.4 L297,95 L288,88.6" fill="none" stroke="#ece6da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#esp32-ai-desk-gadget-two-brains-desktop-crayon-2)"/>

@@ -3,7 +3,7 @@ export const alt =
 
 const BOARD = { kind: 'pink', label: 'ESP32 board', icon: 'radar', sub: 'mics, speaker' };
 const MUSE = { kind: 'chalk', label: 'Muse agent', logo: 'meta' };
-const HERMES = { kind: 'chalk', label: 'Hermes Agent', icon: 'server', sub: 'my models' };
+const HERMES = { kind: 'chalk', label: 'Hermes Agent', icon: 'server', sub: 'picks the model' };
 const VOICE = { kind: 'chalk', label: 'GPU voice', logo: 'homeassistant', sub: 'Whisper + Kokoro' };
 const MCP = { kind: 'chalk', label: 'MCP servers', logo: 'modelcontextprotocol', sub: 'smart home, monitoring' };
 
@@ -20,8 +20,8 @@ export const desktop = {
 		f.arrow([[89, 148], [89, 95], [297, 95]], { heads: 'both' });
 		f.note(104, 82, 'Muse firmware');
 		f.arrow([[176, 257], [297, 257]], { heads: 'both' });
-		f.note(184, 244, 'Hermes Gadget');
-		f.note(184, 280, 'firmware');
+		f.note(184, 226, 'Hermes Gadget');
+		f.note(184, 244, 'firmware');
 		f.arrow([[367, 299], [367, 331]], { heads: 'both' });
 		f.arrow([[543, 299], [543, 331]], { heads: 'both' });
 		f.handwrite(10, 330, 'Flash one or', { size: 18 });
@@ -30,20 +30,25 @@ export const desktop = {
 };
 
 export const phone = {
-	height: 640,
+	height: 600,
 	draw(f) {
+		f.group({ x: 10, y: 168, w: 190, h: 98, label: "Meta's cloud" });
+		f.group({ x: 10, y: 290, w: 340, h: 296, label: 'My homelab' });
 		f.box({ x: 70, y: 10, w: 220, h: 84, ...BOARD });
-		f.arrow([[120, 96], [120, 170]], { heads: 'both' });
-		f.note(130, 128, 'Muse', { size: 14 });
-		f.arrow([[240, 96], [240, 310]], { heads: 'both' });
-		f.note(250, 140, 'Hermes', { size: 14 });
-		f.group({ x: 10, y: 150, w: 200, h: 110, label: "Meta's cloud" });
-		f.box({ x: 26, y: 186, w: 170, h: 60, ...MUSE });
-		f.group({ x: 10, y: 290, w: 340, h: 340, label: 'My homelab' });
-		f.box({ x: 90, y: 312, w: 220, h: 76, ...HERMES });
-		f.arrow([[200, 390], [200, 420]], { heads: 'both' });
-		f.box({ x: 70, y: 422, w: 260, h: 76, ...VOICE });
-		f.arrow([[200, 500], [200, 530]], { heads: 'both' });
-		f.box({ x: 70, y: 532, w: 260, h: 84, ...MCP });
+		f.box({ x: 20, y: 202, w: 170, h: 56, ...MUSE });
+		f.box({ x: 90, y: 318, w: 220, h: 76, ...HERMES });
+		f.box({ x: 22, y: 444, w: 154, h: 128, stack: true, ...VOICE });
+		f.box({ x: 184, y: 444, w: 154, h: 128, stack: true, ...MCP, sub: undefined });
+		f.arrow([[150, 96], [150, 199]], { heads: 'both' });
+		f.note(142, 114, 'Muse', { size: 15, anchor: 'end' });
+		f.note(142, 132, 'firmware', { size: 15, anchor: 'end' });
+		f.arrow([[216, 96], [216, 315]], { heads: 'both' });
+		f.note(224, 114, 'Hermes', { size: 15 });
+		f.note(224, 132, 'firmware', { size: 15 });
+		f.handwrite(226, 186, 'Flash one', { size: 17 });
+		f.handwrite(226, 208, 'or the other', { size: 17 });
+		f.handwrite(226, 230, 'over USB.', { size: 17 });
+		f.arrow([[133, 396], [133, 441]], { heads: 'both' });
+		f.arrow([[267, 396], [267, 441]], { heads: 'both' });
 	},
 };
