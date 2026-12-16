@@ -119,6 +119,8 @@ const bumperClip = (name: string, alt: string): ProjectClip => ({
 
 const PIXELPANE_DIR = '/images/blog/pixelpane-pixel-art-home-assistant';
 
+const ART_PROJECTOR_DIR = '/images/blog/roku-ambient-projector';
+
 const PLANTER_DIR =
 	'/images/blog/from-digital-design-to-real-world-object-creating-a-3d-printed-postcard-planter-rack';
 
@@ -277,6 +279,42 @@ export const projects: Project[] = curlEveryString(
 					},
 				},
 				lineage: [{ label: 'After it', title: 'Digital Graffiti Wall' }],
+			},
+		},
+		{
+			title: 'Art Projector',
+			shareTitle: 'Art Projector: a Roku app that turns a projector into an ambient light',
+			description:
+				'A Roku app I wrote that turns a cheap projector into an ambient light: real footage of fish, moon jellies, embers and lightning, floating on black across a ceiling or wall. It runs on the projector, and Home Assistant can drive it.',
+			image: `${ART_PROJECTOR_DIR}/ceiling-jellies-poster.webp`,
+			video: `${ART_PROJECTOR_DIR}/ceiling-jellies.mp4`,
+			imageAlt:
+				'My office at night: pink moon jellies drifting across the ceiling above my desk and monitors, projected by Art Projector',
+			date: '2026-11',
+			tech: ['BrightScript', 'Roku', 'Home Assistant', 'ffmpeg'],
+			sourceUrl: 'https://github.com/JoeKarlsson/art-projector',
+			blogUrl: '/blog/roku-ambient-projector/',
+			page: {
+				slug: 'art-projector',
+				tagline: 'A Roku app that turns a projector into an ambient light.',
+				metaDescription:
+					'A Roku app that turns a cheap projector into an ambient light: fish, moon jellies and embers floating on black, run from the remote or Home Assistant.',
+				introHeading: 'Artist statement',
+				intro: [
+					"I'm obsessed with lighting and mood as an underrated design element, and light is a precious commodity in Minnesota in mid-December. I wanted something I could plug in anywhere, in my office, on the couch or at a party, and get instant vibes I have total control over. So I wrote Art Projector, a Roku app that runs on the projector itself.",
+					'It plays real footage on black: koi, goldfish and a betta fish swimming, moon jellies, embers, lightning in a jet black sky. With no square edges around them, they float on the ceiling, and the whole wall becomes the scene instead of a picture in a box. None of it is AI video.',
+					"In my office it just runs. When the sun sets and I'm still at my desk, Home Assistant turns it on, and the jellies show up without me thinking about it.",
+				],
+				made: {
+					text: [
+						"Art Projector is a sideloaded Roku app written in BrightScript. The loops are MP4 files that stream from anywhere on your network, and Home Assistant can drive it over Roku's External Control Protocol. [The repo](https://github.com/JoeKarlsson/art-projector) has the setup steps.",
+					],
+					diagram: {
+						src: `${ART_PROJECTOR_DIR}/how-it-connects.svg`,
+						alt: 'How Art Projector connects: the remote and, optionally, Home Assistant send it commands, and the loops stream to it from a NAS, Immich or a laptop on your network.',
+					},
+				},
+				lineage: [{ label: 'Also run by Home Assistant', title: 'PixelPane' }],
 			},
 		},
 		{
