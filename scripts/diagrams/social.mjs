@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Exports a post's rendered diagrams and charts as social-media JPEGs of their finished frame.
 //
-//   npm run diagrams:social -- <slug> [--out <dir>] [--only name,name]
+//   npm run diagrams:social -- <slug> [--out <dir>] [--only name,name] [--phone]
 //
+// --phone exports the phone layouts (<name>.phone.svg) instead, 720px wide: a dense desktop
+// chart's labels shrink below readable size in a phone feed, the phone layout's don't.
 // Reads the desktop SVGs (not .phone.svg) in public/images/<blog|newsletter|projects>/<slug>/
 // and writes <name>.jpg, about 2400px wide on the site's black, to --out (default: a folder
 // under the system temp dir, never public/). An animated chart builds in from empty and
@@ -22,11 +24,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 const { values, positionals } = parseArgs({
 	allowPositionals: true,
-	options: { out: { type: 'string' }, only: { type: 'string' } },
+	options: { out: { type: 'string' }, only: { type: 'string' }, phone: { type: 'boolean' } },
 });
 const [slug] = positionals;
 if (!slug || positionals.length > 1) {
-	console.error('Usage: npm run diagrams:social -- <slug> [--out <dir>] [--only name,name]');
+	console.error(
+		'Usage: npm run diagrams:social -- <slug> [--out <dir>] [--only name,name] [--phone]',
+	);
 	process.exit(2);
 }
 
@@ -57,12 +61,15 @@ try {
 		deviceScaleFactor: 2,
 	});
 	for (const name of names) {
-		const markup = readFileSync(path.join(dir, `${name}.svg`), 'utf8');
+		const markup = readFileSync(
+			path.join(dir, `${name}${values.phone ? '.phone' : ''}.svg`),
+			'utf8',
+		);
 		const time = finishedAt(markup, name);
 		await page.setContent(
 			`<!doctype html><html><head><link rel="stylesheet" href="${FONTS}"><style>
 				body { margin: 0; background: #000; }
-				#frame { width: 1200px; padding: 40px; box-sizing: border-box; background: #000; }
+				#frame { width: ${values.phone ? 720 : 1200}px; padding: ${values.phone ? 24 : 40}px; box-sizing: border-box; background: #000; }
 				#frame svg { display: block; width: 100%; height: auto; }
 			</style></head><body><div id="frame">${markup}</div></body></html>`,
 			{ waitUntil: 'networkidle' },
