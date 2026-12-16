@@ -62,7 +62,12 @@ export function initPauseMotion(button: HTMLButtonElement): void {
 	showState(button, isMotionPaused());
 
 	button.addEventListener('click', () => {
-		const pausing = !isMotionPaused();
+		// Under the slow-browser pause a desktop header video still plays (in-view-play), so a
+		// press then means stop it, not resume
+		const pausing =
+			!isMotionPaused() ||
+			(isPausedOnlyForSlowness() &&
+				[...document.querySelectorAll('video')].some((video) => !video.paused));
 		document.documentElement.classList.toggle(PAUSED_CLASS, pausing);
 		showState(button, pausing);
 		rememberPaused(pausing);

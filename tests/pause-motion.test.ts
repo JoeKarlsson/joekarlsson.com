@@ -55,6 +55,17 @@ describe('pause motion button', () => {
 		expect(stopped.play).not.toHaveBeenCalled();
 	});
 
+	it('stops a header video still playing under the slow-browser pause on the first press', () => {
+		document.documentElement.classList.add(PAUSED_CLASS);
+		sessionStorage.setItem('motion-slow', '1');
+		const header = fakeVideo(true);
+		button.click();
+		expect(header.pause).toHaveBeenCalled();
+		expect(isMotionPaused()).toBe(true);
+		expect(localStorage.getItem(PAUSED_STORAGE_KEY)).toBe('1');
+		sessionStorage.clear();
+	});
+
 	it('remembers the pause for the next page, and forgets it on resume', () => {
 		button.click();
 		expect(localStorage.getItem(PAUSED_STORAGE_KEY)).toBe('1');
