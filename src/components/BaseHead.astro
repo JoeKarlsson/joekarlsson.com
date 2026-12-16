@@ -97,9 +97,11 @@ const SPECULATION_TARGETS = {
 		},
 	],
 };
-// Joe's art is reserved from AI training (DECISIONS.md, 2026-12-14), the same paths robots.txt and
-// /.well-known/tdmrep.json reserve
-const reservedFromAiTraining = Astro.url.pathname.startsWith('/art/');
+// Joe's art and film reviews are reserved from AI training (DECISIONS.md, 2026-12-14 and 2026-12-16),
+// the same paths robots.txt and /.well-known/tdmrep.json reserve
+const reservedFromAiTraining = ['/art/', '/reviews/'].some((prefix) =>
+	Astro.url.pathname.startsWith(prefix),
+);
 
 const SPECULATION_RULES = {
 	prefetch: [{ where: SPECULATION_TARGETS, eagerness: 'moderate' }],

@@ -15,8 +15,8 @@ User-agent: Bytespider
 User-agent: CCBot
 Disallow: /
 
-# Joe's art stays out of AI training (DECISIONS.md, 2026-12-14): the training crawlers that site-wide
-# rules leave in skip the art pages and their images, while search crawlers (OAI-SearchBot,
+# Joe's art and film reviews stay out of AI training (DECISIONS.md, 2026-12-14 and 2026-12-16): the
+# training crawlers that site-wide rules leave in skip the art pages, their images and the reviews, while search crawlers (OAI-SearchBot,
 # Claude-SearchBot, Googlebot) still index them. A named group replaces the * group for that crawler,
 # so it repeats the search-path rules
 User-agent: GPTBot
@@ -26,6 +26,7 @@ User-agent: Applebot-Extended
 Disallow: /art/
 Disallow: /images/art/
 Disallow: /og/images/art/
+Disallow: /reviews/
 Disallow: /search/
 Disallow: /?s=
 Disallow: /page/*/?s=

@@ -47,6 +47,7 @@ describe('robots.txt', () => {
 		expect(agents.sort()).toEqual(['Applebot-Extended', 'ClaudeBot', 'GPTBot', 'Google-Extended']);
 		expect(art).toContain('Disallow: /images/art/');
 		expect(art).toContain('Disallow: /og/images/art/');
+		expect(art).toContain('Disallow: /reviews/');
 		// A named group replaces *, so it has to keep the search-path rules too
 		expect(art).toContain('Disallow: /search/');
 	});
@@ -82,6 +83,9 @@ describe("Joe's art reserved from AI training (2026-12-14)", () => {
 			);
 		});
 		expect(untagged).toEqual([]);
+		const review = readDist('reviews/index.html');
+		expect(review).toContain('<meta name="tdm-reservation" content="1"');
+		expect(review).toMatch(/<meta name="robots" content="index, follow/);
 		const post = readDist('about/index.html');
 		expect(post).not.toContain('noai');
 		expect(post).not.toContain('tdm-reservation');
@@ -93,6 +97,7 @@ describe("Joe's art reserved from AI training (2026-12-14)", () => {
 			{ location: '/art/*', 'tdm-reservation': 1 },
 			{ location: '/images/art/*', 'tdm-reservation': 1 },
 			{ location: '/og/images/art/*', 'tdm-reservation': 1 },
+			{ location: '/reviews/*', 'tdm-reservation': 1 },
 		]);
 	});
 
