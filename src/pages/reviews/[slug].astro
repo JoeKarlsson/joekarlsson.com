@@ -7,6 +7,7 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 import '../../styles/reviews.css';
 import ReviewPoster from '../../components/ReviewPoster.astro';
+import { reviewNode } from '../../utils/review-schema';
 import ReviewCredits from '../../components/ReviewCredits.astro';
 import Scribble from '../../components/Scribble.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
@@ -122,6 +123,9 @@ const mentions =
 	noindex={!indexed}
 	body={review.body}
 	relatedPosts={mentions}
+	schemaNodes={[
+		reviewNode({ slug, title, year, date, rating, director, poster: review.data.poster }),
+	]}
 >
 	{rating && (
 		<span slot="meta" class="text-pink">

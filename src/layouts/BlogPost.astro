@@ -68,8 +68,8 @@ interface Props {
 	relatedPosts?: string[];
 	/** A post outside the blog collection brings its own text, to find related blog posts */
 	body?: string;
-	/** VideoObject JSON-LD for the videos on the page (src/utils/video-schema.ts) */
-	videoObjects?: Record<string, unknown>[];
+	/** More JSON-LD nodes: a talk's VideoObjects (src/utils/video-schema.ts), a review's Review (src/utils/review-schema.ts) */
+	schemaNodes?: Record<string, unknown>[];
 	/** The research paper this post is the readable version of (src/content/papers) */
 	paper?: string;
 	/** The post's own follow-up, asked for at the end in place of the stock newsletter line */
@@ -109,7 +109,7 @@ const {
 	section = 'blog',
 	relatedPosts,
 	body,
-	videoObjects,
+	schemaNodes,
 	newsletterAsk,
 	paper,
 } = Astro.props;
@@ -214,7 +214,7 @@ const captionText =
 	canonicalUrl={canonicalUrl}
 	noindex={noindex}
 	section={home}
-	videoObjects={videoObjects}
+	schemaNodes={schemaNodes}
 >
 	<ArticleFrame
 		title={title}

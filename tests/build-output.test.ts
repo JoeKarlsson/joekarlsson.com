@@ -479,6 +479,21 @@ describe('main page head tags', () => {
 		expect(profile?.mainEntity).toEqual({ '@id': person?.['@id'] });
 	});
 
+	it("a film review marks up Joe's stars as a Review of the Movie, for Google's review snippets", () => {
+		const html = readDist('reviews/the-little-hours/index.html');
+		const json = html.match(
+			/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
+		)?.[1];
+		const graph = JSON.parse(json ?? '{}')['@graph'] as Record<string, unknown>[];
+		const review = graph.find((node) => node['@type'] === 'Review');
+		expect(review?.itemReviewed).toMatchObject({ '@type': 'Movie', name: 'The Little Hours' });
+		expect(review?.reviewRating).toMatchObject({
+			'@type': 'Rating',
+			ratingValue: 3,
+			bestRating: 5,
+		});
+	});
+
 	it('the homepage has an og:image, and its width and height come together', () => {
 		const html = readDist('index.html');
 		expect(meta(html, 'property', 'og:image')).toMatch(/^https:.*\.(png|jpe?g|webp|gif)/i);

@@ -17,7 +17,7 @@ const talk = Astro.props;
 const { Content, headings } = await render(talk);
 const words = (talk.body || '').trim().split(/\s+/).length;
 const readingTime = getReadingTime(talk.body || '');
-const videoObjects = talk.data.videos.map(({ id, chapters }) =>
+const schemaNodes = talk.data.videos.map(({ id, chapters }) =>
 	videoObject(id, { description: talk.data.description, chapters }),
 );
 ---
@@ -25,7 +25,7 @@ const videoObjects = talk.data.videos.map(({ id, chapters }) =>
 <BlogPost
 	section="talks"
 	body={talk.body}
-	videoObjects={videoObjects}
+	schemaNodes={schemaNodes}
 	title={talk.data.title}
 	shareTitle={talk.data.shareTitle}
 	seoTitle={talk.data.seoTitle}

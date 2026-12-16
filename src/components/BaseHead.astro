@@ -26,8 +26,8 @@ interface Props {
 	noindex?: boolean;
 	// The section an article sits in, for its breadcrumb: the blog unless it says otherwise
 	section?: { name: string; path: string };
-	// VideoObject nodes for the videos on the page (src/utils/video-schema.ts)
-	videoObjects?: Record<string, unknown>[];
+	// More JSON-LD nodes for the page: a talk's VideoObjects, a film review's Review
+	schemaNodes?: Record<string, unknown>[];
 	// A research paper: Google Scholar's citation_* tags, and ScholarlyArticle fields for the JSON-LD
 	paper?: { meta: [string, string][]; schema: Record<string, unknown> };
 	// What a collection page lists, as its schemaType node's mainEntity (/featured/)
@@ -52,7 +52,7 @@ const {
 	canonicalUrl,
 	noindex = false,
 	section = { name: 'Blog', path: '/blog/' },
-	videoObjects = [],
+	schemaNodes = [],
 	paper,
 	mainEntity,
 	schemaFields,
@@ -405,7 +405,7 @@ Markdown copies for agents and downloads. */}
 						},
 					]
 				: []),
-			...videoObjects,
+			...schemaNodes,
 		],
 	})}
 />
