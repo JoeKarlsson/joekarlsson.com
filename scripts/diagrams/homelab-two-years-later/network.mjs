@@ -1,32 +1,22 @@
 export const alt =
-	'The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN 192.168.0.0/24 for servers, the workstation and trusted devices; guest 192.168.20.0/24 with internet, DNS and speakers; IoT 192.168.30.0/24 with Home Assistant, DNS, the music server and internet; and cameras 192.168.40.0/24 with Frigate, Home Assistant and DNS.';
+	'The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN for servers, the workstation and trusted devices; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.';
 
 const VLANS = [
-	['Default LAN', '192.168.0.0/24', 'servers, workstation, trusted'],
-	['Guest', '192.168.20.0/24', 'internet, DNS, speakers'],
-	['IoT', '192.168.30.0/24', 'Home Assistant, DNS, music, internet'],
-	['Cameras', '192.168.40.0/24', 'Frigate, Home Assistant, DNS'],
+	['Default LAN', 'servers, workstation, trusted'],
+	['Guest', 'internet, DNS, speakers'],
+	['IoT', 'Home Assistant, DNS, music, internet'],
+	['Cameras', 'Frigate, Home Assistant, DNS'],
 ];
 
 /** The four VLANs as a list: name, subnet, what each can reach. */
 function vlans(f, { x, y, w, stacked }) {
-	const rowH = stacked ? 58 : 30;
+	const rowH = stacked ? 40 : 30;
 	f.group({ x, y, w, h: 24 + VLANS.length * rowH, label: 'VLANs' });
-	VLANS.forEach(([name, subnet, reach], i) => {
+	VLANS.forEach(([name, reach], i) => {
 		const rowY = y + 24 + i * rowH;
 		f.text(x + 14, rowY, name, { size: 14, anchor: 'start', weight: 700 });
-		if (stacked) {
-			f.text(x + 14, rowY + 18, subnet, {
-				font: 'mono',
-				size: 13,
-				anchor: 'start',
-				color: '#ededed',
-			});
-			f.note(x + 14, rowY + 36, reach, { size: 13 });
-		} else {
-			f.text(x + 120, rowY, subnet, { font: 'mono', size: 13, anchor: 'start', color: '#ededed' });
-			f.note(x + 260, rowY, reach, { size: 13 });
-		}
+		if (stacked) f.note(x + 14, rowY + 18, reach, { size: 13 });
+		else f.note(x + 140, rowY, reach, { size: 13 });
 	});
 }
 

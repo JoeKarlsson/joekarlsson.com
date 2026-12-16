@@ -300,7 +300,7 @@ nano /etc/fstab
 Add this line (replace with your NAS IP and share path):
 
 ```bash
-192.168.0.100:/volume1/data /nas nfs defaults 0 0
+<NAS IP>:/volume1/data /nas nfs defaults 0 0
 ```
 
 Reload system daemons and mount:

@@ -213,7 +213,7 @@ My LED pixel art frame, [PixelPane](/blog/pixelpane-pixel-art-home-assistant/), 
 
 Here's how the network is structured:
 
-![The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN 192.168.0.0/24 for servers, the workstation and trusted devices; guest 192.168.20.0/24 with internet, DNS and speakers; IoT 192.168.30.0/24 with Home Assistant, DNS, the music server and internet; and cameras 192.168.40.0/24 with Frigate, Home Assistant and DNS.](/images/blog/homelab-two-years-later/network.svg)
+![The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN for servers, the workstation and trusted devices; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.](/images/blog/homelab-two-years-later/network.svg)
 
 ## What the 73 containers run
 
