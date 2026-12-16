@@ -1202,7 +1202,8 @@ describe('performance guards', () => {
 	// before it crashes a phone. Raise one only after loading that page on an iPhone.
 	const PHONE_BUDGET = {
 		'live pink images and clips': 100, // blog index: 65
-		'autoplaying clips': 25, // /work: 17
+		// Joe raised it from 25 on 2026-12-16 when Art Projector's card took /work to 26
+		'autoplaying clips': 30, // /work: 26
 		'filtered SVG elements': 250, // the AI gateway post: 169 (desktop and phone diagrams)
 		'boiling SVG elements': 250, // the linked lists post: 161
 		// Clips that play on a phone (data-phone-still ones show their poster there), all
