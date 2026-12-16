@@ -13,7 +13,12 @@
    centers itself rather than widening its paragraph, so a caption written in the
    same paragraph stays in the text column */
 .prose.wide-media
-	> :is(pre, figure:not(.frame, .frame-pair, .margin-figure), .table-scroll, .\@container) {
+	> :is(
+		pre,
+		figure:not(.frame, .frame-pair, .margin-figure, .clip-grid),
+		.table-scroll,
+		.\@container
+	) {
 	width: 100cqw;
 	max-width: none;
 	margin-inline: calc((100% - 100cqw) / 2);
@@ -143,6 +148,9 @@
 	height: auto;
 	aspect-ratio: 16 / 9;
 	margin: 0;
+}
+.prose figure.clip-grid .frame-label {
+	line-height: 1.15;
 }
 
 /* A post picture's "Enlarge" button (ImageLightbox): out of sight until keyboard focus,
@@ -568,7 +576,12 @@
 @media (width >= 80rem) {
 	.margin-column
 		.prose.wide-media
-		> :is(pre, figure:not(.frame, .frame-pair, .margin-figure), .table-scroll, .\@container) {
+		> :is(
+			pre,
+			figure:not(.frame, .frame-pair, .margin-figure, .clip-grid),
+			.table-scroll,
+			.\@container
+		) {
 		@apply relative z-20;
 		margin-inline: calc((100% + var(--margin-col) - 100cqw) / 2)
 			calc((100% - var(--margin-col) - 100cqw) / 2);
@@ -578,7 +591,12 @@
 	}
 	.margin-column:has(> .margin-toc)
 		.prose.wide-media
-		> :is(pre, figure:not(.frame, .frame-pair, .margin-figure), .table-scroll, .\@container) {
+		> :is(
+			pre,
+			figure:not(.frame, .frame-pair, .margin-figure, .clip-grid),
+			.table-scroll,
+			.\@container
+		) {
 		width: 100%;
 		margin-inline: 0;
 	}
