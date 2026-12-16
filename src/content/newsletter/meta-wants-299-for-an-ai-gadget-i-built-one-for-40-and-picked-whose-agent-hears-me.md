@@ -4,6 +4,8 @@ date: 2026-12-16T10:05:38Z
 slug: 'meta-wants-299-for-an-ai-gadget-i-built-one-for-40-and-picked-whose-agent-hears-me'
 description: "I mostly talk to it about my house, and it answers from my own server instead of Meta's, because I don't trust Meta with my data."
 recapOf: 'esp32-ai-desk-gadget'
+seoTitle: 'ESP32 AI Desk Gadget for $40: Muse or Hermes'
+shareTitle: 'Meta wants $299 for an AI gadget. I built one for $40 and picked the agent'
 cardPhoto: '/images/newsletter/meta-wants-299-for-an-ai-gadget-i-built-one-for-40-and-picked-whose-agent-hears-me/card-photo.webp'
 cardPhotoAlt: 'a hand holding the round ESP32 board, its screen a green Dragon Radar grid with glowing orange blips'
 heroImage: '/images/newsletter/meta-wants-299-for-an-ai-gadget-i-built-one-for-40-and-picked-whose-agent-hears-me/card-bb0e2a5a.webp'
