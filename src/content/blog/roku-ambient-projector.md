@@ -61,7 +61,7 @@ The loops are plain MP4 files. A Roku app is a small zip, so the loops stream fr
 
 Home Assistant talks to the app over [ECP](https://developer.roku.com/docs/developer-program/dev-tools/external-control-api.md), the control API a Roku has on your local network (as long as External Control is on in its settings).
 
-<!-- V3: how-it-connects diagram (remote and optional Home Assistant to the app on the projector, loops from your network) -->
+![How Art Projector connects: the app runs on the Roku projector itself. The remote changes loops with its buttons, Home Assistant (optional) sends it commands over ECP on the local network, and the loops stream to it as MP4 files from somewhere on your network: a NAS, Immich or a laptop.](/images/blog/roku-ambient-projector/how-it-connects.svg)
 
 ## Roku's limits
 
