@@ -21,7 +21,7 @@ function filesUnder(dir: string, extensions: string[]): string[] {
 		.map((f) => resolve(root, dir, f));
 }
 
-export function findPrivateAddresses(path: string, text: string): string[] {
+function findPrivateAddresses(path: string, text: string): string[] {
 	const where = relative(root, path);
 	return [...new Set(text.match(PRIVATE_IPV4) ?? [])]
 		.map((ip) => `${where}: ${ip}`)
