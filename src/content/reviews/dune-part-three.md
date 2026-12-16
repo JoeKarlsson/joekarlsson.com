@@ -49,10 +49,10 @@ My second favorite sequence was the sandworm heist. It's Ocean's Eleven, but wit
 
 Dune: Part Three is technically as impressive as ever, with some truly breathtaking sequences, even though I left largely unmoved. Amazing production design, incredible sound design, incredible soundtrack. Psychedelic acid visuals. Lots of weirdos.
 
-![Bodies crucified on X-shaped crosses in the foreground, and a hillside of more X-shaped crosses beyond them, a figure in white standing among them.](/images/reviews/dune-part-three/crucified-crosses-dune.webp 'Dune: Part Three · 2026')
+![Bodies crucified on X-shaped frames in the foreground, and a hillside of more X-shaped frames beyond them, a figure in white standing among them.](/images/reviews/dune-part-three/crucified-crosses-dune.webp 'Dune: Part Three · 2026')
 ![A green cross of light rising from a lake at night, in anime.](/images/reviews/dune-part-three/cross-evangelion.webp 'Neon Genesis Evangelion · 1995')
 
-_A hillside of crucifixes in the Dune: Part Three [trailer](https://www.youtube.com/watch?v=NdvqHc56lE0), and the cross of light that ends the first episode of Neon Genesis Evangelion. There's a lot of religious imagery in this movie._
+_A hillside of X-shaped crucifixions in the Dune: Part Three [trailer](https://www.youtube.com/watch?v=NdvqHc56lE0), and the cross of light that ends the first episode of Neon Genesis Evangelion. There's a lot of religious imagery in this movie._
 
 It's much tighter than the first two films time-wise, but much looser character-wise. I left not fully understanding the characters' motivations, and I kept asking: Who's that? Why do they do that? Things were just kind of happening. Most of the characters and relationships could've used more attention (except Timothée Chalamet and Jason Momoa). Robert Pattinson kills it as Scytale, the shapeshifting villain. And it needed way more Lady Jessica.
 
