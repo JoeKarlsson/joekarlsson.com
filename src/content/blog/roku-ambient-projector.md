@@ -81,6 +81,15 @@ _On a ceiling, the paint swirl (left) shows up as a bright rectangle. The moon j
 
 None of it is AI-generated video. I hate AI video and I don't want it on my walls.
 
+A few of the other scenes on mine. The last two are rendered from code, not filmed:
+
+<figure class="clip-grid">
+<span class="clip-grid-cell"><video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/roku-ambient-projector/scene-embers-poster.webp" width="640" height="360" src="/images/blog/roku-ambient-projector/scene-embers.mp4" aria-label="Orange embers drifting up through a black frame"></video><span class="frame-label">Embers</span></span>
+<span class="clip-grid-cell"><video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/roku-ambient-projector/scene-confetti-poster.webp" width="640" height="360" src="/images/blog/roku-ambient-projector/scene-confetti.mp4" aria-label="Soft white specks of confetti falling slowly through black"></video><span class="frame-label">Confetti</span></span>
+<span class="clip-grid-cell"><video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/roku-ambient-projector/scene-digital-rain-poster.webp" width="640" height="360" src="/images/blog/roku-ambient-projector/scene-digital-rain.mp4" aria-label="Columns of white glyphs raining down a black screen"></video><span class="frame-label">Digital rain, rendered from code</span></span>
+<span class="clip-grid-cell"><video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/roku-ambient-projector/scene-attractor-poster.webp" width="640" height="360" src="/images/blog/roku-ambient-projector/scene-attractor.mp4" aria-label="Thin white lines looping around each other in a shape that slowly turns on black"></video><span class="frame-label">A strange attractor, rendered from code</span></span>
+</figure>
+
 What I learned getting footage ready:
 
 - **Crush the blacks.** A lot of "black" backgrounds are dark gray, and dark gray shows up on the wall as a dim box. I pushed the darks to true black in post so only the subject lights up.

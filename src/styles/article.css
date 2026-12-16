@@ -132,6 +132,19 @@
 	}
 }
 
+/* A grid of small looping clips (a post's "other scenes"): two across, each with its label
+   under it, so several loops read as a set instead of a column of full-width videos */
+.prose figure.clip-grid {
+	@apply my-12 grid grid-cols-2 gap-x-3 gap-y-5;
+}
+.prose figure.clip-grid video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	margin: 0;
+}
+
 /* A post picture's "Enlarge" button (ImageLightbox): out of sight until keyboard focus,
    then a small button over the picture's top right corner */
 .lightbox-opener {
