@@ -376,6 +376,94 @@ export const projects: Project[] = curlEveryString(
 			},
 		},
 		{
+			title: 'ESP32 AI Desk Gadget',
+			shareTitle: "ESP32 AI Desk Gadget: A $40 board that answers from my homelab, not Meta's",
+			description:
+				"A $40 round ESP32 board I talk to about my house. Flash Meta's Muse firmware and Meta's agent answers; flash Hermes Gadget and my own homelab does. Mine looks like the Dragon Radar.",
+			image: '/images/projects/esp32-desk-gadget-poster.webp',
+			video: '/images/projects/esp32-desk-gadget.mp4',
+			imageAlt:
+				'Two faces I made for the round board, held in my hand: a green Dragon Radar grid with orange blips while Hermes thinks, and a white pixel cat listening inside a green ring',
+			date: '2026-12',
+			tech: ['ESP32', 'Hermes Agent', 'Home Assistant', 'Whisper', 'Kokoro'],
+			sourceUrl: 'https://github.com/JoeKarlsson/hermes-gadget-faces',
+			blogUrl: '/blog/esp32-ai-desk-gadget/',
+			page: {
+				slug: 'esp32-ai-desk-gadget',
+				marginNotes: [
+					{
+						type: 'see',
+						at: 'Meta’s Muse Charm costs $299',
+						text: 'The build post: the board, both firmwares, the self-hosted voice and the prompts I used.',
+						post: 'esp32-ai-desk-gadget',
+					},
+					{
+						type: 'term',
+						at: 'It’s the firmware',
+						term: 'Firmware',
+						text: 'the program flashed onto the board itself. It decides what the board does and which server it talks to.',
+					},
+					{
+						type: 'see',
+						at: 'Muse firmware sends my voice to Meta',
+						text: 'Before this one, I built the stock Muse version of the same board.',
+						post: 'muse-gadget-sdk-personal-ai-agent',
+					},
+					{
+						type: 'picture',
+						at: 'so I made it one',
+						text: 'The radar’s idle screen and clock, from the firmware’s desktop preview.',
+						image: '/images/blog/esp32-ai-desk-gadget/radar-screens.webp',
+						alt: 'Two round radar screens on green grids: one saying "Hi, I’m Hermes" and one with a big 09:41 clock.',
+					},
+				],
+				tagline: 'A $40 round board on my desk that answers from my homelab, not Meta’s cloud.',
+				metaDescription:
+					"A $40 ESP32 board that runs Meta's Muse or my self-hosted Hermes agent, one firmware at a time. Mine answers from my homelab and looks like a Dragon Radar.",
+				introHeading: 'Artist statement',
+				intro: [
+					'Everyone is building an AI gadget right now. Meta’s Muse Charm costs $299 and only talks to Meta. I don’t think anybody knows what these devices are for yet, including the companies selling them, and that’s why I wanted to play with one instead of reading about them.',
+					'What decides whose agent hears you isn’t the hardware. It’s the firmware. Muse firmware sends my voice to Meta, and Meta’s agent answers. Hermes Gadget firmware sends it to a server in my house, with models I pick and permissions I set. It’s the same $40 board either way, and a USB cable and a few minutes switch it from one to the other. Because the firmware is open, I make that call, not a company.',
+					'I don’t give one company my whole life. Meta gets my Meta apps, Claude gets my work, and my own server gets my house. This is the thing that listens in my home, so it answers to me.',
+					'A friend said the round screen looked like the Dragon Radar from Dragon Ball, and I couldn’t get it out of my head, so I made it one. Each face starts as a prompt, which makes the board feel like a new box of Legos.',
+				],
+				tour: {
+					video: '/images/blog/esp32-ai-desk-gadget/demo.mp4',
+					poster: '/images/blog/esp32-ai-desk-gadget/demo-cover-d2609f7a.webp',
+					captions: '/images/blog/esp32-ai-desk-gadget/demo.vtt',
+					alt: 'Me holding the round board with its green radar face, asking what lights are on in the house, and it answering that the office and upstairs lights are on',
+				},
+				galleryTitle: 'Faces',
+				galleryNote: 'Filmed on the board.',
+				galleryAspect: 'square',
+				gallery: [
+					{
+						video: '/images/blog/esp32-ai-desk-gadget/radar-thinking.mp4',
+						poster: '/images/blog/esp32-ai-desk-gadget/radar-thinking-poster.webp',
+						alt: 'The radar face on the board in my hand while Hermes thinks: orange blips glow and drift over a green grid with the word Thinking',
+						caption: 'The radar, while Hermes thinks',
+					},
+					{
+						video: '/images/blog/esp32-ai-desk-gadget/cat-listening.mp4',
+						poster: '/images/blog/esp32-ai-desk-gadget/cat-listening-poster.webp',
+						alt: 'The white pixel cat face on the board in my hand: Ready, then sitting up inside a green ring while I talk, then Thinking',
+						caption: 'The pixel cat, listening',
+					},
+				],
+				made: {
+					text: [
+						'The board is a Waveshare ESP32-S3-Touch-AMOLED-1.75C running the community Hermes Gadget firmware, which talks to Hermes Agent on my homelab. Whisper turns my voice into text and Kokoro reads the answer back, both on a GPU at home through Home Assistant, and Hermes answers with the model I pick and my MCP servers.',
+						'[The post](/blog/esp32-ai-desk-gadget/) has the build steps and the prompts, and [my fork](https://github.com/JoeKarlsson/hermes-gadget-faces) has the radar and cat faces.',
+					],
+					diagram: {
+						src: '/images/blog/esp32-ai-desk-gadget/how-it-connects.svg',
+						alt: 'How one spoken question travels: the board sends my voice to Hermes Agent on my homelab. Hermes sends the audio to Whisper on my GPU through Home Assistant and gets text back, asks the LLM what to do, runs the tool calls it picks against my MCP servers (Home Assistant for the house, Grafana for monitoring), then sends the answer to Kokoro on the GPU and plays the audio back on the board.',
+					},
+				},
+				lineage: [{ label: 'Also talks to Home Assistant', title: 'PixelPane' }],
+			},
+		},
+		{
 			title: '3D-Printed Postcard Rack Planter',
 			shareTitle: 'Postcard Rack Planter: A used postcard rack full of 3D-printed pots',
 			description:
