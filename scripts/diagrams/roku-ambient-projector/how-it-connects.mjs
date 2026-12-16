@@ -79,8 +79,8 @@ export const phone = {
 			],
 			{ heads: 'end' },
 		);
-		f.note(12, 162, 'buttons', { size: 15 });
-		f.note(348, 162, 'ECP', { size: 15, anchor: 'end' });
+		f.note(76, 132, 'buttons', { size: 15, anchor: 'end' });
+		f.note(268, 132, 'ECP', { size: 15 });
 		f.group({ x: 24, y: 350, w: 312, h: 300, label: 'Loops on your network' });
 		f.box({ x: 44, y: 386, w: 272, h: 70, ...NAS });
 		f.box({ x: 44, y: 476, w: 272, h: 70, ...IMMICH });
