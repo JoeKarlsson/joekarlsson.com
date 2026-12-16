@@ -53,7 +53,7 @@ The gadget doesn't run a model. It records what you say, sends it to your agent,
 
 ### Why I built one
 
-I wanted a cute, always-on way to explore and talk to my agent, built from open-source tools I could change. The Muse Gadget SDK is a great entry point: Meta provides working firmware for this exact board, so you start from something that runs and customize from there. Commercial AI gadgets are coming, but I wanted one now that I could change, fitted to my work and what I need to get done. It turned out to be one of the most fun things I've built in a while. Here's every step, so you can make your own.
+I wanted a cute, always-on way to explore and talk to my agent, built from open-source tools I could change. The Muse Gadget SDK is a great entry point: Meta provides working firmware for this exact board, so you start from something that runs and [customize from there](/blog/esp32-ai-desk-gadget/). Commercial AI gadgets are coming, but I wanted one now that I could change, fitted to my work and what I need to get done. It turned out to be one of the most fun things I've built in a while. Here's every step, so you can make your own.
 
 ## Set up a stock Muse gadget
 

@@ -343,7 +343,7 @@ Context window issue. The model is accumulating conversation history and getting
 
 **Can I use this without a Home Assistant Voice PE hardware device?**
 
-Yes. Any microphone connected to a device running the HA Assist app works - including the iOS/Android app, a browser tab, or a dedicated satellite device you build with an ESP32. The Voice PE is just a convenient pre-built satellite. The pipeline runs server-side regardless of what device captured the audio.
+Yes. Any microphone connected to a device running the HA Assist app works - including the iOS/Android app, a browser tab, or a dedicated satellite device you [build with an ESP32](/blog/esp32-ai-desk-gadget/). The Voice PE is just a convenient pre-built satellite. The pipeline runs server-side regardless of what device captured the audio.
 
 **How do I run faster-whisper on GPU instead of CPU in Docker?**
 
