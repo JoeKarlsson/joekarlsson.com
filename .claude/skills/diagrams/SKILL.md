@@ -124,6 +124,7 @@ unless he says otherwise for a specific figure.
 14. **Say it once.** No subtitles restating the post's lead-in, no captions that
     repeat a label. A figure heading inside the SVG only when the post shows two
     related figures in a row.
+15. **Specific, never a template (Joe, 2026-12-16).** A figure shows what only this post has: the real tools with their logos (rule 3), real examples inside the boxes (the actual rule names, commands, log lines, numbers from Joe's own system), and what happened when he ran it. A generic "your X -> your Y -> an alert" flow with Lucide icons fails, even when every word is true. Joe, after three social figures in a row were plain four-box flows: "This diagram is like kind of weak. Like, what tools are we using? How is it going? Like, can we list some of the rules? We need some logos. Like, all these diagrams are starting to look exactly the same." Before drawing, list the forms the post's (or series') last figures used and pick another: a chart of real data, an annotated log or screenshot, a before/after, a map of the real setup, a scene. **Scope:** every new figure, for posts and for social.
 
 ## Animated figures (Joe's preferred way to make a post animation)
 
