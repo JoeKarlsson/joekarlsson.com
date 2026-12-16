@@ -35,10 +35,10 @@ mastheadImage: '/images/blog/esp32-ai-desk-gadget/masthead-c9d675bd.webp'
 Meta started selling the [Muse Charm](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/ 'cite: Meta, December 2026') in December 2026 for $299: a pocket-sized device you talk to Meta's AI through. Mine is a $40 board that looks like a Dragon Ball radar and answers from a server in my house, not Meta's.
 
 <figure>
-<video controls playsinline preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/demo-cover-d2609f7a.webp" width="720" height="1280" src="/images/blog/esp32-ai-desk-gadget/demo.mp4" aria-label="Me holding the round board with its green radar face, asking what lights are on in the house, and it answering that the office and upstairs lights are on">
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/demo-cover-d2609f7a.webp" width="720" height="1280" src="/images/blog/esp32-ai-desk-gadget/demo.mp4" aria-label="Me holding the round board with its green radar face, asking what lights are on in the house, and it answering that the office and upstairs lights are on">
   <track kind="captions" srclang="en" label="English" src="/images/blog/esp32-ai-desk-gadget/demo.vtt" />
 </video>
-<figcaption>I ask which lights are on, and it answers out loud. Sound on.</figcaption>
+<figcaption>I ask which lights are on, and it answers out loud. Unmute to hear it.</figcaption>
 </figure>
 
 My ESP32 AI desk gadget is a [Waveshare ESP32-S3-Touch-AMOLED-1.75C](https://www.amazon.com/dp/B0GGY19TF9), a round ESP32 board with a touch screen and two microphones. Flash Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) onto it (Muse is the AI agent in Meta's apps) and it's a Muse gadget. Flash the community [Hermes Gadget](https://github.com/Adolanium/hermes-gadget-sdk) firmware and it talks to [Hermes Agent](https://github.com/NousResearch/hermes-agent), the open-source agent from Nous Research, running on my homelab with models I pick, my MCP servers and [Home Assistant](/blog/how-to-get-started-with-home-assistant/).
@@ -102,7 +102,7 @@ Both are fine, though. If you trust Meta, Muse on this board is the easy path. I
 The part I enjoy most is that I can make it look like mine. A friend said the round board looked like the Dragon Radar from Dragon Ball, and I couldn't get it out of my head, so I made it one. (Shout out to Jake. You were totally right.)
 
 <figure>
-<video playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/radar-thinking-poster.webp" width="720" height="720" src="/images/blog/esp32-ai-desk-gadget/radar-thinking.mp4" aria-label="The radar face on the board in my hand while Hermes thinks: orange blips glow and drift over a green grid with the word Thinking"></video>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/radar-thinking-poster.webp" width="720" height="720" src="/images/blog/esp32-ai-desk-gadget/radar-thinking.mp4" aria-label="The radar face on the board in my hand while Hermes thinks: orange blips glow and drift over a green grid with the word Thinking"></video>
 <figcaption>While Hermes works on an answer, a ping ring sweeps the grid.</figcaption>
 </figure>
 
@@ -113,7 +113,7 @@ The radar changes with what the agent is doing. Blips drift while it waits, ripp
 The other face I kept is a white pixel cat on black, from the [Pet Cats Pack](https://luizmelo.itch.io/pet-cat-pack) by LuizMelo, released as CC0. It walks around while it waits and sits up when it's listening.
 
 <figure>
-<video playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/cat-listening-poster.webp" width="720" height="720" src="/images/blog/esp32-ai-desk-gadget/cat-listening.mp4" aria-label="The white pixel cat face on the board in my hand, listening, with a green ring and the words Lift your finger to send"></video>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/cat-listening-poster.webp" width="720" height="720" src="/images/blog/esp32-ai-desk-gadget/cat-listening.mp4" aria-label="The white pixel cat face on the board in my hand, listening, with a green ring and the words Lift your finger to send"></video>
 <figcaption>The cat sits up while you hold the screen and talk.</figcaption>
 </figure>
 
