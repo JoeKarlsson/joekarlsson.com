@@ -1,7 +1,7 @@
 ---
 title: 'I wrote a Roku app that turns my cheap projector into a mood light'
 seoTitle: 'Roku ambient projector: my mood light app'
-date: 2026-12-16T11:58:31Z
+date: 2026-12-16T13:36:49Z
 slug: 'roku-ambient-projector'
 description: 'I built a Roku ambient projector app: video loops that float on black, set from the remote or Home Assistant, all on the projector. No Raspberry Pi.'
 categories: ['Homelab']
