@@ -96,7 +96,7 @@ I stay in the loop on purpose. An automatic quarantine that guesses wrong turns 
 
 No Wazuh, no Suricata yet. Those come later, if you'll read what they send you.
 
-I went in a messier order: VLANs first, then Wazuh, the tripwire and Suricata, with alerts coming together along the way. Every new tool meant going back to decide where its alerts went. Next time I'd put alerts first.
+I went in that order too, years apart. One of the first things I set up in my homelab was Uptime Kuma (I've since moved off it), watching the services I depend on. Prometheus and Loki came next, and when I started on security, I built it into the alert pipeline I already had.
 
 What I found when I pointed all this at my own lab is in [my homelab security audit](https://www.joekarlsson.com/blog/homelab-security-audit/).
 
