@@ -4,6 +4,8 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-15: Dune: Part Three's crosses comparison uses the trailer's hillside of crucifixes, not the hazy cross-shaped doorway. Joe: "You need to find a better cross image from Dune 3. That one is terrible".
+- 2026-12-15: A clip's caption says what the clip actually shows, checked frame by frame: the Scytale teaser loop is Chani and Scytale talking, not Chani's face changing. Joe: "It's just a conversation between Chani and Sitale".
 - 2026-12-15: The post-end newsletter ask drops "No link roundups" from its MetaParts line, which now reads "Works on My Machine | Every week or two" (reverses that part of 2026-12-11). Joe: "why do we have no link roundups in there? I might have link roundups in there... It feels like a weird detail to put in there".
 - 2026-12-08: From the awesome-design-md review, Wired and Saint Laurent's restraint is in as option 3B: finder panels, inputs and selects are square with no fill, a paper rule on top and hairline dividers between rows; buttons and nav keep their rounded sticker corners; no shadows. Joe: "3 - b".
 - 2026-12-08: The Verge's "whisper vs shout" type and a timeline layout are out: the blog list keeps its images and the reviews keep their grid. Joe: "I like what we have right now" and "I don't really need a timeline for that".

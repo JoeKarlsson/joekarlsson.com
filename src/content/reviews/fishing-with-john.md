@@ -14,6 +14,8 @@ letterboxdAverage: 4.16
 slug: 'fishing-with-john'
 description: "I started watching because it's featured in Spongebob from the Jarmusch episode in Hooky."
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/fishing-with-john/'
+heroImage: '/images/reviews/fishing-with-john/backdrop.webp'
+heroAlt: 'A still from Fishing with John (1991)'
 poster: '/images/reviews/fishing-with-john/poster.webp'
 ---
 
