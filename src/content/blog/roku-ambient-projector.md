@@ -19,6 +19,8 @@ faq:
     answer: "Yes. Art Projector can be set as the Roku screensaver and plays whatever loops you give it, fish included. Roku's free Aquatic Life screensaver went away on December 1, 2026, and some of the replacements in the Channel Store are paid."
   - question: 'How do I control a Roku projector from Home Assistant?'
     answer: "Use Roku's External Control Protocol (ECP), plain HTTP on port 8060 on your local network. A rest_command in Home Assistant POSTs one request per command, like launching the app or picking a loop, and an automation can run it at sunset."
+heroImage: '/images/blog/roku-ambient-projector/ceiling-jellies-poster.webp'
+heroAlt: 'My office at night: pink moon jellies drifting across the ceiling above my desk and monitors, projected by Art Projector'
 heroVideo: '/images/blog/roku-ambient-projector/ceiling-jellies.mp4'
 ---
 

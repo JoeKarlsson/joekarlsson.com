@@ -62,6 +62,14 @@ describe('blog post frontmatter', () => {
 				expect(stat.size, `heroImage is empty (0 bytes): ${heroImage}`).toBeGreaterThan(0);
 			});
 
+			it('gives a heroVideo its heroImage', () => {
+				// The video's poster, the blog card and og:image all come from heroImage; without
+				// one the card falls back to the default image and the header is an empty box
+				// wherever the clip doesn't autoplay (roku-ambient-projector, 2026-12-16)
+				if (!fm.heroVideo) return;
+				expect(fm.heroImage, 'heroVideo needs a heroImage (its still)').toBeDefined();
+			});
+
 			it('dates its update banner', () => {
 				// BlogPost.astro shows updateNote as "Updated <updatedDate>: ...", so a note
 				// without a date would never render
