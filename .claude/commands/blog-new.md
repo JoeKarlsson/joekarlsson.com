@@ -14,6 +14,11 @@ This is the personal site's workflow on top of the blog core (`.claude/blog-core
 
 These come from posts Joe sent back. They override defaults elsewhere in this skill.
 
+- **Talk like Joe telling a friend** (2026-12-16, Art Projector: "it tilts 285 degrees. No, dude, that's not how I talk or how human beings talk"). Keep a detail only if Joe would say it out loud to a friend who doesn't live in his house. That cuts spec numbers ("tilts 285 degrees"), feature tours (every button and menu row: say what it does for him in one line and let the screenshot show it), details only his house has context for ("movie night works like it always did"), bold-label lists of goals ("**Still a projector.** / **The remote is enough.**"), and coined summary lines ("the lamp doing it is a cheap projector"). The humanizer's voice notes carry the same test. **Scope:** personal posts and project pages; numbers stay in research and benchmark posts, where they are the finding.
+- **Joe's brief is the first draft of the why.** When his `/blog-new` message says why he built or did something, the intro and the "why" section are built from his sentences, lightly cleaned (drop "like", "you know", repeats), in his order. Skip the hook options in that case: his brief has the hook. Draft from the brief first; the repo, README and code are for checking facts, never the spine (a README is a feature table, and the post inherits it). Why: on the Art Projector post (2026-12-16) an invented hook ("a lamp you can carry") and a README-shaped draft read as "fucking garbage... this doesn't sound like me at all"; the rewrite from his own words passed. **Scope:** posts that start from Joe's brief or notes; not crossposts or research write-ups.
+- **Reviewers name problems; they don't write Joe's sentences.** A voice, positioning or EEAT finding says what's wrong and why. The fix is a cut, or a line built from Joe's own words in the brief or notes. Never paste a reviewer's replacement sentence into the post: "the lamp doing it is a cheap projector" was a voice reviewer's suggested line. **Scope:** every review pass in this workflow.
+- **Platform-specific builds are pitched wider than the platform.** When Joe built it on one device or vendor (a Roku) and the idea works on others (Android TV projectors), the how-it-works section says so up front and the platform's limits are framed as that platform's, with Joe's personal ask if there's one ("reach out if you want it in the store"). **Scope:** build posts and project pages.
+- **No IP addresses in public copy**, not even example LAN ones: use a bracketed placeholder (`[Roku IP]`). `tests/no-ip-addresses.test.ts` fails the build on one. Joe, 2026-12-16: "That's like exposing private internal information in a public blog post."
 - **Build on Joe's lived experience, not the notes.** Working notes, benchmarks and session details are evidence, never the spine or the hook. Build the outline on the goals he states and why he works the way he does. Data he asks for goes in one section, not the title. If he says "don't get in the weeds", cap numbers at one or two lines per section. Ask what matters to him instead of inferring priority from the volume of notes, and don't pad with tools he doesn't use. Why: he rejected a dev-setup outline that led with a git-status benchmark, and a Proxmox GPU refresh that turned into a benchmark post.
 - **"In the style of <post>" means mirror that post's section structure literally**, even where it conflicts with this skill's header rules. His explicit request wins.
 - **Recap, don't dump; lead with the demo.** Both are in `.claude/blog-core/demo-and-how-to-posts.md`, with the rules for tutorials and posts built on a demo.
@@ -238,12 +243,12 @@ Joe's posts tell stories from things that actually happened to him. A draft that
 - **The setup/punchline rhythm:** Build up something serious or technical, then puncture it with humor. "The \*arr ecosystem is an architectural masterpiece... But music? Music is where technical elegance goes to die a slow death." One or two per post, where the material earns it. A punchline on every paragraph is the strongest AI tell readers call out.
 - **Emotional honesty:** "This drove me insane." "I spent two days debugging this and wanted to throw the server out a window." Don't sanitize the frustration.
 - **The "I was wrong" moment:** Joe freely admits when he was wrong or naive. This builds trust and makes the writing relatable.
-- **Specific sensory details:** Not "the server was loud" but "the R730 sounds like a jet engine during POST." Only details from Joe's notes.
+- **Specific sensory details:** Not "the server was loud" but "the R730 sounds like a jet engine during POST." Only details from Joe's notes, and only ones he'd tell a friend (see **Talk like Joe telling a friend**).
 
 #### What makes a section FUN vs BORING:
 
 - **BORING:** "The R730 has dual Xeon E5-2698 v4 processors with 20 cores each." (spec sheet)
-- **FUN:** "The R730 has dual Xeon E5-2698 v4s, 40 cores in a box that lives in my attic. I bought it for the PCIe slots. The cores average 13% busy."
+- **FUN:** "I bought the R730 for the PCIe slots. The cores mostly sit idle."
 - **BORING:** "I set up VLANs for network segmentation." (Wikipedia)
 - **FUN:** "I don't want my $15 smart plug from some company I can't pronounce to have network access to my NAS full of family photos. VLANs fix this."
 
@@ -276,7 +281,7 @@ Read each section aloud and ask: "Would I keep reading this if it showed up on m
 
 > Core craft: adapters of the blog core (`.claude/blog-core.md`) read this section.
 
-These are the moves that separate analysis from topic coverage. They apply to written posts the same way they apply to video.
+These are the moves that separate analysis from topic coverage. They apply to written posts the same way they apply to video. **Scope:** argument, analysis and research posts. A personal build post (why Joe made a thing and how) skips "lead with the conclusion" and "name the frame": it opens on Joe's why, in his words, and its headers stay plain labels. On the Art Projector post (2026-12-16) these two rules produced "A projector can't project black" as a lead and a coined header Joe called "a terrible headache".
 
 **Lead with the conclusion, then build the argument.** Open with the insight the post earns, then explain why. Front-load the analytical frame: "There are two distinct trust problems in enterprise MCP deployments. The roadmap solves one of them." The reader knows the thesis before they invest in the detail.
 
@@ -325,7 +330,7 @@ AI writing has tells beyond word choice. Older models wrote uniform 15-25 word s
 - **Say each finding once in the body.** The layout renders the TL;DR right above the intro, so the intro can't restate it: give the evidence or the stakes instead. Don't preview the sections in order, and don't end with a recap of the intro or a "Takeaways"/"Key takeaways" list of bold slogans. End on the last new thing. The frontmatter FAQ may restate answers for search, but don't add a second summary in the body. In Nov 2026 reviews of three recent posts, this repetition was the main reason they read as AI (humanizer pattern 46).
 - **Vary section lengths dramatically.** If your longest section is 8 paragraphs, your shortest should be 1-2. Never have all sections within 1-2 paragraphs of each other.
 - **Break the pattern.** If you've written 3 sections that each start with a narrative paragraph, make the 4th start with a list or a question or a code block.
-- **Include specific numbers and details** that only someone who actually did this would know (exact error messages, specific config values, dollar amounts, timestamps).
+- **Include details that only someone who actually did this would know** and that a reader would care about: what he tried that failed, what he'd tell a friend to do. An exact error message or a dollar amount when the reader needs it; never a spec number for its own sake (**Talk like Joe telling a friend**).
 - **Use the long-then-short rhythm sparingly.** A detailed paragraph followed by a one-liner creates impact once or twice a post. "But music? Music is where technical elegance goes to die a slow death." Used every section, it turns into the template readers recognize as AI.
 - **One number per point.** Original data is the point of these posts, but stacked 7-day and 30-day averages, peaks, and decimals read as a model dumping query results. Pick the number that makes the point and round it.
 
@@ -364,7 +369,7 @@ When the draft names a concrete next step (a test round, a build, a part two), a
 - Strong opening hook - not a generic intro
 - Narrative flow through sections
 - Code blocks with context (explain WHY before showing)
-- Specific numbers: CPU models, RAM amounts, versions, costs
+- Numbers only where they answer a reader's question (a cost, a version they need to match); no spec-sheet numbers
 - End with a real conclusion, not "In conclusion..."
 - Include internal links to related joekarlsson.com posts (from Phase 2b)
 - **Product links go to Amazon.** When a post links to a physical thing a reader can buy (a board, a cable, a camera), link its Amazon listing (`https://www.amazon.com/dp/<ASIN>`) instead of the maker's page. `src/plugins/rehype-amazon-affiliate.mjs` adds Joe's Associates tag and `rel="sponsored"`, and the layout adds the disclosure; newsletter issues drop the tag for email. If you can't find the right listing, ask Joe for it. Docs, repos and software stay plain links. Joe, 2026-12-15: "if we do have links to things, we prefer Amazon with affiliate links on them".

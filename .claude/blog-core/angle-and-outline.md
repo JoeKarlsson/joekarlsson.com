@@ -49,7 +49,7 @@ Write the opening paragraph two or three ways (A, B, C), each a real draft parag
 
 **Test each option as a stranger:** someone who has never seen the demo, the talk or Joe's setup reads only this paragraph. Do they know what problem it solves, whether it's theirs, and what they'll get? Would they read the second paragraph?
 
-Skip the hook options when Joe brings his own written draft: it has its hook.
+Skip the hook options when Joe brings his own written draft: it has its hook. Skip them too when Joe's brief says why he built or did the thing: build the opening from his sentences, lightly cleaned, and show him that one paragraph. Why: on the Art Projector post (2026-12-16) an invented hook option ("a lamp you can carry") became an intro Joe said "doesn't sound like me at all"; his own "Light is a precious commodity in Minnesota in mid-December" passed.
 
 ## Outline format
 

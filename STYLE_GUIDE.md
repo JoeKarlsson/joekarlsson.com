@@ -49,6 +49,7 @@ The writing MUST be enjoyable to read. Technical accuracy with zero personality 
 - **Emotional specificity:** Not "it was frustrating" but "I spent two days SSHing into the MikroTik at midnight trying to figure out why half my containers lost network connectivity."
 - **The admission:** "I didn't know 19 inches was a standard. I was measuring with a tape measure." Being wrong is endearing when it's a real mistake told plainly. Announcing the honesty ("Full disclosure:", "Two honest footnotes") is not the same thing.
 - **Sensory details:** What did the server sound like? What did a guest say? What time was it? These details separate real stories from spec sheets.
+- **Talk like I'm telling a friend.** If I wouldn't say it out loud to a friend who doesn't live in my house, it goes. No spec numbers ("it tilts 285 degrees"), no tour of every button and setting, no details only my house has context for ("movie night works like it always did"), no bold-label lists of my goals. Say what it does for me in one line and let the screenshot show the rest.
 
 ### Moves that read as AI even in my voice
 
@@ -118,7 +119,7 @@ What doesn't work is the teaser. "The GPU lesson nobody warned me about" tells y
 Quick checks before I ship:
 
 - **Cover up the body and read only the headers.** Could someone get the gist of the post? If a header is hiding the point, rewrite it so it says the point.
-- **Numbers and model names beat adjectives.** "Power: about 500W and $55 a month" beats "Power: The Uncomfortable Math."
+- **Numbers and model names beat adjectives in headers.** "Power: about 500W and $55 a month" beats "Power: The Uncomfortable Math." Only when the number is the point of the section; a spec for its own sake fails the friend test above.
 - **Sentence case.** "Buying a used Dell R730," not "Buying A Used Dell R730."
 
 H3s have their own rules:
@@ -307,7 +308,7 @@ What I don't copy from him, because my rules win:
 
 1. **Real frustration about real problems** - not manufactured outrage, genuine annoyance at bad UX
 2. **The guest test** - how tech decisions affect real people who don't have the app or know the setup (I live alone, so write about guests and past experience, not a current partner)
-3. **Specific numbers and specs** - CPU models, RAM amounts, response times, success rates
+3. **Specific numbers where they matter** - a cost, a response time, a success rate that answers the reader's question; never a spec read off the box
 4. **Architecture diagrams and system design** - thinks in systems, explains how pieces connect
 5. **Pop culture references** - casual, not forced
 6. **Acknowledges the absurdity** - "this workflow is absolutely barbaric for track-level music discovery"
