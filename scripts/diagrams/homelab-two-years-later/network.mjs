@@ -1,14 +1,14 @@
 export const alt =
-	'The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN for servers, the workstation and trusted devices; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.';
+	'The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN, which reaches everything; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.';
 
 const VLANS = [
-	['Default LAN', 'servers, workstation, trusted'],
+	['Default LAN', 'everything'],
 	['Guest', 'internet, DNS, speakers'],
 	['IoT', 'Home Assistant, DNS, music, internet'],
 	['Cameras', 'Frigate, Home Assistant, DNS'],
 ];
 
-/** The four VLANs as a list: name, subnet, what each can reach. */
+/** The four VLANs as a list: name and what each can reach. */
 function vlans(f, { x, y, w, stacked }) {
 	const rowH = stacked ? 40 : 30;
 	f.group({ x, y, w, h: 24 + VLANS.length * rowH, label: 'VLANs' });
@@ -21,7 +21,7 @@ function vlans(f, { x, y, w, stacked }) {
 }
 
 export const desktop = {
-	height: 690,
+	height: 710,
 	draw(f) {
 		const spine = [
 			{ y: 16, h: 50, label: 'Internet', icon: 'globe' },
@@ -100,7 +100,7 @@ export const desktop = {
 };
 
 export const phone = {
-	height: 1080,
+	height: 990,
 	draw(f) {
 		const spine = [
 			{ y: 16, h: 48, label: 'Internet', icon: 'globe' },

@@ -198,12 +198,12 @@ IoT devices are made by companies you've never heard of, run firmware that rarel
 
 VLANs create separate virtual networks that can't talk to each other unless I write a firewall rule allowing it. Here's what each one can reach:
 
-| Network                   | Can reach                                          | Blocked from      |
-| ------------------------- | -------------------------------------------------- | ----------------- |
-| Default LAN (192.168.0.x) | Everything                                         | -                 |
-| Guest (192.168.20.x)      | Internet, DNS, the speakers (for AirPlay and Cast) | Main LAN, cameras |
-| IoT (192.168.30.x)        | Home Assistant, DNS, my music server, the internet | Main LAN, guests  |
-| Cameras (192.168.40.x)    | Frigate, Home Assistant, DNS                       | Main LAN, IoT     |
+| Network     | Can reach                                          | Blocked from      |
+| ----------- | -------------------------------------------------- | ----------------- |
+| Default LAN | Everything                                         | -                 |
+| Guest       | Internet, DNS, the speakers (for AirPlay and Cast) | Main LAN, cameras |
+| IoT         | Home Assistant, DNS, my music server, the internet | Main LAN, guests  |
+| Cameras     | Frigate, Home Assistant, DNS                       | Main LAN, IoT     |
 
 A compromised smart plug on the IoT VLAN can't reach my NAS, and a guest can't scan my local network. The IoT VLAN still has internet access, because plenty of these devices stop working without their cloud.
 
@@ -213,7 +213,7 @@ My LED pixel art frame, [PixelPane](/blog/pixelpane-pixel-art-home-assistant/), 
 
 Here's how the network is structured:
 
-![The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN for servers, the workstation and trusted devices; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.](/images/blog/homelab-two-years-later/network.svg)
+![The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN, which reaches everything; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.](/images/blog/homelab-two-years-later/network.svg)
 
 ## What the 73 containers run
 

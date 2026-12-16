@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 // Public copy writes <NAS IP> or [Roku IP] instead.
 const root = resolve(import.meta.dirname, '..');
 
-const PRIVATE_IPV4 = /\b(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}\b/g;
+const PRIVATE_IPV4 =
+	/\b(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.(?:\d{1,3}\b|x\b|\*)/g;
 
 // A textbook CIDR example in an employer crosspost, not an address on Joe's network.
 const ALLOWED = new Set([
@@ -38,8 +39,11 @@ describe('public copy has no private network addresses', () => {
 
 	it('finds a LAN address when one is there', () => {
 		expect(
-			findPrivateAddresses(resolve(root, 'x.md'), 'mount 192.168.0.100:/data and 10.0.0.5'),
-		).toEqual(['x.md: 192.168.0.100', 'x.md: 10.0.0.5']);
+			findPrivateAddresses(
+				resolve(root, 'x.md'),
+				'mount 192.168.0.100:/data and 10.0.0.5 on 192.168.30.x',
+			),
+		).toEqual(['x.md: 192.168.0.100', 'x.md: 10.0.0.5', 'x.md: 192.168.30.x']);
 		expect(
 			findPrivateAddresses(resolve(root, 'x.md'), 'localhost 127.0.0.1, any 0.0.0.0, v1.2.3.4'),
 		).toEqual([]);
