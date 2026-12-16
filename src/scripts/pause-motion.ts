@@ -23,6 +23,19 @@ export function isMotionPaused(): boolean {
 	return document.documentElement.classList.contains(PAUSED_CLASS);
 }
 
+/** Paused because the browser measured slow, not by the viewer's button */
+export function isPausedOnlyForSlowness(): boolean {
+	try {
+		return (
+			isMotionPaused() &&
+			localStorage.getItem(PAUSED_STORAGE_KEY) !== '1' &&
+			sessionStorage.getItem(SLOW_STORAGE_KEY) === '1'
+		);
+	} catch {
+		return false;
+	}
+}
+
 function rememberPaused(paused: boolean): void {
 	// Browser storage can be blocked (private windows, site data off); the pause
 	// still works on this page, it just isn't remembered

@@ -66,7 +66,19 @@ export function watchFrameRate(): void {
 		started = 0;
 	};
 	document.addEventListener('visibilitychange', restart);
+	// Only a window in front is sampled: Firefox slows frames in a window behind others
+	// without hiding the page, and a fast Mac opened in the background was flagged slow,
+	// which stopped every post's header video for the session (2026-12-16)
+	const start = () => {
+		if (document.hasFocus()) requestAnimationFrame(tick);
+		else addEventListener('focus', start, { once: true });
+	};
 	const tick = (now: number) => {
+		if (!document.hasFocus()) {
+			restart();
+			start();
+			return;
+		}
 		if (last) gaps.push(now - last);
 		else started = now;
 		last = now;
@@ -77,7 +89,6 @@ export function watchFrameRate(): void {
 		document.removeEventListener('visibilitychange', restart);
 		if (!isMotionPaused() && isSlowFrameRate(gaps)) pauseForSlowness();
 	};
-	const start = () => requestAnimationFrame(tick);
 	// Loading itself drops frames on every machine, so the sample starts once it's done
 	if (document.readyState === 'complete') start();
 	else window.addEventListener('load', start, { once: true });

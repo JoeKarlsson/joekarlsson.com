@@ -57,6 +57,16 @@ describe('watchFrameRate', () => {
 		expect(sessionStorage.getItem(SLOW_STORAGE_KEY)).toBeNull();
 	});
 
+	it("doesn't judge a window that isn't in front, where Firefox slows frames", async () => {
+		vi.spyOn(document, 'hasFocus').mockReturnValue(false);
+		runFrames(120);
+		watchFrameRate();
+		await new Promise((resolve) => setTimeout(resolve, 50));
+		expect(document.documentElement.classList).not.toContain(PAUSED_CLASS);
+		expect(sessionStorage.getItem(SLOW_STORAGE_KEY)).toBeNull();
+		vi.restoreAllMocks();
+	});
+
 	it('leaves motion alone in a browser driven by automation, however slow', async () => {
 		vi.stubGlobal('navigator', { ...navigator, webdriver: true });
 		runFrames(120);

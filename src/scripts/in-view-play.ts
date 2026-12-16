@@ -11,18 +11,24 @@
 import { HOVER_CONTROLS } from './clip-controls-on-hover';
 import { mostlyInView } from './filter-animations';
 import { DESKTOP_EMBED_QUERY } from './load-desktop-embeds';
-import { MOTION_RESUMED_EVENT, isMotionPaused } from './pause-motion';
+import { MOTION_RESUMED_EVENT, isMotionPaused, isPausedOnlyForSlowness } from './pause-motion';
 import { connectionHints, mayBoil } from '../utils/paper-hero-motion';
 
 // A clip marked data-phone-still (a post's montage loops) only autoplays where a paper
 // hero may boil: a wide screen, motion allowed, no Save-Data, no 2g/3g. Everywhere else
 // its poster, a still from the clip, is what shows; the controls still play it on request.
 const wideScreen = matchMedia(DESKTOP_EMBED_QUERY);
+// A post's header video always plays on desktop (Joe, 2026-12-16): the slow-browser pause
+// is for the boiling decoration, so only the Pause motion button holds it still there
+function motionHolds(video: HTMLVideoElement): boolean {
+	if (!isMotionPaused()) return false;
+	return !(video.closest('.masthead-picture') && wideScreen.matches && isPausedOnlyForSlowness());
+}
 function mayAutoplay(video: HTMLVideoElement): boolean {
 	if (!video.hasAttribute('data-phone-still')) return true;
 	return mayBoil({
 		reducedMotion: false,
-		motionPaused: isMotionPaused(),
+		motionPaused: motionHolds(video),
 		wideScreen: wideScreen.matches,
 		...connectionHints(),
 	});
@@ -65,7 +71,7 @@ if (videos.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matc
 	};
 	const onScreen = new Set<HTMLVideoElement>();
 	const play = (video: HTMLVideoElement) => {
-		if (!pausedByViewer.has(video) && !isMotionPaused() && mayAutoplay(video))
+		if (!pausedByViewer.has(video) && !motionHolds(video) && mayAutoplay(video))
 			video.play().catch(() => {}); // rejects when autoplay is blocked (iOS Low Power Mode) or a pause() cuts in; the frame stays still
 	};
 	const autoPause = (video: HTMLVideoElement) => {

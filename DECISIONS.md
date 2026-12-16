@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-16: A post's header video always autoplays on desktop; on phones, or a browser too slow to run it, it shows its still. The slow-browser pause no longer stops a desktop header video (only the Pause motion button does), and the slow check measures only a window in front. Joe: "I want them to definitely autoplay on desktop for sure. Mobile, they don't have to"; "On mobile, we can just default to the still image"; "Or if there's like performance issues and it's too slow".
 - 2026-12-16: The phone budget's autoplaying-clips limit goes from 25 to 30 so /work can keep Art Projector's moving card (26 clips), over keeping that card a still; raised without an iPhone load of /work first. Joe: "Yeah, raise the limit".
 - 2026-12-15: Dune: Part Three's crosses comparison pairs the trailer's hillside of X-shaped crucifixions with Evangelion's cross, not the hazy cross-shaped doorway, and calls them crucifixions, not crosses. Joe: "You need to find a better cross image from Dune 3. That one is terrible"; "the crucifixion on X is different than a biblical cross"; "Don't use the doorway though. Use the crucifixions".
 - 2026-12-15: A clip's caption says what the clip actually shows, checked frame by frame: the Scytale teaser loop is Chani and Scytale talking, not Chani's face changing. Joe: "It's just a conversation between Chani and Sitale".
