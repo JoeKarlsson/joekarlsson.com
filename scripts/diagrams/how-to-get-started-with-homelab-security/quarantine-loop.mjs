@@ -1,5 +1,5 @@
 export const alt =
-	'The quarantine loop. A device touches the OpenCanary tripwire, a fake backup NAS. Alertmanager pages me, and Home Assistant pushes the alert to my phone with a Quarantine button. I tap it and confirm with Face ID, and Home Assistant calls a short responder script, which asks UniFi to move that device onto the Quarantine network, where it can reach DNS and nothing else. A Release button on the next push puts it back.';
+	'The quarantine loop. A device touches the OpenCanary tripwire, a fake backup NAS. Wazuh flags the touch and hands it to a short responder script, which asks UniFi to move that device onto the Quarantine network, where it can reach DNS and nothing else. No one has to be awake for that part. Then Home Assistant pushes it to my phone, and a Release button puts the device back if it was a false alarm.';
 
 export const desktop = {
 	height: 520,
@@ -25,10 +25,10 @@ export const desktop = {
 			y: 40,
 			w: 180,
 			h: 84,
-			kind: 'pink',
-			label: 'Alertmanager',
-			sub: 'pages me',
-			icon: 'bell',
+			kind: 'chalk',
+			label: 'Wazuh',
+			sub: 'flags the touch',
+			icon: 'radar',
 			size: 15,
 			stack: true,
 		});
@@ -41,10 +41,10 @@ export const desktop = {
 			y: 40,
 			w: 180,
 			h: 84,
-			kind: 'chalk',
-			label: 'Home Assistant',
-			sub: 'push to my phone',
-			logo: 'homeassistant',
+			kind: 'pink',
+			label: 'Responder',
+			sub: 'short Python script',
+			logo: 'python',
 			size: 15,
 			stack: true,
 		});
@@ -57,39 +57,6 @@ export const desktop = {
 			y: 180,
 			w: 180,
 			h: 84,
-			kind: 'outline',
-			label: 'Your phone',
-			sub: 'tap, then Face ID',
-			icon: 'smartphone',
-			size: 15,
-			stack: true,
-		});
-		f.arrow([
-			[530, 268],
-			[530, 316],
-		]);
-		f.note(520, 297, 'via Home Assistant', { anchor: 'end', size: 13 });
-		f.box({
-			x: 440,
-			y: 320,
-			w: 180,
-			h: 84,
-			kind: 'pink',
-			label: 'Responder',
-			sub: 'short Python script',
-			logo: 'python',
-			size: 15,
-			stack: true,
-		});
-		f.arrow([
-			[436, 362],
-			[414, 362],
-		]);
-		f.box({
-			x: 230,
-			y: 320,
-			w: 180,
-			h: 84,
 			kind: 'chalk',
 			label: 'UniFi',
 			sub: 'moves that device',
@@ -98,12 +65,12 @@ export const desktop = {
 			stack: true,
 		});
 		f.arrow([
-			[226, 362],
-			[204, 362],
+			[436, 222],
+			[414, 222],
 		]);
 		f.box({
-			x: 20,
-			y: 320,
+			x: 230,
+			y: 180,
 			w: 180,
 			h: 84,
 			kind: 'dashed',
@@ -113,10 +80,43 @@ export const desktop = {
 			size: 15,
 			stack: true,
 		});
-		f.handwrite(250, 452, 'A Release button on the next push', {
-			arrow: [[244, 446], [150, 412], -18],
+		f.arrow([
+			[320, 268],
+			[320, 316],
+		]);
+		f.note(330, 297, 'then', { size: 13 });
+		f.box({
+			x: 230,
+			y: 320,
+			w: 180,
+			h: 84,
+			kind: 'chalk',
+			label: 'Home Assistant',
+			sub: 'push to my phone',
+			logo: 'homeassistant',
+			size: 15,
+			stack: true,
 		});
-		f.handwrite(250, 476, 'puts it back.');
+		f.arrow([
+			[414, 362],
+			[436, 362],
+		]);
+		f.box({
+			x: 440,
+			y: 320,
+			w: 180,
+			h: 84,
+			kind: 'outline',
+			label: 'Your phone',
+			sub: 'Release if wrong',
+			icon: 'smartphone',
+			size: 15,
+			stack: true,
+		});
+		f.handwrite(20, 452, 'Nobody has to be awake', {
+			arrow: [[120, 432], [226, 250], -18],
+		});
+		f.handwrite(20, 476, 'until the push.');
 	},
 };
 
@@ -125,12 +125,12 @@ export const phone = {
 	draw(f) {
 		const steps = [
 			['OpenCanary', 'a device touches it', 'bird', 'chalk', false],
-			['Alertmanager', 'pages me', 'bell', 'pink', false],
-			['Home Assistant', 'push to my phone', 'homeassistant', 'chalk', true],
-			['Your phone', 'tap, then Face ID', 'smartphone', 'outline', false],
+			['Wazuh', 'flags the touch', 'radar', 'chalk', false],
 			['Responder', 'short Python script', 'python', 'pink', true],
 			['UniFi', 'moves that device', 'ubiquiti', 'chalk', true],
 			['Quarantine', 'reaches DNS only', 'shield-alert', 'dashed', false],
+			['Home Assistant', 'push to my phone', 'homeassistant', 'chalk', true],
+			['Your phone', 'Release if wrong', 'smartphone', 'outline', false],
 		];
 		steps.forEach(([label, sub, mark, kind, isLogo], i) => {
 			const y = 30 + i * 108;
@@ -151,8 +151,8 @@ export const phone = {
 					[180, y + 104],
 				]);
 		});
-		f.note(190, 30 + 3 * 108 + 94, 'via Home Assistant', { size: 14 });
-		f.handwrite(20, 800, 'A Release button on the next', { arrow: [[282, 790], [300, 756], -16] });
-		f.handwrite(20, 824, 'push puts it back.');
+		f.note(190, 30 + 4 * 108 + 94, 'then', { size: 14 });
+		f.handwrite(20, 800, 'Nobody has to be awake');
+		f.handwrite(20, 824, 'until the push.');
 	},
 };

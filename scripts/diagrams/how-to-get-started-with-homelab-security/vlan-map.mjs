@@ -1,5 +1,5 @@
 export const alt =
-	'My home networks and what each one can reach. The main network holds the servers, computers, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until I tap the button, and anything on it can reach DNS only.';
+	'My home networks and what each one can reach. The main network holds the servers, computers, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until a device trips the alarm, and anything on it can reach DNS only.';
 
 const NETS = [
 	{
@@ -34,7 +34,7 @@ const NETS = [
 	{
 		name: 'Quarantine',
 		device: 'Empty',
-		sub: 'until I tap',
+		sub: 'until an alarm',
 		icon: 'shield-alert',
 		reach: ['DNS only'],
 		dashed: true,

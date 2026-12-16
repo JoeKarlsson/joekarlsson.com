@@ -2,12 +2,14 @@
 title: 'How to get started with homelab security in 2027'
 seoTitle: 'Homelab Security for Beginners: 2027 Guide'
 date: 2026-12-09T15:01:00Z
+updatedDate: 2026-12-16
+updateNote: 'My quarantine is automatic now: a device that touches the tripwire gets cut off on its own, and I release it from my phone if it was a false alarm.'
 slug: 'how-to-get-started-with-homelab-security'
-description: 'Homelab security for beginners, in five steps: phone alerts, VLANs, vulnerability scans, traffic inspection and a one-tap quarantine. A Claude prompt for each.'
+description: 'Homelab security for beginners, in five steps: phone alerts, VLANs, vulnerability scans, traffic inspection and an automatic quarantine. A Claude prompt for each.'
 heroVideo: '/images/blog/how-to-get-started-with-homelab-security/archival-6085bfb3.mp4'
 categories: ['Homelab']
 lane: 'story'
-tldr: "Start with alerts, not security tools: an uptime checker that reaches your phone. Then put your gadgets on their own VLAN, scan what you expose, turn on your router's IPS, and set one tripwire. My version ends in a push with a Face ID Quarantine button that moves a misbehaving device onto an empty network."
+tldr: "Start with alerts, not security tools: an uptime checker that reaches your phone. Then put your gadgets on their own VLAN, scan what you expose, turn on your router's IPS, and set one tripwire. My version moves a misbehaving device onto an empty network on its own, and a push lets me release it if it was a false alarm."
 faq:
   - question: 'What should I set up first for homelab security?'
     answer: 'Alerts that reach your phone, before any security tool. Every scanner, IDS or tripwire you add later needs somewhere to send what it finds, and a finding nobody sees does nothing.'
@@ -25,7 +27,7 @@ heroImage: '/images/blog/how-to-get-started-with-homelab-security/thumb-8f47e84a
 heroAlt: 'A night watchman in a cap walks under a wall clock and checks his wristwatch'
 ---
 
-I can't keep everything in my homelab patched. What I can do is find out fast when something goes wrong. When a device on my network acts strange, my phone tells me, and one tap quarantines it.
+I can't keep everything in my homelab patched. What I can do is find out fast when something goes wrong. When a device on my network pokes at something it shouldn't, it gets quarantined on its own and my phone tells me. If it was a false alarm, one tap lets it back.
 
 This homelab security guide builds that in five steps, starting with alerts. It works on one mini PC as well as a rack ([no homelab yet? start here](/blog/how-to-get-started-building-a-homelab-server/)). Each step has a beginner version, the version I run, and a prompt you can paste into Claude to help you set it up. Stop at any step and you're still better off than before.
 
@@ -47,23 +49,23 @@ Three things:
 
 - **See it.** Notice weird activity, and devices I don't expect.
 - **Hear about it.** Right away, somewhere I actually look.
-- **Cut it off.** Move a device somewhere it can't hurt anything, with me making the call.
+- **Cut it off.** Move a device somewhere it can't hurt anything, even while I'm asleep, and undo it from my phone.
 
 Here's how the whole setup fits together. Don't worry about the names yet; each step below adds one piece.
 
-![How my homelab security setup connects, in three columns. What watches: Wazuh agents on the servers, the router logs and IPS, Suricata reading a copy of the traffic, OpenCanary as a fake NAS tripwire, health checks (Prometheus, Loki, Gatus, Healthchecks) and scanners (nuclei, Trivy, testssl). Where it collects: the agents, router and Suricata feed Wazuh; the tripwire and health checks feed Alertmanager; the scanners feed a daily report. What happens: CrowdSec bans scanners it sees in the reverse proxy’s logs, and attackers Wazuh flags; Alertmanager emails me and has Home Assistant push to my phone, where a tripwire alert carries a Quarantine button that moves the device onto an empty network through UniFi; the daily report lands in email.](/images/blog/how-to-get-started-with-homelab-security/setup-map.svg)
+![How my homelab security setup connects, in three columns. What watches: Wazuh agents on the servers, the router logs and IPS, Suricata reading a copy of the traffic, OpenCanary as a fake NAS tripwire, health checks (Prometheus, Loki, Gatus, Healthchecks) and scanners (nuclei, Trivy, testssl). Where it collects: the agents, router and Suricata feed Wazuh; the tripwire and health checks feed Alertmanager; the scanners feed a daily report. What happens: CrowdSec bans scanners it sees in the reverse proxy’s logs, and attackers Wazuh flags; Alertmanager emails me and has Home Assistant push to my phone, and a device that touches the tripwire is moved onto an empty network through UniFi on its own, with a Release button on the push; the daily report lands in email.](/images/blog/how-to-get-started-with-homelab-security/setup-map.svg)
 
-| Tool                                                                                                         | What it does                                             | Step | Free?  |
-| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ---- | ------ |
-| [Uptime Kuma](https://github.com/louislam/uptime-kuma) or [Gatus](https://github.com/TwiN/gatus)             | Checks that each service answers                         | 1    | Yes    |
-| [Home Assistant](https://www.home-assistant.io/)                                                             | Sends the push to your phone, runs the Quarantine button | 1, 5 | Yes    |
-| Your router ([UniFi](https://ui.com/), [OPNsense](https://opnsense.org/), [OpenWrt](https://openwrt.org/))   | VLANs, firewall rules, intrusion prevention              | 2, 4 | Mostly |
-| [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) or [Pi-hole](https://pi-hole.net/)                | Your own DNS, so you see what every device looks up      | 2    | Yes    |
-| [nmap](https://nmap.org/), [nuclei](https://github.com/projectdiscovery/nuclei), [Trivy](https://trivy.dev/) | Scan for open ports and known holes                      | 3    | Yes    |
-| [Suricata](https://suricata.io/)                                                                             | Reads network traffic, flags attacks                     | 4    | Yes    |
-| [Wazuh](https://wazuh.com/)                                                                                  | Collects the security alerts, decides what's serious     | 4    | Yes    |
-| [CrowdSec](https://www.crowdsec.net/)                                                                        | Bans scanners hitting your public sites                  | 4    | Yes    |
-| [Canarytokens](https://canarytokens.org/) or [OpenCanary](https://github.com/thinkst/opencanary)             | A tripwire nothing legitimate touches                    | 5    | Yes    |
+| Tool                                                                                                         | What it does                                          | Step | Free?  |
+| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ---- | ------ |
+| [Uptime Kuma](https://github.com/louislam/uptime-kuma) or [Gatus](https://github.com/TwiN/gatus)             | Checks that each service answers                      | 1    | Yes    |
+| [Home Assistant](https://www.home-assistant.io/)                                                             | Sends the push to your phone, runs the Release button | 1, 5 | Yes    |
+| Your router ([UniFi](https://ui.com/), [OPNsense](https://opnsense.org/), [OpenWrt](https://openwrt.org/))   | VLANs, firewall rules, intrusion prevention           | 2, 4 | Mostly |
+| [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) or [Pi-hole](https://pi-hole.net/)                | Your own DNS, so you see what every device looks up   | 2    | Yes    |
+| [nmap](https://nmap.org/), [nuclei](https://github.com/projectdiscovery/nuclei), [Trivy](https://trivy.dev/) | Scan for open ports and known holes                   | 3    | Yes    |
+| [Suricata](https://suricata.io/)                                                                             | Reads network traffic, flags attacks                  | 4    | Yes    |
+| [Wazuh](https://wazuh.com/)                                                                                  | Collects the security alerts, decides what's serious  | 4    | Yes    |
+| [CrowdSec](https://www.crowdsec.net/)                                                                        | Bans scanners hitting your public sites               | 4    | Yes    |
+| [Canarytokens](https://canarytokens.org/) or [OpenCanary](https://github.com/thinkst/opencanary)             | A tripwire nothing legitimate touches                 | 5    | Yes    |
 
 One assumption before step 1: the front door is shut. Nothing port-forwarded that doesn't need to be. Remote access goes over [Tailscale](https://tailscale.com/), [WireGuard](https://www.wireguard.com/) or a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/). All my public sites go through one tunnel, so my router has zero open ports. If yours has a pile of forwards, close them tonight. Tunnels pile up too: [my audit found two old ones going around my proxy](/blog/homelab-security-audit/#1-what-can-reach-my-homelab-from-the-internet).
 
@@ -101,7 +103,7 @@ A VLAN is a separate network on the same hardware, with firewall rules between t
 
 [OPNsense](https://opnsense.org/), [pfSense](https://www.pfsense.org/) and [OpenWrt](https://openwrt.org/) all do VLANs for free on hardware you might already own. No VLANs on your router? Put the gadgets on a guest Wi-Fi network. It's cruder, but they still can't reach your other devices.
 
-![My home networks and what each one can reach. The main network holds the servers, computers, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until I tap the button, and anything on it can reach DNS only.](/images/blog/how-to-get-started-with-homelab-security/vlan-map.svg)
+![My home networks and what each one can reach. The main network holds the servers, computers, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until a device trips the alarm, and anything on it can reach DNS only.](/images/blog/how-to-get-started-with-homelab-security/vlan-map.svg)
 
 I use UniFi. I put the gadgets on an IoT network, wrote the firewall rules, then tested them from a device on the IoT network: can I reach the servers? You shouldn't be able to.
 
@@ -174,7 +176,7 @@ which rule sets to enable, and how to send its alerts to [Wazuh / email /
 Home Assistant]. Ask before running or changing anything.
 ```
 
-## Step 5: Add a tripwire and a quarantine button
+## Step 5: Add a tripwire and an automatic quarantine
 
 ![A mining foreman in a helmet lamp and breathing gear holds up a small cage with a canary in it.](/images/blog/how-to-get-started-with-homelab-security/miners-canary.webp 'margin: A canary for detecting carbon monoxide, 1928. George McCaa, US Bureau of Mines; Wikimedia Commons, public domain.')
 
@@ -184,32 +186,34 @@ A tripwire is something nothing legitimate ever touches. If anything touches it,
 
 **Mine** is [OpenCanary](https://github.com/thinkst/opencanary) posing as a backup NAS, with tempting file names, a login page, and SSH that never lets anyone in. It sits on the main network and the IoT network, since the gadgets are the likeliest thing to get hacked.
 
-![The quarantine loop. A device touches the OpenCanary tripwire, a fake backup NAS. Alertmanager pages me, and Home Assistant pushes the alert to my phone with a Quarantine button. I tap it and confirm with Face ID, and Home Assistant calls a short responder script, which asks UniFi to move that device onto the Quarantine network, where it can reach DNS and nothing else. A Release button on the next push puts it back.](/images/blog/how-to-get-started-with-homelab-security/quarantine-loop.svg)
+![The quarantine loop. A device touches the OpenCanary tripwire, a fake backup NAS. Wazuh flags the touch and hands it to a short responder script, which asks UniFi to move that device onto the Quarantine network, where it can reach DNS and nothing else. No one has to be awake for that part. Then Home Assistant pushes it to my phone, and a Release button puts the device back if it was a false alarm.](/images/blog/how-to-get-started-with-homelab-security/quarantine-loop.svg)
 
 Here's how mine ends an alert:
 
 - **From the internet:** Wazuh flags the attacker, and [CrowdSec](https://www.crowdsec.net/) bans the address for four hours. No button; it happens on its own.
-- **From inside the house:** my phone gets a push with a Quarantine button that needs Face ID. One tap moves the device onto the empty Quarantine network from step 2. It can still look things up, so I see what it tries to reach, and it can reach nothing else. A Release button puts it back.
+- **From inside the house:** the device moves onto the empty Quarantine network from step 2 on its own, and then my phone gets a push. It can still look things up, so I see what it tries to reach, and it can reach nothing else. If it was a false alarm, a Release button on the push puts it back.
 
 ![Paper collage on pink: an old TV rocks as if acting up, a candlestick telephone rises beside it, a finger taps the phone, and a glass cloche drops over the TV, which keeps rocking inside. YOUR CALL.](/images/blog/how-to-get-started-with-homelab-security/your-call.svg)
 
 ![An iPhone lock-screen notification from Home Assistant: a Telnet connection touched the decoy, and the device that touched it should be treated as compromised. Held down, it offers Details, Silence 1hr, a red Quarantine button and It was me. The decoy's name and the device's address are blacked out.](/images/blog/how-to-get-started-with-homelab-security/quarantine-push.webp)
 
-_The real push, from a test where I touched the tripwire from my own laptop. I blacked out the decoy's name and my laptop's address._
+_My own laptops and phone still get this push and wait for my tap, since quarantining my phone would cut off the Wi-Fi I'd release it over. This one is from a test where I touched the tripwire from my laptop. I blacked out the decoy's name and my laptop's address._
 
-I stay in the loop on purpose. An automatic quarantine that guesses wrong turns off your cameras or your lights. I tested it on my own laptop: tap Quarantine, the laptop drops off Wi-Fi, comes back on the Quarantine network and can't load a website. Tap Release and it's back within a minute.
+I started with a button I had to tap before anything moved, because I was still tuning it and an automatic quarantine that guesses wrong turns off your cameras or your lights. But I'm not always awake, home or on the VPN when an alert comes in. After a week with no false alarms, I switched it to quarantine first and let me undo it from my phone.
+
+I tested the move and the release on my own laptop: it drops off Wi-Fi, comes back on the Quarantine network and can't load a website. Tap Release and it's back within a minute.
 
 You don't need an automation platform for this. The open-source ones I looked at, Shuffle and Tracecat, wanted 8 to 16 GB of RAM to do two jobs, so mine is a short Python script that calls tools I already run.
 
 **Prompt: build a tripwire and a quarantine button**
 
 ```text
-I want a tripwire on my home network and a one-tap quarantine on my phone.
+I want a tripwire on my home network that quarantines whatever touches it.
 I run [Home Assistant / router model / Wazuh or not]. Help me: (1) set up
 OpenCanary in Docker posing as a NAS, alerting me when anything touches it;
-(2) a Home Assistant notification with a Quarantine button that moves the
-device onto my empty quarantine VLAN through my router's API, and a Release
-button that undoes it. Show every config before I apply it, and ask before
+(2) a script that moves any device that touches it onto my empty quarantine
+VLAN through my router's API, then a Home Assistant notification with a
+Release button that undoes it. Show every config before I apply it, and ask before
 running anything.
 ```
 

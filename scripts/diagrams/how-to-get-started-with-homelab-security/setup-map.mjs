@@ -1,5 +1,5 @@
 export const alt =
-	'How my homelab security setup connects, in three columns. What watches: Wazuh agents on the servers, the router logs and IPS, Suricata reading a copy of the traffic, OpenCanary as a fake NAS tripwire, health checks (Prometheus, Loki, Gatus, Healthchecks) and scanners (nuclei, Trivy, testssl). Where it collects: the agents, router and Suricata feed Wazuh; the tripwire and health checks feed Alertmanager; the scanners feed a daily report. What happens: CrowdSec bans scanners it sees in the reverse proxy’s logs, and attackers Wazuh flags; Alertmanager emails me and has Home Assistant push to my phone, where a tripwire alert carries a Quarantine button that moves the device onto an empty network through UniFi; the daily report lands in email.';
+	'How my homelab security setup connects, in three columns. What watches: Wazuh agents on the servers, the router logs and IPS, Suricata reading a copy of the traffic, OpenCanary as a fake NAS tripwire, health checks (Prometheus, Loki, Gatus, Healthchecks) and scanners (nuclei, Trivy, testssl). Where it collects: the agents, router and Suricata feed Wazuh; the tripwire and health checks feed Alertmanager; the scanners feed a daily report. What happens: CrowdSec bans scanners it sees in the reverse proxy’s logs, and attackers Wazuh flags; Alertmanager emails me and has Home Assistant push to my phone, and a device that touches the tripwire is moved onto an empty network through UniFi on its own, with a Release button on the push; the daily report lands in email.';
 
 const H = 84;
 const GAP = 16;
@@ -69,7 +69,7 @@ export const desktop = {
 			rowY(1) + 20,
 			H + 24,
 			'Quarantine',
-			['UniFi moves the', 'device when I tap'],
+			['UniFi moves the', 'device on its own'],
 			'shield-alert',
 		);
 		part(f, 2, rowY(3), H, 'Home Assistant', 'push to my phone', 'homeassistant');
@@ -174,7 +174,7 @@ export const phone = {
 		const outcomes = [
 			['CrowdSec bans scanners', 'from Wazuh + proxy logs', { logo: 'crowdsec' }],
 			['Home Assistant push', 'from Alertmanager', { logo: 'homeassistant' }],
-			['Tap: UniFi quarantines', 'from the push', { icon: 'shield-alert' }],
+			['UniFi quarantines', 'Release from the push', { icon: 'shield-alert' }],
 			['Email', 'Alertmanager + daily report', { icon: 'mail' }],
 		];
 		outcomes.forEach(([label, sub, mark], i) =>
