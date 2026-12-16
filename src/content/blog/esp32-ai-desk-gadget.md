@@ -99,7 +99,7 @@ Both are fine, though. If you trust Meta, Muse on this board is the easy path. I
 
 ## Custom faces
 
-The part I enjoy most is that I can make it look like mine. A friend said the round board looked like the Dragon Radar from Dragon Ball, and I couldn't get it out of my head, so I made it one. (Shout out to Jake. You were totally right.)
+A friend said the round board looked like the Dragon Radar from Dragon Ball, and I couldn't get it out of my head, so I made it one. (Shout out to Jake. You were totally right.)
 
 <figure>
 <video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/radar-thinking-poster.webp" width="720" height="720" src="/images/blog/esp32-ai-desk-gadget/radar-thinking.mp4" aria-label="The radar face on the board in my hand while Hermes thinks: orange blips glow and drift over a green grid with the word Thinking"></video>
