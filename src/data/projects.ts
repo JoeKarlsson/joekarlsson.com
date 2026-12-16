@@ -301,9 +301,9 @@ export const projects: Project[] = curlEveryString(
 					'A Roku app that turns a cheap projector into an ambient light: fish, moon jellies and embers floating on black, run from the remote or Home Assistant.',
 				introHeading: 'Artist statement',
 				intro: [
-					"I'm obsessed with lighting and mood as an underrated design element, and light is a precious commodity in Minnesota in mid-December. I wanted something I could plug in anywhere, in any room I'm in or at a party, and get instant vibes and moods that I have total control over. So I wrote Art Projector, a Roku app that runs on the projector itself.",
-					'It plays real footage on black: koi, goldfish and a betta fish swimming, moon jellies, embers, lightning in a jet black sky. With barely any edges around them, they float on the wall, and the whole wall becomes the scene as opposed to being contained within a box. None of it is AI video.',
+					"I'm obsessed with lighting and mood as an underrated design element, and light is a precious commodity in Minnesota in mid-December. I wanted something I could plug in anywhere, in any room I'm in or at a party, and get instant vibes and moods that I have total control over. So I wrote Art Projector.",
 					"In my office it just runs. I don't even have to think about it anymore.",
+					'It plays real footage on black: koi, goldfish and a betta fish swimming, moon jellies, embers, lightning in a jet black sky. None of it is AI video. With barely any edges around them, they float on the wall, and the whole wall becomes the scene as opposed to being contained within a box.',
 				],
 				made: {
 					text: [
