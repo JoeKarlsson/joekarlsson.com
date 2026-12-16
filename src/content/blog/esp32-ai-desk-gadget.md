@@ -38,7 +38,7 @@ Meta started selling the [Muse Charm](https://about.fb.com/news/2026/12/meet-mus
 <video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/esp32-ai-desk-gadget/demo-cover-d2609f7a.webp" width="720" height="1280" src="/images/blog/esp32-ai-desk-gadget/demo.mp4" aria-label="Me holding the round board with its green radar face, asking what lights are on in the house, and it answering that the office and upstairs lights are on">
   <track kind="captions" srclang="en" label="English" src="/images/blog/esp32-ai-desk-gadget/demo.vtt" />
 </video>
-<figcaption>I ask which lights are on, and it answers out loud. Unmute to hear it.</figcaption>
+<figcaption>I ask which lights are on, and it answers out loud. Turn the sound on to hear it.</figcaption>
 </figure>
 
 My ESP32 AI desk gadget is a [Waveshare ESP32-S3-Touch-AMOLED-1.75C](https://www.amazon.com/dp/B0GGY19TF9), a round ESP32 board with a touch screen and two microphones. Flash Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) onto it (Muse is the AI agent in Meta's apps) and it's a Muse gadget. Flash the community [Hermes Gadget](https://github.com/Adolanium/hermes-gadget-sdk) firmware and it talks to [Hermes Agent](https://github.com/NousResearch/hermes-agent), the open-source agent from Nous Research, running on my homelab with models I pick, my MCP servers and [Home Assistant](/blog/how-to-get-started-with-home-assistant/).
