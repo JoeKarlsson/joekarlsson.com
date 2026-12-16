@@ -71,7 +71,7 @@ If your projector runs Android TV or Google TV, this is all easier. You can inst
 
 ## Footage that floats on black
 
-What I found works best for ambient video is footage on a black background. Most of mine are koi, goldfish and a betta fish swimming against black, moon jellies, embers, and lightning in a jet black sky. A projector [shows black by sending no light](https://wtamu.edu/~cbaird/sq/2015/06/16/how-do-projectors-project-the-color-black/ 'cite: Christopher S. Baird, West Texas A&M University') to that spot, so a black background almost disappears and you barely see the edges of the picture. The fish just float on the wall. It feels like the whole wall becomes the scene, instead of something stuck in a box. I tried a NASA clip of the sun that filled the frame, and on the wall it was a glowing rectangle.
+What I found works best for ambient video is footage on a black background. Most of mine are koi, goldfish and a betta fish swimming against black, moon jellies, embers, and lightning in a jet black sky. A projector [shows black by sending as little light as it can](https://wtamu.edu/~cbaird/sq/2015/06/16/how-do-projectors-project-the-color-black/ 'cite: Christopher S. Baird, West Texas A&M University') to that spot, so a black background almost disappears and you barely see the edges of the picture. The fish just float on the wall. It feels like the whole wall becomes the scene, instead of something stuck in a box. I tried a NASA clip of the sun that filled the frame, and on the wall it was a glowing rectangle.
 
 ![Two stills from my loops side by side: on the left, a paint swirl that fills the whole frame with color; on the right, moon jellies on pure black](/images/blog/roku-ambient-projector/fills-frame-vs-floats-on-black.webp)
 
