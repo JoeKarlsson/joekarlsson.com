@@ -16,7 +16,9 @@ faq:
   - question: 'Why do videos with black backgrounds look best on a projector?'
     answer: "A projector can't project black. It shows black by sending as little light as it can to that spot, so anything on a black background looks like it's sitting on your wall or ceiling, with no glowing rectangle around it. Footage that fills the frame looks like a TV screen instead."
   - question: "Can I replace Roku's Aquatic Life screensaver?"
-    answer: "Art Projector can be set as the Roku screensaver and plays whatever loops you give it, fish included. Roku's free Aquatic Life screensaver went away on December 1, 2026, and some of the replacements in the Channel Store are paid."
+    answer: "Yes. Art Projector can be set as the Roku screensaver and plays whatever loops you give it, fish included. Roku's free Aquatic Life screensaver went away on December 1, 2026, and some of the replacements in the Channel Store are paid."
+  - question: 'How do I control a Roku projector from Home Assistant?'
+    answer: "Use Roku's External Control Protocol (ECP), plain HTTP on port 8060 on your local network. A rest_command in Home Assistant POSTs one request per command, like launching the app or picking a loop, and an automation can run it at sunset."
 heroVideo: '/images/blog/roku-ambient-projector/ceiling-jellies.mp4'
 ---
 
@@ -158,7 +160,7 @@ Read the app's README for the ECP parameters; never put a raw : or / in
 the query.
 ```
 
-Build the same idea for Android TV or Google TV:
+Build the same idea for Android TV or Google TV (I haven't built this one):
 
 ```text
 I have a [projector] running [Android TV / Google TV]. Build an Android TV
