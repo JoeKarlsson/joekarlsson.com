@@ -14,9 +14,9 @@ faq:
   - question: 'Can you sideload apps on a Roku?'
     answer: "Yes, one at a time. Turn on developer mode with a key sequence on the remote, set a password, and upload a zipped app from your browser or a script. A new upload replaces the last one, and it doesn't go through the Roku Channel Store."
   - question: 'Why do videos with black backgrounds look best on a projector?'
-    answer: "A projector can't project black. It shows black by not sending light to that spot, so anything on a black background looks like it's sitting on your wall or ceiling, with no glowing rectangle around it. Footage that fills the frame looks like a TV screen instead."
+    answer: "A projector can't project black. It shows black by sending as little light as it can to that spot, so anything on a black background looks like it's sitting on your wall or ceiling, with no glowing rectangle around it. Footage that fills the frame looks like a TV screen instead."
   - question: "Can I replace Roku's Aquatic Life screensaver?"
-    answer: "Art Projector can be set as the Roku screensaver and plays whatever loops you give it, fish included. Roku's free Aquatic Life screensaver went away on December 1, 2026, and the replacements in the Channel Store are paid."
+    answer: "Art Projector can be set as the Roku screensaver and plays whatever loops you give it, fish included. Roku's free Aquatic Life screensaver went away on December 1, 2026, and some of the replacements in the Channel Store are paid."
 heroVideo: '/images/blog/roku-ambient-projector/ceiling-jellies.mp4'
 ---
 
@@ -41,7 +41,7 @@ Projectors also got cheap. I went with the [TCL C2R](https://www.amazon.com/dp/B
 
 I still wanted a normal projector, so I can AirPlay a movie to it or watch something on Plex. And I wanted everything self-contained on the projector, with no Pi or extra computer hooked up to it to run the vibes. I looked at mounting a Raspberry Pi on it, and I might still for generative art someday. But carrying a projector and a Pi around and powering both separately is a pain in the butt.
 
-Nothing I could buy did this either. Samsung's Freestyle has an [ambient mode](https://www.samsung.com/ca/support/tv-audio-video/the-freestyle-use-ambient-mode/), but it plays Samsung's presets. Roku's free Aquatic Life fish tank screensaver [went away on December 1](https://www.bgr.com/2320677/roku-aquatic-life-screensaver-alternatives/ 'cite: BGR, November 2026'), and the replacements in the Channel Store are paid. I couldn't find anything that ran on the projector and answered to Home Assistant, so I wrote it.
+Nothing I could buy did this either. Samsung's Freestyle has an [ambient mode](https://www.samsung.com/ca/support/tv-audio-video/the-freestyle-use-ambient-mode/), but it plays Samsung's presets and your photos, not your own videos. Roku's free Aquatic Life fish tank screensaver [went away on December 1](https://www.bgr.com/2320677/roku-aquatic-life-screensaver-alternatives/ 'cite: BGR, November 2026'), and some of the replacements in the Channel Store are paid. I couldn't find anything that ran on the projector and answered to Home Assistant, so I wrote it.
 
 ![Nothing To Do Here meme: a stick figure flies away on a jetpack under the caption Searching the app store for an ambient app that talks to Home Assistant](/images/blog/roku-ambient-projector/meme-jetpack.webp)
 
@@ -57,9 +57,9 @@ Art Projector plays video loops full screen and slowly drifts through color. I f
 
 _The menu, from the projector's own screenshot tool. Roku leaves the video out of screenshots, so the loop doesn't show here._
 
-The loops are plain MP4 files. A Roku app can't hold much, so the loops stream from somewhere on your network. I stream mine from [Immich](https://immich.app) in my homelab, but a NAS share or a folder on a laptop works too.
+The loops are plain MP4 files. A Roku app is a small zip, so the loops stream from somewhere on your network. I stream mine from [Immich](https://immich.app) in my homelab, but a NAS share or a folder on a laptop works too.
 
-Home Assistant talks to the app over [ECP](https://developer.roku.com/docs/developer-program/dev-tools/external-control-api.md), the control API every Roku has on your local network.
+Home Assistant talks to the app over [ECP](https://developer.roku.com/docs/developer-program/dev-tools/external-control-api.md), the control API a Roku has on your local network (as long as External Control is on in its settings).
 
 <!-- V3: how-it-connects diagram (remote and optional Home Assistant to the app on the projector, loops from your network) -->
 
@@ -71,7 +71,7 @@ If your projector runs Android TV or Google TV, this is all easier. You can inst
 
 ## Footage that floats on black
 
-What I found works best for ambient video is footage on a black background. Most of mine are koi, goldfish and a betta fish swimming against black, moon jellies, embers, and lightning in a jet black sky. A projector [shows black by sending no light](https://wtamu.edu/~cbaird/sq/2015/06/16/how-do-projectors-project-the-color-black/ 'cite: Christopher S. Baird, West Texas A&M University') to that spot, so there are no square edges around the picture. The fish just float on the wall. It feels like the whole wall becomes the scene, instead of something stuck in a box. I tried a NASA clip of the sun that filled the frame, and on the wall it was a glowing rectangle.
+What I found works best for ambient video is footage on a black background. Most of mine are koi, goldfish and a betta fish swimming against black, moon jellies, embers, and lightning in a jet black sky. A projector [shows black by sending no light](https://wtamu.edu/~cbaird/sq/2015/06/16/how-do-projectors-project-the-color-black/ 'cite: Christopher S. Baird, West Texas A&M University') to that spot, so a black background almost disappears and you barely see the edges of the picture. The fish just float on the wall. It feels like the whole wall becomes the scene, instead of something stuck in a box. I tried a NASA clip of the sun that filled the frame, and on the wall it was a glowing rectangle.
 
 ![Two stills from my loops side by side: on the left, a paint swirl that fills the whole frame with color; on the right, moon jellies on pure black](/images/blog/roku-ambient-projector/fills-frame-vs-floats-on-black.webp)
 
@@ -125,7 +125,7 @@ _The projector controls on my office dashboard._
 
 ## Build your own
 
-You need a projector or TV you can install your own app on, some loops on your network, and a coding agent. I built mine with [Claude Code](https://www.anthropic.com/claude-code). The [Art Projector repo](https://github.com/JoeKarlsson/art-projector) has the setup steps if you'd rather do it by hand.
+You need a projector or TV you can install your own app on, some loops on your network, and a coding agent. I built mine with [Claude Code](https://claude.com/product/claude-code). The [Art Projector repo](https://github.com/JoeKarlsson/art-projector) has the setup steps if you'd rather do it by hand.
 
 Install it with your own loops:
 
