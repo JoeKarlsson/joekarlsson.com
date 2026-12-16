@@ -28,7 +28,7 @@ const MAX = 2600;
 const DIM = '#5a5a5a';
 const fmt = (v) => v.toLocaleString('en-US');
 
-export const alt = `Bar chart of the rules my network intrusion detection system fired most in its first nine days, Dec 7 to 16, 2026: ${fmt(TOTAL)} alerts in all. ${RULES.map(([name, n, muted, why]) => `${name}: ${fmt(n)}${muted ? ' (muted in tuning)' : ` (still on: ${why})`}`).join('. ')}. The malware rule families (${MALWARE}) fired zero times.`;
+export const alt = `Bar chart of the rules my network intrusion detection system fired most in its first nine days, Dec 7 to 16, 2026: ${fmt(TOTAL)} alerts in all. ${RULES.map(([name, n, muted, why]) => `${name}: ${fmt(n)}${muted ? ' (my own traffic, now ignored)' : ` (still on: ${why})`}`).join('. ')}. The malware rule families (${MALWARE}) fired zero times.`;
 
 function chart(f, { nameX, x0, x1, top, step, phone }) {
 	const X = (v) => x0 + ((x1 - x0) * v) / MAX;
@@ -87,7 +87,7 @@ export const desktop = {
 	height: 530,
 	draw(f) {
 		f.heading(16, 34, `${fmt(TOTAL)} alerts in 9 days. Zero from malware rules.`, { size: 26 });
-		f.note(16, 62, 'Top 8 rules: 12,565 of the alerts. Gray: muted in tuning.', {
+		f.note(16, 62, 'Top 8 rules: 12,565 of the alerts. Gray: my own traffic, now ignored.', {
 			size: 15,
 		});
 		const y = chart(f, { nameX: 16, x0: 372, x1: 590, top: 112, step: 34 });
@@ -102,7 +102,7 @@ export const phone = {
 	draw(f) {
 		f.heading(12, 30, `${fmt(TOTAL)} alerts in 9 days`, { size: 22 });
 		f.heading(12, 58, 'Zero from malware rules', { size: 22 });
-		f.note(12, 84, 'Top 8 rules. Gray: muted in tuning', { size: 14 });
+		f.note(12, 84, 'Top 8. Gray: my own traffic, now ignored', { size: 14 });
 		const y = chart(f, { nameX: 12, x0: 12, x1: 290, top: 120, step: 46, phone: true });
 		f.note(12, y + 64, 'Suricata + ET Open rules, via Wazuh,', { size: 13 });
 		f.note(12, y + 82, 'Dec 7-16, 2026.', { size: 13 });
