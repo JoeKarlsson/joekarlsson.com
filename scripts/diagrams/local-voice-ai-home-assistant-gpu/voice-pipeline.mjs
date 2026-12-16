@@ -1,17 +1,22 @@
 export const alt =
-	'The voice pipeline: the Voice PE hears the wake word itself, the microphone audio goes to faster-whisper on a GPU (a Wyoming speech-to-text service on its own host) for speech to text, then through a LiteLLM gateway to qwen3:8b on Ollama on the GPU server for intent and a response, then to Kokoro on the GPU for text to speech, and out of the speaker.';
+	"The voice pipeline: the Voice PE hears the wake word itself, the microphone audio goes to faster-whisper on an 8GB Quadro for speech to text, then, for anything Home Assistant's own intents can't handle, through a LiteLLM gateway to qwen3:8b on Ollama on the RTX A4000 server for intent and a response, then to Kokoro on the same Quadro host as Whisper for text to speech, and out of the speaker.";
 
 const STEPS = [
 	{ label: 'Wake word', sub: 'heard on the Voice PE', icon: 'mic' },
 	{ label: 'Microphone', sub: 'audio', icon: 'audio-lines' },
-	{ label: 'faster-whisper', sub: ['speech to text,', 'GPU host'], logo: 'openai', kind: 'chalk' },
+	{
+		label: 'faster-whisper',
+		sub: ['speech to text,', '8GB Quadro'],
+		logo: 'openai',
+		kind: 'chalk',
+	},
 	{
 		label: 'qwen3:8b',
-		sub: ['intent and response,', 'Ollama via LiteLLM'],
+		sub: ['when HA intents miss,', 'A4000, via LiteLLM'],
 		logo: 'ollama',
 		kind: 'pink',
 	},
-	{ label: 'Kokoro', sub: ['text to speech,', 'GPU host'], icon: 'audio-lines', kind: 'chalk' },
+	{ label: 'Kokoro', sub: ['text to speech,', '8GB Quadro'], icon: 'audio-lines', kind: 'chalk' },
 	{ label: 'Speaker', sub: 'the response', icon: 'speaker' },
 ];
 

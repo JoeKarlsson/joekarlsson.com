@@ -9,7 +9,7 @@ description: 'The local LLM that works for Home Assistant voice: qwen3:8b on Oll
 categories: ['Homelab']
 heroImage: '/images/blog/local-voice-ai-home-assistant-gpu/thumb-fba7a247.webp'
 heroAlt: 'A woman speaking into a WNYC radio microphone'
-tldr: 'I replaced all cloud AI in Home Assistant''s voice pipeline with a local stack: GPU faster-whisper for speech-to-text, Ollama as the conversation agent (llama3.2:3b at first, qwen3:8b since summer 2026) and Piper, now Kokoro, for the voice. No audio leaves my network. The path there included a qwen3 experiment that narrated its own thought process for five minutes, a system prompt forbidding voice commands from killing my server rack, and, since April, a Whisper that heard "good night" in silence and shut my house down at 2:37 in the afternoon.'
+tldr: 'I replaced the cloud AI in Home Assistant''s voice assistant with a local stack: faster-whisper on a GPU to hear me, Ollama to think and Piper, now Kokoro, to talk. No audio leaves my house. Getting there took a reasoning model that read its thoughts aloud for five minutes, a server rack switched off by voice, and a Whisper that heard "good night" in silence and shut the house down. Since April I''ve moved to qwen3:8b, the first local model that gets tool calls right for me.'
 corrections:
   - date: 2026-11-12
     note: 'I said zero audio leaves my network. None does unless the cloud fallback kicks in, which the post itself describes.'
@@ -40,7 +40,13 @@ heroVideo: '/images/blog/local-voice-ai-home-assistant-gpu/archival-d204d8ef.mp4
 mastheadImage: '/images/blog/local-voice-ai-home-assistant-gpu/archival-d204d8ef.webp'
 ---
 
-**Updated December 2026:** Most of this post is the original April story. What runs today: the conversation agent is qwen3:8b with thinking turned off in the request, which avoids the think-mode disaster below. In a July test with Home Assistant's real prompt and all 171 tool definitions, it took about 1.3 seconds per call and got every request right. Whisper is large-v3-turbo in int8 now, which still transcribes a command in under half a second. The voice comes from Kokoro on the GPU now. And I finally wired up the two wake words I said I hadn't gotten to. The new lessons, including the afternoon Whisper heard "good night" in room noise and shut my house down, are in [What Eight Months of Daily Use Taught Me](#what-eight-months-of-daily-use-taught-me).
+**What's new (December 2026):**
+
+- New model: qwen3:8b replaced llama3.2:3b in July, and it finally gets tool calls right.
+- New voice: Kokoro on the GPU replaced Piper, so replies start right away.
+- Better hearing: a bigger Whisper model, plus a filter that stops it hearing words in silence.
+- Two wake words: "Okay Nabu" stays local, "Hey Jarvis" goes to a hosted model.
+- Lessons from daily use: keep the model loaded, don't let Whisper shut your house down at 2 PM, and keep the scripts your LLM calls fast. They're in [What Eight Months of Daily Use Taught Me](#what-eight-months-of-daily-use-taught-me).
 
 ---
 
@@ -78,9 +84,9 @@ There is no single "local voice assistant" you install. You wire together three 
 
 Everything connects to Home Assistant through the [Wyoming protocol](https://www.home-assistant.io/integrations/wyoming/) - HA's open standard for wiring voice components together over TCP. Each component can run on a different machine. Mine do.
 
-Here's the actual data path:
+Here's the actual data path for anything Home Assistant's own intents can't handle:
 
-![The voice pipeline: the Voice PE hears the wake word itself, the microphone audio goes to faster-whisper on a GPU (a Wyoming speech-to-text service on its own host) for speech to text, then through a LiteLLM gateway to qwen3:8b on Ollama on the GPU server for intent and a response, then to Kokoro on the GPU for text to speech, and out of the speaker.](/images/blog/local-voice-ai-home-assistant-gpu/voice-pipeline.svg)
+![The voice pipeline: the Voice PE hears the wake word itself, the microphone audio goes to faster-whisper on an 8GB Quadro for speech to text, then, for anything Home Assistant's own intents can't handle, through a LiteLLM gateway to qwen3:8b on Ollama on the RTX A4000 server for intent and a response, then to Kokoro on the same Quadro host as Whisper for text to speech, and out of the speaker.](/images/blog/local-voice-ai-home-assistant-gpu/voice-pipeline.svg)
 
 ## How It's Deployed (The Proxmox Side)
 
