@@ -5,7 +5,7 @@ date: 2026-12-09T15:01:00Z
 updatedDate: 2026-12-16
 updateNote: 'My quarantine is automatic now: a device that touches the tripwire gets cut off on its own, and I release it from my phone if it was a false alarm.'
 slug: 'how-to-get-started-with-homelab-security'
-description: 'Homelab security for beginners, in five steps: phone alerts, VLANs, vulnerability scans, traffic inspection and an automatic quarantine. A Claude prompt for each.'
+description: 'Homelab security for beginners, in five steps: phone alerts, VLANs, vulnerability scans, traffic inspection and auto-quarantine. A Claude prompt for each.'
 heroVideo: '/images/blog/how-to-get-started-with-homelab-security/archival-6085bfb3.mp4'
 categories: ['Homelab']
 lane: 'story'
