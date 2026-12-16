@@ -10,7 +10,7 @@
 <rect x="372" y="333" width="98.01615384615383" height="16" fill="#ededed"/>
 <rect x="372" y="393" width="97.00999999999999" height="16" fill="#5a5a5a"/>
 <text x="16" y="34" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="26" fill="#ededed" text-anchor="start" dominant-baseline="central">25,835 ALERTS IN 9 DAYS. ZERO FROM MALWARE RULES.</text>
-<text x="16" y="62" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Top 8 rules: 12,565 of the alerts. Gray: my own traffic, now ignored.</text>
+<text x="16" y="62" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Top 8 rules, 12,565 alerts. Gray: my own traffic, now ignored. White: still on.</text>
 <text x="16" y="117" font-family="var(--font-jetbrains-mono, 'JetBrains Mono'), Menlo, monospace" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central" xml:space="preserve">SURICATA HTTP unrecognized auth method</text>
 <text x="580.6" y="116" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" font-weight="700" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">2,393</text>
 <text x="16" y="151" font-family="var(--font-jetbrains-mono, 'JetBrains Mono'), Menlo, monospace" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central" xml:space="preserve">ET INFO STUN Binding Request</text>

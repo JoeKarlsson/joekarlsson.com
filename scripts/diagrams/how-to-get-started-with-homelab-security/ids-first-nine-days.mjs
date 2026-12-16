@@ -87,9 +87,14 @@ export const desktop = {
 	height: 530,
 	draw(f) {
 		f.heading(16, 34, `${fmt(TOTAL)} alerts in 9 days. Zero from malware rules.`, { size: 26 });
-		f.note(16, 62, 'Top 8 rules: 12,565 of the alerts. Gray: my own traffic, now ignored.', {
-			size: 15,
-		});
+		f.note(
+			16,
+			62,
+			'Top 8 rules, 12,565 alerts. Gray: my own traffic, now ignored. White: still on.',
+			{
+				size: 15,
+			},
+		);
 		const y = chart(f, { nameX: 16, x0: 372, x1: 590, top: 112, step: 34 });
 		f.note(16, y + 52, 'Suricata with the free ET Open rules, alerts from Wazuh, Dec 7-16, 2026.', {
 			size: 13,
@@ -102,7 +107,7 @@ export const phone = {
 	draw(f) {
 		f.heading(12, 30, `${fmt(TOTAL)} alerts in 9 days`, { size: 22 });
 		f.heading(12, 58, 'Zero from malware rules', { size: 22 });
-		f.note(12, 84, 'Top 8. Gray: my own traffic, now ignored', { size: 14 });
+		f.note(12, 84, 'Gray: mine, now ignored. White: still on', { size: 14 });
 		const y = chart(f, { nameX: 12, x0: 12, x1: 290, top: 120, step: 46, phone: true });
 		f.note(12, y + 64, 'Suricata + ET Open rules, via Wazuh,', { size: 13 });
 		f.note(12, y + 82, 'Dec 7-16, 2026.', { size: 13 });
