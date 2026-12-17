@@ -79,7 +79,12 @@ exit_if_already_live
 # Build from a clean copy of that commit, never from the working tree. Other sessions
 # share this checkout, and building it shipped whatever they had half-finished on disk
 # (2026-11-07). Anything not committed and pushed doesn't ship.
-BUILD_DIR=$(mktemp -d "${TMPDIR:-/tmp}/joekarlsson-deploy.XXXXXX")
+# The copy lives in ~/.cache, not $TMPDIR: Microsoft Defender on the work Mac scans each file
+# on its first read outside its excluded folders, and ~/.cache is one. The build manifest's
+# read of all 14,600 freshly built files took 14-15s in $TMPDIR against 1s in ~/.cache,
+# and up to 42s on a busy Mac (#118, #120, #124).
+mkdir -p "$HOME/.cache"
+BUILD_DIR=$(mktemp -d "$HOME/.cache/joekarlsson-deploy.XXXXXX")
 BUILD_LOG="$BUILD_DIR.build.log"
 BUILD_PID=""
 LOCK_TAKEN=0
