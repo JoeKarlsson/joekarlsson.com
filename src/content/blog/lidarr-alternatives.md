@@ -1,7 +1,7 @@
 ---
 title: 'Lidarr and its alternatives: self-hosted music downloaders in 2027'
 seoTitle: 'Lidarr Alternatives in 2027'
-date: 2026-12-17T11:59:59Z
+date: 2026-12-17T14:19:52Z
 slug: 'lidarr-alternatives'
 description: 'Lidarr alternatives going into 2027: SoulSync for playlist songs, DroppedNeedle (formerly MusicSeerr) for requests, and why I still keep Lidarr for albums.'
 heroVideo: '/images/blog/lidarr-alternatives/archival-2743272c.mp4'
