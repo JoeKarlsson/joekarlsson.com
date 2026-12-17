@@ -2,10 +2,10 @@
 title: 'Self-Hosted Music Still Sucks in 2026'
 seoTitle: 'Self-Hosted Music Still Sucks: Lidarr & *arr'
 date: 2026-03-22
-updatedDate: 2026-11-12
-updateNote: 'Added the Lidarr alternatives that now handle single tracks: SoulSync, which I run with Deezer and Soulseek, DroppedNeedle (formerly MusicSeerr), Aurral and Soularr.'
+updatedDate: 2026-12-17
+updateNote: 'Moved the Lidarr alternatives to their own post, and updated how I listen today: my playlists live in Deezer, SoulSync pulls them into my library, and I play them through Plexamp.'
 slug: 'self-hosted-music-still-sucks-in-2026'
-description: "There's no Sonarr for music. The *arr stack perfected video, but Lidarr makes you grab a whole album for one track. Why, and the alternatives."
+description: "There's no Sonarr for music. The *arr stack perfected video, but Lidarr makes you grab a whole album for one track. Why that's so hard to fix."
 categories: ['Homelab']
 heroImage: '/images/blog/self-hosted-music-still-sucks-in-2026/thumb-4713b68a.webp'
 heroAlt: 'A record spinning on a phonograph'
@@ -35,10 +35,6 @@ marginNotes:
     at: Lidarr has had a rough year
     text: It also ran out of memory on me in May. The fix was one memory limit in OpenTofu and a commit saying why.
     post: opentofu-proxmox-immutable-homelab
-  - type: term
-    at: falls back to Soulseek through slskd
-    text: a peer-to-peer network where people share their own music folders. slskd is a self-hosted Soulseek client with a web UI and an API.
-    term: Soulseek
   - type: quote
     at: cut back even the 30-second previews
     text: To increase security we are limiting access to certain Web API endpoints for new applications.
@@ -132,16 +128,9 @@ But **Navidrome is still architecturally a media server, not an automation syste
 
 **Every established solution has excellent technical execution within its domain, but the domains don’t overlap to solve the acquisition + automation + serving pipeline**.
 
-## Lidarr alternatives in 2026
+## Lidarr alternatives
 
-Since I updated this in March, a few tools have started going after the track problem directly. If you searched for a Lidarr alternative, these are the ones I'd look at:
-
-- **[SoulSync](https://github.com/Nezreka/SoulSync)** syncs playlists from Spotify, Tidal, Qobuz, Deezer and YouTube into a local library one track at a time, and it replaces Lidarr. It's what I run now: it pulls FLAC from Deezer first and falls back to Soulseek through slskd when Deezer doesn't have a track. It can also use Tidal, YouTube, or torrents and Usenet through Prowlarr, but I don't.
-- **[DroppedNeedle](https://github.com/DroppedNeedle/DroppedNeedle)**, which used to be MusicSeerr, started as a Seerr-style request app on top of Lidarr. Version 2.0 in July dropped Lidarr for its own library, and you can request a single track. It downloads through slskd or Usenet.
-- **[Aurral](https://github.com/lklynet/aurral)** does discovery, playlists and requests, with Lidarr optional. It downloads through yt-dlp, slskd, Usenet, Tidarr and deemix.
-- **[Soularr](https://github.com/mrusse/soularr)** keeps Lidarr and feeds its wanted list to slskd. I ran it until SoulSync replaced it. It's still album-first, and every 15 minutes it fed slskd Lidarr's entire wanted list.
-
-Lidarr's own README still has a banner about its metadata server rebuilding its cache ([issue #5498](https://github.com/Lidarr/Lidarr/issues/5498), open since April 2025).
+A few tools now go after the track problem directly, including SoulSync, DroppedNeedle (formerly MusicSeerr) and Aurral. I wrote up [which Lidarr alternative fits how you listen](/blog/lidarr-alternatives/), and why I run SoulSync next to Lidarr instead of replacing it, in its own post.
 
 ## Why music automation is harder
 
@@ -248,4 +237,4 @@ Here’s what frustrates me most about this entire situation from a technical pe
 
 **2026 Update**: I originally wrote this post last year hoping it might spark some discussion. Navidrome's plugins and Instant Mix are useful. The core problem is still unsolved, and Lidarr's metadata outages made automated music grabs worse.
 
-Until someone tackles this integration challenge, I'll keep running my hybrid workflow - discovering on Apple Music, letting SoulSync pull the tracks into my library one at a time, playing them through Navidrome, and muttering about database schema design decisions made by people who clearly never used streaming services. If you’re curious about self-hosting in general, I wrote about [how to get started building a homelab server](/blog/how-to-get-started-building-a-homelab-server/) where I run all of these services, and how the whole setup evolved in [My Homelab Two Years Later](/blog/homelab-two-years-later/). I also wrote about [replacing Alexa with a private voice assistant](/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/) - another area where self-hosting means trading convenience for control.
+Until someone tackles this integration challenge, I'll keep running my hybrid workflow - keeping my playlists in Deezer, letting SoulSync pull the tracks into my library one at a time, playing them through Plexamp, and muttering about database schema design decisions made by people who clearly never used streaming services. If you’re curious about self-hosting in general, I wrote about [how to get started building a homelab server](/blog/how-to-get-started-building-a-homelab-server/) where I run all of these services, and how the whole setup evolved in [My Homelab Two Years Later](/blog/homelab-two-years-later/). I also wrote about [replacing Alexa with a private voice assistant](/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/) - another area where self-hosting means trading convenience for control.

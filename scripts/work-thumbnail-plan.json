@@ -2250,5 +2250,19 @@
 			"color": "chalk"
 		},
 		"motion": "boil"
+	},
+	"lidarr-alternatives": {
+		"picture": {
+			"video": "/images/blog/lidarr-alternatives/archival-2743272c.mp4",
+			"at": 1.2
+		},
+		"look": "flat",
+		"alt": "A record spinning on an old turntable, its tone arm resting on the groove",
+		"mark": {
+			"name": "burst",
+			"at": [5, 5, 10, 17],
+			"color": "chalk"
+		},
+		"motion": "boil"
 	}
 }
