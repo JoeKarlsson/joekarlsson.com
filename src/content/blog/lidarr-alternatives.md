@@ -1,6 +1,6 @@
 ---
-title: 'Lidarr alternatives in 2027: what I run now, and why I still keep Lidarr'
-seoTitle: 'Lidarr Alternatives in 2027: What I Run'
+title: 'Lidarr and its alternatives: self-hosted music downloaders in 2027'
+seoTitle: 'Lidarr Alternatives in 2027'
 date: 2026-12-17T11:59:59Z
 slug: 'lidarr-alternatives'
 description: 'Lidarr alternatives going into 2027: SoulSync for playlist songs, DroppedNeedle (formerly MusicSeerr) for requests, and why I still keep Lidarr for albums.'
@@ -132,6 +132,8 @@ I keep Lidarr for discographies and the odd whole album. When there's an artist 
 I don't love Lidarr, and it doesn't fit how I listen to music these days. It's been fine, though, and I could get rid of it if I needed to.
 
 **Give each tool its own folder.** When they shared one music folder, they fought over it: SoulSync saw files that were already there and saved copies with `_2` on the end, and Lidarr found those, retagged them and threw them in its recycle bin. Now SoulSync writes to one folder and Lidarr to another, and both folders are in the same Plex music library.
+
+Two folders do mean an album shows up twice in Plex when both tools grab it. When I checked my library, that was 265 of about 15,000 albums.
 
 ![How my music setup fits together. Songs I add to Deezer playlists go to SoulSync, which syncs the playlists daily and downloads each track from Deezer first and Soulseek second. Artists I add go to Lidarr with the Tubifarry plugin, which downloads whole albums through Soulseek. Each tool writes to its own folder, and both folders feed one Plex music library that I play through Plexamp on my phone and Music Assistant on the speakers. They used to share one folder, which made duplicate copies ending in _2.](/images/blog/lidarr-alternatives/two-folders.svg)
 
