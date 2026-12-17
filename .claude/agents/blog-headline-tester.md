@@ -42,6 +42,8 @@ Rank the candidates against each other on these 4 criteria:
 
 Give each title one line of rationale naming its strongest and weakest criterion. Flag any title that is a category label or a teaser rather than a headline.
 
+**Pull outranks the other three.** A title that doesn't name the thing the reader will see or get (the project, the demo, the result) can't rank first, however specific: numbers attached to a design takeaway ("Three Verbs, 30 Lines") mean nothing to a stranger. Joe, 2026-12-17: "That doesn't fucking mean anything to anybody, even me." For a talk, the reader is someone scanning a conference schedule deciding which room to walk into.
+
 ## What to generate
 
 Given the post's thesis and keyword, generate 5 alternative titles from different angles (a sixth for a post that ships a tool):
