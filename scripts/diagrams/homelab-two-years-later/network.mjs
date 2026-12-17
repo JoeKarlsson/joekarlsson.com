@@ -1,5 +1,5 @@
 export const alt =
-	'The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN, which reaches everything; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.';
+	'The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), which plugs into the UniFi US24 1G switch. The US24 connects the Synology NAS (2x1G), the three access points, the iDRACs, IoT devices and cameras, and links to the MikroTik CRS317 10G switch over one 1G uplink. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP each. Four VLANs: default LAN, which reaches everything; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.';
 
 const VLANS = [
 	['Default LAN', 'everything'],
@@ -20,154 +20,41 @@ function vlans(f, { x, y, w, stacked }) {
 	});
 }
 
+const SPINE = [
+	{ y: 16, h: 50, label: 'Internet', icon: 'globe' },
+	{ y: 92, h: 50, label: 'Fiber ONT', sub: 'bridge mode', icon: 'router' },
+	{
+		y: 168,
+		h: 60,
+		label: 'Cloud Gateway Ultra',
+		sub: 'router, firewall, DHCP, WiFi',
+		logo: 'ubiquiti',
+	},
+	{ y: 254, h: 56, label: 'UniFi 1G switch', sub: '24 ports, 1G only', logo: 'ubiquiti' },
+];
+
 export const desktop = {
-	height: 710,
+	height: 800,
 	draw(f) {
-		const spine = [
-			{ y: 16, h: 50, label: 'Internet', icon: 'globe' },
-			{ y: 92, h: 50, label: 'Fiber ONT', sub: 'bridge mode', icon: 'router' },
-			{
-				y: 168,
-				h: 64,
-				label: 'Cloud Gateway Ultra',
-				sub: 'router, firewall, DHCP, WiFi',
-				logo: 'ubiquiti',
-			},
-			{
-				y: 258,
-				h: 56,
-				label: 'MikroTik CRS317',
-				sub: '10G switch',
-				logo: 'mikrotik',
-				kind: 'pink',
-			},
-		];
-		spine.forEach((s, i) => {
+		SPINE.forEach((s, i) => {
 			f.box({ x: 170, w: 300, size: 15, subSize: 13, ...s });
-			if (i < spine.length - 1)
+			if (i < SPINE.length - 1)
 				f.arrow(
 					[
 						[320, s.y + s.h + 2],
-						[320, spine[i + 1].y - 2],
+						[320, SPINE[i + 1].y - 2],
 					],
 					{ heads: 'both' },
 				);
 		});
-		const row = [
-			{ x: 16, label: 'prxbox1', logo: 'proxmox' },
-			{ x: 228, label: 'prxbox2', logo: 'proxmox' },
-			{ x: 440, label: 'UniFi US24', sub: '1G switch', logo: 'ubiquiti' },
-		];
-		row.forEach((r) =>
-			f.arrow(
-				[
-					[320, 316],
-					[320, 334],
-					[r.x + 92, 334],
-					[r.x + 92, 352],
-				],
-				{ heads: 'both' },
-			),
-		);
-		f.note(110, 322, '2×10G LACP, 20Gbps', { anchor: 'middle', size: 13 });
-		f.note(532, 322, '1G uplink', { anchor: 'middle', size: 13 });
-		row.forEach((r) => f.box({ y: 354, w: 184, h: 56, size: 15, subSize: 13, ...r }));
-		const devices = [
-			{ x: 228, label: 'Synology NAS', sub: '2×1G', logo: 'synology' },
-			{ x: 434, label: ['3 U7 Pro', 'access points'], logo: 'ubiquiti' },
-		];
-		f.arrow(
-			[
-				[532, 412],
-				[532, 432],
-				[320, 432],
-				[320, 450],
-			],
-			{ heads: 'both' },
-		);
-		f.arrow(
-			[
-				[532, 412],
-				[532, 450],
-			],
-			{ heads: 'both' },
-		);
-		devices.forEach((d) => f.box({ y: 452, w: 190, h: 60, size: 14, subSize: 13, ...d }));
-		f.note(16, 470, 'also on the 1G switch:', { size: 13 });
-		f.note(16, 488, 'iDRACs, IoT devices, cameras', { size: 13 });
-		vlans(f, { x: 16, y: 560, w: 608 });
-	},
-};
-
-export const phone = {
-	height: 990,
-	draw(f) {
-		const spine = [
-			{ y: 16, h: 48, label: 'Internet', icon: 'globe' },
-			{ y: 88, h: 54, label: 'Fiber ONT', sub: 'bridge mode', icon: 'router' },
-			{
-				y: 166,
-				h: 70,
-				label: ['Cloud Gateway', 'Ultra'],
-				sub: 'router, firewall, DHCP, WiFi',
-				logo: 'ubiquiti',
-			},
-			{
-				y: 260,
-				h: 56,
-				label: 'MikroTik CRS317',
-				sub: '10G switch',
-				logo: 'mikrotik',
-				kind: 'pink',
-			},
-		];
-		spine.forEach((s, i) => {
-			f.box({ x: 30, w: 300, size: 14, subSize: 13, ...s });
-			if (i < spine.length - 1)
-				f.arrow(
-					[
-						[180, s.y + s.h + 2],
-						[180, spine[i + 1].y - 2],
-					],
-					{ heads: 'both' },
-				);
-		});
-		const xs = [64, 180, 296];
-		const row = [
-			{ label: 'prxbox1', logo: 'proxmox' },
-			{ label: 'prxbox2', logo: 'proxmox' },
-			{ label: 'US24', sub: '1G switch', logo: 'ubiquiti' },
-		];
-		xs.forEach((cx) =>
-			f.arrow(
-				[
-					[180, 318],
-					[180, 336],
-					[cx, 336],
-					[cx, 356],
-				],
-				{ heads: 'both' },
-			),
-		);
-		row.forEach((r, i) =>
-			f.box({ x: xs[i] - 54, y: 358, w: 108, h: 90, size: 14, subSize: 13, stack: true, ...r }),
-		);
-		f.note(16, 470, 'prxboxes: 2×10G LACP, 20Gbps', { size: 13 });
-		f.note(16, 488, 'US24: 1G uplink', { size: 13 });
-		f.arrow(
-			[
-				[296, 450],
-				[296, 520],
-			],
-			{ heads: 'both' },
-		);
-		f.group({ x: 8, y: 530, w: 344, h: 214, label: 'On the 1G switch' });
+		// Devices on the 1G switch, to the left.
+		f.group({ x: 16, y: 352, w: 250, h: 150, label: 'On the 1G switch' });
 		f.box({
-			x: 20,
-			y: 548,
-			w: 156,
-			h: 108,
-			label: ['Synology', 'NAS'],
+			x: 28,
+			y: 372,
+			w: 108,
+			h: 84,
+			label: 'NAS',
 			sub: '2×1G',
 			logo: 'synology',
 			size: 14,
@@ -175,17 +62,150 @@ export const phone = {
 			stack: true,
 		});
 		f.box({
-			x: 184,
-			y: 548,
-			w: 156,
-			h: 108,
-			label: ['3 U7 Pro', 'APs'],
+			x: 146,
+			y: 372,
+			w: 108,
+			h: 84,
+			label: '3 APs',
 			logo: 'ubiquiti',
 			size: 14,
 			stack: true,
 		});
-		f.note(20, 682, 'iDRACs, IoT devices, cameras', { size: 13 });
-		f.note(20, 704, 'APs: upstairs, main floor, basement', { size: 13 });
-		vlans(f, { x: 8, y: 788, w: 344, stacked: true });
+		f.note(28, 480, 'and every other device', { size: 13 });
+		f.arrow(
+			[
+				[260, 312],
+				[260, 332],
+				[220, 332],
+				[220, 350],
+			],
+			{ heads: 'both' },
+		);
+		// The one 1G uplink down to the MikroTik.
+		f.arrow(
+			[
+				[400, 312],
+				[400, 410],
+			],
+			{ heads: 'both' },
+		);
+		f.box({
+			x: 300,
+			y: 412,
+			w: 200,
+			h: 56,
+			label: 'MikroTik CRS317',
+			sub: '10G switch',
+			logo: 'mikrotik',
+			kind: 'pink',
+			size: 15,
+			subSize: 13,
+		});
+		[
+			{ x: 300, label: 'prxbox1' },
+			{ x: 456, label: 'prxbox2' },
+		].forEach((r) => {
+			f.arrow(
+				[
+					[400, 470],
+					[400, 494],
+					[r.x + 72, 494],
+					[r.x + 72, 540],
+				],
+				{ heads: 'both' },
+			);
+			f.box({ x: r.x, y: 542, w: 144, h: 52, label: r.label, logo: 'proxmox', size: 15 });
+		});
+		f.note(392, 520, '2×10G each', { size: 13 });
+		f.handwrite(420, 352, 'one cable for', { size: 19 });
+		f.handwrite(420, 376, 'the whole house', { size: 19, arrow: [[416, 366], [404, 360], -0.3] });
+		vlans(f, { x: 16, y: 640, w: 608 });
+	},
+};
+
+export const phone = {
+	height: 1010,
+	draw(f) {
+		SPINE.forEach((s, i) => {
+			f.box({ x: 30, w: 300, size: 14, subSize: 13, ...s });
+			if (i < SPINE.length - 1)
+				f.arrow(
+					[
+						[180, s.y + s.h + 2],
+						[180, SPINE[i + 1].y - 2],
+					],
+					{ heads: 'both' },
+				);
+		});
+		// The one 1G uplink straight down to the MikroTik.
+		f.arrow(
+			[
+				[180, 312],
+				[180, 398],
+			],
+			{ heads: 'both' },
+		);
+		f.handwrite(196, 340, 'one cable for', { size: 18 });
+		f.handwrite(196, 364, 'the whole house', { size: 18, arrow: [[192, 352], [184, 348], -0.3] });
+		f.box({
+			x: 30,
+			y: 400,
+			w: 300,
+			h: 56,
+			label: 'MikroTik CRS317',
+			sub: '10G switch',
+			logo: 'mikrotik',
+			kind: 'pink',
+			size: 14,
+			subSize: 13,
+		});
+		[40, 190].forEach((x, i) => {
+			f.arrow(
+				[
+					[180, 458],
+					[180, 478],
+					[x + 65, 478],
+					[x + 65, 506],
+				],
+				{ heads: 'both' },
+			);
+			f.box({ x, y: 508, w: 130, h: 52, label: `prxbox${i + 1}`, logo: 'proxmox', size: 14 });
+		});
+		f.note(40, 586, 'Each server: 2×10G to the MikroTik', { size: 13 });
+		// Everything else hangs off the 1G switch: routed down the left edge.
+		f.arrow(
+			[
+				[28, 282],
+				[12, 282],
+				[12, 700],
+				[26, 700],
+			],
+			{ heads: 'both' },
+		);
+		f.group({ x: 28, y: 630, w: 320, h: 150, label: 'On the 1G switch' });
+		f.box({
+			x: 40,
+			y: 650,
+			w: 142,
+			h: 84,
+			label: 'NAS',
+			sub: '2×1G',
+			logo: 'synology',
+			size: 14,
+			subSize: 13,
+			stack: true,
+		});
+		f.box({
+			x: 194,
+			y: 650,
+			w: 142,
+			h: 84,
+			label: '3 APs',
+			logo: 'ubiquiti',
+			size: 14,
+			stack: true,
+		});
+		f.note(40, 758, 'and every other device', { size: 13 });
+		vlans(f, { x: 8, y: 820, w: 344, stacked: true });
 	},
 };

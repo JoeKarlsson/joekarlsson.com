@@ -2,7 +2,7 @@
 title: 'My Homelab Two Years Later, Every Upgrade and What It Cost'
 seoTitle: 'My Homelab Two Years Later'
 date: 2026-03-05
-updatedDate: 2026-12-08
+updatedDate: 2026-12-17
 slug: 'homelab-two-years-later'
 description: 'Two years after a $200 ThinkServer: two Dell R730s, 73 containers, metered power data, and whether a homelab pays for itself.'
 categories: ['Homelab']
@@ -28,6 +28,8 @@ corrections:
     note: "I stated as fact that used server RAM dried up because companies keep servers for AI. That's my guess, and the post now says so."
   - date: 2026-12-08
     note: 'I listed 1Password as a subscription Vaultwarden replaced. I still pay for 1Password, so the savings drop to $127 a month and break-even moves from 4.6 to 4.7 years.'
+  - date: 2026-12-17
+    note: 'The network diagram showed the gateway plugged into the MikroTik. It plugs into the UniFi 1G switch, which reaches the MikroTik over one 1G cable.'
 marginNotes:
   - type: 'exhibit'
     at: 'bonded with LACP'
@@ -213,7 +215,7 @@ My LED pixel art frame, [PixelPane](/blog/pixelpane-pixel-art-home-assistant/), 
 
 Here's how the network is structured:
 
-![The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), then to the MikroTik CRS317 10G switch. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP (20Gbps) and the UniFi US24 1G switch over a 1G uplink. The US24 connects the Synology NAS (2x1G), the iDRACs, IoT devices and cameras, and three UniFi U7 Pro access points (upstairs, main floor and basement). Four VLANs: default LAN, which reaches everything; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.](/images/blog/homelab-two-years-later/network.svg)
+![The home network: the internet comes in through a fiber ONT in bridge mode to the UniFi Cloud Gateway Ultra (router, firewall, DHCP and WiFi controller), which plugs into the UniFi US24 1G switch. The US24 connects the Synology NAS (2x1G), the three access points, the iDRACs, IoT devices and cameras, and links to the MikroTik CRS317 10G switch over one 1G uplink. The MikroTik connects prxbox1 and prxbox2 over 2x10G LACP each. Four VLANs: default LAN, which reaches everything; guest with internet, DNS and speakers; IoT with Home Assistant, DNS, the music server and internet; and cameras with Frigate, Home Assistant and DNS.](/images/blog/homelab-two-years-later/network.svg)
 
 ## What the 73 containers run
 
