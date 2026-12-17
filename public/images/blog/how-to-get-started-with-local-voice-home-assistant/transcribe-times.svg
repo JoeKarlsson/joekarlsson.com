@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A bar chart of seconds to turn one spoken command into text. Speech-to-Phrase on a Raspberry Pi 4 or Home Assistant Green: under 1 second. Whisper on a Raspberry Pi 4: about 8 seconds. Whisper on an Intel NUC: under 1 second. faster-whisper on a GPU in my setup: about 0.4 seconds. Pi and NUC numbers from Home Assistant's docs; the GPU number is my own measurement.">
+<defs></defs>
+<rect width="640" height="300" fill="#000000"/>
+<text x="16" y="22" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Seconds to turn one spoken command into text. &quot;Under 1 s&quot; bars are drawn at 1 s.</text>
+<path d="M216,44 L216,264" fill="none" stroke="#a3a3a3" stroke-width="1.5" stroke-linecap="round"/>
+<text x="206" y="71.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">Speech-to-Phrase, Pi 4</text>
+<text x="206" y="126.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">Whisper, Pi 4</text>
+<text x="206" y="181.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">Whisper, Intel NUC</text>
+<text x="206" y="236.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">faster-whisper, GPU</text>
+<g class="anim-live">
+<g transform="translate(216 71.5)"><g transform="scale(0 1)">
+<animateTransform attributeName="transform" type="scale" calcMode="discrete" values="0 1;0.37 1;0.64 1;0.81 1;0.92 1;0.98 1;1 1;1 1" begin="0s" dur="0.6s" fill="freeze"/>
+<g transform="translate(-216 -71.5)">
+<path class="d-paper" d="M215.9,54.4 L231.5,53.5 L247.1,54.5 L259.5,55.2 L258.3,69.7 L259,85.8 L259.7,87.4 L242.4,88.3 L227.3,87.6 L214.7,88.5 L214.5,73.4 L215.1,57.5 Z" fill="#ff4fd8"/>
+</g></g></g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" values="0;0.7;0.96;1" begin="0.6s" dur="0.3s" fill="freeze"/>
+<text x="267" y="71.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ff4fd8" text-anchor="start" dominant-baseline="central">under 1 s</text>
+</g>
+<g transform="translate(216 126.5)"><g transform="scale(0 1)">
+<animateTransform attributeName="transform" type="scale" calcMode="discrete" values="0 1;0.37 1;0.64 1;0.81 1;0.92 1;0.98 1;1 1;1 1" begin="0.2s" dur="0.6s" fill="freeze"/>
+<g transform="translate(-216 -126.5)">
+<path class="d-paper" d="M217,108.9 L232.4,110.6 L247.5,110.2 L263,109.4 L278.9,108.2 L295,110.7 L313.2,110.3 L329.3,110.3 L342.9,108 L359.5,109.6 L377.2,108 L393,110.7 L409.1,110 L424.1,110.5 L440.2,111 L455.1,108.2 L473.3,109.3 L487.6,111 L505.2,109.1 L520.8,110.8 L535.9,108.1 L553.1,108.8 L561.1,109.2 L559.2,125.1 L560.8,140.6 L559.4,143.5 L542.8,144.8 L529.2,143.4 L512.4,142.2 L494.6,142.7 L478.4,142.9 L463.4,143.1 L449.4,142.6 L430.7,142.4 L416,142.8 L401,142.3 L384.3,142.9 L367.5,142.8 L353.5,144 L337.5,145.1 L319.8,142.2 L302.8,142.1 L288.9,142.5 L271.1,142.7 L254.7,142 L240.8,142.1 L224.9,144.3 L215.9,143.8 L216,128.4 L216.8,110.3 Z" fill="#ece6da"/>
+</g></g></g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" values="0;0.7;0.96;1" begin="0.8s" dur="0.3s" fill="freeze"/>
+<text x="568" y="126.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">~8 s</text>
+</g>
+<g transform="translate(216 181.5)"><g transform="scale(0 1)">
+<animateTransform attributeName="transform" type="scale" calcMode="discrete" values="0 1;0.37 1;0.64 1;0.81 1;0.92 1;0.98 1;1 1;1 1" begin="0.3s" dur="0.6s" fill="freeze"/>
+<g transform="translate(-216 -181.5)">
+<path class="d-paper" d="M215.7,166 L230.6,163 L247,164.8 L257.7,163.3 L259.4,181.4 L257.3,197.3 L258.8,197.5 L242.7,197.9 L226.2,197.3 L217.5,199.1 L217.3,181.3 L215.1,165.3 Z" fill="#ece6da"/>
+</g></g></g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" values="0;0.7;0.96;1" begin="0.9s" dur="0.3s" fill="freeze"/>
+<text x="266.6" y="181.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">under 1 s</text>
+</g>
+<g transform="translate(216 236.5)"><g transform="scale(0 1)">
+<animateTransform attributeName="transform" type="scale" calcMode="discrete" values="0 1;0.37 1;0.64 1;0.81 1;0.92 1;0.98 1;1 1;1 1" begin="0.5s" dur="0.6s" fill="freeze"/>
+<g transform="translate(-216 -236.5)">
+<path class="d-paper" d="M214.5,219.2 L231.7,219.7 L232,220 L233.1,235.9 L234.8,252.4 L233.3,252.2 L216.6,254.4 L216.5,254.2 L216,237 L216.3,221.9 Z" fill="#ece6da"/>
+</g></g></g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" values="0;0.7;0.96;1" begin="1s" dur="0.3s" fill="freeze"/>
+<text x="241.2" y="236.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">~0.4 s</text>
+</g>
+</g><g class="anim-still" display="none">
+<path class="d-paper" d="M215.7,54.7 L231.6,53.8 L248.6,54.5 L259.4,54.2 L257.8,71.1 L259.4,87.4 L259.2,89.2 L243.8,89.9 L226.3,89.7 L215.4,88.7 L217,72.9 L216.4,57.4 Z" fill="#ff4fd8"/>
+<text x="267" y="71.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ff4fd8" text-anchor="start" dominant-baseline="central">under 1 s</text>
+<path class="d-paper" d="M216.2,109 L231.5,109.1 L246.6,110.8 L263,108.6 L278.9,110 L296.5,108 L312.1,110.6 L329.2,109.3 L343.2,108.2 L360.8,110.8 L377.5,107.9 L393.2,110.8 L408,110.2 L424.2,110 L440.4,110.9 L457.5,110.8 L473.4,110.7 L488.3,108 L502.9,108.8 L520,108.1 L534.4,108.6 L551.3,110 L558.8,108.6 L561.2,126.9 L559.4,141.7 L561.3,144.9 L543.7,144.8 L526.6,144.1 L510.9,142 L496,144.5 L479.7,142.1 L464.2,144 L449.2,144.4 L431.3,142.2 L414.7,143.1 L401.4,143.3 L382.8,143.5 L367.8,142.8 L352.9,143.3 L334.6,143.4 L320.7,142.5 L302.6,144.1 L289.3,142.3 L271.5,142.1 L256.3,144.6 L239.9,144.6 L223.6,144 L217,142.9 L215.4,126.9 L217.2,111.3 Z" fill="#ece6da"/>
+<text x="568" y="126.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">~8 s</text>
+<path class="d-paper" d="M217.3,163.3 L232.5,163.5 L248.2,165.9 L257.7,165.7 L257,181.4 L257.4,197 L258.1,199.9 L243.2,199 L225.2,198.5 L216.5,199.1 L214.8,183.2 L217.6,166.7 Z" fill="#ece6da"/>
+<text x="266.6" y="181.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">under 1 s</text>
+<path class="d-paper" d="M217.3,218.6 L231.5,219.6 L233.4,219.9 L232.9,235.3 L232.7,252.6 L234.2,252.6 L216.7,254 L217.4,254.1 L216.2,237.1 L215.1,221.9 Z" fill="#ece6da"/>
+<text x="241.2" y="236.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">~0.4 s</text>
+</g>
+<text x="16" y="288" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Source: Home Assistant's docs (Pi, NUC); my measurement (GPU).</text>
+<g class="jk-mark" opacity="0.4" aria-hidden="true" transform="translate(578.98 245.63) scale(0.331)"><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="#ff4fd8"/><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" transform="translate(-5.6 -4.5)"/></g></svg>

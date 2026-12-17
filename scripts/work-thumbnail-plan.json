@@ -2221,5 +2221,20 @@
 			"at": [87, 3, 10, 17],
 			"color": "chalk"
 		}
+	},
+	"how-to-get-started-with-local-voice-home-assistant": {
+		"picture": {
+			"photo": "https://tile.loc.gov/storage-services/master/pnp/hec/22900/22936u.tif",
+			"credit": "https://www.loc.gov/item/2016871912/"
+		},
+		"look": "flat",
+		"alt": "A teenage Boy Scout in headphones tunes a radio set on a plywood table on sawhorses, under a tent at camp",
+		"focus": 0.4,
+		"mark": {
+			"name": "rays",
+			"at": [5, 5, 10, 17],
+			"color": "chalk"
+		},
+		"motion": "boil"
 	}
 }
