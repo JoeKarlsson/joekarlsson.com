@@ -26,6 +26,8 @@ interface Props {
 	noindex?: boolean;
 	// The section an article sits in, for its breadcrumb: the blog unless it says otherwise
 	section?: { name: string; path: string };
+	// The pages between Home and this one, for a breadcrumb on a page that isn't an article (an art piece: Art, Crop art)
+	breadcrumb?: { name: string; path: string }[];
 	// More JSON-LD nodes for the page: a talk's VideoObjects, a film review's Review
 	schemaNodes?: Record<string, unknown>[];
 	// A research paper: Google Scholar's citation_* tags, and ScholarlyArticle fields for the JSON-LD
@@ -52,6 +54,7 @@ const {
 	canonicalUrl,
 	noindex = false,
 	section = { name: 'Blog', path: '/blog/' },
+	breadcrumb,
 	schemaNodes = [],
 	paper,
 	mainEntity,
@@ -69,6 +72,7 @@ const markdownURL = new URL(
 const ogImageURL = new URL(ogJpegPath(image), Astro.site);
 // Link previews already show the site name, so drop the " | Joe Karlsson" suffix there
 const socialTitle = title.replace(` | ${SITE_TITLE}`, '');
+const trail = type === 'article' ? [section] : breadcrumb;
 // Joe's profiles elsewhere: rel="me" links (IndieWeb and Mastodon identity checks) and
 // the Person's sameAs in the JSON-LD below
 const PROFILE_URLS = [
@@ -326,29 +330,21 @@ Markdown copies for agents and downloads. */}
 						},
 					]
 				: []),
-			...(type === 'article'
+			...(trail
 				? [
 						{
 							'@type': 'BreadcrumbList',
 							itemListElement: [
-								{
-									'@type': 'ListItem',
-									position: 1,
-									name: 'Home',
-									item: SITE_URL,
-								},
-								{
-									'@type': 'ListItem',
-									position: 2,
-									name: section.name,
-									item: `${SITE_URL}${section.path}`,
-								},
-								{
-									'@type': 'ListItem',
-									position: 3,
-									name: socialTitle,
-								},
-							],
+								{ name: 'Home', path: '' },
+								...trail,
+								{ name: socialTitle, path: undefined },
+							].map(({ name, path }: { name: string; path?: string }, i) => ({
+								'@type': 'ListItem',
+								position: i + 1,
+								name,
+								// the page itself is the last crumb, with no link
+								...(path !== undefined ? { item: `${SITE_URL}${path}` } : {}),
+							})),
 						},
 					]
 				: []),

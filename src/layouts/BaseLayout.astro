@@ -24,6 +24,7 @@ interface Props {
 	canonicalUrl?: string;
 	noindex?: boolean;
 	section?: { name: string; path: string };
+	breadcrumb?: { name: string; path: string }[];
 	schemaNodes?: Record<string, unknown>[];
 	paper?: { meta: [string, string][]; schema: Record<string, unknown> };
 	// What a collection page lists, as its schemaType node's mainEntity (/featured/)
@@ -53,6 +54,7 @@ const {
 	canonicalUrl,
 	noindex,
 	section,
+	breadcrumb,
 	schemaNodes,
 	paper,
 	mainEntity,
@@ -82,6 +84,7 @@ const spine = spineFor(Astro.url.pathname);
 			canonicalUrl={canonicalUrl}
 			noindex={noindex}
 			section={section}
+			breadcrumb={breadcrumb}
 			schemaNodes={schemaNodes}
 			paper={paper}
 			mainEntity={mainEntity}

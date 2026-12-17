@@ -494,6 +494,22 @@ describe('main page head tags', () => {
 		});
 	});
 
+	it('an art piece has a breadcrumb through Art and its category, for the trail Google shows above the result', () => {
+		const html = readDist('art/crop-art/30th-anniversary-of-fargo/index.html');
+		const json = html.match(
+			/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
+		)?.[1];
+		const graph = JSON.parse(json ?? '{}')['@graph'] as Record<string, unknown>[];
+		const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList')?.itemListElement as
+			{ name: string; item?: string }[] | undefined;
+		expect(crumbs?.map((c) => [c.name, c.item])).toEqual([
+			['Home', 'https://www.joekarlsson.com'],
+			['Art', 'https://www.joekarlsson.com/art/'],
+			['Crop art', 'https://www.joekarlsson.com/art/crop-art/'],
+			['30th Anniversary of Fargo', undefined],
+		]);
+	});
+
 	it('the homepage has an og:image, and its width and height come together', () => {
 		const html = readDist('index.html');
 		expect(meta(html, 'property', 'og:image')).toMatch(/^https:.*\.(png|jpe?g|webp|gif)/i);

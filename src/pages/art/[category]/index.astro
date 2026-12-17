@@ -35,7 +35,7 @@ const filters = ART_CATEGORIES.map(({ name, slug }) => ({
 	image={pieces[0].image.src}
 	imageAlt={pieces[0].image.alt}
 	schemaType="CollectionPage"
-	section={{ name: 'Art', path: '/art/' }}
+	breadcrumb={[{ name: 'Art', path: '/art/' }]}
 >
 	<div class={PAGE_CONTAINER}>
 		<PageTitle

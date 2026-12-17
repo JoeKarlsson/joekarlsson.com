@@ -75,7 +75,10 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 		dateCreated: String(piece.year),
 		artMedium: piece.materials.join(', '),
 	}}
-	section={{ name: category.name, path: categoryPath }}
+	breadcrumb={[
+		{ name: 'Art', path: '/art/' },
+		{ name: category.name, path: categoryPath },
+	]}
 >
 	<ArticleFrame
 		title={piece.title}
