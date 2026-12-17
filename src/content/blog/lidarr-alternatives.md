@@ -113,11 +113,11 @@ I listen in playlists, and Lidarr thinks in albums. In June 2026 I added [SoulSy
 
 ![Running Away Balloon meme: a smiling figure reaches for a yellow balloon labeled The one song I wanted, then a pink figure labeled The other 13 tracks on the album wraps its arms around him and holds him back as the balloon floats off.](/images/blog/lidarr-alternatives/meme-running-away-balloon.webp)
 
-My playlists live in Deezer, and that's where I add songs. SoulSync copies those playlists once a day, looks for every track I don't have yet, and downloads the missing ones. It checks each file is the right song, tags it, files it, and rebuilds the playlist in Plex. A new playlist on my Deezer account gets picked up on its own, and one I haven't added to in three months stops syncing.
+My playlists started in Deezer, which is where I added songs. SoulSync copied them once a day, looked for every track I didn't have yet, and downloaded the missing ones. Now that I've canceled Deezer, I add music to playlists right in SoulSync. Either way, it checks each file is the right song, tags it, files it, and rebuilds the playlist in Plex.
 
 ![Screenshot of SoulSync's Playlists page: 17 mirrored Deezer playlists shown as cover cards. Each card says it comes from Deezer and how many tracks are still missing, like 199 tracks with 5 not downloaded.](/images/blog/lidarr-alternatives/soulsync-playlist-cards.webp)
 
-_My Deezer playlists in SoulSync. One daily sync covers all of them, and each card shows what's still missing._
+_My Deezer playlists, mirrored in SoulSync. Each card shows what's still missing._
 
 It downloads from Deezer first, and from Soulseek through slskd when Deezer doesn't have the track. I started the other way around. Deezer is a consistent way to get music, with consistent metadata and lossless quality on my plan. Soulseek can be hit or miss, with corrupted metadata and uneven quality.
 
