@@ -30,9 +30,9 @@ const STAGES = [
 	{
 		label: '4. Today',
 		boxes: [
-			{ label: 'Six networks', sub: 'two added this month', icon: 'shield-check' },
+			{ label: 'Six networks', sub: 'two added this month', icon: 'shield-check', kind: 'pink' },
 			{ label: 'Three Wi-Fi APs', sub: 'one per floor', icon: 'wifi' },
-			{ label: '10G', sub: 'between servers', logo: 'mikrotik', kind: 'pink' },
+			{ label: '10G', sub: 'between servers', logo: 'mikrotik' },
 		],
 		chain: false,
 	},
@@ -43,7 +43,7 @@ const ROW = 156;
 const GROUP_H = 128;
 
 export const desktop = {
-	height: TOP + STAGES.length * ROW - (ROW - GROUP_H) + 16,
+	height: TOP + STAGES.length * ROW - (ROW - GROUP_H) + 44,
 	draw(f) {
 		STAGES.forEach((stage, i) => {
 			const y = TOP + i * ROW;
@@ -73,7 +73,7 @@ function phoneStageHeight(stage) {
 }
 
 export const phone = {
-	height: TOP + STAGES.reduce((sum, s) => sum + phoneStageHeight(s) + 28, 0) - 12,
+	height: TOP + STAGES.reduce((sum, s) => sum + phoneStageHeight(s) + 28, 0) + 16,
 	draw(f) {
 		let y = TOP;
 		STAGES.forEach((stage) => {

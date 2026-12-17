@@ -27,7 +27,7 @@ const SPINE = [
 		y: 168,
 		h: 60,
 		label: 'Cloud Gateway Ultra',
-		sub: 'router, firewall, DHCP, WiFi',
+		sub: 'router, firewall, DHCP',
 		logo: 'ubiquiti',
 	},
 	{ y: 254, h: 56, label: 'UniFi 1G switch', sub: '24 ports, 1G only', logo: 'ubiquiti' },

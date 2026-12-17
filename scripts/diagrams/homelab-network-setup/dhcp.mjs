@@ -19,7 +19,7 @@ function parts(row) {
 			label: 'Home Assistant',
 			sub: row.ha,
 			logo: 'homeassistant',
-			kind: row.dashed ? 'dashed' : 'outline',
+			kind: 'outline',
 		},
 	];
 }
@@ -29,7 +29,7 @@ const ROW = 160;
 const GROUP_H = 128;
 
 export const desktop = {
-	height: TOP + ROWS.length * ROW - (ROW - GROUP_H) + 16,
+	height: TOP + ROWS.length * ROW - (ROW - GROUP_H) + 44,
 	draw(f) {
 		ROWS.forEach((row, i) => {
 			const y = TOP + i * ROW;
@@ -59,7 +59,7 @@ const BOX_GAP = 22;
 const PHONE_GROUP_H = 34 + 3 * BOX_H + 2 * BOX_GAP + 14;
 
 export const phone = {
-	height: TOP + ROWS.length * (PHONE_GROUP_H + 28) - 12,
+	height: TOP + ROWS.length * (PHONE_GROUP_H + 28) + 16,
 	draw(f) {
 		ROWS.forEach((row, i) => {
 			const y = TOP + i * (PHONE_GROUP_H + 28);

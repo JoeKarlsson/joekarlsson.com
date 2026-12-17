@@ -3,6 +3,7 @@ title: "Homelab network setup: how I started, every upgrade, and what's next"
 seoTitle: 'Homelab Network Setup: My Upgrade Path'
 date: 2026-12-17T15:00:00Z
 slug: 'homelab-network-setup'
+heroVideo: '/images/blog/homelab-network-setup/archival-7a4574cb.mp4'
 description: 'My homelab network setup, from a rented Comcast router to six VLANs and 10G: the questions that drove each upgrade, where I would start today, and what is next.'
 categories: ['Homelab']
 lane: 'story'
@@ -20,6 +21,8 @@ faq:
     answer: 'Start on the router you have, with DHCP reservations for your servers and a Pi-hole or AdGuard DNS server. When you want devices split up, add a router you control, one managed switch and three VLANs: trusted, IoT and guest, with one Wi-Fi network per VLAN.'
   - question: 'What does a homelab network diagram look like?'
     answer: 'The ISP box in bridge mode, then your own gateway, then a managed switch that carries separate VLANs for trusted devices, gadgets, guests, cameras and management. The servers and NAS hang off the switch.'
+heroImage: '/images/blog/homelab-network-setup/thumb-b2f83042.webp'
+heroAlt: 'A telephone operator in a headset working a switchboard through a tangle of crossed patch cords'
 ---
 
 My homelab network started the way most people's do: a modem and a router rented from Comcast. Today it's six separate networks, Wi-Fi in every room and 10G between two servers, and it keeps growing.
@@ -48,9 +51,9 @@ The fix is a **DHCP reservation**: you tell the router "always give this device 
 
 I'd heard about [Pi-hole](https://pi-hole.net/) and wanted to see if I could block ads for every device in the house at once, including the TV and phones where you can't install an ad blocker.
 
-Pi-hole works through **DNS**, the system that turns names like `google.com` into IP addresses. Every time a device loads anything, it asks a DNS server where that name lives. Pi-hole is a DNS server you run yourself, usually on a Raspberry Pi. When a device asks for an ad server's name, Pi-hole refuses to answer, so the ad never loads. You point your router's DHCP settings at the Pi-hole, and every device in the house starts using it.
+Pi-hole works through **DNS**, the system that turns names like `google.com` into IP addresses. Every time a device loads anything, it asks a DNS server where that name lives. Pi-hole is a DNS server you run yourself, usually on a Raspberry Pi. When a device asks for an ad server's name, Pi-hole answers with an address that leads nowhere (0.0.0.0), so the ad never loads. You point your router's DHCP settings at the Pi-hole, and every device in the house starts using it.
 
-![How a Pi-hole blocks ads for the whole house. Every device asks the Pi-hole where a name lives. For a normal name like google.com, the Pi-hole asks an internet DNS server and passes the answer back. For an ad server's name, it gives no answer, so the device never finds the ad and the ad never loads.](/images/blog/homelab-network-setup/dns.svg)
+![How a Pi-hole blocks ads for the whole house. Every device asks the Pi-hole where a name lives. For a normal name like google.com, the Pi-hole asks an internet DNS server and passes the answer back. For an ad server's name, it answers with an address that leads nowhere, so the ad never loads.](/images/blog/homelab-network-setup/dns.svg)
 
 That Pi-hole turned out to be my way into building a smart home. Running my own DNS also means I can give my own services names, so I type `plex.home.arpa` instead of remembering an address ([here's how to set that up](/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/)). I run [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) now, which does the same job.
 
@@ -97,13 +100,13 @@ Instead, put the ISP's box in **bridge mode**. In bridge mode it acts as just a 
 
 A starter network, with prices as of December 2026:
 
-| What                                                                          | Why                                                                | Price          |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------- |
-| [UniFi Cloud Gateway Ultra](https://store.ui.com/us/en/products/ucg-ultra)    | Router and firewall                                                | $129           |
-| [UniFi Switch Lite 8 PoE](https://store.ui.com/us/en/products/usw-lite-8-poe) | Managed switch that also powers the access point                   | $109           |
-| [UniFi U7 Lite](https://store.ui.com/us/en/products/u7-lite)                  | Wi-Fi access point                                                 | $109           |
-| AdGuard Home or Pi-hole                                                       | DNS and ad blocking, on a Raspberry Pi or a server you already run | Free           |
-| **Total**                                                                     |                                                                    | **About $347** |
+| What                                                                          | Why                                                                | Price    |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- |
+| [UniFi Cloud Gateway Ultra](https://store.ui.com/us/en/products/ucg-ultra)    | Router and firewall                                                | $129     |
+| [UniFi Switch Lite 8 PoE](https://store.ui.com/us/en/products/usw-lite-8-poe) | Managed switch that also powers the access point                   | $109     |
+| [UniFi U7 Lite](https://store.ui.com/us/en/products/u7-lite)                  | Wi-Fi access point                                                 | $109     |
+| AdGuard Home or Pi-hole                                                       | DNS and ad blocking, on a Raspberry Pi or a server you already run | Free     |
+| **Total**                                                                     |                                                                    | **$347** |
 
 If your ISP router's Wi-Fi is fine for now, skip the access point and get the $29 Flex Mini instead of the PoE switch: $158 total.
 
@@ -163,20 +166,12 @@ Only if your internet plan is faster than your router can handle with its securi
 
 Probably not yet. **10G** is ten times faster than 1G, and it's for links that carry a lot of data between a few machines: backups, moving virtual machines between servers, a NAS feeding a video editing machine. It doesn't make Plex, browsing or your internet connection faster, unless your ISP sells you more than 1G. Buy it when a transfer you care about is visibly stuck on a 1G port.
 
-This is the one I answered too early. When a second server and a rack arrived, I added a MikroTik CRS317 switch for 10G between the two servers. Here's the whole network today:
-
-![My homelab network today. The internet comes in through a fiber ONT in bridge mode to a UniFi Cloud Gateway Ultra, which plugs into a 1G UniFi switch. The NAS, the Wi-Fi access points and every other device hang off that 1G switch. One 1G uplink connects it to a MikroTik 10G switch, which links the two Proxmox servers at 20G each. So the internet, the NAS and every device in the house share one 1G link to the servers, and the 20G links mostly carry backups between the two servers.](/images/blog/homelab-network-setup/today.svg)
-
-Each server has two 10G ports combined into one 20G link to the MikroTik, on paper. But the gateway, the NAS and the Wi-Fi all hang off a 1G switch with a single 1G cable to the MikroTik, so everything in the house shares that one cable. The fast links carry backups between the two servers, and [over 30 days the busiest minute used 12% of one 10G link](/blog/homelab-two-years-later/).
-
-![Animated figure: traffic from the NAS, the Wi-Fi and the internet piles up at the single 1G cable between the house switch and the MikroTik, while a trickle of backup traffic crosses the wide 20G links between the two servers.](/images/blog/homelab-network-setup/one-cable.svg)
-
-Combining two ports didn't help either. That's called **bonding**, and the standard way to do it (LACP) [sends each connection down one link](https://docs.kernel.org/networking/bonding.html), so a single big file copy never goes faster than 10G, no matter how many ports are in the bond.
+This is the one I answered too early. When a second server arrived, I added a 10G switch between the two servers before anything needed it, and [those links have barely been used since](/blog/homelab-two-years-later/). The lesson I'd pass on: speed up the whole path a transfer takes, not one link. 10G between two servers doesn't help if the NAS and everything else still reach them through a 1G switch, so find the slowest link a transfer crosses and fix that first.
 
 If you do buy 10G, the cheap way is switches and network cards with **SFP+** ports (a slot you plug a module or cable into) connected by **direct-attach copper cables** (DACs), which are short, cheap and run cool. 10G over regular Ethernet cable (10GBASE-T) works with the cables in your walls, but the ports run hot and cost more.
 
 ## Where I'm going next
 
-The NAS is next. It needs a faster port, so backups landing on it and file copies stop sharing that one 1G cable. For me that means 10G rather than 2.5G, because the servers on the other end are already on 10G.
+The NAS is next. It moves more data than anything else in my house and it's still on 1G ports, so it gets a faster port before anything else does. For me that means 10G, because the servers it talks to already have it.
 
-I'd also do the 10G part differently. If I bought it again, I'd skip the MikroTik ([$433](/blog/homelab-two-years-later/)) and get one UniFi switch with 10G ports, because running two apps for one network, RouterOS (MikroTik's software) for the switch and UniFi for everything else, got old fast. Today that would be the [UniFi Pro HD 24](https://techspecs.ui.com/unifi/switching/usw-pro-hd-24) ([about $599](https://store.ui.com/us/en/products/usw-pro-hd-24)): one switch in place of my two, with fast ports for the NAS and both servers. The MikroTik works fine, so it stays for now.
+And if I were buying the 10G part again, I'd stay in one ecosystem. I run UniFi for the router, the Wi-Fi and most of the switching, plus a MikroTik switch for 10G, and that means two apps for one network. A single UniFi switch with 10G ports, like the [UniFi Pro HD 24](https://techspecs.ui.com/unifi/switching/usw-pro-hd-24) ([about $599](https://store.ui.com/us/en/products/usw-pro-hd-24)), would have done the same job in the app I already use. If you can, pick one ecosystem and grow inside it. One place to manage everything is worth paying a little more for. The MikroTik works fine, so it stays for now.

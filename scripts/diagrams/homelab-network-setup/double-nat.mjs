@@ -4,13 +4,13 @@ export const alt =
 const SIDES = [
 	{
 		label: 'Double NAT',
-		isp: { label: 'ISP box', sub: 'router, doing NAT', kind: 'dashed' },
-		mine: { label: 'Your router', sub: 'also doing NAT' },
+		isp: { label: 'ISP box', sub: 'router, doing NAT', kind: 'pink' },
+		mine: { label: 'Your router', sub: 'also doing NAT', kind: 'pink' },
 	},
 	{
 		label: 'Bridge mode',
 		isp: { label: 'ISP box', sub: 'bridge: passes through' },
-		mine: { label: 'Your router', sub: 'the only NAT' },
+		mine: { label: 'Your router', sub: 'the only NAT', kind: 'pink' },
 	},
 ];
 
@@ -24,7 +24,7 @@ function chain(side) {
 }
 
 const BOX_H = 58;
-const BOX_GAP = 24;
+const BOX_GAP = 34;
 const GROUP_H = 34 + 4 * BOX_H + 3 * BOX_GAP + 14;
 const TOP = 30;
 
@@ -47,14 +47,14 @@ function drawSide(f, side, x, y, w) {
 }
 
 export const desktop = {
-	height: TOP + GROUP_H + 16,
+	height: TOP + GROUP_H + 44,
 	draw(f) {
 		SIDES.forEach((side, i) => drawSide(f, side, 16 + i * 312, TOP, 296));
 	},
 };
 
 export const phone = {
-	height: TOP + 2 * (GROUP_H + 28) - 12,
+	height: TOP + 2 * (GROUP_H + 28) + 16,
 	draw(f) {
 		SIDES.forEach((side, i) => drawSide(f, side, 12, TOP + i * (GROUP_H + 28), 336));
 	},

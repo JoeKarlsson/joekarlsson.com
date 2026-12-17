@@ -2236,5 +2236,19 @@
 			"color": "chalk"
 		},
 		"motion": "boil"
+	},
+	"homelab-network-setup": {
+		"picture": {
+			"video": "/images/blog/homelab-network-setup/archival-7a4574cb.mp4",
+			"at": 1.2
+		},
+		"look": "taped",
+		"alt": "A telephone operator in a headset working a switchboard through a tangle of crossed patch cords",
+		"mark": {
+			"name": "zigzag",
+			"at": [87, 3, 10, 17],
+			"color": "chalk"
+		},
+		"motion": "boil"
 	}
 }
