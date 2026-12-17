@@ -101,7 +101,7 @@ step, show me the config before I apply it, and ask before running anything.
 
 A VLAN is a separate network on the same hardware, with firewall rules between them. Put the gadgets on their own, and a hacked smart plug can't reach your NAS.
 
-[OPNsense](https://opnsense.org/), [pfSense](https://www.pfsense.org/) and [OpenWrt](https://openwrt.org/) all do VLANs for free on hardware you might already own. No VLANs on your router? Put the gadgets on a guest Wi-Fi network. It's cruder, but they still can't reach your other devices.
+[OPNsense](https://opnsense.org/), [pfSense](https://www.pfsense.org/) and [OpenWrt](https://openwrt.org/) all do VLANs for free on hardware you might already own. No VLANs on your router? Put the gadgets on a guest Wi-Fi network. It's cruder, but they still can't reach your other devices. If you need the gear first, my [homelab network setup guide](/blog/homelab-network-setup/) covers the router and managed switch that VLANs need.
 
 ![My home networks and what each one can reach. The main network holds the servers, computers, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until a device trips the alarm, and anything on it can reach DNS only.](/images/blog/how-to-get-started-with-homelab-security/vlan-map.svg)
 
