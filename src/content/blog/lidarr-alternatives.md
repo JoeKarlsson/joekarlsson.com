@@ -113,7 +113,7 @@ I listen in playlists, and Lidarr thinks in albums. In June 2026 I added [SoulSy
 
 ![Running Away Balloon meme: a smiling figure reaches for a yellow balloon labeled The one song I wanted, then a pink figure labeled The other 13 tracks on the album wraps its arms around him and holds him back as the balloon floats off.](/images/blog/lidarr-alternatives/meme-running-away-balloon.webp)
 
-My playlists live in Deezer, which I still pay for, and that's where I add songs. SoulSync copies those playlists once a day, looks for every track I don't have yet, and downloads the missing ones. It checks each file is the right song, tags it, files it, and rebuilds the playlist in Plex. A new playlist on my Deezer account gets picked up on its own, and one I haven't added to in three months stops syncing.
+My playlists live in Deezer, and that's where I add songs. SoulSync copies those playlists once a day, looks for every track I don't have yet, and downloads the missing ones. It checks each file is the right song, tags it, files it, and rebuilds the playlist in Plex. A new playlist on my Deezer account gets picked up on its own, and one I haven't added to in three months stops syncing.
 
 ![Screenshot of SoulSync's Playlists page: 17 mirrored Deezer playlists shown as cover cards. Each card says it comes from Deezer and how many tracks are still missing, like 199 tracks with 5 not downloaded.](/images/blog/lidarr-alternatives/soulsync-playlist-cards.webp)
 
@@ -148,7 +148,7 @@ Start with how you listen to music and what you want out of it, then look at wha
 
 Whatever you pick, give each tool its own folder and add those folders to the same library.
 
-I'm a solo [homelab](/blog/homelab-two-years-later/) maintainer, so nobody else in my house is requesting music. My setup is a few pieces that each fit a different part, and I built it up as my needs changed over the years. My goal this year was to cancel all my music streaming services, and I'm nearly there. I still pay for Deezer: it's a big part of my music stack, and it fills the gaps while I build my own library, which isn't done yet.
+I'm a solo [homelab](/blog/homelab-two-years-later/) maintainer, so nobody else in my house is requesting music. My setup is a few pieces that each fit a different part, and I built it up as my needs changed over the years. My goal this year was to cancel all my music streaming services, and in December I canceled the last one, Deezer. It was a big part of my music stack: SoulSync downloaded from it first and it filled the gaps while I built my own library. Once my Premium runs out in January 2027, SoulSync gets everything from Soulseek.
 
 ![Squidward Window meme captioned Lidarr users watching Spotify users add one song to a playlist: Squidward stares out his window at SpongeBob and Patrick happily jumping around outside.](/images/blog/lidarr-alternatives/meme-squidward-window.webp)
 
