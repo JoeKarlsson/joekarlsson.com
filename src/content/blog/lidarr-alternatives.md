@@ -133,7 +133,7 @@ I don't love Lidarr, and it doesn't fit how I listen to music these days. It's b
 
 **Give each tool its own folder.** When they shared one music folder, they fought over it: SoulSync saw files that were already there and saved copies with `_2` on the end, and Lidarr found those, retagged them and threw them in its recycle bin. Now SoulSync writes to one folder and Lidarr to another, and both folders are in the same Plex music library.
 
-![How my music setup fits together. Songs I add to Deezer playlists go to SoulSync, which syncs the playlists daily and downloads each track from Deezer first and Soulseek second. Artists I follow go to Lidarr with the Tubifarry plugin, which downloads whole albums through Soulseek. Each tool writes to its own folder, and both folders feed one Plex music library that I play through Plexamp on my phone and Music Assistant on the speakers.](/images/blog/lidarr-alternatives/two-folders.svg)
+![How my music setup fits together. Songs I add to Deezer playlists go to SoulSync, which syncs the playlists daily and downloads each track from Deezer first and Soulseek second. Artists I add go to Lidarr with the Tubifarry plugin, which downloads whole albums through Soulseek. Each tool writes to its own folder, and both folders feed one Plex music library that I play through Plexamp on my phone and Music Assistant on the speakers. They used to share one folder, which made duplicate copies ending in _2.](/images/blog/lidarr-alternatives/two-folders.svg)
 
 ## What I'd recommend
 
