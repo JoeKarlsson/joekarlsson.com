@@ -14,10 +14,10 @@
 <rect x="260.08" y="410.396" width="19.84" height="19.604" fill="#ededed"/>
 <rect x="292.08" y="387.412" width="19.84" height="42.588" fill="#ff4fd8"/>
 <rect x="325.08" y="421.848" width="17.84" height="8.152" fill="none" stroke="#ededed" stroke-width="2"/>
-<text x="12" y="30" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="start" dominant-baseline="central">9,824 ALERTS THE FIRST EVENING</text>
-<text x="12" y="58" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="start" dominant-baseline="central">THEN A FEW HUNDRED A DAY</text>
+<text x="12" y="30" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="start" dominant-baseline="central">LOUD THE FIRST WEEK.</text>
+<text x="12" y="58" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="start" dominant-baseline="central">THEN IT SETTLES.</text>
 <text x="12" y="86" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Daily alerts from my network IDS.</text>
-<text x="12" y="106" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Most of the early noise was my own setup.</text>
+<text x="12" y="106" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Most early alerts were false positives.</text>
 <text x="46" y="166.6" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" font-weight="700" fill="#ededed" text-anchor="middle" dominant-baseline="central">9,824</text>
 <text x="46" y="450" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">7</text>
 <text x="78" y="450" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">8</text>

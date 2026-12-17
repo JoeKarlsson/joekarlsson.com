@@ -61,8 +61,8 @@ function chart(f, { x0, x1, base, top, label, phone }) {
 export const desktop = {
 	height: 490,
 	draw(f) {
-		f.heading(16, 34, '9,824 alerts the first evening. Then a few hundred a day.', { size: 22 });
-		f.note(16, 62, 'Daily alerts from my network IDS. Most of the early noise was my own setup.', {
+		f.heading(16, 34, 'Loud the first week. Then it settles.', { size: 22 });
+		f.note(16, 62, 'Daily alerts from my network IDS. Most early alerts were false positives.', {
 			size: 15,
 		});
 		const base = 370;
@@ -91,10 +91,10 @@ export const desktop = {
 export const phone = {
 	height: 600,
 	draw(f) {
-		f.heading(12, 30, '9,824 alerts the first evening', { size: 22 });
-		f.heading(12, 58, 'Then a few hundred a day', { size: 22 });
+		f.heading(12, 30, 'Loud the first week.', { size: 22 });
+		f.heading(12, 58, 'Then it settles.', { size: 22 });
 		f.note(12, 86, 'Daily alerts from my network IDS.', { size: 14 });
-		f.note(12, 106, 'Most of the early noise was my own setup.', { size: 14 });
+		f.note(12, 106, 'Most early alerts were false positives.', { size: 14 });
 		const base = 430;
 		const { x, H } = chart(f, { x0: 30, x1: 350, base, top: 170, label: 13, phone: true });
 		const sx = x(15);

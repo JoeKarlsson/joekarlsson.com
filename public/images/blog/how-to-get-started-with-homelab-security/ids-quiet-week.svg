@@ -14,8 +14,8 @@
 <rect x="464.392" y="351.15" width="35.216" height="18.85" fill="#ededed"/>
 <rect x="521.192" y="329.05" width="35.216" height="40.95" fill="#ff4fd8"/>
 <rect x="578.9920000000001" y="362.2" width="33.216" height="7.800000000000001" fill="none" stroke="#ededed" stroke-width="2"/>
-<text x="16" y="34" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="start" dominant-baseline="central">9,824 ALERTS THE FIRST EVENING. THEN A FEW HUNDRED A DAY.</text>
-<text x="16" y="62" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Daily alerts from my network IDS. Most of the early noise was my own setup.</text>
+<text x="16" y="34" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="start" dominant-baseline="central">LOUD THE FIRST WEEK. THEN IT SETTLES.</text>
+<text x="16" y="62" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Daily alerts from my network IDS. Most early alerts were false positives.</text>
 <text x="84.4" y="116.4" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" font-weight="700" fill="#ededed" text-anchor="middle" dominant-baseline="central">9,824</text>
 <text x="84.4" y="390" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="middle" dominant-baseline="central">7</text>
 <text x="141.2" y="222.8" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="13" font-weight="700" fill="#ededed" text-anchor="middle" dominant-baseline="central">5,570</text>
