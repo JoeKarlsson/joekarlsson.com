@@ -34,7 +34,7 @@ The pieces talk to each other over the [Wyoming protocol](https://www.home-assis
 
 You don't need a GPU, as long as you mostly want voice for controlling your house.
 
-![Four ways to run local voice in Home Assistant, from smallest to largest, starting where I'd start. A Raspberry Pi or Home Assistant Green runs Speech-to-Phrase, built-in intents and Piper: fixed phrases about your devices, no LLM. A mini PC runs Whisper's smaller models on its processor: open-ended speech, about a second per command. One used GPU with 12-16GB, about $300, runs faster-whisper and an 8B model like qwen3:8b: open-ended speech plus questions and multi-step commands. My setup: two old servers in the attic.](/images/blog/how-to-get-started-with-local-voice-home-assistant/hardware-tiers.svg)
+![Four ways to run local voice in Home Assistant, from smallest to largest, starting where I'd start. A Raspberry Pi or Home Assistant Green runs Speech-to-Phrase, built-in intents and Piper: fixed phrases about your devices, no LLM. A mini PC runs Whisper's smaller models on its processor: open-ended speech, about a second per command. One used GPU with room for qwen3:8b (about 8GB) runs faster-whisper and an 8B model like qwen3:8b: open-ended speech plus questions and multi-step commands. My setup: two old servers in the attic.](/images/blog/how-to-get-started-with-local-voice-home-assistant/hardware-tiers.svg)
 
 **Start with what you have.** If Home Assistant runs on a [Raspberry Pi](https://www.raspberrypi.com/) or a [Home Assistant Green](https://www.home-assistant.io/green/), install Speech-to-Phrase and Piper and use the built-in intents. Home Assistant's own guide says Speech-to-Phrase transcribes a command [in under a second on a Green or a Pi 4](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/ 'cite: Home Assistant docs, local voice pipeline').
 
@@ -42,7 +42,7 @@ Speech-to-Phrase only recognizes phrases built from your devices, rooms and the 
 
 **A mini PC gets you open-ended speech.** Whisper on a Pi 4 takes about 8 seconds per command, which is too slow to live with. On a small Intel PC its smaller models get that down to under a second. Accuracy goes up with model size, and so does the wait.
 
-**One GPU gets you an LLM.** A used graphics card with 12-16GB of memory (a used RTX 3060 12GB runs about $300) runs Whisper's bigger models in well under a second (about 0.4 seconds on mine), plus a model like qwen3:8b that can answer questions and handle "turn off the lights and lock the front door" in one go. This is where it starts to feel like Alexa, minus Amazon.
+**One GPU gets you an LLM.** A used graphics card with room for qwen3:8b, which takes about 7.6GB on my 16GB card, runs Whisper's bigger models in well under a second (about 0.4 seconds on mine), plus a model like qwen3:8b that can answer questions and handle "turn off the lights and lock the front door" in one go. This is where it starts to feel like Alexa, minus Amazon. A used 12GB RTX 3060 goes for about $300.
 
 ![Monkey Puppet meme: the puppet glances away awkwardly under the caption When someone asks what the $300 graphics card is for and the answer is turning on the kitchen lights](/images/blog/how-to-get-started-with-local-voice-home-assistant/meme-monkey-puppet-gpu-kitchen-lights.webp)
 

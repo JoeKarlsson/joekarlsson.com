@@ -1,5 +1,5 @@
 export const alt =
-	"Four ways to run local voice in Home Assistant, from smallest to largest, starting where I'd start. A Raspberry Pi or Home Assistant Green runs Speech-to-Phrase, built-in intents and Piper: fixed phrases about your devices, no LLM. A mini PC runs Whisper's smaller models on its processor: open-ended speech, about a second per command. One used GPU with 12-16GB, about $300, runs faster-whisper and an 8B model like qwen3:8b: open-ended speech plus questions and multi-step commands. My setup: two old servers in the attic.";
+	"Four ways to run local voice in Home Assistant, from smallest to largest, starting where I'd start. A Raspberry Pi or Home Assistant Green runs Speech-to-Phrase, built-in intents and Piper: fixed phrases about your devices, no LLM. A mini PC runs Whisper's smaller models on its processor: open-ended speech, about a second per command. One used GPU with room for qwen3:8b (about 8GB) runs faster-whisper and an 8B model like qwen3:8b: open-ended speech plus questions and multi-step commands. My setup: two old servers in the attic.";
 
 const TIERS = [
 	{
@@ -16,7 +16,7 @@ const TIERS = [
 	},
 	{
 		label: 'One used GPU',
-		sub: ['12-16GB, ~$300. qwen3:8b.', 'Questions, multi-step.'],
+		sub: ['~8GB free for qwen3:8b.', 'Questions, multi-step.'],
 		logo: 'nvidia',
 		kind: 'chalk',
 	},

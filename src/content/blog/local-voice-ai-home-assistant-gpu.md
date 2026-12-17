@@ -5,7 +5,7 @@ shareTitle: 'I Built a Fully Local Voice Assistant for Home Assistant (GPU, No C
 date: 2026-04-13T10:51:02Z
 slug: 'local-voice-ai-home-assistant-gpu'
 updatedDate: 2026-12-16
-description: 'The local LLM that works for Home Assistant voice: qwen3:8b on Ollama, right on every request with 171 tools loaded. And faster-whisper, Kokoro and VRAM per GPU'
+description: 'The local LLM that works for Home Assistant voice: qwen3:8b on Ollama, right on every request with 171 tools loaded. Plus faster-whisper and Kokoro on a GPU'
 categories: ['Homelab']
 heroImage: '/images/blog/local-voice-ai-home-assistant-gpu/thumb-fba7a247.webp'
 heroAlt: 'A woman speaking into a WNYC radio microphone'
