@@ -1,5 +1,5 @@
 export const alt =
-	'How my music setup fits together. Songs I add to Deezer playlists go to SoulSync, which syncs the playlists daily and downloads each track from Deezer first and Soulseek second. Artists I add go to Lidarr with the Tubifarry plugin, which downloads whole albums through Soulseek. Each tool writes to its own folder, and both folders feed one Plex music library that I play through Plexamp on my phone and Music Assistant on the speakers. They used to share one folder, which made duplicate copies ending in _2.';
+	'How my music setup fits together. Songs I add to my playlists in SoulSync get downloaded from Deezer first and Soulseek second, until my Deezer Premium runs out in January 2027. Artists I add go to Lidarr with the Tubifarry plugin, which downloads whole albums through Soulseek. Each tool writes to its own folder, and both folders feed one Plex music library that I play through Plexamp on my phone and Music Assistant on the speakers. They used to share one folder, which made duplicate copies ending in _2.';
 
 export const desktop = {
 	height: 500,
@@ -9,10 +9,10 @@ export const desktop = {
 			y: 16,
 			w: 200,
 			h: 58,
-			kind: 'chalk',
-			label: 'Deezer playlists',
-			sub: 'where I add songs',
-			logo: 'deezer',
+			kind: 'outline',
+			label: 'Songs I add',
+			sub: 'to my playlists',
+			icon: 'list-music',
 			size: 15,
 			subSize: 13,
 		});
@@ -191,10 +191,10 @@ export const phone = {
 			y: 16,
 			w: 165,
 			h: 66,
-			kind: 'chalk',
-			label: 'Deezer',
-			sub: 'playlists',
-			logo: 'deezer',
+			kind: 'outline',
+			label: 'Songs',
+			sub: 'I add',
+			icon: 'list-music',
 			size: 15,
 			subSize: 14,
 		});

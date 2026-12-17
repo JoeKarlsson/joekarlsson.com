@@ -135,7 +135,7 @@ I don't love Lidarr, and it doesn't fit how I listen to music these days. It's b
 
 Two folders do mean an album shows up twice in Plex when both tools grab it. When I checked my library, that was 265 of about 15,000 albums.
 
-![How my music setup fits together. Songs I add to Deezer playlists go to SoulSync, which syncs the playlists daily and downloads each track from Deezer first and Soulseek second. Artists I add go to Lidarr with the Tubifarry plugin, which downloads whole albums through Soulseek. Each tool writes to its own folder, and both folders feed one Plex music library that I play through Plexamp on my phone and Music Assistant on the speakers. They used to share one folder, which made duplicate copies ending in _2.](/images/blog/lidarr-alternatives/two-folders.svg)
+![How my music setup fits together. Songs I add to my playlists in SoulSync get downloaded from Deezer first and Soulseek second, until my Deezer Premium runs out in January 2027. Artists I add go to Lidarr with the Tubifarry plugin, which downloads whole albums through Soulseek. Each tool writes to its own folder, and both folders feed one Plex music library that I play through Plexamp on my phone and Music Assistant on the speakers. They used to share one folder, which made duplicate copies ending in _2.](/images/blog/lidarr-alternatives/two-folders.svg)
 
 ## What I'd recommend
 
