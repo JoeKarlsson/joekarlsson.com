@@ -1,26 +1,26 @@
 export const alt =
-	"Four ways to run local voice in Home Assistant, from smallest to largest. A Raspberry Pi or Home Assistant Green runs Speech-to-Phrase, built-in intents and Piper: fixed phrases about your devices, no LLM. A mini PC runs Whisper's smaller models on its processor: open-ended speech, a second or more per command. One used GPU runs faster-whisper and an 8B model like qwen3:8b: open-ended speech plus questions and multi-step commands. My setup: two old servers in the attic.";
+	"Four ways to run local voice in Home Assistant, from smallest to largest, starting where I'd start. A Raspberry Pi or Home Assistant Green runs Speech-to-Phrase, built-in intents and Piper: fixed phrases about your devices, no LLM. A mini PC runs Whisper's smaller models on its processor: open-ended speech, about a second per command. One used GPU with 12-16GB, about $300, runs faster-whisper and an 8B model like qwen3:8b: open-ended speech plus questions and multi-step commands. My setup: two old servers in the attic.";
 
 const TIERS = [
 	{
 		label: 'Pi or HA Green',
 		sub: ['Speech-to-Phrase, Piper.', 'Fixed phrases, no LLM.'],
 		logo: 'raspberrypi',
-		kind: 'chalk',
+		kind: 'pink',
 	},
 	{
 		label: 'Mini PC',
-		sub: ['Whisper on the CPU.', 'Any phrase, 1 s or more.'],
+		sub: ['Whisper on the CPU.', 'Any phrase, about 1 s.'],
 		icon: 'cpu',
 		kind: 'chalk',
 	},
 	{
 		label: 'One used GPU',
-		sub: ['faster-whisper, qwen3:8b.', 'Questions, multi-step.'],
+		sub: ['12-16GB, ~$300. qwen3:8b.', 'Questions, multi-step.'],
 		logo: 'nvidia',
 		kind: 'chalk',
 	},
-	{ label: 'My setup', sub: ['Two old servers', 'in the attic.'], icon: 'server', kind: 'pink' },
+	{ label: 'My setup', sub: ['Two old servers', 'in the attic.'], icon: 'server', kind: 'chalk' },
 ];
 
 export const desktop = {

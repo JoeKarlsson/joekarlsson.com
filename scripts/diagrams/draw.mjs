@@ -1030,7 +1030,7 @@ export function createFigure({ id, width, height, hand = 'joe' }) {
 						scrap(x + labelW, cy - barH / 2, bw, barH, b.highlight ? COLORS.pink : COLORS.chalk),
 					);
 					fadeIn(live, begin + BAR_GROW, () =>
-						text(x + labelW + bw + 8, cy, format(b.value), {
+						text(x + labelW + bw + 8, cy, format(b.value, i), {
 							size,
 							anchor: 'start',
 							weight: 700,
@@ -1061,7 +1061,7 @@ export function createFigure({ id, width, height, hand = 'joe' }) {
 					scrap(cx - barW / 2, base - bh, barW, bh, b.highlight ? COLORS.pink : COLORS.chalk),
 				);
 				fadeIn(live, begin + BAR_GROW, () =>
-					text(cx, base - bh - size * 0.8, format(b.value), {
+					text(cx, base - bh - size * 0.8, format(b.value, i), {
 						size,
 						weight: 700,
 						color: b.highlight ? COLORS.pink : COLORS.paper,

@@ -117,7 +117,12 @@ export const phone = {
 			logo: 'litellm',
 		});
 		box(316, { kind: 'pink', label: 'qwen3:8b', sub: 'Ollama on my GPU', logo: 'ollama' });
-		box(436, { kind: 'dashed', label: 'Hosted model', sub: 'if the GPU is down', icon: 'cloud' });
+		box(436, {
+			kind: 'dashed',
+			label: 'Hosted model',
+			sub: 'GPU down, or Hey Jarvis',
+			icon: 'cloud',
+		});
 		box(556, { kind: 'outline', label: 'Hey Jarvis', icon: 'mic' });
 		f.arrow([
 			[170, 88],
@@ -144,6 +149,6 @@ export const phone = {
 			[170, 554],
 			[170, 508],
 		]);
-		f.note(40, 406, 'Audio stays at home.', { size: 14 });
+		f.note(40, 406, 'Audio stays home. Only text goes out.', { size: 14 });
 	},
 };

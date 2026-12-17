@@ -17,7 +17,7 @@ corrections:
     note: '"Lights on" is two words, not three. Voice and subtitle generation share both GPUs, not one.'
 marginNotes:
   - type: 'exhibit'
-    at: "Here's a rough VRAM floor guide"
+    at: "You don't need two servers"
     text: 'On my 8GB card, Whisper, the voice and Frigate with four cameras fit together with about 3.5GB to spare.'
   - type: 'see'
     at: 'Expose only what you'
@@ -58,13 +58,15 @@ Tool calling is the hard part. When you say "turn off the lights," the model has
 
 The models I tried:
 
-| Model          | Tool calling            | Verdict                            |
-| -------------- | ----------------------- | ---------------------------------- |
-| qwen3:4b       | ~70% reliable           | Thinking out loud ruined it.       |
-| llama3.2:3b    | ~80% on simple commands | What I ran from April to July.     |
-| llama3.1:8b    | Better than 3b          | More capable, borderline slow.     |
-| qwen3:8b       | Right on every test     | What I run now, with thinking off. |
-| Claude (cloud) | Near 100%               | Best results, but not local.       |
+| Model          | Tool calling   | Verdict                  |
+| -------------- | -------------- | ------------------------ |
+| qwen3:4b       | ~70%           | Read its thinking aloud. |
+| llama3.2:3b    | ~80%, simple   | Ran it April to July.    |
+| llama3.1:8b    | Better than 3b | Borderline slow.         |
+| qwen3:8b       | Every test     | Runs now, thinking off.  |
+| Claude (cloud) | Near 100%      | Best results, not local. |
+
+The percentages are from my own use, not a benchmark. The qwen3:8b row is a July test against Home Assistant's real prompt with all 171 of my tool definitions loaded: it picked the right tool on every request, at about 1.3 seconds a call.
 
 Turn thinking off. qwen3 can reason before it answers, which helps with code and wrecks a voice assistant. My first try with qwen3:4b had the voice reading the model's internal monologue out loud for five minutes after I asked it to turn off the living room lights.
 
@@ -82,17 +84,7 @@ Here's the data path for anything Home Assistant's own intents can't handle:
 
 Whisper and Kokoro share an 8GB Quadro in one server. The model gets the 16GB RTX A4000 in the other, which it shares with Plex and Immich. Four Voice Preview Edition speakers around the house do the listening.
 
-You don't need two servers. Here's a rough VRAM floor guide:
-
-| VRAM  | What's realistic                                                            |
-| ----- | --------------------------------------------------------------------------- |
-| None  | Speech-to-Phrase and built-in intents on a Pi or HA Green. No LLM.          |
-| 8GB   | Whisper plus a 3-4B model. Works, with little room for anything else.       |
-| 12GB  | Whisper plus qwen3:8b at a smaller context. Tight, but it works.            |
-| 16GB  | qwen3:8b at 32k context (about 7.6GB), with room left for Plex and friends. |
-| 24GB+ | Bigger models with better reasoning, if you'll accept slower answers.       |
-
-The [beginner guide](/blog/how-to-get-started-with-local-voice-home-assistant/) walks through each of those setups.
+qwen3:8b takes about 7.6GB of the A4000 at a 32k context, with Ollama's KV cache set to `q8_0`. You don't need two servers: the [beginner guide](/blog/how-to-get-started-with-local-voice-home-assistant/) covers setups from a Raspberry Pi up to one used graphics card.
 
 ## Let Home Assistant answer first
 
@@ -100,9 +92,9 @@ The most important setting is "Prefer handling commands locally" (`prefer_local_
 
 Use those intents for device control instead of writing an automation per phrase. I started with dozens of conversation-trigger automations, one per phrase and room, and they fought with the LLM over who answered. The built-in intents already understand "dim the bedroom lights to 40 percent" and "set bedroom brightness to 40" without anything from me. I keep automations for custom questions, like the weather forecast and my calendar.
 
-How long each path takes to answer:
+How long each path takes, once the speech is text. Ollama caches the start of Home Assistant's prompt, so the LLM is quick until that prompt changes (a new entity, an edited system prompt), and the next answer pays to read it all again:
 
-![A bar chart of how long one voice command takes to answer on my setup, by path. A built-in Home Assistant intent answers in about 0.1 seconds. The LLM with the model already loaded takes 0.5 to 2.5 seconds. The LLM's first answer after the prompt changes takes about 6 seconds. The LLM with the model unloaded takes 10 seconds to almost 2 minutes.](/images/blog/local-voice-ai-home-assistant-gpu/answer-times.svg)
+![A bar chart of seconds from transcript to answer on my setup, by path, not counting speech-to-text or the voice. A built-in Home Assistant intent answers in about 0.1 seconds. The LLM with its prompt cached takes under 2.5 seconds. The LLM's first answer after the prompt changes takes about 6 seconds.](/images/blog/local-voice-ai-home-assistant-gpu/answer-times.svg)
 
 ## A fallback for when the GPU is down
 
@@ -113,6 +105,30 @@ I use two wake words, one per pipeline. "Okay Nabu" goes to the local model. "He
 The local model sits behind a [LiteLLM](https://docs.litellm.ai/docs/proxy/reliability) gateway. If my GPU server is down, the gateway sends the same request to a hosted model, and Home Assistant never knows. Speech-to-text and the voice still run at home either way, so audio never leaves the house. Only the text of a question does.
 
 ![Who answers a voice command. Okay Nabu goes to Home Assistant's built-in intents first. If one matches, Home Assistant does it. If not, the request goes through the LiteLLM gateway to qwen3:8b on my GPU, and if that's down, to a hosted model. Hey Jarvis goes straight to the hosted model. Audio stays at home on every path.](/images/blog/local-voice-ai-home-assistant-gpu/who-answers.svg)
+
+## What to expose to Assist
+
+Every entity you expose goes into the model's prompt, and the model can act on any of them. Home Assistant exposes new devices by default, so most setups end up with hundreds in there: a slower model with more ways to get a command wrong.
+
+Expose only what you'd want someone to control by voice. Open Settings → Voice assistants → Expose and go down the list asking one question: would I ever say this out loud?
+
+What I keep exposed:
+
+- Lights, by room or fixture. Not every bulb inside a fixture that's already there.
+- Thermostats, fans, blinds and the media players I actually talk to.
+- The scenes and scripts I ask for by name, like "movie time" or "good night".
+
+What I took out:
+
+- Duplicates: a Home Assistant group and the Hue room it copies, a speaker that shows up twice through two integrations, helper entities I made for a dashboard.
+- Settings nobody says out loud: speaker bass, sensor sensitivity, battery levels.
+- Anything I'd hate to have switched off by a misheard word: the plug for my PC, the washer, a camera's privacy switch.
+
+Then give each exposed entity an area and an alias for what you actually call it ("the big lamp"), so the built-in intents catch it before the LLM has to guess. Locks and other security devices aren't exposed automatically; think hard before adding them. And look at the Expose tab after you add a device, or turn off "Expose new entities" so nothing joins the list on its own.
+
+A model asked to "turn off the office" once cut power to my server rack.
+
+![Disaster Girl meme: a house burns behind a smiling girl. Top: "Turn off the office." Bottom: the LLM, after it also cut power to the server rack](/images/blog/local-voice-ai-home-assistant-gpu/meme-disaster-girl-server-rack.webp)
 
 ## The system prompt
 
@@ -133,23 +149,15 @@ One sentence. Without that line, models pad every answer. Before I added it, qwe
 
 ### Keep the model loaded
 
-Ollama unloads a model after five minutes of quiet. Voice use is sparse, so most questions were loading the model from scratch, which took long enough that the speaker gave up mid-answer. Set `keep_alive: -1` on the voice model only, and have every app that uses it send the same `keep_alive` and context size, or Ollama reloads it.
+Ollama unloads a model after five minutes of quiet. Voice use is sparse, so most questions were loading the model from scratch: 10 seconds to almost 2 minutes, long enough that the speaker gave up. Set `keep_alive: -1` on the voice model only, and have every app that uses it send the same `keep_alive` and context size, or Ollama reloads it.
 
 ### Context size
 
 Home Assistant's prompt includes every entity and tool you expose, and mine passed 16,000 tokens. Ollama cut it off without warning, and the answers came back empty or as raw JSON read out loud. If that happens to you, search the Ollama log for `truncating input prompt` and raise the context size.
 
-### Don't expose every switch
-
-Home Assistant shows the model your entities, and a model asked to "turn off the office" once cut power to my server rack. Expose only what you'd want someone to control by voice, and name the switches the prompt must never touch.
-
-![Disaster Girl meme: a house burns behind a smiling girl. Top: "Turn off the office." Bottom: the LLM, after it also cut power to the server rack](/images/blog/local-voice-ai-home-assistant-gpu/meme-disaster-girl-server-rack.webp)
-
 ### Whisper hears words in silence
 
 Whisper turned a second of silence into "Good night." and ran my bedtime routine at 2:37 in the afternoon. Turn on faster-whisper's `--vad-filter` so it skips silence, and keep routines that shut the house down to the hours you'd actually say them.
-
-![Imagination SpongeBob meme: SpongeBob conjures a rainbow under the caption Whisper, handed one second of total silence: "Good night."](/images/blog/local-voice-ai-home-assistant-gpu/meme-imagination-spongebob-whisper-silence.webp)
 
 ### Scripts with a delay
 
@@ -175,7 +183,7 @@ In April, none of the small ones did for me. llama3.2:3b and llama3.1:8b support
 
 **How much VRAM do I need?**
 
-See the table above. Rough answer: none for fixed phrases, 8GB for a working but tight setup, 16GB for qwen3:8b with room to share.
+None, if you skip the LLM: Speech-to-Phrase and the built-in intents run on a Raspberry Pi. For an LLM, qwen3:8b takes about 7.6GB on my card at a 32k context, so plan around that plus room for Whisper if it shares the card. I haven't tested anything bigger.
 
 **Why does my local voice assistant take 30 seconds or more to answer, but only sometimes?**
 

@@ -34,7 +34,7 @@ The pieces talk to each other over the [Wyoming protocol](https://www.home-assis
 
 You don't need a GPU, as long as you mostly want voice for controlling your house.
 
-![Four ways to run local voice in Home Assistant, from smallest to largest. A Raspberry Pi or Home Assistant Green runs Speech-to-Phrase, built-in intents and Piper: fixed phrases about your devices, no LLM. A mini PC runs Whisper's smaller models on its processor: open-ended speech, a second or more per command. One used GPU runs faster-whisper and an 8B model like qwen3:8b: open-ended speech plus questions and multi-step commands. My setup: two old servers in the attic.](/images/blog/how-to-get-started-with-local-voice-home-assistant/hardware-tiers.svg)
+![Four ways to run local voice in Home Assistant, from smallest to largest, starting where I'd start. A Raspberry Pi or Home Assistant Green runs Speech-to-Phrase, built-in intents and Piper: fixed phrases about your devices, no LLM. A mini PC runs Whisper's smaller models on its processor: open-ended speech, about a second per command. One used GPU with 12-16GB, about $300, runs faster-whisper and an 8B model like qwen3:8b: open-ended speech plus questions and multi-step commands. My setup: two old servers in the attic.](/images/blog/how-to-get-started-with-local-voice-home-assistant/hardware-tiers.svg)
 
 **Start with what you have.** If Home Assistant runs on a [Raspberry Pi](https://www.raspberrypi.com/) or a [Home Assistant Green](https://www.home-assistant.io/green/), install Speech-to-Phrase and Piper and use the built-in intents. Home Assistant's own guide says Speech-to-Phrase transcribes a command [in under a second on a Green or a Pi 4](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/ 'cite: Home Assistant docs, local voice pipeline').
 
@@ -42,13 +42,13 @@ Speech-to-Phrase only recognizes phrases built from your devices, rooms and the 
 
 **A mini PC gets you open-ended speech.** Whisper on a Pi 4 takes about 8 seconds per command, which is too slow to live with. On a small Intel PC its smaller models get that down to under a second. Accuracy goes up with model size, and so does the wait.
 
-**One GPU gets you an LLM.** A used graphics card with 12-16GB of memory (a used RTX 3060 12GB runs about $300) runs faster-whisper's bigger models in well under a second, plus a model like qwen3:8b that can answer questions and handle "turn off the lights and lock the front door" in one go. This is where it starts to feel like Alexa, minus Amazon.
+**One GPU gets you an LLM.** A used graphics card with 12-16GB of memory (a used RTX 3060 12GB runs about $300) runs Whisper's bigger models in well under a second (about 0.4 seconds on mine), plus a model like qwen3:8b that can answer questions and handle "turn off the lights and lock the front door" in one go. This is where it starts to feel like Alexa, minus Amazon.
 
 ![Monkey Puppet meme: the puppet glances away awkwardly under the caption When someone asks what the $300 graphics card is for and the answer is turning on the kitchen lights](/images/blog/how-to-get-started-with-local-voice-home-assistant/meme-monkey-puppet-gpu-kitchen-lights.webp)
 
-The chart is why I'd say start with Speech-to-Phrase if you don't have a GPU:
+The chart is why I'd start with Speech-to-Phrase if Home Assistant runs on a Pi or a Green:
 
-![A bar chart of seconds to turn one spoken command into text. Speech-to-Phrase on a Raspberry Pi 4 or Home Assistant Green: under 1 second. Whisper on a Raspberry Pi 4: about 8 seconds. Whisper on an Intel NUC: under 1 second. faster-whisper on a GPU in my setup: about 0.4 seconds. Pi and NUC numbers from Home Assistant's docs; the GPU number is my own measurement.](/images/blog/how-to-get-started-with-local-voice-home-assistant/transcribe-times.svg)
+![A bar chart of seconds to turn one spoken command into text. Speech-to-Phrase on a Raspberry Pi 4 or Home Assistant Green: under 1 second. Whisper on a Raspberry Pi 4: about 8 seconds. Whisper on an Intel NUC: under 1 second. Whisper large-v3-turbo on a GPU in my setup: about 0.4 seconds. Pi and NUC numbers from Home Assistant's docs, where under 1 second is drawn at 1 second; the GPU number is my own measurement.](/images/blog/how-to-get-started-with-local-voice-home-assistant/transcribe-times.svg)
 
 I run two old servers in my attic, but that's because they were already there for Plex.
 
@@ -62,10 +62,10 @@ If you want to try voice before buying anything, the Home Assistant phone app wo
 
 ## What I'd build for reliability
 
-- Let Home Assistant answer first. Turn on "Prefer handling commands locally" so the built-in intents handle device control. They answer in about a tenth of a second.
+- Let Home Assistant answer first. Turn on "Prefer handling commands locally" so the built-in intents handle device control. They decide in about a tenth of a second.
 - Add an LLM only when you have a GPU for it. On a GPU, I'd pick qwen3:8b with thinking turned off. Without one, skip the LLM. A slow LLM is worse than none.
 - Give it a fallback. Home Assistant can map [two wake words to two assistants](https://www.home-assistant.io/blog/2025/10/22/voice-chapter-11/). I use "Okay Nabu" for the local one and "Hey Jarvis" for a hosted model when I need it. Your audio still stays home; only the text of that question goes out.
-- Only expose what you'd want controlled by voice. Everything you expose is something a misheard command can turn off.
+- Only expose what you'd want controlled by voice: lights, climate, media and the scenes you'd ask for by name. Skip duplicates, settings nobody says out loud, and anything risky to switch off, like the plug for your computer. Everything you expose is something a misheard command can turn off. I go through how I pick in [what to expose to Assist](/blog/local-voice-ai-home-assistant-gpu/#what-to-expose-to-assist).
 - Keep Home Assistant updated. As of December 2026, [update to 2026.12.2 or later](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/) for a security fix.
 
 I go deeper on all of these, with the mistakes that taught me, in [my local voice setup](/blog/local-voice-ai-home-assistant-gpu/).

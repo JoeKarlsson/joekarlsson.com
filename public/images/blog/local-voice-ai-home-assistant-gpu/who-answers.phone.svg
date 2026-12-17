@@ -30,7 +30,7 @@
 <path class="d-paper" d="M39.5,436 L54.6,435.5 L71.4,437.1 L87.4,436.9 L104.9,435.4 L121,437.3 L136.4,437.3 L153.5,435.1 L168.6,436 L185.2,437.3 L198.9,435.7 L216.9,436.9 L230.6,436.8 L248.4,437.3 L262.4,434.9 L280.7,436.5 L294.6,437 L300.8,435.1 L300.7,450.7 L300.9,466.5 L298.5,483.4 L299.6,501.1 L300.1,509.4 L282.5,510.6 L268.3,509.7 L251.9,510.6 L234.5,509 L219.5,510.6 L203.6,510.6 L188.8,510.4 L171.1,510.1 L155.2,511.3 L138.5,508.6 L123.6,510.9 L109.4,510.5 L91.1,508.7 L75.2,511.1 L61.1,511 L43.4,510.6 L38.5,509.7 L39.7,494.4 L38.7,477.6 L40.9,463.5 L41,446 Z" fill="#000000" stroke="#ece6da" stroke-width="2" stroke-dasharray="7 6"/>
 <svg x="54" y="459" width="28" height="28" viewBox="0 0 24 24"><g fill="none" stroke="#ededed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></g></svg>
 <text x="191" y="463.3" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="middle" dominant-baseline="central">HOSTED MODEL</text>
-<text x="191" y="487.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">if the GPU is down</text>
+<text x="191" y="487.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="600" fill="#ededed" text-anchor="middle" dominant-baseline="central">GPU down, or Hey Jarvis</text>
 </g>
 <g transform="rotate(0 170 593)">
 <path class="d-paper" d="M39.7,557.6 L55.5,555.7 L71.3,557.6 L87.5,554.8 L105.2,555.4 L120,555.7 L135.6,557.6 L151.7,554.7 L168,556.2 L185.5,557.6 L200,556.6 L216.1,555.2 L233.1,556.7 L249.2,556.5 L265.1,557.2 L279.3,555.8 L297.4,556.8 L301.4,556.4 L299.5,571.4 L301.5,586.5 L300.5,604.9 L299.5,620.4 L298.9,630.6 L282.6,630.3 L267,629.6 L251.7,629.1 L236.4,630 L219.7,631.6 L204.5,629.7 L188.3,631.6 L173.5,630 L156.7,630.5 L140.1,630.9 L123,630 L106.9,629.2 L93.4,629.5 L76.1,631.5 L60.3,629.2 L45.3,628.8 L41.1,628.6 L38.6,614.1 L38.7,597 L40.3,582.3 L40,565.5 Z" fill="#000000" stroke="#ededed" stroke-width="2"/>
@@ -39,7 +39,7 @@
   <line x1="12" x2="12" y1="19" y2="22" /></g></svg>
 <text x="191" y="593" font-family="var(--font-anton, Anton), Impact, sans-serif" font-size="22" fill="#ededed" text-anchor="middle" dominant-baseline="central">HEY JARVIS</text>
 </g>
-<text x="40" y="406" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Audio stays at home.</text>
+<text x="40" y="406" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Audio stays home. Only text goes out.</text>
 <g class="d-flow">
 <path d="M169.4,86.6 Q169.3,100.9 169.2,113" fill="none" stroke="#ece6da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#local-voice-ai-home-assistant-gpu-who-answers-phone-crayon-1)"/>
 <path d="M163.6,105 L170,114 L176.4,105" fill="none" stroke="#ece6da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#local-voice-ai-home-assistant-gpu-who-answers-phone-crayon-2)"/>

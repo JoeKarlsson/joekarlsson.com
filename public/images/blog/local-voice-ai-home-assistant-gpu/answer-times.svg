@@ -1,58 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A bar chart of how long one voice command takes to answer on my setup, by path. A built-in Home Assistant intent answers in about 0.1 seconds. The LLM with the model already loaded takes 0.5 to 2.5 seconds. The LLM's first answer after the prompt changes takes about 6 seconds. The LLM with the model unloaded takes 10 seconds to almost 2 minutes.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="A bar chart of seconds from transcript to answer on my setup, by path, not counting speech-to-text or the voice. A built-in Home Assistant intent answers in about 0.1 seconds. The LLM with its prompt cached takes under 2.5 seconds. The LLM's first answer after the prompt changes takes about 6 seconds.">
 <defs></defs>
-<rect width="640" height="300" fill="#000000"/>
-<text x="16" y="22" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Seconds to answer one voice command on my setup. Bars show the slow end.</text>
-<path d="M186,44 L186,264" fill="none" stroke="#a3a3a3" stroke-width="1.5" stroke-linecap="round"/>
-<text x="176" y="71.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">Built-in intent</text>
-<text x="176" y="126.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">LLM, model loaded</text>
-<text x="176" y="181.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">LLM, new prompt</text>
-<text x="176" y="236.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">LLM, model unloaded</text>
+<rect width="640" height="250" fill="#000000"/>
+<text x="16" y="22" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Seconds from transcript to answer, by path. Speech-to-text and voice not included.</text>
+<path d="M196,44 L196,214" fill="none" stroke="#a3a3a3" stroke-width="1.5" stroke-linecap="round"/>
+<text x="186" y="72.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">Built-in intent</text>
+<text x="186" y="129" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">LLM, prompt cached</text>
+<text x="186" y="185.7" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" fill="#ededed" text-anchor="end" dominant-baseline="central">LLM, prompt changed</text>
 <g class="anim-live">
-<g transform="translate(186 71.5)"><g transform="scale(0 1)">
+<g transform="translate(196 72.3)"><g transform="scale(0 1)">
 <animateTransform attributeName="transform" type="scale" calcMode="discrete" values="0 1;0.37 1;0.64 1;0.81 1;0.92 1;0.98 1;1 1;1 1" begin="0s" dur="0.6s" fill="freeze"/>
-<g transform="translate(-186 -71.5)">
-<path class="d-paper" d="M184.9,54.1 L188.2,53.6 L189.3,70.5 L190,86.7 L187.5,87.6 L185.1,89.6 L186.3,72.5 L186.4,56.6 Z" fill="#ff4fd8"/>
+<g transform="translate(-196 -72.3)">
+<path class="d-paper" d="M194.9,54.4 L200.4,53.9 L201.5,70.8 L202.2,87 L199.7,88.9 L195.1,90.9 L196.3,73.8 L196.4,58 Z" fill="#ff4fd8"/>
 </g></g></g>
 <g opacity="0">
 <animate attributeName="opacity" calcMode="discrete" values="0;0.7;0.96;1" begin="0.6s" dur="0.3s" fill="freeze"/>
-<text x="197" y="71.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ff4fd8" text-anchor="start" dominant-baseline="central">0.1 s</text>
+<text x="209.2" y="72.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ff4fd8" text-anchor="start" dominant-baseline="central">~0.1 s</text>
 </g>
-<g transform="translate(186 126.5)"><g transform="scale(0 1)">
+<g transform="translate(196 129)"><g transform="scale(0 1)">
 <animateTransform attributeName="transform" type="scale" calcMode="discrete" values="0 1;0.37 1;0.64 1;0.81 1;0.92 1;0.98 1;1 1;1 1" begin="0.2s" dur="0.6s" fill="freeze"/>
-<g transform="translate(-186 -126.5)">
-<path class="d-paper" d="M186.3,108.1 L193.7,110.9 L192,125.3 L191.2,141.1 L193,142.6 L185.7,144.4 L185.9,126.9 L186.9,111.3 Z" fill="#ece6da"/>
+<g transform="translate(-196 -129)">
+<path class="d-paper" d="M196.3,110.1 L213.5,112.9 L227.7,111.3 L243,111.1 L260.8,110.5 L275.7,112.3 L291.9,110.8 L308.9,111.2 L325.4,110.5 L325.9,111 L324.4,127.4 L327.5,144.7 L326.5,147.8 L310.9,145.2 L294.6,145.2 L279.3,147.5 L262.9,147.6 L247.3,147.7 L229,145 L214.6,146.1 L198.7,145.2 L196.4,147.3 L196,129.6 L195.4,115.8 Z" fill="#ece6da"/>
 </g></g></g>
 <g opacity="0">
 <animate attributeName="opacity" calcMode="discrete" values="0;0.7;0.96;1" begin="0.8s" dur="0.3s" fill="freeze"/>
-<text x="200.2" y="126.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">0.5-2.5 s</text>
+<text x="334" y="129" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">under 2.5 s</text>
 </g>
-<g transform="translate(186 181.5)"><g transform="scale(0 1)">
+<g transform="translate(196 185.7)"><g transform="scale(0 1)">
 <animateTransform attributeName="transform" type="scale" calcMode="discrete" values="0 1;0.37 1;0.64 1;0.81 1;0.92 1;0.98 1;1 1;1 1" begin="0.3s" dur="0.6s" fill="freeze"/>
-<g transform="translate(-186 -181.5)">
-<path class="d-paper" d="M187.4,163.5 L200.8,164 L199.4,180.4 L202.5,197.7 L201.5,199.8 L186.9,197.2 L186.6,181.2 L187.3,167.5 Z" fill="#ece6da"/>
+<g transform="translate(-196 -185.7)">
+<path class="d-paper" d="M195.5,169.5 L212.8,166.9 L229.6,169.7 L244.8,167.8 L261.1,169.3 L274.7,168.2 L291.4,167.5 L307.6,167.9 L323.1,167.1 L341.2,166.7 L355.4,167.8 L372.8,166.7 L388.8,167.2 L403.7,166.8 L419.5,169.4 L436.8,168.4 L451.1,167.2 L466.5,169.6 L485.2,169.1 L501.2,169.2 L509,167.9 L507.6,185.2 L508,201 L509.5,204.8 L490.8,202.7 L474.7,203.2 L458.5,201.8 L442.9,204.1 L428.8,204.1 L412.4,202.1 L395.1,204.4 L379.5,204.1 L364.4,202.1 L347.9,203.8 L331.9,203.6 L316.8,203.3 L300,204.8 L285,202.8 L267.1,203 L252.7,204.3 L237.4,201.7 L219.3,202.3 L202.9,202.7 L195.3,202.7 L194.9,188.6 L194.7,172.5 Z" fill="#ece6da"/>
 </g></g></g>
 <g opacity="0">
 <animate attributeName="opacity" calcMode="discrete" values="0;0.7;0.96;1" begin="0.9s" dur="0.3s" fill="freeze"/>
-<text x="209" y="181.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">~6 s</text>
-</g>
-<g transform="translate(186 236.5)"><g transform="scale(0 1)">
-<animateTransform attributeName="transform" type="scale" calcMode="discrete" values="0 1;0.37 1;0.64 1;0.81 1;0.92 1;0.98 1;1 1;1 1" begin="0.5s" dur="0.6s" fill="freeze"/>
-<g transform="translate(-186 -236.5)">
-<path class="d-paper" d="M186.9,220.4 L203.3,220.6 L217,217.9 L234.6,219 L250.7,218.1 L266.4,220.2 L282,218.5 L297.4,220.7 L313.5,220.9 L330.8,218.2 L347.6,221 L362.8,219.1 L379.1,220.7 L392.7,219.6 L409.4,218.9 L425.6,219.3 L441.1,218.5 L459.2,218.1 L459.6,219.1 L461.1,234 L461.1,250.6 L459.9,252.3 L443.8,254.8 L429.1,253.9 L411.4,252.6 L394.7,255.1 L381.5,254.6 L365.5,254.6 L349.3,253.4 L331.9,254.7 L316.3,254.5 L301.7,255.1 L283.1,253 L267,253.5 L250.8,252.1 L235.2,254.5 L221,254.4 L204.7,252.5 L187.4,254.7 L185.5,254.5 L186.4,236.4 L185.9,222.1 Z" fill="#ece6da"/>
-</g></g></g>
-<g opacity="0">
-<animate attributeName="opacity" calcMode="discrete" values="0;0.7;0.96;1" begin="1s" dur="0.3s" fill="freeze"/>
-<text x="468.3" y="236.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">10 s to ~2 min</text>
+<text x="516" y="185.7" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">~6 s</text>
 </g>
 </g><g class="anim-still" display="none">
-<path class="d-paper" d="M185.9,54.8 L189.8,54.5 L189,72 L190,86 L188.1,88.3 L186.7,89.7 L187.4,71 L185.3,55.6 Z" fill="#ff4fd8"/>
-<text x="197" y="71.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ff4fd8" text-anchor="start" dominant-baseline="central">0.1 s</text>
-<path class="d-paper" d="M184.9,108.9 L191.5,108.9 L191.1,126.8 L190.9,142.7 L191.7,145.1 L185.8,144.1 L187,128 L186.6,110.7 Z" fill="#ece6da"/>
-<text x="200.2" y="126.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">0.5-2.5 s</text>
-<path class="d-paper" d="M184.5,165.8 L200,163.6 L201.1,179.1 L200.4,195.6 L200.5,198.8 L186.9,198.7 L185.1,183 L185.4,166.9 Z" fill="#ece6da"/>
-<text x="209" y="181.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">~6 s</text>
-<path class="d-paper" d="M187.2,219.5 L200.6,217.9 L217.1,218.1 L233.7,218.1 L251,219.6 L265.6,219.6 L281.2,218.2 L297.9,220.6 L313.1,218.6 L330.9,218.8 L345.1,219.1 L362.4,218.9 L379,221 L393.5,219.8 L411.1,218.6 L426.1,219 L443.3,220.2 L456.6,220 L461.5,220.3 L461.8,234.5 L461.2,250.7 L461,254 L444.6,254.2 L426.9,252.5 L411.2,254.6 L396.4,253.8 L380.7,254.5 L363.9,252.9 L347.9,254.3 L332.9,253.6 L317.1,253.5 L300.3,253.1 L283.6,252 L267.8,253.9 L253.2,253.9 L235,253.9 L219.5,252.4 L205.9,252.7 L189.1,252.6 L184.5,254.9 L186,239.1 L184.8,221.2 Z" fill="#ece6da"/>
-<text x="468.3" y="236.5" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">10 s to ~2 min</text>
+<path class="d-paper" d="M195.5,56.3 L201,55.3 L202.2,71.2 L201.8,85.9 L199.7,91.3 L195.1,89.1 L196.1,72.5 L195.4,57 Z" fill="#ff4fd8"/>
+<text x="209.2" y="72.3" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ff4fd8" text-anchor="start" dominant-baseline="central">~0.1 s</text>
+<path class="d-paper" d="M195.6,111.7 L212.9,111.6 L227.1,111.8 L243.4,111.7 L261.2,111.5 L274.6,109.9 L291.1,110.1 L307.7,110 L325,111.6 L325.6,111.6 L325.2,126.2 L325.9,144.6 L325.1,145.7 L310.9,146 L293.1,146.2 L278.4,146 L263,148.1 L245.5,146.9 L231.1,145.7 L214.1,146.1 L199.3,147.3 L194.6,147.1 L197.2,131.4 L197.5,113.6 Z" fill="#ece6da"/>
+<text x="334" y="129" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">under 2.5 s</text>
+<path class="d-paper" d="M196.9,167.3 L212.7,168.5 L228.4,168.8 L242.7,167 L258.9,169.2 L276.2,168.3 L292.4,169 L307.6,167.5 L323.6,168.8 L340.6,168.2 L356.9,168.1 L372,167.7 L387.4,166.5 L403.5,168.4 L420.9,168.4 L434.7,168.5 L451.2,167 L469.6,167.3 L484.9,167.1 L498.5,169.4 L508,169.7 L506.8,183.7 L507.8,199.3 L509.5,203.7 L493.1,202.8 L474.9,204.4 L459.2,204.1 L443.1,204.3 L428.6,202.5 L412.4,203.9 L395.2,203 L381,202.8 L363.2,203.9 L349.1,203.7 L332.9,204.7 L314.9,202.2 L299.3,204.2 L284.9,203.5 L266.9,204.5 L252.5,203.2 L237.4,204.1 L219,202.1 L204.7,204.8 L197.3,202.2 L194.7,186.8 L194.9,170.7 Z" fill="#ece6da"/>
+<text x="516" y="185.7" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="15" font-weight="700" fill="#ededed" text-anchor="start" dominant-baseline="central">~6 s</text>
 </g>
-<text x="16" y="288" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Keep the model loaded, and let intents handle device control.</text>
-<g class="jk-mark" opacity="0.4" aria-hidden="true" transform="translate(578.98 175.45) scale(0.331)"><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="#ff4fd8"/><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" transform="translate(-5.6 -4.5)"/></g></svg>
+<text x="16" y="238" font-family="var(--font-hanken-grotesk, 'Hanken Grotesk'), Arial, sans-serif" font-size="14" fill="#a3a3a3" text-anchor="start" dominant-baseline="central">Let intents handle device control; the LLM gets the rest.</text>
+<g class="jk-mark" opacity="0.4" aria-hidden="true" transform="translate(578.98 192.99) scale(0.331)"><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="#ff4fd8"/><path d="M26.59 100.91 Q19.83 100.91 14.26 98.3 Q8.69 95.68 5.43 90.54 Q2.16 85.4 2.16 77.9 L2.16 52.84 L21.93 52.84 L21.93 76.7 Q21.93 79.32 22.98 80.91 Q24.03 82.5 26.36 82.5 Q30.85 82.5 30.85 76.99 L30.85 0 L51.02 0 L51.02 75 Q51.02 82.95 47.9 88.78 Q44.77 94.6 39.26 97.76 Q33.75 100.91 26.59 100.91 Z M58.69 100 L58.69 0 L78.47 0 L78.47 40.06 L87.78 0 L107.9 0 L96.7 45.8 L110.23 100 L89.49 100 L78.58 51.59 L78.58 100 Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" transform="translate(-5.6 -4.5)"/></g></svg>

@@ -7,7 +7,7 @@ const STEPS = [
 	{
 		label: 'faster-whisper',
 		sub: ['speech to text,', '8GB Quadro'],
-		logo: 'openai',
+		icon: 'audio-lines',
 		kind: 'chalk',
 	},
 	{
@@ -62,7 +62,7 @@ export const phone = {
 	height: 600,
 	draw(f) {
 		STEPS.forEach((s, i) => {
-			f.box({ x: 40, y: 16 + i * 98, w: 280, h: 74, size: 15, subSize: 13, ...s });
+			f.box({ x: 40, y: 16 + i * 98, w: 280, h: 74, size: 15, subSize: 14, ...s });
 			if (i < STEPS.length - 1)
 				f.arrow([
 					[180, 16 + i * 98 + 76],
