@@ -9,7 +9,7 @@ categories: ['Homelab']
 tldr: "I run SoulSync to pull the songs from my playlists into my library one track at a time, and I kept Lidarr for artists I want whole records from, each in its own folder, both feeding one Plex library. Lidarr isn't dead, but its metadata server has been shaky since April 2025. If you want an Overseerr-style request button, DroppedNeedle (formerly MusicSeerr) is the closest, and it dropped Lidarr in July 2026."
 marginNotes:
   - type: term
-    at: Soulseek through slskd when Deezer doesn't have the track
+    at: most of these tools download from Soulseek
     text: a peer-to-peer network where people share their own music folders. slskd is a self-hosted Soulseek client with a web UI and an API.
     term: Soulseek
 faq:
@@ -115,9 +115,9 @@ I listen in playlists, and Lidarr thinks in albums. In June 2026 I added [SoulSy
 
 My playlists live in Deezer, which I still pay for, and that's where I add songs. SoulSync copies those playlists once a day, looks for every track I don't have yet, and downloads the missing ones. It checks each file is the right song, tags it, files it, and rebuilds the playlist in Plex. A new playlist on my Deezer account gets picked up on its own, and one I haven't added to in three months stops syncing.
 
-![Screenshot of SoulSync's Playlists page: 17 Deezer playlists mirrored, next sync in 9 hours, shown as a grid of playlist covers. Each card says it comes from Deezer and how many tracks are still missing, like 199 tracks with 5 not downloaded.](/images/blog/lidarr-alternatives/soulsync-playlists.webp)
+![Screenshot of SoulSync's Playlists page: 17 mirrored Deezer playlists shown as cover cards. Each card says it comes from Deezer and how many tracks are still missing, like 199 tracks with 5 not downloaded.](/images/blog/lidarr-alternatives/soulsync-playlist-cards.webp)
 
-_My Deezer playlists in SoulSync. Each one shows what's still missing._
+_My Deezer playlists in SoulSync. One daily sync covers all of them, and each card shows what's still missing._
 
 It downloads from Deezer first, and from Soulseek through slskd when Deezer doesn't have the track. I started the other way around. Deezer is a consistent way to get music, with consistent metadata and lossless quality on my plan. Soulseek can be hit or miss, with corrupted metadata and uneven quality.
 
