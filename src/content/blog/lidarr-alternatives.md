@@ -119,7 +119,7 @@ My playlists started in Deezer, which is where I added songs. SoulSync copied th
 
 _My Deezer playlists, mirrored in SoulSync. Each card shows what's still missing._
 
-It downloads from Deezer first, and from Soulseek through slskd when Deezer doesn't have the track. I started the other way around. Deezer is a consistent way to get music, with consistent metadata and lossless quality on my plan. Soulseek can be hit or miss, with corrupted metadata and uneven quality.
+Until my Deezer Premium runs out in January 2027, it downloads from Deezer first, and from Soulseek through slskd when Deezer doesn't have the track. I started the other way around. Deezer is a consistent way to get music, with consistent metadata and lossless quality on my plan. Soulseek can be hit or miss, with corrupted metadata and uneven quality.
 
 My first week I pointed it at everything at once, and the download queue jammed hard enough that I had to feed it in small batches. Start with one playlist.
 
@@ -148,7 +148,7 @@ Start with how you listen to music and what you want out of it, then look at wha
 
 Whatever you pick, give each tool its own folder and add those folders to the same library.
 
-I'm a solo [homelab](/blog/homelab-two-years-later/) maintainer, so nobody else in my house is requesting music. My setup is a few pieces that each fit a different part, and I built it up as my needs changed over the years. My goal this year was to cancel all my music streaming services, and in December I canceled the last one, Deezer. It was a big part of my music stack: SoulSync downloaded from it first and it filled the gaps while I built my own library. Once my Premium runs out in January 2027, SoulSync gets everything from Soulseek.
+I'm a solo [homelab](/blog/homelab-two-years-later/) maintainer, so nobody else in my house is requesting music. My setup is a few pieces that each fit a different part, and I built it up as my needs changed over the years. My goal this year was to cancel all my music streaming services, and in December I canceled the last one, Deezer. It was a big part of my music stack: SoulSync downloaded from it first and it filled the gaps while I built my own library.
 
 ![Squidward Window meme captioned Lidarr users watching Spotify users add one song to a playlist: Squidward stares out his window at SpongeBob and Patrick happily jumping around outside.](/images/blog/lidarr-alternatives/meme-squidward-window.webp)
 
