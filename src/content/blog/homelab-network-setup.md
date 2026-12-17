@@ -62,7 +62,7 @@ The answer is **VLANs** (virtual LANs). A VLAN is a separate network that runs o
 
 Splitting your network up takes two pieces of gear:
 
-- **A router that understands VLANs.** Most ISP routers don't, which is where my next question came from.
+- **A router that understands VLANs.** Many ISP routers don't, which is where my next question came from.
 - **A managed switch.** A switch gives you more Ethernet ports. A cheap **unmanaged** switch just passes everything along. A **managed** switch understands VLAN tags, so one cable can carry several separate networks at once, and each port can be assigned to the right one. UniFi's [Flex Mini](https://store.ui.com/us/en/products/usw-flex-mini) is about $29 and handles basic VLANs. Unmanaged switches are still fine for adding ports later, but the first switch next to your router should be managed.
 
 If you already know you'll want this, set it up before the homelab grows. Adding VLANs to my running homelab meant updating every service that had an IP address hardcoded somewhere, a weekend I'd rather have spent on anything else.
@@ -133,7 +133,7 @@ An **access point** is the part that broadcasts Wi-Fi. One in the middle of each
 
 ### "Why do copies to the NAS crawl?"
 
-Most home gear runs at **1G** (one gigabit per second, roughly 115 megabytes per second for a file copy). In a homelab, the NAS moves more data than anything else, and mine is still on two 1G ports. **2.5G** is two and a half times faster and runs on the Cat5e or Cat6 cable you probably already have, so 2.5G to the NAS and one or two servers is enough for most homelabs. This is the question I'm on now (more below).
+Most home gear runs at **1G** (one gigabit per second, roughly 115 megabytes per second for a file copy). In a homelab, the NAS moves more data than anything else, and mine is still on two 1G ports. **2.5G** is two and a half times faster and [runs on the Cat5e or Cat6 cable](https://en.wikipedia.org/wiki/2.5GBASE-T_and_5GBASE-T) you probably already have, so 2.5G to the NAS and one or two servers is enough for most homelabs. This is the question I'm on now (more below).
 
 ### "Is my router slowing my internet down?"
 
