@@ -23,7 +23,7 @@ A voice assistant is four jobs, and in Home Assistant each one is a separate pie
 
 1. **A speaker** waits for the wake word ("Okay Nabu") and sends what you say next to Home Assistant.
 2. **Speech-to-text** turns your voice into text. [Speech-to-Phrase](https://github.com/OHF-Voice/speech-to-phrase) is fast and only knows phrases about your own devices. [Whisper](https://github.com/OHF-Voice/wyoming-faster-whisper) understands anything you say but needs more horsepower.
-3. **Home Assistant's [built-in intents]**(https://www.home-assistant.io/voice_control/builtin_sentences/) already know "turn on the kitchen lights" and "what's the temperature in the bedroom." An LLM through [Ollama](https://ollama.com/) can handle questions they can't.
+3. **Home Assistant's [built-in intents](https://www.home-assistant.io/voice_control/builtin_sentences/)** already know "turn on the kitchen lights" and "what's the temperature in the bedroom." An LLM through [Ollama](https://ollama.com/) can handle questions they can't.
 4. **Text-to-speech** reads the answer out loud. [Piper](https://github.com/OHF-Voice/piper1-gpl) is the default and runs fine on a Pi.
 
 ![How a local voice command flows through Home Assistant: a speaker hears the wake word and your command, speech-to-text turns it into text, Home Assistant's built-in intents (or an optional local LLM) work out what you meant and do it, and text-to-speech reads the answer back through the speaker. Everything runs on your own network.](/images/blog/how-to-get-started-with-local-voice-home-assistant/how-it-works.svg)

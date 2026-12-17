@@ -50,6 +50,12 @@ I already had [two GPU servers in my attic](/blog/homelab-two-years-later/) for 
 
 ![Bilbo "Why Shouldn't I Keep It" meme: top panel, Amazon, holding every voice command I've ever said. Bottom panel, Bilbo clutching it: after all, why shouldn't I keep it?](/images/blog/local-voice-ai-home-assistant-gpu/meme-bilbo-keep-voice-recordings.webp)
 
+## What I cared about: speed, then accuracy
+
+Two things decided every choice in this post. Speed comes first: I'll wait a couple of seconds for an answer, and anything longer is unacceptable to me. Accuracy is a close second, because a fast assistant that turns off the wrong light isn't much use.
+
+Your tolerance will be different. Before you copy my model, run your own bake-off: the commands you actually say, on the hardware you actually have, timed and scored. The [beginner guide](/blog/how-to-get-started-with-local-voice-home-assistant/#test-on-the-hardware-you-have) shows how I do it. Models keep getting faster, lighter and more accurate, so I rerun mine about every three months.
+
 ## The model to run: qwen3:8b with thinking off
 
 If you're here for the model: I run [qwen3:8b](https://ollama.com/library/qwen3) on [Ollama](https://ollama.com/) with thinking turned off. It's the first local model that gets Home Assistant's tool calls right for me, and it fits on a 16GB card next to Plex and everything else.
@@ -110,9 +116,9 @@ The local model sits behind a [LiteLLM](https://docs.litellm.ai/docs/proxy/relia
 
 Every entity you expose goes into the model's prompt, and the model can act on any of them. Home Assistant exposes new devices by default, so most setups end up with hundreds in there: a slower model with more ways to get a command wrong.
 
-Expose only what you'd want someone to control by voice. Open Settings → Voice assistants → Expose and go down the list asking one question: would I ever say this out loud?
+Start from what you want to do by voice, not from the list. Play music? Run the lights? Set the thermostat? Start a bedtime routine? Write those down, expose the entities they need, and prune everything else. Expose only what you'd want someone to control by voice. The list lives under Settings → Voice assistants → Expose, and a good test for each entry is whether you'd ever say it out loud.
 
-What I keep exposed:
+For me that's lights, climate, music and a few routines. What I keep exposed:
 
 - Lights, by room or fixture. Not every bulb inside a fixture that's already there.
 - Thermostats, fans, blinds and the media players I actually talk to.
@@ -149,19 +155,19 @@ One sentence. Without that line, models pad every answer. Before I added it, qwe
 
 ### Keep the model loaded
 
-Ollama unloads a model after five minutes of quiet. Voice use is sparse, so most questions were loading the model from scratch: 10 seconds to almost 2 minutes, long enough that the speaker gave up. Set `keep_alive: -1` on the voice model only, and have every app that uses it send the same `keep_alive` and context size, or Ollama reloads it.
+Ollama unloads a model after five idle minutes, and reloading took me 10 seconds to almost 2 minutes. Set `keep_alive: -1` on the voice model, and have every app that uses it send the same `keep_alive` and context size, or Ollama reloads it anyway.
 
 ### Context size
 
-Home Assistant's prompt includes every entity and tool you expose, and mine passed 16,000 tokens. Ollama cut it off without warning, and the answers came back empty or as raw JSON read out loud. If that happens to you, search the Ollama log for `truncating input prompt` and raise the context size.
+Empty answers, or raw JSON read out loud, mean the prompt didn't fit. Search the Ollama log for `truncating input prompt`, then raise the context size or expose less.
 
 ### Whisper hears words in silence
 
-Whisper turned a second of silence into "Good night." and ran my bedtime routine at 2:37 in the afternoon. Turn on faster-whisper's `--vad-filter` so it skips silence, and keep routines that shut the house down to the hours you'd actually say them.
+Whisper turned a second of silence into "Good night." and ran my bedtime routine at 2:37 in the afternoon. Turn on faster-whisper's `--vad-filter`, and only let routines that shut the house down run at night.
 
 ### Scripts with a delay
 
-When the model runs a script, it waits for it to finish. A script with a one-hour delay blocked my assistant for an hour. Move the slow part into a second script and start it with `script.turn_on`, which returns right away.
+The model waits for any script it runs to finish, so a script with a one-hour delay blocked my assistant for an hour. Start the slow part as a second script with `script.turn_on`, which returns right away.
 
 ## Is it worth it?
 
@@ -170,6 +176,12 @@ If you already have the hardware, yes. No audio leaves my house, and voice runs 
 Setup takes an afternoon. Writing a system prompt that makes the assistant useful takes weeks. Explaining why "turn off the office" is now a forbidden phrase takes approximately one incident.
 
 I use it every day.
+
+## What I'd do next
+
+The latest upgrade is that the voice model now has its own space on the GPU and stays loaded all the time. It didn't start that way: for months Ollama unloaded it after five quiet minutes, and the first question of the day waited for it.
+
+If money were no object, I'd add more GPUs with more memory and run bigger models that are faster, more accurate and can hold more context. I'm not a millionaire, so I run what I have, and that's fine. An 8B model on a 16GB card runs my house, and the next bake-off might turn up a smaller model that does it better.
 
 ## FAQ
 
