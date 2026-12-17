@@ -40,6 +40,8 @@ Every device on your network gets an **IP address**, a number other devices use 
 
 That's fine for a phone. It's a problem for a server or a smart-home device, because everything pointing at it (an app, a bookmark, a Home Assistant integration) breaks when its address changes. I hit this as soon as I started setting up servers and smart-home gear.
 
+![Why a server needs a DHCP reservation. Without one, the router can give the Plex server a new address when it reconnects, and Home Assistant, still pointing at the old address, can no longer find it. With a reservation, the router gives Plex the same address every time, so Home Assistant always finds it.](/images/blog/homelab-network-setup/dhcp.svg)
+
 The fix is a **DHCP reservation**: you tell the router "always give this device this address". It lives in your router's settings, usually next to the list of connected devices. Every ISP router I've had supported it, so this is something you can do today, before you buy anything.
 
 ### "How can I block ads on the whole network?"
@@ -47,6 +49,8 @@ The fix is a **DHCP reservation**: you tell the router "always give this device 
 I'd heard about [Pi-hole](https://pi-hole.net/) and wanted to see if I could block ads for every device in the house at once, including the TV and phones where you can't install an ad blocker.
 
 Pi-hole works through **DNS**, the system that turns names like `google.com` into IP addresses. Every time a device loads anything, it asks a DNS server where that name lives. Pi-hole is a DNS server you run yourself, usually on a Raspberry Pi. When a device asks for an ad server's name, Pi-hole refuses to answer, so the ad never loads. You point your router's DHCP settings at the Pi-hole, and every device in the house starts using it.
+
+![How a Pi-hole blocks ads for the whole house. Every device asks the Pi-hole where a name lives. For a normal name like google.com, the Pi-hole asks an internet DNS server and passes the answer back. For an ad server's name, it gives no answer, so the device never finds the ad and the ad never loads.](/images/blog/homelab-network-setup/dns.svg)
 
 That Pi-hole turned out to be my way into building a smart home. Running my own DNS also means I can give my own services names, so I type `plex.home.arpa` instead of remembering an address ([here's how to set that up](/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/)). I run [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) now, which does the same job.
 
@@ -84,6 +88,8 @@ I haven't run OPNsense or OpenWrt myself. I picked UniFi because I wanted the ro
 ### Turn your ISP's box into a bridge
 
 Whichever router you pick, don't just plug it in behind the ISP's box. Both boxes would then be doing **NAT**, the trick a router uses to share one public internet address among all your devices. Two routers doing it, one inside the other, is called **double NAT**, and it causes port forwards that break in odd ways, two firewalls to debug and game consoles complaining about "strict NAT".
+
+![Double NAT next to bridge mode. With double NAT, the ISP's box and your own router both act as routers doing NAT, one inside the other, before traffic reaches your devices. In bridge mode, the ISP's box only passes the connection through, and your router is the only one doing NAT.](/images/blog/homelab-network-setup/double-nat.svg)
 
 Instead, put the ISP's box in **bridge mode**. In bridge mode it acts as just a modem: it passes the internet connection straight through and lets your router do everything else. Look for "bridge mode" in its settings, or call your ISP. If they won't allow it, look for "IP passthrough" or a DMZ setting pointed at your router. My current ISP gives me a fiber box (an ONT) that's a plain bridge already.
 
