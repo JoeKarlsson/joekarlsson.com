@@ -26,11 +26,9 @@ My homelab network started the way most people's do: a modem and a router rented
 
 None of that was a plan. Every upgrade started with a question I couldn't answer with the gear I had, and almost all of them came down to two things: wanting more control over the network, and wanting to understand what it was doing. So my advice is to start small and buy things when a question you actually have points at them.
 
-Here are the questions I asked, in the order I asked them, what each piece of gear or software does, and what I'd buy today (prices as of December 2026). This is where it ended up:
+Here are the questions I asked, in the order I asked them, what each piece of gear or software does, and what I'd buy today (prices as of December 2026). Here's the short version:
 
-![My homelab network today. The internet comes in through a fiber ONT in bridge mode to a UniFi Cloud Gateway Ultra, which plugs into a 1G UniFi switch. The NAS, the Wi-Fi access points and every other device hang off that 1G switch. One 1G uplink connects it to a MikroTik 10G switch, which links the two Proxmox servers at 20G each. So the internet, the NAS and every device in the house share one 1G link to the servers, and the 20G links mostly carry backups between the two servers.](/images/blog/homelab-network-setup/today.svg)
-
-It started a lot simpler.
+![How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a Pi-hole, a Plex server, my first server and then a rack joined, all still on that one network. Third, the ISP box went into bridge mode behind my own router, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.](/images/blog/homelab-network-setup/journey.svg)
 
 ## Start with the router you already have
 
@@ -57,6 +55,8 @@ Then came a Plex server, then my [first real server](/blog/how-to-get-started-bu
 ## "How do I keep devices I don't trust away from the things that need to stay secure?"
 
 This is the question that made networking click for me. Once the house filled up with devices, I started thinking about what could reach what. My NAS holds my photos, documents and backups. On the same network sat smart plugs, speakers, a TV and cameras, all cheap gadgets running software I can't see or update, talking to servers I don't control. On one flat network, any of them can reach the NAS. Gadgets sitting next to your servers are exactly where my [security audit](/blog/homelab-security-audit/) found its first path in.
+
+![Archer meme. Top: Smart plugs on the same network as your NAS? Bottom: That's how you get a botnet.](/images/blog/homelab-network-setup/meme-botnet.webp)
 
 The answer is **VLANs** (virtual LANs). A VLAN is a separate network that runs over the same cables and Wi-Fi as your other networks. Devices on one VLAN can't talk to devices on another unless your router's **firewall rules** allow it. So you put the things you don't trust on one VLAN, the things that need to stay secure on another, and decide exactly which connections are allowed between them.
 
@@ -86,6 +86,20 @@ I haven't run OPNsense or OpenWrt myself. I picked UniFi because I wanted the ro
 Whichever router you pick, don't just plug it in behind the ISP's box. Both boxes would then be doing **NAT**, the trick a router uses to share one public internet address among all your devices. Two routers doing it, one inside the other, is called **double NAT**, and it causes port forwards that break in odd ways, two firewalls to debug and game consoles complaining about "strict NAT".
 
 Instead, put the ISP's box in **bridge mode**. In bridge mode it acts as just a modem: it passes the internet connection straight through and lets your router do everything else. Look for "bridge mode" in its settings, or call your ISP. If they won't allow it, look for "IP passthrough" or a DMZ setting pointed at your router. My current ISP gives me a fiber box (an ONT) that's a plain bridge already.
+
+### If I were starting today
+
+A starter network, with prices as of December 2026:
+
+| What                                                                          | Why                                                                | Price          |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------- |
+| [UniFi Cloud Gateway Ultra](https://store.ui.com/us/en/products/ucg-ultra)    | Router and firewall                                                | $129           |
+| [UniFi Switch Lite 8 PoE](https://store.ui.com/us/en/products/usw-lite-8-poe) | Managed switch that also powers the access point                   | $109           |
+| [UniFi U7 Lite](https://store.ui.com/us/en/products/u7-lite)                  | Wi-Fi access point                                                 | $109           |
+| AdGuard Home or Pi-hole                                                       | DNS and ad blocking, on a Raspberry Pi or a server you already run | Free           |
+| **Total**                                                                     |                                                                    | **About $347** |
+
+If your ISP router's Wi-Fi is fine for now, skip the access point and get the $29 Flex Mini instead of the PoE switch: $158 total.
 
 ## Setting up the split
 
@@ -143,7 +157,11 @@ Only if your internet plan is faster than your router can handle with its securi
 
 Probably not yet. **10G** is ten times faster than 1G, and it's for links that carry a lot of data between a few machines: backups, moving virtual machines between servers, a NAS feeding a video editing machine. It doesn't make Plex, browsing or your internet connection faster, unless your ISP sells you more than 1G. Buy it when a transfer you care about is visibly stuck on a 1G port.
 
-This is the one I answered too early. When a second server and a rack arrived, I added a MikroTik CRS317 switch for 10G between the two servers. Each server has two 10G ports combined into one 20G link to the MikroTik, on paper. But the gateway, the NAS and the Wi-Fi all hang off a 1G switch with a single 1G cable to the MikroTik, so everything in the house shares that one cable. The fast links carry backups between the two servers, and [over 30 days the busiest minute used 12% of one 10G link](/blog/homelab-two-years-later/).
+This is the one I answered too early. When a second server and a rack arrived, I added a MikroTik CRS317 switch for 10G between the two servers. Here's the whole network today:
+
+![My homelab network today. The internet comes in through a fiber ONT in bridge mode to a UniFi Cloud Gateway Ultra, which plugs into a 1G UniFi switch. The NAS, the Wi-Fi access points and every other device hang off that 1G switch. One 1G uplink connects it to a MikroTik 10G switch, which links the two Proxmox servers at 20G each. So the internet, the NAS and every device in the house share one 1G link to the servers, and the 20G links mostly carry backups between the two servers.](/images/blog/homelab-network-setup/today.svg)
+
+Each server has two 10G ports combined into one 20G link to the MikroTik, on paper. But the gateway, the NAS and the Wi-Fi all hang off a 1G switch with a single 1G cable to the MikroTik, so everything in the house shares that one cable. The fast links carry backups between the two servers, and [over 30 days the busiest minute used 12% of one 10G link](/blog/homelab-two-years-later/).
 
 ![Animated figure: traffic from the NAS, the Wi-Fi and the internet piles up at the single 1G cable between the house switch and the MikroTik, while a trickle of backup traffic crosses the wide 20G links between the two servers.](/images/blog/homelab-network-setup/one-cable.svg)
 
