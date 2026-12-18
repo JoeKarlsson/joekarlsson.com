@@ -35,7 +35,7 @@ Open the code each finding points at (for URL findings, find the element's sourc
 
 Known false positives and deliberate choices, from the first scan (2026-11-10). Confirm each still holds before reusing it:
 
-- `buried-raster` on `[data-halftone]` images: `src/styles/global.css` hides them at opacity 0 because `src/scripts/halftone.ts` draws them on a canvas on top, and opacity keeps their alt text in the accessibility tree. False positive.
+- `buried-raster` on `[data-halftone]` images: the pink is a `mix-blend-mode: multiply` `::after` over the picture (`src/styles/global.css`, "Pink pictures"), so the picture shows through and keeps its alt text. False positive.
 - `broken-image` on the `<img>` in `src/components/ImageLightbox.astro`: its src is set by script when the lightbox opens. False positive.
 - `overused-font` on `src/pages/resume-pdf.astro`: Helvetica in a print-only resume PDF. Deliberate.
 - `side-tab` on `.prose blockquote` and `.prose .callout` in `src/styles/prose.css`: a pink rule on quotes, which Joe's rules don't ban. Deliberate.

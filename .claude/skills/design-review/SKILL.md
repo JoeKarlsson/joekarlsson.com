@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Design review of one joekarlsson.com page or component - screenshots it on desktop and phone, runs four isolated reviewers in parallel (a design-director critique scored on Nielsen's heuristics, the Impeccable detector's findings sorted into real, deliberate and false positive, a motion review measured in Chromium and WebKit, and a typography review measured against 57 independent sources), then merges them into one numbered report and asks Joe what to fix. Use when Joe asks to review, critique or audit the design of a page, section or component, or before shipping a new page.
+description: Deep design critique of one joekarlsson.com page or component, only when Joe asks for it by name ("/design-review", "deep design critique"). Runs four isolated reviewers in parallel (a design-director critique scored on Nielsen's heuristics, the Impeccable detector's findings sorted into real, deliberate and false positive, a motion review in Chromium and WebKit, a typography review against 57 sources) and merges them into one numbered report. A routine "review this page/design" or the pre-ship check is the global design-reviewer agent (CLAUDE.md, Reviews before shipping), not this skill.
 ---
 
 # Design review
