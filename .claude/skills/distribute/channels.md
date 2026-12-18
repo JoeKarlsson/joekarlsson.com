@@ -15,7 +15,7 @@ Seeded 2026-11-22 from third-party research: each community's own rules or submi
 - rule: "Please don't use HN primarily for promotion. It's ok to post your own stuff part of the time." Original title, no editorializing, no site name. Asking for upvotes gets submissions, accounts and sites "penalized or banned." Repost OK if the story got no significant attention in the last year; don't delete and repost.
 - also (read 2026-11-23): "Please don't put generated text in HN posts." "Don't post generated text or AI-edited text." Joe's call: Claude drafts, Joe edits; the plan shows this rule beside the HN row.
 - base rates: Show HN median 2 points, 90th percentile 24, across 188,085 posts (danfking, 2026-04-23). A 1-point result is normal.
-- joe: HN sent joekarlsson.com 629 visitors May-Nov 2026 (+92 via hckrnews), his biggest social-style referrer. Judge per piece: measured numbers, a checkable method, research, or Show HN for something runnable; never essays (Joe, 2026-11-23).
+- joe: HN sent joekarlsson.com 629 visitors May-Nov 2026 (+92 via hckrnews), his biggest social-style referrer. Judge per piece: measured numbers, a checkable method, research, or Show HN for something runnable; never essays (Joe's call).
 - format: link post, then an author comment
 - status: active
 - source: https://news.ycombinator.com/newsguidelines.html , https://news.ycombinator.com/newsfaq.html

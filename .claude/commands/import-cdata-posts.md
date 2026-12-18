@@ -43,7 +43,7 @@ If another session has uncommitted work in the repo, leave it alone. Never run `
 
 The file takes CData's slug, and the post's URL becomes `/blog/{slug}`. CData's slug was written for CData's blog, where the product context is implied. Check it against this site's rules:
 
-- **It stands alone.** A reader who has never heard of CData can tell what the post is about (2026-10-26: `muse` became `connect-business-apps-meta-muse`).
+- **It stands alone.** A reader who has never heard of CData can tell what the post is about (`muse` became `connect-business-apps-meta-muse`).
 - **It carries the primary keyword** the post's title and H1 target, the way `/blog-new` 1b puts it in the slug.
 - **No year** unless the post is about a dated thing (`mcp-2026-07-28-release-explained` names a release). Evergreen posts lost their years on 2026-11-09, so a refresh only changes the title.
 - **Short and plain**: 3-6 lowercase words with hyphens, no stop words or filler (`the`, `a`, `how-to-` when the keyword doesn't need it), and no `cdata` unless CData's product is the subject (`litellm-vs-cdata-connect-ai`).
@@ -65,7 +65,7 @@ Read each post in full, then set:
 - **Dropped embeds**: the importer prints `dropped embed, re-add by hand if needed: <src>` for every iframe. Re-add a YouTube video as a linked thumbnail (`[![alt](/images/blog/{slug}/video-thumbnail.webp)](https://www.youtube.com/watch?v=<id>)`, thumbnail from `img.youtube.com/vi/<id>/maxresdefault.jpg` as WebP). A CMS widget that only works on CData (like the Muse API-key generator) gets a link to the original post where the text refers to it.
 - **Product links**: a link to hardware a reader can buy points at its Amazon listing instead of the maker's page (`/blog-new` **Structure**, Product links go to Amazon); the site adds the affiliate tag.
 - **Links to other crossposts**: a link to a CData post that's already crossposted here (its URL is some post's `canonicalUrl`) should point at the local `/blog/{slug}` instead.
-- **Internal links**: run one `blog-internal-link-scout` agent per post, in parallel, for links both ways (Joe, 2026-12-15). Outbound: up to about 5 links from the new post to strong topical matches on this site, each on words already in the sentence. Inbound: sentences in existing posts that should link to the new one. Add both. A crosspost's added links are the one place it may differ from CData's page, so list them on the review page (step 9, section 2).
+- **Internal links**: run one `blog-internal-link-scout` agent per post, in parallel, for links both ways. Outbound: up to about 5 links from the new post to strong topical matches on this site, each on words already in the sentence. Inbound: sentences in existing posts that should link to the new one. Add both. A crosspost's added links are the one place it may differ from CData's page, so list them on the review page (step 9, section 2).
 - **CData placeholders**: drop editor notes and stand-ins left on CData's page (`[ADD: ...]`, "isn't public yet", "once it's public") and rewrite the sentence to read as finished; report the original's leftover to Joe with the step 11 list. Fill-ins a reader types (`<port>`, `<your token>`) stay.
 - **Structure**: skim for anything the converter flattened, like a run of `**Label:** ...` pairs collapsed into one paragraph (turn it into a list), or stray HTML. Runs of bold-led step paragraphs ("**Sign up.** ...", "**Add your first app.** ...") become numbered lists.
 
@@ -157,6 +157,6 @@ Commit only your paths (the posts, their image dirs, `scripts/diagrams/<slug>/`,
 
 The animations Joe picked don't hold up the post. Build each through the `explainers` skill's gates 2-4 (or the `diagrams` skill for an animated figure), and ship them in a follow-up commit and deploy.
 
-**Never replace an image in place under a URL that has already been published.** Browsers cache images for about 4 hours, and on 2026-09-30 Cloudflare kept serving the old heroes on their plain URLs even after a successful purge-everything. When an already-live image changes, give it a new filename and update the frontmatter. Thumbnails already handle this: `npm run thumbnails:work` names each card after a hash of its bytes.
+**Never replace an image in place under a URL that has already been published.** Browsers cache images for about 4 hours, and Cloudflare has kept serving old images on their plain URLs even after a successful purge-everything. When an already-live image changes, give it a new filename and update the frontmatter. Thumbnails already handle this: `npm run thumbnails:work` names each card after a hash of its bytes.
 
 In the report, list what was imported and skipped, each post's slug decision, what was redrawn and added, the animations Joe picked, and any content problems on CData's side that Joe may want to fix at the source (typos, broken formatting, factual oddities).

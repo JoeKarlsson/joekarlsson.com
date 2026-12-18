@@ -11,7 +11,7 @@ Read first, every run:
 - `~/.claude/skills/personal-marketing/references/distribution-evidence.md`: the rules this plan applies and Joe's own numbers. When Joe's data disagrees with a rule there, his data wins; update the file.
 - `channels.md` (next to this file): every channel, its lanes, rules, route, track record and the date its rules were checked.
 
-## Joe's standing calls (2026-11-23)
+## Joe's standing calls
 
 - **Hacker News is a channel**, judged per piece: measured numbers, a method people can check, original research, or Show HN for something runnable. Never essays. Never drop it from a plan wholesale.
 - **Claude drafts all copy** (social, Reddit, HN, pitches); the humanizer and `reader-reviewer` check it, and Joe edits. The HN row states HN's rule against generated text so he decides with it in view.
@@ -21,7 +21,7 @@ Read first, every run:
 
 ## 0. Start from the approved hook
 
-After publishing, the plan is built on the hook Joe already approved for the launch post (`/social` runs first; blog-new Phase 9). Ask for it or read it from the draft in `~/claude-skills/drafts/social/`; if there isn't one, stop and get it first. Every row's copy (HN comment, Reddit body, pitch, social angles) builds on that hook and doesn't invent a new one. Why: on 2026-12-09 the plan set an "alerts, then the push" angle before Joe weighed in, and `/social` followed it into four rejected drafts. Early mode (`--early`, before the post exists) skips this step.
+After publishing, the plan is built on the hook Joe already approved for the launch post (`/social` runs first; blog-new Phase 9). Ask for it or read it from the draft in `~/claude-skills/drafts/social/`; if there isn't one, stop and get it first. Every row's copy (HN comment, Reddit body, pitch, social angles) builds on that hook and doesn't invent a new one. Why: a plan that set its own angle before Joe weighed in led `/social` into four rejected drafts. Early mode (`--early`, before the post exists) skips this step.
 
 ## 1. Read the piece and name its kind
 
@@ -85,9 +85,9 @@ One calendar, day 0 = publish day. Every row: date, channel, what goes there, th
 | Day 7 | Awesome-list and handbook pull requests that fit |
 | Day 2, 7, 30 | Traffic check (step 6) |
 
-Every row's **What** says in plain words what the venue is and what Joe gets from it, the first time it appears ("TidyTuesday: a weekly R/Python data-viz challenge; if they pick your dataset, hundreds of people chart it and link back"). Joe asked twice what "the TidyTuesday PR" meant (2026-11-28).
+Every row's **What** says in plain words what the venue is and what Joe gets from it, the first time it appears ("TidyTuesday: a weekly R/Python data-viz challenge; if they pick your dataset, hundreds of people chart it and link back"). Joe asked twice what "the TidyTuesday PR" meant.
 
-Any copy that presents Joe's research to outsiders (a dataset PR, a curator pitch, a community post) opens on what his data has that nobody else's does, taken from his own posts on the project, and covers every part that makes it unique (Joe, 2026-11-28: the TidyTuesday PR left out the script-vs-subtitle comparison).
+Any copy that presents Joe's research to outsiders (a dataset PR, a curator pitch, a community post) opens on what his data has that nobody else's does, taken from his own posts on the project, and covers every part that makes it unique (a dataset PR once left out the comparison that made it unique).
 
 Copy for each row:
 - **HN:** the page's `<title>` as published (HN wants the original title, and an H1 written as a hook reads as linkbait to its mods); an author comment (who he is, why he made it, what feedback he wants; 3-5 sentences). Show HN links the repo or the thing to try.

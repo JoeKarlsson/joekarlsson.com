@@ -38,7 +38,7 @@ Joe's other sites (punc, bechdel, corners, the games and tools) share this Plaus
 ~/claude-skills/domains/proxmox/scripts/health-checks/run-all.sh --check=plausible --json
 ```
 
-The homelab's Plausible check reads the site list from Plausible's database (so it needs the home LAN) and checks that every site's page loads with the Plausible tag, that each Search Console link still works, and that every joekarlsson.com content site is linked. Public infrastructure (it sends `X-Robots-Tag: noindex`) belongs in Plausible and Bing but not Search Console, so it skips that last check. Zero traffic is not a finding (Joe, 2026-11-17). Put each warning in the report's TRACKING section. Fixes are in "Search, analytics and indexing" in `~/.claude/knowledge/site-launch-checklist.md`.
+The homelab's Plausible check reads the site list from Plausible's database (so it needs the home LAN) and checks that every site's page loads with the Plausible tag, that each Search Console link still works, and that every joekarlsson.com content site is linked. Public infrastructure (it sends `X-Robots-Tag: noindex`) belongs in Plausible and Bing but not Search Console, so it skips that last check. Zero traffic is not a finding. Put each warning in the report's TRACKING section. Fixes are in "Search, analytics and indexing" in `~/.claude/knowledge/site-launch-checklist.md`.
 
 Search Console (personal Google account, `search.google.com/u/1/`) has the Domain property `sc-domain:joekarlsson.com` for all subdomains together, plus a URL-prefix property per site. Plausible's joekarlsson.com site pulls search terms from `https://www.joekarlsson.com`, since the apex redirects to www. Keep it on that property, not the Domain one, which would mix in every subdomain's searches.
 

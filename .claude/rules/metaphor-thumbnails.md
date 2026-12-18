@@ -8,7 +8,7 @@ Read the post and name its one idea in plain words, then find a physical, pre-di
 
 ## 2. Search the public-domain libraries
 
-Search past Commons too: the feed was getting stuck in one source (Joe, 2026-12-15: "we're getting a little stuck in this one resource"). The credit can be the item's page in any library in `docs/public-domain-sources.md` (`tests/work-thumbnails.test.ts` holds the host list; add a library to both). Only **Public domain**, **CC0**, "no known restrictions" or US federal works qualify (no CC BY, no CC BY-SA). Commons has a search script that checks licenses for you:
+Search past Commons too: the feed was getting stuck in one source. The credit can be the item's page in any library in `docs/public-domain-sources.md` (`tests/work-thumbnails.test.ts` holds the host list; add a library to both). Only **Public domain**, **CC0**, "no known restrictions" or US federal works qualify (no CC BY, no CC BY-SA). Commons has a search script that checks licenses for you:
 
 ```bash
 node scripts/commons-search.mjs telephone switchboard operator   # one candidate per search; --min-width 1200 by default

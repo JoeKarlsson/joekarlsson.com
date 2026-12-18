@@ -8,7 +8,7 @@ description: Make paper-collage stop-motion explainers for joekarlsson.com posts
 The look is [pasteup](https://github.com/tmoody1973/pasteup)'s: one flat bold color field,
 black-and-white cut-outs with a clean cut and a thin white paper keyline, a soft drop shadow
 that lifts each piece off the field, one sharp idea per scene, and motion that builds the frame
-piece by piece instead of wobbling a finished image. Joe picked it on 2026-11-10 after
+piece by piece instead of wobbling a finished image. Joe picked it after
 rejecting diagrams played step by step, crayon stick figures, and a slick GSAP piece with
 serif headlines and glass cards. The wobble on twos is the point: it matches the site's paper.
 
@@ -42,7 +42,7 @@ The site's whole look (colors, type, motion, what Joe has turned down) is on one
 - `scripts/collage/render.mjs` draws each pose in headless Chromium and encodes with ffmpeg
   for `--out` (videos only). `--post` writes the scene as an animated SVG instead
   (`scripts/collage/svg.mjs`): `<name>.svg` plus each cut-out as `<name>-<element>.webp`. A post
-  never gets an MP4: Joe doesn't want a play bar on a post's animation (2026-11-10), and wants
+  never gets an MP4: Joe doesn't want a play bar on a post's animation, and wants
   them inline like the diagrams. The post references `<name>.svg`,
   `src/plugins/rehype-inline-diagrams.mjs` inlines it, and SMIL plays it on the scene's cadence
   with the same jitter as the canvas. Reduced motion and the pause button get the finished
@@ -52,15 +52,15 @@ The site's whole look (colors, type, motion, what Joe has turned down) is on one
 Scenes live in `scripts/collage/<slug>/<scene>/` (`scene.json`, `elements/`,
 `sources.json`); originals in `media-sources/collage/<slug>/` (git-ignored). Copy
 `scripts/collage/recording-setup-tour/its-a-prop-now/` (the first scene Joe approved and
-shipped, 2026-11-10: his own photos, one piece in color, balanced around the center).
+shipped: his own photos, one piece in color, balanced around the center).
 
 ## The gates
 
 Joe approves at each gate before the next one starts. Show work as files opened on his screen,
 never as paths.
 
-**Every gate is an HTML page he reviews visually, never a markdown file** (2026-11-10: "I
-don't want in Markdown. I want you to make HTML pages for me to review visually"). Write it to
+**Every gate is an HTML page he reviews visually, never a markdown file** (Joe: "I want
+you to make HTML pages for me to review visually"). Write it to
 `<scratchpad>/<slug>-scenes-gate<N>.html`, in the site's look (black ground, pink, chalk, Anton
 and Hanken), and open it in the browser yourself (`open <file>`). At gate 1 each idea is a
 numbered card with a storyboard strip: one small frame per beat (empty field, each piece
@@ -74,7 +74,7 @@ idea so he can answer by number.
 **An animation is a punctuation mark.** It goes where the post lands a punch: the reveal, the
 gut punch, the turn, the payoff, the number that hurts. It makes that moment land harder. It
 never illustrates a routine point that reads fine as text. Joe turned down two rounds of tidy
-visual metaphors for ordinary points (2026-11-10): "the animation should be like an impactful
+visual metaphors for ordinary points: "the animation should be like an impactful
 moment that needs a punctuation mark to land better... those just don't feel very
 interesting to me". Find the moments first: read the post for its sharpest lines (short
 standalone sentences, a twist, a reversal, a cost), rank them by how hard they hit, and pitch

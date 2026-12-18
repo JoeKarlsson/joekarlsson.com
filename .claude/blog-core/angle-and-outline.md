@@ -1,6 +1,6 @@
 # Angle, hook and outline
 
-Core file (`.claude/blog-core.md`). The hook, the thesis and the scope are decided at the outline gate, in writing, before a word of the draft exists. Review passes can't fix them later. On 2026-11-18 a tutorial passed fact-check, voice, SEO/AEO, positioning, E-E-A-T, flow, a tutorial run and the humanizer, and Joe still rejected it: "the hook sucks", 3,100 words was "way too long", and it framed the whole post around the demo's leaked Social Security number, "missing the forest for the trees." The revision that worked set these first.
+Core file (`.claude/blog-core.md`). The hook, the thesis and the scope are decided at the outline gate, in writing, before a word of the draft exists. Review passes can't fix them later: a tutorial that passed every reviewer was still rejected for its hook, its length and its framing.
 
 ## Show it, then ask
 
@@ -20,7 +20,7 @@ The thesis, "what it adds" and scope lines start from `blog-positioning-reviewer
 
 ## Data and research posts: argue what it means
 
-From the script-vs-screen post (2026-11-23/24), where Joe rejected four drafts that reported findings well: "you're just reporting data, but we need to give like why this is happening, why I care about this, what this means."
+Why: drafts that only report findings get rejected; Joe wants "why this is happening, why I care about this, what this means."
 
 - **A thesis, not a findings list.** The post argues one claim about what the data means and what it changes for the reader or the world. Every finding in it gets a "so what" and a "why", and the why is backed by research (`sourcing.md`, **Explain the why**). Pitch the thesis and outline to Joe before writing prose.
 - **Only Joe could have written it.** Swap his name for anyone else's byline: if the piece still holds, it isn't done. His edge comes from his own work and opinions (earlier posts and talks on the topic, his reviews, the project he built). Read those before pitching, and ask him for his opinion instead of inventing one.
@@ -32,7 +32,7 @@ From the script-vs-screen post (2026-11-23/24), where Joe rejected four drafts t
 
 ## Hook options
 
-**What a hook is (Joe, 2026-11-19):** a question or a statement, and the rest of the piece answers that question or proves that statement. For a post that means the intro poses the reader's question (angle block line 1) or states the thesis (line 2), and every section is a step toward the answer or a piece of evidence for the claim. A section that does neither gets cut or moves to the repo docs. It's looser than in a social post: the question can be implied by the problem the intro describes instead of asked word for word, and the statement can take the whole first paragraph to land instead of one line. The ending settles it: the answer, or what the claim means now that it's proven. Examples:
+**What a hook is:** a question or a statement, and the rest of the piece answers that question or proves that statement. For a post that means the intro poses the reader's question (angle block line 1) or states the thesis (line 2), and every section is a step toward the answer or a piece of evidence for the claim. A section that does neither gets cut or moves to the repo docs. It's looser than in a social post: the question can be implied by the problem the intro describes instead of asked word for word, and the statement can take the whole first paragraph to land instead of one line. The ending settles it: the answer, or what the claim means now that it's proven. Examples:
 
 - Question: "Why does my agent have to read every table just to answer one question about a customer?" The post answers it: what the agent pulls today, what changes when it doesn't have to, and how to set that up.
 - Statement: "I could have bought a Pixoo, but it couldn't do what I wanted, so I built PixelPane." The post proves it: what the Pixoo does, where it fell short for Joe, what the build does instead.
@@ -49,7 +49,7 @@ Write the opening paragraph two or three ways (A, B, C), each a real draft parag
 
 **Test each option as a stranger:** someone who has never seen the demo, the talk or Joe's setup reads only this paragraph. Do they know what problem it solves, whether it's theirs, and what they'll get? Would they read the second paragraph?
 
-Skip the hook options when Joe brings his own written draft: it has its hook. Skip them too when Joe's brief says why he built or did the thing: build the opening from his sentences, lightly cleaned, and show him that one paragraph. Why: on the Art Projector post (2026-12-16) an invented hook option ("a lamp you can carry") became an intro Joe said "doesn't sound like me at all"; his own "Light is a precious commodity in Minnesota in mid-December" passed.
+Skip the hook options when Joe brings his own written draft: it has its hook. Skip them too when Joe's brief says why he built or did the thing: build the opening from his sentences, lightly cleaned, and show him that one paragraph. Why: invented hook options "doesn't sound like me at all" to Joe; his own sentences pass.
 
 ## Outline format
 

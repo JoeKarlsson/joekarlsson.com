@@ -1,6 +1,6 @@
 # Blog writing core
 
-This repo owns the blog-writing core: the craft rules and review agents every blog workflow Joe runs is built on. joekarlsson.com's `/blog-new` uses all of it. Joe's other blog setups are adaptations: the CData repo (`~/Documents/dev/cdata/skills`) reads these files by absolute path, keeps only its CData-specific rules, and runs a drift check (`scripts/blog_core_drift.py` there) before each new post, which lists the core commits since each adaptation was last reviewed. Joe's decision, 2026-11-18: "have my website own the blog writing core and then we adapt it and put the adaptions in the CDATA directory only."
+This repo owns the blog-writing core: the craft rules and review agents every blog workflow Joe runs is built on. joekarlsson.com's `/blog-new` uses all of it. Joe's other blog setups are adaptations: the CData repo (`~/Documents/dev/cdata/skills`) reads these files by absolute path, keeps only its CData-specific rules, and runs a drift check (`scripts/blog_core_drift.py` there) before each new post, which lists the core commits since each adaptation was last reviewed.
 
 ## How an adapter reads a core file
 
@@ -13,7 +13,7 @@ This repo owns the blog-writing core: the craft rules and review agents every bl
 
 Generic craft (a lesson that would hold on any blog) goes here, in a joekarlsson.com worktree; a site-specific rule goes in that site's section or adapter. Renaming a core heading breaks adapters that link it, and the CData drift check reports it.
 
-Every `.claude/agents/blog-*.md` here is also linked into `~/.claude/agents` (dotfiles, `run_after_link-site-blog-agents.sh.tmpl`, on each `chezmoi apply`), so a session started in another repo can run them: on 2026-12-03 one started in the homelab repo got "Agent type not found" for four of them. They stay in this repo rather than moving to dotfiles, so this repo still owns the core and the CData drift check still reads their history here. A new or renamed `blog-*` agent is linked on the next `chezmoi apply`.
+Every `.claude/agents/blog-*.md` here is also linked into `~/.claude/agents` (dotfiles, `run_after_link-site-blog-agents.sh.tmpl`, on each `chezmoi apply`), so a session started in another repo can run them instead of getting "Agent type not found". They stay in this repo rather than moving to dotfiles, so this repo still owns the core and the CData drift check still reads their history here. A new or renamed `blog-*` agent is linked on the next `chezmoi apply`.
 
 ## Core files
 

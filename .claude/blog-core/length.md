@@ -2,7 +2,7 @@
 
 Core file (`.claude/blog-core.md`). **Set a word budget at the outline gate** (the angle block's last line, `angle-and-outline.md`) and write to it. Topical depth from research decides what the post covers; the budget decides how long it runs. A post that covers what the top results cover in fewer words is the better post. Never pad to hit a number: padding dilutes the piece and reads as AI filler.
 
-Each site sets its default budgets and its ceiling (below for joekarlsson.com; an adapter sets its own). Past the ceiling, give the reason in the angle block and let Joe approve it at the outline gate. Why budgets exist at all: on 2026-11-18 Joe called a 3,100-word tutorial "way too long" and approved the same post at about 2,000.
+Each site sets its default budgets and its ceiling (below for joekarlsson.com; an adapter sets its own). Past the ceiling, give the reason in the angle block and let Joe approve it at the outline gate. Why budgets exist at all: Joe called a 3,100-word tutorial "way too long" and approved it at about 2,000.
 
 ## The cut pass
 

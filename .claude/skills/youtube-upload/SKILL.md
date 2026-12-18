@@ -30,7 +30,7 @@ Before writing anything, collect and write down:
 
 ## 2. Frames and thumbnail
 
-The thumbnail is the "concept" look Joe picked on 2026-11-09: Joe cut out of a frame in natural color, a prop that shows the talk's idea taped on paper, a 2-4 word hook in Anton (one word in pink), a dark backdrop colored by era, and the event on a pink chip. Everything sits on a 1280x720 grid with 48px margins: a face column and a prop column, with a pink arrow from Joe to the prop.
+The thumbnail is the "concept" look Joe picked: Joe cut out of a frame in natural color, a prop that shows the talk's idea taped on paper, a 2-4 word hook in Anton (one word in pink), a dark backdrop colored by era, and the event on a pink chip. Everything sits on a 1280x720 grid with 48px margins: a face column and a prop column, with a pink arrow from Joe to the prop.
 
 Pull candidate stills from the first and last minute (greetings and thank-yous have the best faces):
 

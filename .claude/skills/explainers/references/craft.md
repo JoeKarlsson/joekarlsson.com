@@ -36,13 +36,13 @@ win any conflict; the rest fill in what pasteup doesn't cover.
    every piece at one depth; vary them only to say a piece floats higher.
 4. **Pieces sit on the field.** "Do not wrap every asset in another paper card." "Keep
    evidence larger and quieter than decoration." (`voxstylehub: visual-language.md`)
-5. **Balance the weight.** Joe judges a frame by visual weight first (2026-11-10, "the balance is
+5. **Balance the weight.** Joe judges a frame by visual weight first ("the balance is
    wrong, like weight-wise"). The hero piece anchors the center; supporting pieces carry matching
    mass on either side at similar heights; a label spans the frame centered (`"align": "center"`,
    with `x` as its center) instead of sitting in one corner. A color piece among mono ones is
    heavy: put it in the middle.
 6. **Messy edges are fine.** Ragged cuts and stray bits of keyline read like the site's
-   scribbles; Joe said "it can look messy" (2026-11-10). Don't smooth them away. Fix what's
+   scribbles; Joe said "it can look messy". Don't smooth them away. Fix what's
    unbalanced or unclear, not what's handmade.
 7. **One piece in color is a punchline.** Keep the scene mono and leave only the thing the joke is
    about in full color (the glowing Prusa in "It's a prop now").
@@ -93,7 +93,7 @@ last, the label after everything, and the finished frame held at least 1.2 s.
 ## Model post: Ralph Ammer
 
 Joe holds up Ralph Ammer's [The Creative Playground](https://ralphammer.com/how-to-get-started/)
-as the way posts should use animation (2026-11-10): "They're just small handmade
+as the way posts should use animation: "They're just small handmade
 animations." His are plain black line drawings, and each shows the thing the paragraph is
 explaining as it happens. All 11 GIFs were pulled and read frame by frame on 2026-11-10:
 
@@ -133,7 +133,7 @@ What to take from it:
 8. **One accent color for the whole post** (his orange appears once). That matches rule 7 of
    the art direction above: one piece in color is a punchline.
 
-**Small handmade animations are a second kind, and Joe wants them** (2026-11-10). They sit
+**Small handmade animations are a second kind, and Joe wants them.** They sit
 beside the collage scenes, which still land the big moments. The model is the origami and
 the wood joints: the real thing the paragraph explains, drawn simply and shown working
 (paper folding, blocks slotting together, a court's lines being redrawn). They explain, so

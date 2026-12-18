@@ -52,12 +52,12 @@ The whole look (colors, type, motion, what Joe has turned down) is on one page: 
    `dataviz-reviewer` agent on the built page (post URL, figure names, the
    `scripts/diagrams/<slug>/` folder and its data files). Fix its High and Medium findings
    before Joe sees the figure, and run it again before the post ships if the figure changed.
-   The Stop hook holds the session until it has run. Why: readers on Threads picked apart
-   the script-vs-screen charts after they shipped (2026-12-03).
+   The Stop hook holds the session until it has run. Why: readers picked apart charts
+   that shipped without it.
 
 ## Style rules
 
-These came out of Joe's review of the Doom MCP post (2026-11-06). Follow them
+These came out of Joe's review of the Doom MCP post. Follow them
 unless he says otherwise for a specific figure.
 
 1. **Cut paper.** Every part is a torn paper scrap with a slight tilt: pink for the
@@ -96,7 +96,7 @@ unless he says otherwise for a specific figure.
    travels over a link and how often, a refusal, a surprise. Every callout is a
    note plus a crayon arrow pointing at exactly what it explains. Write the note with
    `f.handwrite(x, y, text, { arrow: [from, to, bend] })`: pink Kalam that writes itself
-   in, then its arrow draws on (Joe picked it 2026-11-27, DECISIONS). One call per line;
+   in, then its arrow draws on (Joe picked it, DECISIONS). One call per line;
    give the arrow to the last line. No decorative
    rings, underlines or scribbles. Route the crayon arrow so it crosses no text or box;
    the render check can't see that, so look at the preview. Draw callouts last,
@@ -124,15 +124,14 @@ unless he says otherwise for a specific figure.
 14. **Say it once.** No subtitles restating the post's lead-in, no captions that
     repeat a label. A figure heading inside the SVG only when the post shows two
     related figures in a row.
-15. **Specific, never a template (Joe, 2026-12-16).** A figure shows what only this post has: the real tools with their logos (rule 3), real examples inside the boxes (the actual rule names, commands, log lines, numbers from Joe's own system), and what happened when he ran it. A generic "your X -> your Y -> an alert" flow with Lucide icons fails, even when every word is true. Joe, after three social figures in a row were plain four-box flows: "This diagram is like kind of weak. Like, what tools are we using? How is it going? Like, can we list some of the rules? We need some logos. Like, all these diagrams are starting to look exactly the same." Before drawing, list the forms the post's (or series') last figures used and pick another: a chart of real data, an annotated log or screenshot, a before/after, a map of the real setup, a scene. **Scope:** every new figure, for posts and for social.
+15. **Specific, never a template.** A figure shows what only this post has: the real tools with their logos (rule 3), real examples inside the boxes (the actual rule names, commands, log lines, numbers from Joe's own system), and what happened when he ran it. A generic "your X -> your Y -> an alert" flow with Lucide icons fails, even when every word is true. Joe: "all these diagrams are starting to look exactly the same." Before drawing, list the forms the post's (or series') last figures used and pick another: a chart of real data, an annotated log or screenshot, a before/after, a map of the real setup, a scene. **Scope:** every new figure, for posts and for social.
 
 ## Animated figures (Joe's preferred way to make a post animation)
 
 A small animation that shows how something in a post works (Ralph Ammer's kind: see the
 `explainers` skill's `craft.md`, "Model post: Ralph Ammer") is an animated figure made with
-this kit, never a video. Joe's call on 2026-11-10, after seeing the same animation as an MP4:
-"I just don't like having the playbar on it when it scrolls into view. And it looks different
-than the other diagrams we have." Asked to record it: "this is how I prefer it to be generated."
+this kit, never a video: an MP4 shows a play bar and looks different from the other
+diagrams (Joe's call).
 
 - **The kit's look.** Still parts are ordinary kit parts (groups with name tabs, boxes, logos,
   Lucide icons) so the figure sits with the post's other diagrams. Pink stays for the one

@@ -15,7 +15,7 @@ A talk recap or a tutorial built from a demo repo has one worked example (a leak
 - **One plain scope sentence** where it helps the reader decide: what the post covers and what it leaves out ("This post uses one masking rule; the same policy screen sets rate limits and failover"). A label, not an apology.
 - **Show a claim the reader will doubt.** "No code changes" or "one line of config" gets the real code or config next to it, not only the sentence.
 
-Why: on 2026-11-18 Joe rejected a guardrails tutorial that kept returning to the leaked Social Security number: "you're missing the forest for the trees... it makes it feel like you're artificially limiting what's possible." The approved revision opened on the reader's production problem, kept the example as the running thread, added a breadth section and showed the code behind its "no code changes" claim. Set this at the outline gate (`angle-and-outline.md`).
+Why: a tutorial that kept returning to its one vivid example was "missing the forest for the trees"; the approved revision opened on the reader's production problem, kept the example as the running thread, added a breadth section and showed the code behind its "no code changes" claim. Set this at the outline gate (`angle-and-outline.md`).
 
 ## Default path first, optional extras next, troubleshooting last
 
