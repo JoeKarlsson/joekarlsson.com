@@ -304,7 +304,7 @@ These are the moves that separate analysis from topic coverage. They apply to wr
 
 > Core craft: adapters of the blog core (`.claude/blog-core.md`) read this section.
 
-AI writing has tells beyond word choice. Older models wrote uniform 15-25 word sentences in uniform paragraphs. Current models overcorrect: fragment stacks, a punchline closing every paragraph, staged reveals, performed honesty. That's what got the homelab post called "whole goddamn thing written by a model" on HN in October 2026, and several of the old rules in this section caused it. Vary length because the thoughts vary, not to create a beat. The `humanizer` skill (`~/.claude/skills/humanizer/SKILL.md` (source: `~/claude-skills/.claude/skills/humanizer`)), patterns 41-52, is the reference, and STYLE_GUIDE.md **Moves that read as AI even in my voice** has the short list.
+AI writing has tells beyond word choice. Older models wrote uniform 15-25 word sentences in uniform paragraphs. Current models overcorrect: fragment stacks, a punchline closing every paragraph, staged reveals, performed honesty. That's what got the homelab post called "whole goddamn thing written by a model" on HN in October 2026, and several of the old rules in this section caused it. Vary length because the thoughts vary, not to create a beat. The `humanizer` skill (`~/.claude/skills/humanizer/SKILL.md` (source: the claude-private repo)), patterns 41-52, is the reference, and STYLE_GUIDE.md **Moves that read as AI even in my voice** has the short list.
 
 #### Sentence-level rules
 

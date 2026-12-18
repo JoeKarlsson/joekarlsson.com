@@ -1,6 +1,6 @@
 # Humanizer pass
 
-Core file (`.claude/blog-core.md`). The review agents only suggest edits. The humanizer pass is the step that rewrites the draft so it reads like a person wrote it, using the global `humanizer` skill (`~/.claude/skills/humanizer/SKILL.md`, source `~/claude-skills/.claude/skills/humanizer`).
+Core file (`.claude/blog-core.md`). The review agents only suggest edits. The humanizer pass is the step that rewrites the draft so it reads like a person wrote it, using the global `humanizer` skill (`~/.claude/skills/humanizer/SKILL.md`, source: the claude-private repo).
 
 ## When it runs
 

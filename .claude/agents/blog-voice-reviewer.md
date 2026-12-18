@@ -62,7 +62,7 @@ Scan for these patterns and flag each with a before/after:
 - **Smooth transitions between every section:** real writing sometimes just jumps
 - **Outline shape (humanizer pattern 46):** read the intro, the headers, and the last paragraph side by side. Flag an intro that previews each section in order, headers that repeat that preview, an ending that recaps the intro's words, and body paragraphs that mostly open on a connective ("However," "That said,") instead of their own point
 
-Read the `humanizer` skill at `~/.claude/skills/humanizer/SKILL.md` (source: `~/claude-skills/.claude/skills/humanizer`) and use it as the reference: patterns 41-53 for the structural tells above, its rubric with the quotable-line cap (any line an HN commenter could quote as proof of AI caps every score at 6), and its fact-diff rule (no suggested edit may drop or change a fact or number).
+Read the `humanizer` skill at `~/.claude/skills/humanizer/SKILL.md` (source: the claude-private repo) and use it as the reference: patterns 41-53 for the structural tells above, its rubric with the quotable-line cap (any line an HN commenter could quote as proof of AI caps every score at 6), and its fact-diff rule (no suggested edit may drop or change a fact or number).
 
 Compare the draft against the site's voice sample (`.claude/blog-core/humanizer-pass.md`, **Voice sample**): match its rhythm, word choice and plain paragraph endings, but don't suggest pasting its tics into new text; in blind testing that read as imitation.
 
