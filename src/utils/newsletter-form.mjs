@@ -13,7 +13,7 @@
 import { NEWSLETTER } from '../consts.ts';
 
 const el = (tagName, properties, children = []) => ({
-	type: 'element',
+	type: /** @type {const} */ ('element'),
 	tagName,
 	properties,
 	children,
@@ -23,7 +23,6 @@ const el = (tagName, properties, children = []) => ({
  * @param {string} location Plausible's `location` prop, to compare where signups come from.
  *   'footer' sits on pink, so its form is solid black; 'post-middle' is the one-row strip with a
  *   visually hidden label; elsewhere it sits on the dark page.
- * @returns {import('hast').Element}
  */
 export function newsletterForm(location) {
 	const inputId = `newsletter-email-${location}`;
