@@ -98,6 +98,11 @@ lightbox doesn't scroll the page behind (Safari: the wheel listener in lightbox-
 				name(closing ? source : shown, true);
 			});
 			currentMorph = transition;
+			// Closed before the grow starts: the close's transition skips this one, and its
+			// ready rejects with an AbortError. Anything else still surfaces
+			transition.ready.catch((error: unknown) => {
+				if (!(error instanceof DOMException && error.name === 'AbortError')) throw error;
+			});
 			try {
 				await transition.finished;
 			} finally {

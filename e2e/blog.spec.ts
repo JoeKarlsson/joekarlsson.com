@@ -240,6 +240,26 @@ test.describe('Individual Blog Post', () => {
 		await expect(page.locator('#image-lightbox')).toBeHidden();
 	});
 
+	test('closing the lightbox before its grow starts throws no error', async ({ page }) => {
+		const errors: string[] = [];
+		page.on('pageerror', (error) => errors.push(error.message));
+		await page.goto('/blog/why-clickhouse-should-be-your-next-database/');
+		const picture = page.locator('.prose img.cursor-zoom-in').first();
+		await picture.scrollIntoViewIfNeeded();
+		// The close's transition skips the opening one before it animates (CI's script policy
+		// check hit this on 2026-12-18: "Transition was skipped. New ViewTransition started")
+		await picture.evaluate(async (img: HTMLElement) => {
+			const dialog = document.querySelector<HTMLDialogElement>('#image-lightbox')!;
+			img.click();
+			// The dialog opens in the transition's update, a frame or so before the grow animates
+			while (!dialog.open) await new Promise((resolve) => setTimeout(resolve));
+			dialog.querySelector('button')!.click();
+		});
+		await expect(page.locator('#image-lightbox')).toBeHidden();
+		await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+		expect(errors).toEqual([]);
+	});
+
 	test('an enlarged collage gets its own ids, so its shadows still point at its own filters', async ({
 		page,
 	}) => {
