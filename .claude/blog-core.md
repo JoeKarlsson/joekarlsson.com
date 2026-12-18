@@ -26,7 +26,7 @@ Every `.claude/agents/blog-*.md` here is also linked into `~/.claude/agents` (do
 | `.claude/blog-core/visuals.md` | Visuals planned at the outline gate and shown with the draft, supporting materials, screenshots and clips, animations, diagrams, charts, interactive embeds | Tools that render them, file formats, column width, palette |
 | `.claude/blog-core/sourcing.md` | Inline primary sources, competitor docs, dated snapshots, exact quotes, link checks, cut what can't be verified | Citation markup, a site's references rules |
 | `STYLE_GUIDE.md` | Core: **Headers**, **Structure**, **Lists**, **Moves that read as AI even in my voice**, **Prohibited Language**, **Technical Writing Patterns** (incl. **Writing About Infrastructure and Technical Decisions**, **Writing research posts**, **Honesty About Limitations**), the stranger reread | Prohibited language and voice (adapter's voice authority wins) |
-| `.claude/commands/blog-new.md` | Core craft sections only: **Analytical structure (Thompson / McKenzie)**, **Anti-AI structural patterns (CRITICAL)**, **4c. Sentence craft**, **4d. Specificity Check** | Everything else is the personal workflow |
+| `.claude/commands/blog-new.md` | Core craft sections only: **Analytical structure (Thompson / McKenzie)**, **Anti-AI structural patterns (CRITICAL)**, **4a. Sentence craft**, **4b. Specificity Check** | Everything else is the personal workflow |
 | `.claude/agents/blog-competitor-analyst.md` | SERP and gap analysis | Competitor exclusions, query variations |
 | `.claude/agents/blog-source-researcher.md` | Current versions, names and dates | Product naming sources |
 | `.claude/agents/blog-positioning-reviewer.md` | Whitespace, thesis, hook and scope, POV, consistency | Product fit and positioning framework |

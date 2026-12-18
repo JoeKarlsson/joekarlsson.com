@@ -4,7 +4,7 @@ Core file (`.claude/blog-core.md`). The review agents only suggest edits. The hu
 
 ## When it runs
 
-Before Joe first sees the draft, and again after every round of edits, before each time the draft is shown or shipped. It is the skill's whole process: fact ledger, voice calibration against a voice sample, rewrite, rubric loop with the quotable-line cap, fact diff. The `ai_tells.py` scanner, Vale and `blog-voice-reviewer` don't count as the humanizer. Why every time: on the recording-setup-tour post (2026-11-09) only the scanner and the voice reviewer ran, the draft reached Joe with a joke and an opinion he never said, and he asked "Wait, why did that not run? That needs to happen every time for these blog posts."
+Once on the finished draft, after the reviewers' fixes are in and before Joe first sees it. After each round of Joe's edits it runs again on the changed paragraphs only (step 4), never the whole draft (Joe, 2026-12-18: review once on the finished draft). It is the skill's whole process: fact ledger, voice calibration against a voice sample, rewrite, rubric loop with the quotable-line cap, fact diff. The `ai_tells.py` scanner, Vale and `blog-voice-reviewer` don't count as the humanizer. Why it never gets skipped: on the recording-setup-tour post (2026-11-09) only the scanner and the voice reviewer ran, the draft reached Joe with a joke and an opinion he never said, and he asked "Wait, why did that not run? That needs to happen every time for these blog posts."
 
 ## Locked
 
@@ -57,6 +57,6 @@ Tags: `[performed candor]`, `[staged reveal]`, `[quotable closer]`, `[X-not-Y]`,
 
 ## Personal site only
 
-- Run it with the Skill tool on `src/content/blog/{slug}.md` from `/blog-new` Phase 3; the draft summary says which steps ran.
+- Run it with the Skill tool on `src/content/blog/{slug}.md` from `/blog-new` Phase 6a; the draft summary says which steps ran.
 - Voice sample: `src/content/talks/an-introduction-to-iot-internet-of-toilets.md` (2020, written before Joe used AI for writing).
 - In scope on this site (see **Every line a reader sees is in scope**): `tldr`, `faq` answers, `heroAlt`, `newsletterAsk`, `marginNotes` text, figcaptions and alt text. Locked: `title`, `seoTitle`, `shareTitle`, `description` (SEO-reviewed), FAQ questions, `cite:` and `quote:` link titles, and footnote markers.

@@ -1,7 +1,7 @@
 ---
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch, Agent, AskUserQuestion
 argument-hint: [topic or path to notes file]
-description: Create blog posts for joekarlsson.com using a multi-agent pipeline: parallel research (source-researcher + competitor-analyst), internal link scouting, positioning review, voice review, fact-checking, and parallel final validation (EEAT + SEO/AEO + positioning draft pass). Includes quick-review mode for existing posts.
+description: Create blog posts for joekarlsson.com: topic and outline gates, research (source-researcher + competitor-analyst when worth delegating), internal link scouting, a draft, then one parallel review of the finished draft (fact-check, voice, EEAT, SEO/AEO, positioning, dataviz) and the humanizer before Joe sees it. Includes quick-review mode for existing posts.
 ---
 
 # joekarlsson.com Blog Post Skill
@@ -27,7 +27,7 @@ These come from posts Joe sent back. They override defaults elsewhere in this sk
 - **Recap, don't dump; lead with the demo.** Both are in `.claude/blog-core/demo-and-how-to-posts.md`, with the rules for tutorials and posts built on a demo.
 - **Experiment posts open with Joe's question and how he tested it**, findings next, methodology and full results at the bottom. Never frame a tool as failing at something it never promised, and give null results neutral labels ("Metadata alone", not "Frontmatter did nothing"). Why: a title saying Open Knowledge Format "didn't shrink my CLAUDE.md" was "a false promise" - OKF never claimed to shrink anything.
 - **Employer stories stay vague on purpose.** Generic labels ("a docs team at a database company") are fine. Never ask for company, product, team or people names, don't flag the vagueness as an EEAT must-fix, and don't rewrite it as a composite. Get first-hand texture from process details instead. Why: they're real current and past employers, and naming them burns bridges.
-- **Run every phase** for a new post, or a post or project page whose copy changes a lot, even when Joe is iterating fast. Don't draft first and review afterwards. Vale runs as `npm run test:voice` (part of `npm test`). Why: two launch posts skipped the pipeline and shipped headings Joe called "AI-generated slop."
+- **Run every phase** for a new post, or a post or project page whose copy changes a lot, even when Joe is iterating fast: the topic and outline gates come before any draft. Reviews run once, in parallel, on the finished draft (Phase 5), and a revision re-checks only what changed (Joe, 2026-12-18: review once on the finished draft). Vale runs as `npm run test:voice` (part of `npm test`). Why: two launch posts skipped the pipeline and shipped headings Joe called "AI-generated slop."
 - **A post that grew out of a project still starts at Phase 1.** A research write-up, a paper or a README headed for the blog goes through this workflow from the topic gate, not as mockups that join the pipeline at the end. Why: the script-vs-screen post (2026-11-24) was drafted as scratch mockups, so the outline gate, reviewers and humanizer ran last, and Joe found the problems one at a time over a day of rewrites ("this is like the 10th time I've reminded you").
 - **Drafts stay off `main` until the reviews pass.** Any session's `npm run deploy` ships the newest `origin/main`, so a draft pushed early can go live. Build it on a draft branch (a worktree is fine) and push to `main` only after Phase 8. A worktree whose `node_modules` links to the main checkout shares Astro's content cache: build with `npx astro build --force` or it inlines stale figures. Vale's styles are git-ignored, so in a worktree run it with the main checkout's config (`vale --config <main checkout>/.vale.ini <file>`). Before writing a test file, check whether one already exists at that path and add to it: on the Bechdel results post (2026-11-28) a new `tests/chart-tips.test.ts` overwrote a regression test, and only the web-standards review caught it.
 - **Fix AI tells by cutting or saying it plainly**, never by adding jokes, fragments or feelings.
@@ -159,15 +159,11 @@ The post should target these keywords naturally - never stuff them. Use the prim
 
 ### 1c. Independent Research
 
-Launch two sub-agents in parallel to handle research:
+The outline needs two things: what's current (versions, dates, product names, what changed), as a sourced findings list, and what the top-ranking competing pages cover, as a gap analysis (sections and angles this post should address or differ from). `blog-source-researcher` and `blog-competitor-analyst` (tell it the lane) are built for these; hand them off, in parallel, when the digs are long enough to be worth it, and do a small one yourself (Joe, 2026-12-18: delegate when worthwhile).
 
-**Agent: `blog-source-researcher`** - verifies current versions, dates, product names, and what's changed. Produces a sourced findings list to inform the draft.
+Use the `research-sources` skill for the forum side: `reach.py hn search "<topic>"` and `reddit read` on the top threads show what practitioners argue about and which questions go unanswered; `yt transcript --grep` gets a talk or interview the post cites, with timestamps; `commons search` finds credited photos. Forum posts shape the angle. They aren't sources for facts.
 
-**Agent: `blog-competitor-analyst`** (tell it the lane) - finds the top-ranking competing pages, outlines them, and returns an explicit gap analysis (sections/angles the field covers that this post should address or differentiate from).
-
-While they run, use the `research-sources` skill yourself: `reach.py hn search "<topic>"` and `reddit read` on the top threads show what practitioners argue about and which questions go unanswered; `yt transcript --grep` gets a talk or interview the post cites, with timestamps; `commons search` finds credited photos. Forum posts shape the angle. They aren't sources for facts.
-
-Wait for both reports before proceeding to outline. Incorporate their findings into Phase 2.
+Have the findings and the gap analysis in hand before the outline, and carry them into Phase 2.
 
 **Check for restricted content:** If the source notes/plan mention topics marked "DO NOT INCLUDE" or "SENSITIVE", respect those restrictions throughout all phases. Never include restricted topics in the outline or draft.
 
@@ -216,7 +212,7 @@ Do NOT proceed without approval.
 
 ### 2c. Plan the collage scenes
 
-Once the outline is approved, run the project `explainers` skill (Skill tool) on it. Pick two or three moments that are scenes someone can picture (a guest waving at the lights, an agent walking into a locked door) and take each through the skill's gates: the idea (claim, the everyday object that does it, 3-6 pieces, field color, assembly order, label), then the cut-out elements, then an approval still. Joe approves each gate by number. They are paper-collage stop motion in the pasteup look, never diagrams; boxes and arrows belong to the `diagrams` skill. Approved scenes are rendered into the post (`npm run collage -- <scene.json> --post ...`) before Phase 6, so the reviewers see the real thing. Pitch each scene as a change (what the frame turns into), not a picture, the way Ralph Ammer's post does (`craft.md`, "Model post: Ralph Ammer"). A small animation that shows how something in the post works is made as an animated figure with the `diagrams` skill, never a video: Joe's preferred way (its "Animated figures" section). If no section has a scene in it, say so and skip this phase. Why: Joe wants posts to move as more than boiling diagrams, rejected diagram step-throughs, crayon stick figures and a slick serif-and-glass-card mock, and picked pasteup's collage look (2026-11-10).
+Once the outline is approved, run the project `explainers` skill (Skill tool) on it. Pick two or three moments that are scenes someone can picture (a guest waving at the lights, an agent walking into a locked door) and take each through the skill's gates: the idea (claim, the everyday object that does it, 3-6 pieces, field color, assembly order, label), then the cut-out elements, then an approval still. Joe approves each gate by number. They are paper-collage stop motion in the pasteup look, never diagrams; boxes and arrows belong to the `diagrams` skill. Approved scenes are rendered into the post (`npm run collage -- <scene.json> --post ...`) before Phase 5, so the reviewers see the real thing. Pitch each scene as a change (what the frame turns into), not a picture, the way Ralph Ammer's post does (`craft.md`, "Model post: Ralph Ammer"). A small animation that shows how something in the post works is made as an animated figure with the `diagrams` skill, never a video: Joe's preferred way (its "Animated figures" section). If no section has a scene in it, say so and skip this phase. Why: Joe wants posts to move as more than boiling diagrams, rejected diagram step-throughs, crayon stick figures and a slick serif-and-glass-card mock, and picked pasteup's collage look (2026-11-10).
 
 ---
 
@@ -362,7 +358,7 @@ tldr: 'TL;DR summary for the frontmatter field'
 ---
 ```
 
-`date` is the publish time: Central wall-clock time with a `Z` on the end (`date +%Y-%m-%dT%H:%M:%SZ`). The time breaks same-day ties so the newest post sorts first, and the `Z` keeps the shown day right, because the site displays every date in UTC.
+`date` is the publish time: Central wall-clock time with a `Z` on the end (`date +%Y-%m-%dT%H:%M:%SZ`). The time breaks same-day ties so the newest post sorts first, and the `Z` keeps the shown day right, because the site displays every date in UTC. A post written for an employer (`writtenFor` set) keeps the original publication date as `date`, never the import date.
 
 When the draft names a concrete next step (a test round, a build, a part two), add `newsletterAsk:` with one line in Joe's voice that promises that follow-up by email and names Works on My Machine, then run it through the humanizer. The end ask turns into "Get the follow-up" with that line (DECISIONS.md 2026-12-04). It promises only what the post itself names; a post with no named next step leaves the field out and keeps the stock ask. Example: `newsletterAsk: 'If I write up the next round of tests, it goes out in my newsletter, Works on My Machine. Leave your email if you want it.'`
 
@@ -411,6 +407,8 @@ My track record so far (HN Algolia, 2026-11-22): five joekarlsson.com submission
 - **Open with substance, not a warm-up.** Readers decide within one screen. The first paragraph should state the claim or the headline number, not "Look, when I wrote..." throat-clearing. Use the TL;DR box for the numbers.
 - **Date-sensitive claims need dates.** Prices, versions and "currently running" lists go stale. Write "as of <month year>" and link the primary source. A retired project in your "what I run" list (for example, Readarr was retired in June 2025) signals the post is out of date.
 - **Make the page easy to load.** The page needs to be fast, readable without JavaScript, free of popups and newsletter modals, and fine on mobile. HN traffic arrives all at once, so check the page and its images before submitting.
+
+An HN- or Reddit-bound draft is done when every derived number has been recomputed and the topic's obvious top-comment objection is answered in the post.
 
 #### Submission (for the user, not the agent)
 
@@ -532,40 +530,13 @@ With `panels`, pass fewer captions than slots to leave the last ones empty (a ba
 
 Write the draft to `src/content/blog/{slug}.md` so subsequent phases can grep and edit the file directly.
 
-**Run the full `humanizer` skill (Skill tool) on the draft before Joe sees it, and again after every round of edits, before each time you show or ship it.** That means the whole process: fact ledger, Joe's voice samples, rewrite, rubric loop with the quotable-line cap, fact diff. What it may change (rhythm and paragraph structure, not only words) and what stays locked is in `.claude/blog-core/humanizer-pass.md`. The `ai_tells.py` hits from the post-edit hook, Vale and `blog-voice-reviewer` don't count as the humanizer. In the summary, say which humanizer steps ran. On later rounds it should fix only lines with a confirmed tell and copy the rest exactly, so a re-run never churns paragraphs Joe already approved. Why it runs every time: on the recording-setup-tour post (2026-11-09) only the scanner and the voice reviewer ran, and the draft reached Joe with a joke and an opinion he never said. He asked "Wait, why did that not run? That needs to happen every time for these blog posts."
-
-Open the draft in VS Code for Joe to review (`code src/content/blog/{slug}.md`) - do this every time, without asking, and again after any round of changes he requests. Don't paste the full draft inline; give a short summary (word count against the budget, sections, memes, margin notes, the supporting materials he picked, anything he needs to confirm) and use AskUserQuestion:
-
-- Approve draft
-- Request changes
-- Cancel workflow
-
-Do NOT proceed without approval.
-
 ---
 
 ## Phase 4: Self-Edit Pass
 
-Re-read the entire draft with fresh eyes. This is a REVISION pass, not a proofreading pass.
+Your own revision of the draft, before any reviewer sees it: structure and voice first, then the two craft passes below. Rewrite only what you can name a problem with; rewriting sections that were fine is how drafts end up flat and even.
 
-**Before Joe sees the first draft**, run `blog-positioning-reviewer` in DRAFT mode (thesis delivery, flow, where the words go) and the full humanizer pass (`.claude/blog-core/humanizer-pass.md`, every step, not only the scanner), and fix what they find. Joe should be reacting to a draft that already argues its point in a sound order. Why: on the script-vs-screen post Joe said "the flow feels weird", and the positioning reviewer, run only afterwards, found the same thing with numbers (the exceptions got about twice the words of the evidence).
-
-### 4a. Voice review agent
-
-Launch **Agent: `blog-voice-reviewer`** with the draft file path. The agent applies three layers:
-1. Joe's personal voice rules (STYLE_GUIDE.md hard rules - em dashes, banned words, etc.)
-2. Analytical structure check (Thompson/McKenzie - does the intro lead with the conclusion, are headers mostly short plain labels with no teasers and no sentence-length claim template, are opinions stated plainly)
-3. AI-pattern audit (humanizer pass - fragment stacks, quotable closers, performed candor, staged reveals, decorative numbers, plus the humanizer's rubric with the quotable-line cap and fact diff against Joe's 2020 voice sample)
-
-Apply every **must-fix** edit before proceeding. Apply **should-fix** edits where they improve the writing. Use the agent's anti-AI audit to find and rewrite the spots that still read as assembled.
-
-**Re-run note:** If the voice reviewer's must-fix list is long (5+ items, or requires restructuring the intro or more than one full section rewrite), re-run `blog-voice-reviewer` after applying those changes before moving on. The Phase 6 agents will run on whatever state the draft is in - don't let them review a pre-fix version.
-
-### 4b. Voice Comparison
-
-Re-read the category-specific posts from Phase 0b. Compare the draft's tone, rhythm, and structure to Joe's actual writing. Rewrite only sections where you can name what sounds unlike Joe, and only the sentences that cause it. If nothing does, change nothing. Rewriting sections that were fine is how drafts end up flat and even.
-
-### 4c. Sentence craft
+### 4a. Sentence craft
 
 > Core craft: adapters of the blog core (`.claude/blog-core.md`) read this section.
 
@@ -578,7 +549,7 @@ Apply after structure and voice are right. This is where writing earns its keep 
 - **End paragraphs on the strongest point.** Not a vague summary. Not a trailing qualifier. The last sentence of a paragraph should be the one worth keeping.
 - **End when you're done.** Don't add a closing paragraph that restates the opening. Stop when the point is made.
 
-### 4d. Specificity Check
+### 4b. Specificity Check
 
 > Core craft: adapters of the blog core (`.claude/blog-core.md`) read this section.
 
@@ -595,107 +566,51 @@ Save edits to the file.
 
 ---
 
-## Phase 5: Fact Check & Link Verification
+## Phase 5: Review the Finished Draft
 
-This phase is CRITICAL. Every claim and every link must be verified.
+Reviews run once, in parallel, on the finished draft, before Joe sees it (Joe, 2026-12-18: review once on the finished draft). Joe should be reacting to a draft that already argues its point in a sound order. Why: on the script-vs-screen post Joe said "the flow feels weird", and the positioning reviewer, run only afterwards, found the same thing with numbers (the exceptions got about twice the words of the evidence).
 
-### 5a. Launch fact-checker agent
+### 5a. Launch the reviewers
 
-Launch **Agent: `blog-fact-checker`** with the draft file path and the source-researcher's findings from Phase 1c (as additional context, not as a substitute for independent verification).
+Launch these agents at the same time with the draft file path, and tell each one the post's lane (reference or story, from Phase 1a); a reference post gets their **Reference lane** checks. A reviewer whose area the post doesn't touch doesn't run.
 
-The agent checks:
-- Every factual claim (specs, versions, stats, prices, comparisons) against primary sources
-- Every CLI command, config key, and code sample against current docs
-- Every URL (external and internal) via HTTP check
-- Claims missing inline source links
+- **`blog-fact-checker`** (always) - every factual claim, version, command, config key and code sample against primary sources, every URL by HTTP check, and claims missing an inline source. Give it the source-researcher's findings from Phase 1c as context, not as a substitute for its own checks.
+- **`blog-voice-reviewer`** - Joe's voice rules (STYLE_GUIDE.md), analytical structure (Thompson/McKenzie: the intro leads with the conclusion, headers are mostly short plain labels with no teasers, opinions stated plainly) and the AI-pattern audit.
+- **`blog-eeat-reviewer`** - originality, first-hand experience, expertise signal, sourcing, trustworthiness. A post that passes fact-check but has zero original insight gets REVISE here.
+- **`blog-seo-aeo-reviewer`** - meta description, title, keyword placement, internal links, FAQ/AEO extractability, and that the closing lands.
+- **`blog-positioning-reviewer`** in **DRAFT mode** - the post delivers its thesis, the stance is consistent, and the words go where the argument needs them.
+- **`dataviz-reviewer`** - when the post has any chart, data table, diagram or animated figure: each one against `~/.claude/knowledge/dataviz-sources.md`, its numbers against the data and the prose, read as a skeptical reader on Threads or Hacker News would.
 
-### 5b. Apply fact-check findings
+### 5b. Apply findings
 
-For every **BLOCK** item in the report:
-- Fix incorrect claims immediately using the agent's cited source
-- Update broken links to the corrected URL, or remove if no replacement exists
-- Soften or flag unverifiable claims for user review
+- Every fact-check **BLOCK** item: fix incorrect claims with the agent's cited source, update broken links or remove them if there's no replacement, and soften or flag unverifiable claims for Joe. Add a source link at the point of assertion for each claim flagged as missing one (`.claude/blog-core/sourcing.md`).
+- Every **must-fix** (dataviz: High and Medium) across the other reports. Apply **should-fix** items where they strengthen the post.
+- Re-run a reviewer only when its must-fix list forced a restructure (the intro or more than one full section rewritten), once, on the restructured draft. Anything further needs a named reason.
+- Then run the cut pass again (`.claude/blog-core/length.md`): review fixes add words.
 
-For claims the agent flags as missing an inline source: add the source link at the point of assertion (`.claude/blog-core/sourcing.md`).
+### 5c. Mechanical checks
 
-### 5c. Present Fact Check Report
-
-Display the agent's report to the user, highlighting any must-fix items that require judgment (claims that can't be verified, links with no good replacement, or claims the user should confirm from personal experience).
-
-Use AskUserQuestion if any claims or links need user input before proceeding.
+These are cheap, so they run again on every revision: grep the draft for every prohibited word or phrase in STYLE_GUIDE.md and for em dashes (the character, or `---` in body text), and add new technical terms to `cspell-custom.txt`. `npm run test:voice` (Vale) covers the same ground in CI.
 
 ---
 
-## Phase 6: Voice & Style Validation
+## Phase 6: Humanizer and Draft Approval
 
-Run final review agents in parallel, then apply findings.
+### 6a. Humanizer pass
 
-### 6a. Launch review agents (run in parallel)
+**Run the full `humanizer` skill (Skill tool) on the finished draft before Joe sees it.** That means the whole process: fact ledger, Joe's voice samples, rewrite, rubric loop with the quotable-line cap, fact diff. What it may change (rhythm and paragraph structure, not only words) and what stays locked is in `.claude/blog-core/humanizer-pass.md`. The `ai_tells.py` hits from the post-edit hook, Vale and `blog-voice-reviewer` don't count as the humanizer. In the summary, say which humanizer steps ran. Why it never gets skipped: on the recording-setup-tour post (2026-11-09) only the scanner and the voice reviewer ran, and the draft reached Joe with a joke and an opinion he never said. He asked "Wait, why did that not run? That needs to happen every time for these blog posts."
 
-Launch these agents simultaneously with the final draft file path, and tell each one the post's lane (reference or story, from Phase 1a); a reference post gets their **Reference lane** checks:
+### 6b. Show Joe the draft
 
-**Agent: `blog-eeat-reviewer`** - checks originality, first-hand experience, expertise signal, sourcing, and trustworthiness. A post that passes fact-check but has zero original insight gets a REVISE verdict here.
+Open the draft in VS Code for Joe to review (`code src/content/blog/{slug}.md`) - do this every time, without asking, and again after any round of changes he requests. Don't paste the full draft inline; give a short summary (word count against the budget, sections, memes, margin notes, the supporting materials he picked, anything he needs to confirm) plus the fact-check items that need his judgment (claims that can't be verified, links with no good replacement, claims only his experience can confirm), and use AskUserQuestion:
 
-**Agent: `blog-seo-aeo-reviewer`** - checks meta description, title, keyword placement, internal links, FAQ/AEO extractability, and that the closing lands well.
+- Approve draft
+- Request changes
+- Cancel workflow
 
-**Agent: `blog-positioning-reviewer`** in **DRAFT mode** - checks that the post delivered its thesis and that the analytical stance is consistent.
+Do NOT proceed without approval.
 
-**Agent: `dataviz-reviewer`** - when the post has any chart, data table, diagram or animated figure: checks each one against `~/.claude/knowledge/dataviz-sources.md`, checks its numbers against the data and the prose, and reads it the way a skeptical reader on Threads or Hacker News would. Its High and Medium findings are must-fix.
-
-### 6b. Apply findings
-
-For each **must-fix** item across all the reports:
-- Apply immediately (EEAT: add original beat or caveat; SEO: fix meta or keyword; Positioning: sharpen intro or hedged claim)
-
-For **should-fix** items: apply where they strengthen the post. Then run the cut pass again (`.claude/blog-core/length.md`): review fixes add words.
-
-### 6c. Prohibited Language Scan
-
-Use Grep to search the draft for every prohibited word/phrase from STYLE_GUIDE.md. Fix any violations not already caught by the voice-reviewer agent in Phase 4.
-
-### 6d. Em Dash Check
-
-Search for any em dash characters (the actual em dash character, or triple hyphens ---). Replace with regular dashes or rewrite.
-
-### 6e. Quality Checklist
-
-Final human review before moving on. Verify each item:
-
-- [ ] Does this sound like Joe talking, or like an AI wrote it?
-- [ ] Are there specific examples from real experience (error messages, exact versions, costs)?
-- [ ] Does confidence match certainty of each claim?
-- [ ] Does the post open with its conclusion and build the argument from there?
-- [ ] Do headers say what's in the section or state its answer, with no teasers, in sentence case? Do the H3s follow the STYLE_GUIDE.md H3 rules?
-- [ ] Is there a clear point of view, stated plainly - not hedged away?
-- [ ] Is structure varied and natural, not perfectly uniform?
-- [ ] No em dashes anywhere?
-- [ ] No prohibited words?
-- [ ] No trailing qualifiers (very, quite, basically, essentially)?
-- [ ] Would Joe actually say this out loud?
-- [ ] All images have descriptive alt text?
-- [ ] TL;DR present in frontmatter `tldr:` (and NOT duplicated as a body blockquote)? Does its first sentence say what Joe built or did, with no thesis slogan (STYLE_GUIDE.md **Thesis on the first screen**)?
-- [ ] At least 2 internal links to other joekarlsson.com posts?
-- [ ] Target keyword appears in title, slug, description, and first paragraph?
-- [ ] Meta description is under 160 characters?
-- [ ] Paragraph lengths vary (not all 3-4 sentences)?
-- [ ] Section lengths vary (not all the same)?
-- [ ] No two consecutive paragraphs start with the same word?
-- [ ] Post ends when it's done - no closing paragraph restating the intro?
-- [ ] EEAT: at least one original beat only someone who did this could write?
-- [ ] EEAT: at least one honest limitation or "I haven't tested" moment?
-- [ ] HN/Reddit (if targeted): title is plain and specific with no colon-label, and works pasted unchanged as the HN title?
-- [ ] HN/Reddit (if targeted): every derived number recomputed (totals, W vs kWh, per-month vs per-year), and spec numbers match the vendor sheet?
-- [ ] HN/Reddit (if targeted): the obvious top-comment objection is named and answered in the post?
-- [ ] Memes: each one is a real joke on the post's topic (an observation, tangent or riff, not a restated fact), doesn't echo its header, and isn't in the first screen?
-- [ ] Reference lane: the title names the concept, with no year and no "I"?
-- [ ] Reference lane: one sentence in the first 100 words defines the concept and still makes sense quoted on its own?
-- [ ] Reference lane: each rule or pattern is named and has its own heading?
-- [ ] Reference lane: the code or data is in a public repo with a `CITATION.cff`, linked from the post?
-- [ ] Written for an employer: `date` is the original publication date, not the import date?
-
-### 6f. Spelling Check
-
-Add any new technical terms to `cspell-custom.txt` so spell check won't flag them.
+After each round of Joe's edits, run the humanizer on the paragraphs that changed only (copying approved paragraphs exactly) and the 5c mechanical checks. A reviewer runs again only on what his changes touched that it covers: a new claim goes to `blog-fact-checker`, a new figure to `dataviz-reviewer`.
 
 ---
 
@@ -711,7 +626,7 @@ Show Joe the card, the metaphor in one line, and the Commons link. If he has his
 
 ### 8a. Verify blog post file
 
-Confirm `src/content/blog/{slug}.md` exists and has the final content (written during Phase 3, edited during Phases 4-6).
+Confirm `src/content/blog/{slug}.md` exists and has the final content (written during Phase 3, edited during Phases 4-6). A reference-lane post links its code or data in a public repo that has a `CITATION.cff`.
 
 ### 8b. Verify image directory
 
@@ -752,8 +667,6 @@ Show the user:
 - SEO/AEO verdict (PASS / REVISE)
 - CI check results
 - Hero image (read the generated image to display it)
-
-**Headline check:** Re-run `blog-headline-tester` with the final post slug, conclusion (as actually written - not the working thesis from Phase 1), and primary keyword. The title often shifts once the post is written. If the tester surfaces a stronger option, use AskUserQuestion to offer the swap before committing. If the current title still wins, move on.
 
 **Inbound link follow-ups (post-publish TODO):** Display the Part B list from the `blog-internal-link-scout` report - these are existing posts that should be edited to link back to the new post. Present them as a numbered action list the user can tackle after the post ships. These don't block the commit.
 
@@ -808,7 +721,7 @@ Read the file as topic notes/outline and use that as the starting point. Still r
 
 When `$ARGUMENTS` starts with `--review`, skip Phases 0-3 entirely. Run only the review agents against the existing draft at `<path>`:
 
-1. Launch in parallel: `blog-voice-reviewer`, `blog-fact-checker`, `blog-eeat-reviewer`, `blog-seo-aeo-reviewer`, `blog-positioning-reviewer` (draft mode)
+1. Launch the Phase 5a reviewers once, in parallel: `blog-fact-checker`, `blog-voice-reviewer`, `blog-eeat-reviewer`, `blog-seo-aeo-reviewer`, `blog-positioning-reviewer` (draft mode), and `dataviz-reviewer` if the post has a figure
 2. Also launch `blog-internal-link-scout` to find any missing internal link opportunities
 3. Present a consolidated findings report grouped by agent
 4. Ask the user which findings to apply
@@ -832,7 +745,7 @@ Note the post's original publish date, primary keyword, thesis, and any explicit
 
 If the post is listed in `src/data/coverage.ts` (someone cites, teaches or builds on it), keep its H2 wording and anchors and its `date`: a renamed heading breaks the links people cite. Add new sections rather than renaming old ones.
 
-**Step 2: Launch research agents in parallel.**
+**Step 2: Research what changed.** Three questions; `blog-source-researcher`, `blog-competitor-analyst` and `blog-internal-link-scout` each answer one, so hand them off in parallel when the digs are worth it (Joe, 2026-12-18: delegate when worthwhile):
 
 - `blog-source-researcher` - verify every dated/version-sensitive claim against current primary sources; find what has changed since the post was written
 - `blog-competitor-analyst` - re-run the SERP for the primary keyword; identify sections or angles the field now covers that this post is missing
@@ -867,7 +780,7 @@ Present the plan to the user with AskUserQuestion before making any changes.
 
 **Step 4: Apply approved changes, then run `--review` mode.**
 
-Apply the user-approved refresh items, then run the full `--review` agent suite on the updated file. Commit with:
+Apply the user-approved refresh items, then run `--review` mode's reviewers once on the updated file: `blog-fact-checker` always, the others only when the refresh touched their area (a light refresh of dates and facts needs only the fact-checker). Commit with:
 
 ```bash
 git commit -m "feat: Refresh /blog/<slug> - <summary of what changed>"
