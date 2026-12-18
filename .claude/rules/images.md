@@ -20,7 +20,7 @@ Drop the raw PNG/JPG/GIF in `public/images/blog/{slug}/`, reference it normally,
 - **GIF at/over 256KB** -> gains an `.mp4` sibling via `scripts/convert-gifs-to-video.sh` (requires `ffmpeg`; without it you get a warning and pre-push fails instead). Markdown keeps referencing the `.gif`; `src/plugins/rehype-gif-video.mjs` swaps in a `<video>` at build time. Smaller GIFs are left alone. Exception: `public/images/newsletter/*/card.gif` is the email header and is never converted or dropped, even beside its `card.mp4`.
 - **Animated WebP at/over 256KB** -> same treatment via `scripts/convert-animated-webp-to-video.mjs`. Still WebP is left alone; the two are told apart by the `ANIM` chunk in the RIFF header. ffmpeg cannot decode animated WebP at all ("image data not found"), so frames come out through sharp and go into ffmpeg as a concat list carrying each frame's delay.
 
-Only an `.mp4` sibling makes the plugin swap an `<img>` for a `<video>`, which is what keeps the site's ~770 still WebPs untouched.
+Only an `.mp4` sibling makes the plugin swap an `<img>` for a `<video>`, which is what keeps the site's still WebPs untouched.
 
 To convert by hand (whole tree or specific paths):
 
@@ -38,10 +38,10 @@ node scripts/convert-animated-webp-to-video.mjs --min 256 [--dry-run] [paths...]
 
 Gates in `validate-images.sh` are all ratchets - tighten them as the backlog shrinks, never loosen:
 
-- `MAX_IMAGE_KB=500` - hard fail. Worst offender is currently 424KB (as of 2026-10-30).
+- `MAX_IMAGE_KB=500` - hard fail.
 - `MAX_NON_WEBP=0` - any PNG/JPG under `public/images` fails.
 - `GIF_MP4_MIN_KB=256` - any GIF or animated WebP at/over this with no `.mp4` sibling fails.
-- Over 200KB warns only. 14 images sit there (as of 2026-10-30), all genuine stills.
+- Over 200KB warns only; the script lists them, and they're genuine stills.
 
 ## Resizing
 
