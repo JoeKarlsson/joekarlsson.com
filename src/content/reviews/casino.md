@@ -43,7 +43,7 @@ marginNotes:
 
 A hangout movie with billionaire casino gangsters. Three hours flew by.
 
-I'm always mixed on Scorsese's crime films. I admire Goodfellas more than I love it - it's certainly not one of my favorite films of all time, though I respect it and this whole period of his work. Casino does feel derivative of the mode he keeps returning to - Goodfellas, The Irishman, The Departed. He loves exploring these worlds, these men, this inevitable decay. Makes sense.
+I'm always mixed on Scorsese's crime films. I admire Goodfellas more than I love it - it's certainly not one of my favorite films of all time, though I respect it and this whole period of his work. Casino does feel derivative of the mode he keeps returning to - Goodfellas, The Irishman, [The Departed](/reviews/the-departed/). He loves exploring these worlds, these men, this inevitable decay. Makes sense.
 
 I had such a huge crush on Sharon Stone in the 90s, and watching this - damn, she's so fine. But beyond that, she gives a performance of a woman melting down that's up there with any of the male leads in Scorsese's entire oeuvre. She's incredible.
 
