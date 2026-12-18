@@ -1,10 +1,8 @@
 ---
-// Newsletter signup form. Posts straight to self-hosted listmonk at
-// newsletter.joekarlsson.com, which double opt-ins the address and shows its own
-// "check your email" page. The submit script first fetches and solves listmonk's bot-check
-// challenge (CSP connect-src allows newsletter.joekarlsson.com for it); without JavaScript the
-// form still posts and listmonk refuses it while the bot check is on.
-import { NEWSLETTER } from '../consts';
+// Newsletter signup form. Its markup is shared with the mid-post strip
+// (utils/newsletter-form.mjs), so every form has the fields the script below needs.
+import { toHtml } from 'hast-util-to-html';
+import { newsletterForm } from '../utils/newsletter-form.mjs';
 
 interface Props {
 	// Sent to Plausible as the `location` prop, to compare where signups come from
@@ -12,64 +10,9 @@ interface Props {
 }
 
 const { location } = Astro.props;
-const inputId = `newsletter-email-${location}`;
-// The footer sits on pink, so its form is solid black; elsewhere it sits on the dark page
-const isFooter = location === 'footer';
 ---
 
-<form
-	method="post"
-	action={NEWSLETTER.subscribeAction}
-	class:list={[
-		'newsletter-signup flex max-w-[520px] flex-col gap-2 sm:flex-row sm:flex-wrap',
-		isFooter && 'mt-5',
-	]}
-	data-location={location}
->
-	<input type="hidden" name="l" value={NEWSLETTER.listUuid} />
-	{/* listmonk's bot check: the submit script fills in a solved proof of work */}
-	<input type="hidden" name="altcha" value="" />
-	{/* Honeypot: listmonk rejects the submission if this is filled in */}
-	<input
-		type="text"
-		name="nonce"
-		value=""
-		tabindex="-1"
-		autocomplete="off"
-		aria-hidden="true"
-		class="hidden"
-	/>
-	<label for={inputId} class="w-full text-sm font-semibold">
-		Email address
-	</label>
-	<input
-		id={inputId}
-		type="email"
-		name="email"
-		required
-		autocomplete="email"
-		autocapitalize="none"
-		autocorrect="off"
-		spellcheck="false"
-		placeholder="you@example.com"
-		class:list={[
-			'min-w-0 flex-1 bg-ink px-4 py-3 text-base text-paper placeholder-muted',
-			// The site's 2px focus ring (global.css), in ink on the pink footer
-			isFooter
-				? 'focus-visible:outline-ink'
-				: 'border border-muted transition-colors focus:border-pink',
-		]}
-	/>
-	<button
-		type="submit"
-		class:list={[
-			'sticker min-w-[8.5em] cursor-pointer rounded-md border border-transparent px-[17px] py-[11px] font-semibold',
-			isFooter ? 'bg-ink text-pink hover:text-paper' : 'bg-pink text-ink hover:bg-paper',
-		]}
-	>
-		Subscribe
-	</button>
-</form>
+<Fragment set:html={toHtml(newsletterForm(location))} />
 
 <script>
 	import { NEWSLETTER } from '../consts';
@@ -83,8 +26,17 @@ const isFooter = location === 'footer';
 		options: { props?: Record<string, string>; callback?: () => void },
 	) => void;
 	for (const form of document.querySelectorAll<HTMLFormElement>('form.newsletter-signup')) {
-		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-		const captcha = form.querySelector<HTMLInputElement>('input[name="altcha"]')!;
+		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+		const captcha = form.querySelector<HTMLInputElement>('input[name="altcha"]');
+		if (!button || !captcha) {
+			// Left alone, the form still posts and listmonk shows the reader its own error page
+			reportError(
+				new Error(
+					`Newsletter form "${form.dataset.location}" has no ${button ? 'altcha input' : 'submit button'}`,
+				),
+			);
+			continue;
+		}
 		form.addEventListener('submit', (e) => {
 			e.preventDefault();
 			// A second click while the first is solving or waiting on Plausible would post twice

@@ -13,6 +13,7 @@
  * before rehype-chapters, which wraps each h2 in a chapter opener.
  */
 import { NEWSLETTER } from '../consts.ts';
+import { newsletterForm } from '../utils/newsletter-form.mjs';
 import { h2Of, textOf } from './hast-text.mjs';
 import { NOT_CHAPTERS } from './rehype-chapters.mjs';
 
@@ -29,91 +30,14 @@ const text = (value) => ({ type: 'text', value });
 const wordsIn = (node) => textOf(node).split(/\s+/).filter(Boolean).length;
 const isBlogPost = (file) => Boolean(file?.path?.includes('/src/content/blog/'));
 
-/** The strip: the same form, fields and tracking as NewsletterSignup.astro, in one row. */
+/** The strip: NewsletterSignup.astro's form (utils/newsletter-form.mjs), in one row. */
 export function newsletterMiddle() {
-	const inputId = `newsletter-email-${LOCATION}`;
 	return el('aside', { className: ['newsletter-middle'], ariaLabel: 'Newsletter' }, [
 		el('p', { className: ['newsletter-middle-row'] }, [
 			el('span', { className: ['newsletter-middle-name'] }, [text(NEWSLETTER.name)]),
 			el('span', { className: ['newsletter-middle-say'] }, [text('Get the next post by email.')]),
 		]),
-		el(
-			'form',
-			{
-				method: 'post',
-				action: NEWSLETTER.subscribeAction,
-				className: [
-					'newsletter-signup',
-					'flex',
-					'max-w-[520px]',
-					'flex-col',
-					'gap-2',
-					'sm:flex-row',
-				],
-				dataLocation: LOCATION,
-			},
-			[
-				el('input', { type: 'hidden', name: 'l', value: NEWSLETTER.listUuid }),
-				// Honeypot: listmonk rejects the submission if this is filled in
-				el('input', {
-					type: 'text',
-					name: 'nonce',
-					value: '',
-					tabIndex: -1,
-					autoComplete: 'off',
-					ariaHidden: 'true',
-					className: ['hidden'],
-				}),
-				el('label', { htmlFor: inputId, className: ['sr-only'] }, [text('Email address')]),
-				el('input', {
-					id: inputId,
-					type: 'email',
-					name: 'email',
-					required: true,
-					autoComplete: 'email',
-					autoCapitalize: 'none',
-					autoCorrect: 'off',
-					spellCheck: 'false',
-					placeholder: 'you@example.com',
-					className: [
-						'min-w-0',
-						'flex-1',
-						'rounded-md',
-						'bg-ink',
-						'px-4',
-						'py-3',
-						'text-base',
-						'text-paper',
-						'placeholder-muted',
-						'border',
-						'border-muted',
-						'transition-colors',
-						'focus:border-pink',
-					],
-				}),
-				el(
-					'button',
-					{
-						type: 'submit',
-						className: [
-							'sticker',
-							'min-w-[8.5em]',
-							'cursor-pointer',
-							'rounded-md',
-							'border',
-							'border-transparent',
-							'px-[17px]',
-							'py-[11px]',
-							'font-semibold',
-							'bg-pink',
-							'text-ink',
-							'hover:bg-paper',
-						],
-					},
-					[text('Subscribe')],
-				),
-			],
-		),
+		newsletterForm(LOCATION),
 		el('p', { className: ['newsletter-middle-fine'] }, [
 			text('Free. You’ll get an email to confirm first.'),
 		]),

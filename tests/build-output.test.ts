@@ -1443,6 +1443,28 @@ describe('Caddyfile security headers', () => {
 	});
 });
 
+describe('newsletter signup forms', () => {
+	// NewsletterSignup.astro's script solves listmonk's bot check into this input; a form
+	// without it (the mid-post strip until 2026-12-18) threw on submit and never posted
+	it('every form, mid-post strip included, has the altcha input', () => {
+		const lacking: string[] = [];
+		let forms = 0;
+		let strips = 0;
+		for (const page of builtPages) {
+			for (const [form] of readDist(page).matchAll(
+				/<form\b[^>]*class="newsletter-signup[^]*?<\/form>/g,
+			)) {
+				forms++;
+				if (form.includes('data-location="post-middle"')) strips++;
+				if (!/<input[^>]*name="altcha"/.test(form)) lacking.push(page);
+			}
+		}
+		expect(strips).toBeGreaterThan(0);
+		expect(forms).toBeGreaterThan(strips);
+		expect(lacking).toEqual([]);
+	});
+});
+
 describe('end-of-post newsletter ask', () => {
 	it("asks for the post's own follow-up when the post names one (newsletterAsk)", () => {
 		const html = readDist('blog/breaking-up-with-claude-code/index.html');
