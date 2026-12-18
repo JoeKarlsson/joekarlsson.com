@@ -1,5 +1,21 @@
 [
 	{
+		"title": "Moomins and the Winter Wonderland",
+		"year": 2017,
+		"watched": "2026-12-18",
+		"logged": "2026-12-18",
+		"rating": 4,
+		"rewatch": false
+	},
+	{
+		"title": "The Departed",
+		"year": 2006,
+		"watched": "2026-12-17",
+		"logged": "2026-12-18",
+		"rating": 4.5,
+		"rewatch": true
+	},
+	{
 		"title": "Dune: Part Three",
 		"year": 2026,
 		"watched": "2026-12-15",
