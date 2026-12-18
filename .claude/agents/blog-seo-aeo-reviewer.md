@@ -2,7 +2,6 @@
 name: blog-seo-aeo-reviewer
 description: Reviews a joekarlsson.com blog draft for SEO and answer-engine (AEO/GEO) readiness. Checks meta, keyword placement, heading structure, and internal links (with live HTTP checks), plus LLM-extractability signals (FAQ format, self-contained sections, specific dated claims). Returns findings and concrete fixes. Read-only.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
 ---
 
 # Blog SEO + AEO reviewer

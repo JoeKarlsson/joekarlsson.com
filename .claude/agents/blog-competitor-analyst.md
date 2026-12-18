@@ -2,7 +2,6 @@
 name: blog-competitor-analyst
 description: Competitive SERP + gap analysis for a joekarlsson.com blog post. Given a primary keyword and the current outline, finds the top-ranking competing pages, outlines each, and returns a gap analysis (sections/angles the post is missing) plus a freshness read. Read-only, never edits files.
 tools: WebSearch, WebFetch, Read, Grep, Glob
-model: sonnet
 ---
 
 # Blog competitor analyst

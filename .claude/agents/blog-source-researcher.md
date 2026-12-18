@@ -2,7 +2,6 @@
 name: blog-source-researcher
 description: Freshness + current-year research for a joekarlsson.com blog post. Given the post topic and any technologies it covers, verifies current versions, dates, product names, and what has changed recently, so the post reflects 2026 reality. Returns a sourced findings list. Read-only, never edits files.
 tools: WebSearch, WebFetch, Read, Grep, Glob
-model: sonnet
 ---
 
 # Blog source researcher

@@ -2,7 +2,6 @@
 name: blog-fact-checker
 description: Verifies a joekarlsson.com blog draft before it ships. Extracts every factual claim, version number, command, and link from the draft and confirms each against a primary source or HTTP check, then returns a verification report (verified / needs-update / incorrect) plus a dead-link list. Read-only, reports findings, does not rewrite.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
 ---
 
 # Blog fact-checker

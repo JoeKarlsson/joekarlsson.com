@@ -2,7 +2,6 @@
 name: blog-internal-link-scout
 description: Finds internal linking opportunities for a joekarlsson.com post. Given the post's topics and keywords, finds existing posts to link TO (outbound) plus which existing posts should link back (inbound). Returns a placement-ready link plan with suggested anchor text. Read-only.
 tools: Read, Grep, Glob, Bash
-model: sonnet
 ---
 
 # Blog internal link scout

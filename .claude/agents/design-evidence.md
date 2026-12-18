@@ -2,7 +2,6 @@
 name: design-evidence
 description: Collects deterministic design evidence for one joekarlsson.com page - runs the Impeccable detector over the rendered URL and the page's source, then sorts every finding into real issue, deliberate site choice, or false positive with the line that proves it. Assessment B of the design-review skill; never sees the design review. Read-only on the repo.
 tools: Bash, Read, Grep, Glob
-model: sonnet
 ---
 
 # Design evidence
