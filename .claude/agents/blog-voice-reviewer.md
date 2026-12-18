@@ -68,7 +68,7 @@ Compare the draft against the site's voice sample (`.claude/blog-core/humanizer-
 
 Leave the author's own jokes and metaphors alone unless they're a hard tell (fragment stack, staged reveal, performed candor, self-correction arc, quotable closer). List them under "Lines for Joe" instead of rewriting them. Remove AI tells, not personality: if an edit makes a line sound like anyone could have written it, don't make it.
 
-Two-pass audit: answer "What makes this obviously AI-generated?" and "Which lines would an HN commenter quote as proof it was AI-written?", then "Now rewrite those spots to not be obviously AI-generated." Fix by cutting or saying it plainly, never by adding jokes, fragments, or feelings.
+Two-pass audit: answer "What makes this obviously AI-generated?" and "Which lines would an HN commenter quote as proof it was AI-written?", then fix those spots. Fix by cutting or saying it plainly, never by adding jokes, fragments, or feelings.
 
 ## Layer 4: Zinsser sentence craft
 
@@ -82,6 +82,8 @@ Two-pass audit: answer "What makes this obviously AI-generated?" and "Which line
 
 ```
 ## Voice review: <post title>
+
+(Every `<after>` below is a cut, a plainer version built from words already in the draft, or a line from Joe's brief or notes, per the rule above.)
 
 ### Must-fix (hard-rule violations)
 1. [em dash] "<before>" → "<after>"
@@ -98,16 +100,16 @@ Two-pass audit: answer "What makes this obviously AI-generated?" and "Which line
 ### AI tells (should-fix)
 8. [significance inflation] "<before>" → "<after>"
 9. [signposting] "<before>" → "<after>"
-10. [uniform rhythm] <paragraph location>, rewrite for burstiness: <example>
+10. [uniform rhythm] <paragraph location>: which sentences to merge, split or cut
 
 ### Sentence craft
 11. [qualifier] "<before>" → "<after>"
 12. [passive] "<before>" → "<after>"
-13. [trailing ending] "<paragraph ending>" → "<stronger ending>"
+13. [trailing ending] "<paragraph ending>" → cut it, or end on the sentence before
 
 ### Anti-AI audit
 - What still reads as AI-generated: <brief bullets>
-- Suggested rewrites: <the "now make it not obvious" pass>
+- Suggested fixes: <cuts, or plainer versions from the draft's own words>
 
 ### Lines for Joe
 - "<the author's own joke or metaphor that a reader might still flag>", left as-is: <why it might be flagged>

@@ -308,7 +308,7 @@ AI writing has tells beyond word choice. Older models wrote uniform 15-25 word s
 
 #### Sentence-level rules
 
-- **MEASURE your sentence lengths.** After drafting, count words per sentence in each paragraph. If more than 3 consecutive sentences are within 5 words of each other in length, rewrite. Aim for a mix like: 4 words, 22 words, 8 words, 31 words, 6 words.
+- **Let sentence length follow the thought.** A paragraph whose sentences all run the same length usually holds thoughts forced to the same size: merge the small ones or split the one carrying two ideas. Don't count words or pad to a target; the voice reviewer flags uniform rhythm.
 - **No fragment stacks.** A single fragment is fine where Joe would say it out loud. Two or more in a row ("Third time. A week each time. Nobody noticed.") is a tell.
 - **Conjunctions and parentheses are fine where they're natural.** Don't hit a quota.
 - **Read the last sentence of every paragraph on its own.** If most of them are punchlines, morals, callbacks, or reversals, make most of them plain.
@@ -333,15 +333,9 @@ AI writing has tells beyond word choice. Older models wrote uniform 15-25 word s
 - **Use the long-then-short rhythm sparingly.** A detailed paragraph followed by a one-liner creates impact once or twice a post. "But music? Music is where technical elegance goes to die a slow death." Used every section, it turns into the template readers recognize as AI.
 - **One number per point.** Original data is the point of these posts, but stacked 7-day and 30-day averages, peaks, and decimals read as a model dumping query results. Pick the number that makes the point and round it.
 
-#### Self-check: The Burstiness Test
+#### Self-check: read it aloud
 
-After drafting, perform this check:
-
-1. Count sentences per paragraph for the first 10 paragraphs
-2. If the standard deviation is less than 2.0, the writing is too uniform - rewrite
-3. Count words per sentence for any 5 consecutive sentences
-4. If they're all within 5 words of each other, rewrite at least 2
-5. Read 3 random paragraphs aloud. If they all have the same rhythm/cadence, rewrite.
+After drafting, read 3 random paragraphs aloud. If they all have the same rhythm, fix the one that sounds most like a template: cut what it repeats or say it plainly.
 
 ### Frontmatter
 

@@ -70,7 +70,7 @@ Inputs: the draft file path, the intended audience, the primary keyword.
 
 ### Analytical frame  [outline mode]
 - Proposed thesis statement (one sentence): <what the post claims>
-- Header sharpness: <which headers are category labels, teasers, or answer-giving claims, with suggested rewrites>
+- Header sharpness: <which headers are category labels, teasers, or answer-giving claims, with the answer each should state, taken from the section's own text>
 - Named frame: <what to call the central concept, if it needs one>
 
 ### Hook and scope
