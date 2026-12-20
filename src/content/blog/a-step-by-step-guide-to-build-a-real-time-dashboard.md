@@ -50,7 +50,7 @@ Release the pain, Harold.
 
 In this post, we’re going to build real-time dashboards from scratch within a user-facing application. And we’re not doing it the old-fashioned way, oh no! We’re using some of my personal favorite tech out there: Tinybird, Tremor, and Next.js.
 
-This post will walk through all of the steps to building a real-time dashboard using just these 3 tools. You can follow along here without any prior knowledge or resources, or if you’d like to work with and augment an existing project, you can clone this [GitHub repo](https://github.com/tinybirdco/signatures-dashboard) (which is the culmination of this guide, and then some).
+This post will walk through all of the steps to building a real-time dashboard using just these 3 tools. You can follow along here without any prior knowledge or resources, or if you’d like to work with and augment an existing project, you can clone this [GitHub repo](https://web.archive.org/web/20231216173938/https://github.com/tinybirdco/signatures-dashboard) (which is the culmination of this guide, and then some).
 
 > In this post you’ll learn to create a real-time dashboard from scratch (for free) using Tinybird, Tremor, and Next.js.
 
@@ -214,7 +214,7 @@ If you’re building a real-time data dashboard using existing data streams, the
 
 To get that mock data, I used the JavaScript Faker library (the same library that powers [Mockingbird](https://mockingbird.tinybird.co), the [free, open-source mock data stream generator](https://www.tinybird.co/blog-posts/mockingbird-announcement-mock-data-generator) by Tinybird).
 
-We’re going to use the [`mockDataGenerator.js`](https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures) script in the linked repository to create some mock account and signatures data and send it to Tinybird.
+We’re going to use the [`mockDataGenerator.js`](https://web.archive.org/web/20260429125231/https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures) script in the linked repository to create some mock account and signatures data and send it to Tinybird.
 
 But before we do, let’s peek into this code to get a feel for what it’s doing.
 
@@ -290,9 +290,9 @@ ls
 # mockDataGenerator.js      utils
 ```
 
-Now download the [`mockDataGenerator.js`](https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures) file from the repository or copy the code into a new file called `mockDataGenerator.js` and place it into the `data-project` directory.
+Now download the [`mockDataGenerator.js`](https://web.archive.org/web/20260429125231/https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures) file from the repository or copy the code into a new file called `mockDataGenerator.js` and place it into the `data-project` directory.
 
-You may have noticed that this script utilizes a couple of helper functions to access your Tinybird token and send the data to Tinybird with an HTTP request using the [Tinybird Events API](https://www.tinybird.co/docs/ingest/events-api.html). These helper functions are located in the [`tinybird.js`](https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures) file in the repo. Download that and add it to the `data-project/utils` directory.
+You may have noticed that this script utilizes a couple of helper functions to access your Tinybird token and send the data to Tinybird with an HTTP request using the [Tinybird Events API](https://www.tinybird.co/docs/ingest/events-api.html). These helper functions are located in the [`tinybird.js`](https://web.archive.org/web/20260429125231/https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures) file in the repo. Download that and add it to the `data-project/utils` directory.
 
 ```js
 export async function send_data_to_tinybird(name, token, payload) {
@@ -710,7 +710,7 @@ And that’s it! You’ve created a real-time dashboard component using Tinybird
 
 This tutorial showed you how to build a single real-time dashboard component, but you probably want to add additional components and interactive elements.
 
-If you need ideas, check out the [GitHub repository for this project](https://github.com/tinybirdco/signatures-dashboard). It has some additional components including new visualizations (and Tinybird Pipes to support them) plus an interactive data range picker.
+If you need ideas, check out the [GitHub repository for this project](https://web.archive.org/web/20231216173938/https://github.com/tinybirdco/signatures-dashboard). It has some additional components including new visualizations (and Tinybird Pipes to support them) plus an interactive data range picker.
 
 ![Complete real-time dashboard with bar chart, line chart, activities table, and verified users donut chart](/images/blog/a-step-by-step-guide-to-build-a-real-time-dashboard/image-6.webp)
 

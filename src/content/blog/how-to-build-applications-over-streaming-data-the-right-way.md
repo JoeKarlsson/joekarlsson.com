@@ -57,7 +57,7 @@ The practical uses for streaming data are numerous and span many industries. Her
 
 - [**Log analytics**](https://www.tinybird.co/starter-kits/log-analytics?utm_source=the-new-stack&utm_medium=paid-publisher&utm_campaign=q3-2023-the-new-stack&utm_term=apps-over-streaming-data)**:** Log data from applications, systems and networks can be voluminous and fast-moving. By streaming and analyzing log data in real time, IT teams can swiftly detect and mitigate issues, ensuring high system performance and availability.
 
-- [**E-commerce order tracking**](https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures)**:** In the era of instant gratification, customers want to know the status of their orders in real time. Streaming data applications can track orders from the moment they’re placed, through various stages of the fulfillment process, all the way to delivery, providing customers with up-to-the-minute updates.
+- [**E-commerce order tracking**](https://web.archive.org/web/20260429125231/https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures)**:** In the era of instant gratification, customers want to know the status of their orders in real time. Streaming data applications can track orders from the moment they’re placed, through various stages of the fulfillment process, all the way to delivery, providing customers with up-to-the-minute updates.
 
 - [**Fraud detection**](https://www.tinybird.co/blog-posts/how-to-build-a-real-time-fraud-detection-system?utm_source=the-new-stack&utm_medium=paid-publisher&utm_campaign=q3-2023-the-new-stack&utm_term=apps-over-streaming-data)**:** Fraudsters are continually evolving their tactics, making real-time detection important. Streaming data applications can help detect fraudulent patterns and anomalies as they occur, triggering immediate alerts and actions to prevent significant losses.
 
@@ -113,7 +113,7 @@ This abstraction significantly simplifies the process of building applications o
 
 ## Building an Application over Streaming Data: A Simple Tutorial
 
-Now, let’s build a simple streaming data application using Apache Kafka and Tinybird. To provide a practical, hands-on experience, we will include code snippets and architectural diagrams that are based on the code in [this GitHub repository](https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures).
+Now, let’s build a simple streaming data application using Apache Kafka and Tinybird. To provide a practical, hands-on experience, we will include code snippets and architectural diagrams that are based on the code in [this GitHub repository](https://web.archive.org/web/20260429125231/https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures).
 
 We are going to assume you have set up a Kafka cluster (or some managed version like Confluent), and you want to build an application that uses this data. In this example, the data streaming through Kafka is a real-time feed of e-commerce transactions. Let’s see how you might build an application backend using Tinybird.
 

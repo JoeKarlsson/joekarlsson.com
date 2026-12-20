@@ -159,7 +159,7 @@ Thirteen authors is too few to settle it, so I tried something with more data. G
 
 ![Thirteen authors with five or more dated books spanning 20 or more years (English originals, one copy of each work), each drawn as a line from the fitted semicolon rate of their first book to their last, over the median book of the whole shelf by 25-year period. Seven fall and six rise. Dickens falls from 11.9 to 5.5 semicolons per 1,000 words (1836–1870), Henry James from 12.4 to 6.8; Jane Austen rises from 6.0 to 15.5 and Mark Twain from 8.5 to 14.4. In a model of 748 English-original books from 1750 to 1974 with both, publication year accounts for -3.1 semicolons per 1,000 words per century (95% interval -6.2 to -0.02, resampling authors) and author birth year for -3.7 (-6.7 to -0.7). The intervals overlap, so the model cannot say which matters more.](/images/blog/sentence-length-semicolons-punctuation/chart-careers.svg)
 
-So I can't rule out either one, and both probably contributed. Writers born later used fewer semicolons, which fits Underwood and colleagues' finding, in 10,830 works of fiction from 1880 to 1999, that 54.7% of the change explained by time is explained better by an author's birth year than by the book's publication year [[Underwood et al. 2022]](https://sociologicalscience.com/articles-v9-8-184/). And books published later used fewer, even from the same generation. My guess is that the "later" half belongs to publishers and later editors more than to authors changing their minds, but the careers can't settle that, and neither can anything else in punctuation counts.
+So I can't rule out either one, and both probably contributed. Writers born later used fewer semicolons, which fits Underwood and colleagues' finding, in 10,830 works of fiction from 1880 to 1999, that 54.7% of the change explained by time is explained better by an author's birth year than by the book's publication year [[Underwood et al. 2022]](https://doi.org/10.15195/v9.a8). And books published later used fewer, even from the same generation. My guess is that the "later" half belongs to publishers and later editors more than to authors changing their minds, but the careers can't settle that, and neither can anything else in punctuation counts.
 
 ## Punctuation as a fingerprint
 
@@ -273,7 +273,7 @@ The authorship test had the same duplicate problem: two editions of one book mat
 - Rudnicka, K. (2018). Variation of sentence length across time and genre. In R. J. Whitt (ed.), _Diachronic Corpora, Genre, and Language Change_, 220-240. John Benjamins. [arXiv:2502.04321](https://arxiv.org/abs/2502.04321)
 - Sherman, L. A. (1893). [_Analytics of Literature_](https://archive.org/details/analyticsofliter00sheruoft). Ginn.
 - Smith, A. (1776). [_An Inquiry into the Nature and Causes of the Wealth of Nations_](https://archive.org/details/inquiryintonatur02smit_0), vol. 2. Strahan and Cadell.
-- Underwood, T., Kiley, K., Shang, W. and Vaisey, S. (2022). [Cohort succession explains most change in literary culture](https://sociologicalscience.com/articles-v9-8-184/). _Sociological Science_ 9, 184-205.
+- Underwood, T., Kiley, K., Shang, W. and Vaisey, S. (2022). [Cohort succession explains most change in literary culture](https://doi.org/10.15195/v9.a8). _Sociological Science_ 9, 184-205.
 - Westin, I. (2002). _Language Change in English Newspaper Editorials_. Rodopi.
 - Duke Center for the Study of the Public Domain (2026). [Public Domain Day 2026](https://cspd.law.duke.edu/publicdomainday/2026).
 

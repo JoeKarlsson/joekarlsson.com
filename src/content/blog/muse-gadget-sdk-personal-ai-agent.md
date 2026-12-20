@@ -71,7 +71,7 @@ This is the default path, and for most people it's the whole build.
 
 **The steps:**
 
-1. **Flash the stock firmware from your browser.** Plug in the board, open Meta's [Muse Gadget web flasher](https://facebookincubator.github.io/muse-gadget-sdk/) in Chrome or Edge, pick your board, and install. You don't need a toolchain. When it finishes, the board restarts and waits for setup.
+1. **Flash the stock firmware from your browser.** Plug in the board, open Meta's [Muse Gadget web flasher](https://meta.github.io/muse-gadget-sdk/) in Chrome or Edge, pick your board, and install. You don't need a toolchain. When it finishes, the board restarts and waits for setup.
 2. **Give it your SDK token.** Every gadget needs one to pair with your Muse account. Create one on the [Muse Gadgets settings page](https://gadgets.muse.ai/settings/sdk-tokens) and copy it. The flasher asks for your token after installing and sends it to the board over USB, so it never ends up in a build or a repo.
 3. **Pair it.** In the Muse app, turn on Settings → Devices → Developer mode, then go to Settings → Devices → Add Device, pick MuseGadget-XXXXXX, and follow the prompt on the gadget's screen. The app handles Wi-Fi.
 4. **Ask it something.** Hold the talk button (the top button on the 1.75C), ask a question, and let go. The answer shows on the screen.

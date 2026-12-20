@@ -106,7 +106,7 @@ ORDER BY kafka_stream.transaction_orderDate DESC
 LIMIT 100
 ```
 
-_Check out a full example use case of an [e-commerce dashboard](https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures) using Kafka and Snowflake._
+_Check out a full example use case of an [e-commerce dashboard](https://web.archive.org/web/20260429125231/https://github.com/tinybirdco/demo-user-facing-saas-dashboard-signatures) using Kafka and Snowflake._
 
 ### **Use Case 3: Real-Time Log Analytics Informed by Historical Data**
 
