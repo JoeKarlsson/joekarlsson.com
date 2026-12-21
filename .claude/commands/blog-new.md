@@ -49,7 +49,7 @@ These come from posts Joe sent back. They override defaults elsewhere in this sk
 
 ### 0b. Category-specific voice calibration
 
-After determining the post's category (Phase 1a), read 2-3 posts FROM THAT SAME CATEGORY to calibrate voice. Use Grep to find posts by category:
+After determining the post's category (Phase 1a), read 2-3 posts from the same category to calibrate voice. Use Grep to find posts by category:
 
 ```bash
 grep -l "categories:.*'Homelab'" src/content/blog/*.md
@@ -67,7 +67,7 @@ If fewer than 2 posts exist in the category, supplement with posts from related 
 
 ### 0c. Voice examples to internalize
 
-These are REAL excerpts from Joe's writing. Match this energy, not a sanitized version of it:
+These are real excerpts from Joe's writing. Match this energy, not a sanitized version of it:
 
 **Strong opinionated opening:**
 
@@ -100,12 +100,12 @@ Joe named these as blog posts he likes a lot. Read the one that fits the post be
 - **Paul Graham, [Hackers and Painters](https://www.paulgraham.com/hp.html)**: the model for an essay or opinion post. The first paragraph overturns the reader's picture ("Both of these images are wrong."). The argument moves by concrete people and objects (Leonardo's juniper bush, a pencil versus a pen), never by abstractions. Each section leaves one line worth quoting ("It should be a pencil, not a pen."). First person, plain words, long sentences broken by very short ones, asides pushed into footnotes. It has no images at all: the prose carries everything. Its lack of headings is a choice for an essay; keep this skill's heading rules unless Joe asks for it "in the style of" the essay.
 - **Ralph Ammer, [The Creative Playground](https://ralphammer.com/how-to-get-started/)**: the model for how a post uses animation. About 1,000 words carry 11 small looping drawings, each sitting directly above the paragraph whose bolded term it shows. Every one of them shows something changing: a square folds into a crane, then a rabbit, then a plane, and back to a square. The frame-by-frame breakdown and the rules we take from it are in the `explainers` skill (`references/craft.md`, "Model post: Ralph Ammer"). Phase 2c applies them.
 
-### 0d. Sync main
+### 0d. Start a draft branch
 
-Posts ship straight to main (global Git rule), so there's no post branch:
+Drafts stay off `main` until Phase 8 passes (Ground rules, **Drafts stay off `main`**). Branch from a fresh `origin/main`:
 
 ```bash
-git checkout main && git pull origin main
+git fetch origin && git worktree add .claude/worktrees/{slug} -b draft/{slug} origin/main
 ```
 
 ---
@@ -208,7 +208,7 @@ Write the full outline (with positioning improvements applied) to `<scratchpad>/
 - Request changes (specify what)
 - Cancel workflow
 
-Do NOT proceed without approval.
+Wait for his approval before going on.
 
 ### 2c. Plan the collage scenes
 
@@ -300,7 +300,7 @@ These are the moves that separate analysis from topic coverage. They apply to wr
 
 ---
 
-### Anti-AI structural patterns (CRITICAL)
+### Anti-AI structural patterns
 
 > Core craft: adapters of the blog core (`.claude/blog-core.md`) read this section.
 
@@ -325,7 +325,7 @@ AI writing has tells beyond word choice. Older models wrote uniform 15-25 word s
 
 #### Post-level rules
 
-- **DO NOT** transition smoothly between every section. Sometimes Joe just jumps to the next topic. Real writing has abrupt shifts.
+- **Don't** transition smoothly between every section. Sometimes Joe just jumps to the next topic. Real writing has abrupt shifts.
 - **Say each finding once in the body.** The layout renders the TL;DR right above the intro, so the intro can't restate it: give the evidence or the stakes instead. Don't preview the sections in order, and don't end with a recap of the intro or a "Takeaways"/"Key takeaways" list of bold slogans. End on the last new thing. The frontmatter FAQ may restate answers for search, but don't add a second summary in the body. In Nov 2026 reviews of three recent posts, this repetition was the main reason they read as AI (humanizer pattern 46).
 - **Vary section lengths dramatically.** If your longest section is 8 paragraphs, your shortest should be 1-2. Never have all sections within 1-2 paragraphs of each other.
 - **Break the pattern.** If you've written 3 sections that each start with a narrative paragraph, make the 4th start with a list or a question or a code block.
@@ -408,7 +408,7 @@ An HN- or Reddit-bound draft is done when every derived number has been recomput
 
 After deploy, the **`distribute`** skill (Phase 9) writes the submission kit: the HN title and author comment, a title and text-post body per subreddit with that sub's rules read the same day, newsletters that take submissions, the 3 likeliest objections with an honest answer each, and the skip list. Never submit, vote, or ask anyone to upvote on the user's behalf.
 
-### Photos and Visual Content (IMPORTANT)
+### Photos and Visual Content
 
 Blog posts need visual breaks. Walls of text kill engagement. Include:
 
@@ -418,13 +418,13 @@ Blog posts need visual breaks. Walls of text kill engagement. Include:
 
 **Memes:** see the Meme generation step below. Never pick templates from memory.
 
-**Charts:** a paragraph whose point rests on numbers the reader compares gets a chart by `.claude/blog-core/visuals.md` (**Charts**), drawn with the `diagrams` skill, and the post gets `data-claims-reviewer` before the draft gate.
+**Charts:** a paragraph whose point rests on numbers the reader compares gets a chart by `.claude/blog-core/visuals.md` (**Charts**), drawn with the `diagrams` skill, and the post gets `dataviz-reviewer` before the draft gate.
 
 **Diagrams:** Never draw a diagram as ASCII in a code block. Architecture maps, wiring, network topologies, before/after comparisons and flow charts all go through the project `diagrams` skill (Skill tool), which draws them as cut-paper SVGs with real logos, a phone layout and the site's boil on arrows and paper edges. Preview the figure with Joe before it goes in the post. Why: Joe had a shipped ASCII wiring diagram replaced with an animated, boiling one.
 
 **Animated explainers:** the collage scenes approved in Phase 2c and any animated figures sit under the paragraph whose claim they show, as inline animated SVGs (`![alt](/images/blog/{slug}/<scene>.svg)`), never an MP4: Joe doesn't want a play bar on a post's animation. Their finished frame is what reduced motion and the pause button get.
 
-**Margins.** On wide screens every post has a 15rem right margin (`.margin-column`, article.css) that `src/plugins/rehype-margin-notes.mjs` fills with notes beside the paragraph they belong to. Every post with something worth a note has them now (154 of 157, 2026-11-16), so a new post with sources should fill it too:
+**Margins.** On wide screens every post has a 15rem right margin (`.margin-column`, article.css) that `src/plugins/rehype-margin-notes.mjs` fills with notes beside the paragraph they belong to. A new post with sources fills it:
 
 - **Every source the post quotes, argues with or leans on for a fact gets a `cite:` title**: `[We mourn our craft](https://... "cite: Nolan Lawson, February 2026")`. The link keeps its words, gets a pink number, and the margin note gives author, date, the link's words and the site. Cite the primary source (the paper, the talk, the changelog, the author's own post), never a roundup that quotes it.
 - **Asides go in footnotes** (`[^1]`): the tangent, the "yes, I know about X" concession, the one-line definition of a term half the readers know. They sit in the margin on wide screens and in the list at the end everywhere else, so they keep the line moving without being lost.
@@ -475,7 +475,7 @@ python3 scripts/make-meme.py templates
 
 It prints 40 formats picked at random from about 275 (ImgFlip's top 100 plus memegen.link's catalog), different every run, with the off-the-table ones already left out. Each line has the id to pass to `make`, the number of text slots, `panels` when the script knows where its text goes, and a Know Your Meme link. Open the Know Your Meme link for **every** format you pitch, including ones you think you know, and write down its meaning in one line: who is speaking, to whom, and what feeling it carries ("We Are Not the Same: the speaker flexes over someone doing the same thing worse"; "Distracted Boyfriend: dropping what you have for something shinier").
 
-**3. Rotation rules. These are hard rules, not suggestions.**
+**3. Rotation rules.**
 
 - **Every format you pitch comes from this run's sample.** Never from memory, never from a past post, never from a list in this file. Why: Joe said the pitches kept recommending "the same five or six memes over and over". If nothing in the sample fits a joke, run `templates` again for a new sample instead of reaching for a favorite. `templates --all` is for looking up a format Joe names himself.
 - **Never use a format on the off-the-table list.** That's any format used 3 or more times across the blog, or used in any of the 5 most recent posts with memes. The script's live output is the list.
@@ -602,7 +602,7 @@ Open the draft in VS Code for Joe to review (`code src/content/blog/{slug}.md`) 
 - Request changes
 - Cancel workflow
 
-Do NOT proceed without approval.
+Wait for his approval before going on.
 
 After each round of Joe's edits, run the humanizer on the paragraphs that changed only (copying approved paragraphs exactly) and the 5c mechanical checks. A reviewer runs again only on what his changes touched that it covers: a new claim goes to `blog-fact-checker`, a new figure to `dataviz-reviewer`.
 
@@ -610,9 +610,9 @@ After each round of Joe's edits, run the humanizer on the paragraphs that change
 
 ## Phase 7: Hero Image
 
-The hero is a short looping video clip that matches the post's vibe, never a still (DECISIONS.md 2026-11-25, 2026-12-15). It doesn't have to be archival: Joe's own footage of the thing the post is about (Immich, `media-sources/`) comes first when he has it, then a metaphor clip from any public-domain or CC0 video source, archival or not. Own footage with on-screen animation can trip `archival-clip.sh`'s jump check; cut it with the same ffmpeg loop by hand and look at a contact sheet instead. For an archival metaphor clip: and the feed card and og:image are a frame of that same clip, drawn in the site's pink-and-black look. Pick the metaphor from the post's one idea, find a public-domain shot of at least 1080p in the footage sources of `docs/public-domain-sources.md` (go easy on war footage), cut it with `scripts/media/archival-clip.sh <shot.mp4> public/images/blog/{slug}/archival-<hash>`, set `heroVideo` to the `.mp4`, add `"picture": { "video": "<that mp4>", "at": <seconds> }` for the post in `scripts/work-thumbnail-plan.json` (`.claude/rules/metaphor-thumbnails.md` for the look, mark and alt), and run `npm run thumbnails:work -- {slug}`. The script sets `heroImage` and `heroAlt`.
+The hero is a short looping video clip that matches the post's vibe, never a still (DECISIONS.md 2026-11-25, 2026-12-15). It doesn't have to be archival: Joe's own footage of the thing the post is about (Immich, `media-sources/`) comes first when he has it, then a metaphor clip from any public-domain or CC0 video source, archival or not. Own footage with on-screen animation can trip `archival-clip.sh`'s jump check; cut it with the same ffmpeg loop by hand and look at a contact sheet instead. The feed card and og:image are a frame of that same clip, drawn in the site's pink-and-black look. Pick the metaphor from the post's one idea, find a public-domain shot of at least 1080p in the footage sources of `docs/public-domain-sources.md` (go easy on war footage), cut it with `scripts/media/archival-clip.sh <shot.mp4> public/images/blog/{slug}/archival-<hash>`, set `heroVideo` to the `.mp4`, add `"picture": { "video": "<that mp4>", "at": <seconds> }` for the post in `scripts/work-thumbnail-plan.json` (`.claude/rules/metaphor-thumbnails.md` for the look, mark and alt), and run `npm run thumbnails:work -- {slug}`. The script sets `heroImage` and `heroAlt`.
 
-Show Joe the card, the metaphor in one line, and the Commons link. If he has his own photo for the hero, use it instead (`"picture": { "image": "/images/blog/{slug}/<photo>.webp" }` in the plan, same command).
+Show Joe the card, the metaphor in one line, and the clip's page in its library. If he has his own photo for the hero, use it instead (`"picture": { "image": "/images/blog/{slug}/<photo>.webp" }` in the plan, same command).
 
 ---
 

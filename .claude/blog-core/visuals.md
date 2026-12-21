@@ -63,7 +63,7 @@ A chart goes where a paragraph's point rests on numbers the reader should compar
 - **Look at it** at full size and at 360 px wide: no overlapping labels, every value readable.
 - **Every value traces to a source**: the post's own test (said once as measured), or a primary source linked in the prose. A third-party chart too dense to read exact values from stays the source's image, credited and license-checked, instead of being redrawn with invented precision.
 - **Interactive only when the reader finds their own case in it** (pick your data source and see its numbers); then it's an interactive embed (below) with every value already in the markup, pitched as option B next to the static chart.
-- **Review:** any post with a chart or stats gets `data-claims-reviewer` (global agent) before the draft gate.
+- **Review:** any post with a chart or stats gets `dataviz-reviewer` (global agent) before the draft gate.
 
 ## Interactive embeds
 

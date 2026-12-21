@@ -93,7 +93,7 @@ Run `/blog-new`'s **Meme generation step** (format rotation, a fresh `templates`
 
 ## 7. Thumbnail in the site's look
 
-CData's hero art never ships here. Draw a new thumbnail by following `.claude/rules/metaphor-thumbnails.md`: a public-domain or CC0 photo from Wikimedia Commons that works as a metaphor for the post, in the site's pink-and-black filter, with a look (`flat` or `taped`) and mark that differ from its neighbors in the feed. Add it to `scripts/work-thumbnail-plan.json` and run `npm run thumbnails:work -- <slug>`, which sets `heroImage` and `heroAlt`. If a step 6 meme makes a better card, use it instead (`"picture": { "image": "/images/blog/<slug>/meme-....webp" }`). Never use a big employer logo or CData's stock art. Read the card: if the subject is cut off or the photo turns to mud, fix it before the review.
+CData's hero art never ships here. Draw a new thumbnail by following `.claude/rules/metaphor-thumbnails.md`: a public-domain or CC0 photo from a library in `docs/public-domain-sources.md` that works as a metaphor for the post, in the site's pink-and-black filter, with a look (`flat` or `taped`) and mark that differ from its neighbors in the feed. Add it to `scripts/work-thumbnail-plan.json` and run `npm run thumbnails:work -- <slug>`, which sets `heroImage` and `heroAlt`. If a step 6 meme makes a better card, use it instead (`"picture": { "image": "/images/blog/<slug>/meme-....webp" }`). Never use a big employer logo or CData's stock art. Read the card: if the subject is cut off or the photo turns to mud, fix it before the review.
 
 ## 8. Ten animation ideas
 
