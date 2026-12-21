@@ -62,8 +62,10 @@ http
 			'cache-control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
 		};
 		if (COMPRESSIBLE.has(ext) && /\bbr\b/.test(req.headers['accept-encoding'] ?? '')) {
-			if (!brCache.has(file)) brCache.set(file, zlib.brotliCompressSync(body));
-			body = brCache.get(file);
+			// Keyed by modification time too, so an edited file isn't served from the old copy
+			const key = `${file}@${fs.statSync(file).mtimeMs}`;
+			if (!brCache.has(key)) brCache.set(key, zlib.brotliCompressSync(body));
+			body = brCache.get(key);
 			headers['content-encoding'] = 'br';
 		}
 		headers['content-length'] = body.length;
