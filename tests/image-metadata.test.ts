@@ -1,5 +1,14 @@
-import { closeSync, openSync, readSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+	closeSync,
+	mkdirSync,
+	openSync,
+	readFileSync,
+	readSync,
+	readdirSync,
+	statSync,
+	writeFileSync,
+} from 'node:fs';
+import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // Security audit run-1: a newsletter photo shipped with the phone model and the
@@ -52,12 +61,36 @@ function images(dir: string): string[] {
 	});
 }
 
+// Files already found clean, by size and modification time: reading all 3,900 images took
+// about a second, the slowest test in the pre-push run, and with 9 checks, vitest's workers
+// and a deploy sharing the CPU it ran past its 30s limit and failed a push. A changed or new
+// file is read again; CI starts with no cache and reads every image.
+const CLEAN_CACHE = 'node_modules/.cache/image-metadata/clean.json';
+
+function readCleanCache(): Record<string, string> {
+	try {
+		return JSON.parse(readFileSync(CLEAN_CACHE, 'utf8'));
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code === 'ENOENT') return {};
+		throw error;
+	}
+}
+
 describe('published image metadata', () => {
 	it('no public image names the camera, its location or serial', () => {
-		const leaks = images('public')
-			.map((file) => [file, privateTags(file)] as const)
-			.filter(([, tags]) => tags.length > 0)
-			.map(([file, tags]) => `${file}: ${tags.map((t) => `0x${t.toString(16)}`).join(', ')}`);
+		const clean = readCleanCache();
+		const nextClean: Record<string, string> = {};
+		const leaks: string[] = [];
+		for (const file of images('public')) {
+			const { size, mtimeMs } = statSync(file);
+			const key = `${size}:${mtimeMs}`;
+			const tags = clean[file] === key ? [] : privateTags(file);
+			if (tags.length > 0)
+				leaks.push(`${file}: ${tags.map((t) => `0x${t.toString(16)}`).join(', ')}`);
+			else nextClean[file] = key;
+		}
+		mkdirSync(dirname(CLEAN_CACHE), { recursive: true });
+		writeFileSync(CLEAN_CACHE, JSON.stringify(nextClean));
 		expect(leaks).toEqual([]);
 	});
 });
