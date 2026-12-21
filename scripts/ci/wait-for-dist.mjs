@@ -3,19 +3,14 @@
 // while Build builds. With `needs: build` that setup, about 50s a job, came after the build, on the
 // path every deploy waits on. Fails at once if Build fails, and after 10 minutes without dist.
 // Needs GITHUB_TOKEN with actions: read. Usage: node scripts/ci/wait-for-dist.mjs
-const { GITHUB_API_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT, GITHUB_TOKEN } =
-	process.env;
-for (const [name, value] of Object.entries({
-	GITHUB_REPOSITORY,
-	GITHUB_RUN_ID,
-	GITHUB_RUN_ATTEMPT,
-	GITHUB_TOKEN,
-})) {
+const { GITHUB_API_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_TOKEN } = process.env;
+for (const [name, value] of Object.entries({ GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_TOKEN })) {
 	if (!value) throw new Error(`${name} is not set; this script runs in GitHub Actions`);
 }
 const ARTIFACT = 'dist';
 const BUILD_JOB = 'Build';
-const POLL_MS = 5_000;
+// WAIT_FOR_DIST_POLL_MS lets tests/wait-for-dist.test.ts poll fast
+const POLL_MS = Number(process.env.WAIT_FOR_DIST_POLL_MS ?? 5_000);
 const DEADLINE_MS = 10 * 60_000;
 const run = `${GITHUB_API_URL ?? 'https://api.github.com'}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}`;
 
