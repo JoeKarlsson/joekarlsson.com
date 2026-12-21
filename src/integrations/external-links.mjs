@@ -3,9 +3,9 @@
 // posts and newsletter issues, Astro components, and the trusted HTML strings in
 // src/data (uses.ts, projects.ts). Links built at runtime by client scripts are not
 // covered; set target="_blank" there by hand.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { htmlFiles } from './html-files.mjs';
 
 const SITE_HOSTS = new Set(['joekarlsson.com', 'www.joekarlsson.com']);
 
@@ -38,14 +38,6 @@ export function openExternalLinksInNewTab(html) {
 		.split(/(<script\b[\s\S]*?<\/script[^>]*>)/i)
 		.map((part, i) => (i % 2 ? part : part.replace(/<a\b[^>]*>/g, openInNewTab)))
 		.join('');
-}
-
-function htmlFiles(dir) {
-	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) return htmlFiles(path);
-		return entry.name.endsWith('.html') ? [path] : [];
-	});
 }
 
 export default function externalLinks() {

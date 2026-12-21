@@ -1,10 +1,10 @@
 // Astro ships `is:inline` scripts as written, comments and indentation included, and the
 // head's run on every page (about 7KB of each one). Minifies classic inline scripts after
 // the build, before script-csp hashes them. Module scripts Astro has already minified.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { minifySync } from 'vite';
+import { htmlFiles } from './html-files.mjs';
 
 const minified = new Map();
 
@@ -27,12 +27,6 @@ export function withMinifiedScripts(html) {
 				? tag
 				: `<script${attributes}>${minifyScript(body)}${end}`,
 	);
-}
-
-function htmlFiles(dir) {
-	return readdirSync(dir, { withFileTypes: true, recursive: true })
-		.filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
-		.map((entry) => join(entry.parentPath, entry.name));
 }
 
 export default function minifyInlineScripts() {

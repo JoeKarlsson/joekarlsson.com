@@ -3,12 +3,13 @@
 // those levels from each picture's file at build time and writes them on its tag, so the
 // picture paints pink on the first frame with no script. A video is measured from its poster.
 // The dev server skips this, so there every picture is pink at its plain levels.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { mapWithConcurrency } from './map-with-concurrency.mjs';
+import { htmlFiles } from './html-files.mjs';
 
 const SAMPLE_SIZE = 32;
 // Ignore the darkest and brightest 2% when finding a picture's range
@@ -82,14 +83,6 @@ export async function withHalftoneLevels(html, levelsFor) {
 		replacements.set(tag, withStyle.replace(/^<(img|video)/, `<$1${invert}`));
 	}
 	return html.replace(PICTURE, (tag) => replacements.get(tag) ?? tag);
-}
-
-function htmlFiles(dir) {
-	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) return htmlFiles(path);
-		return entry.name.endsWith('.html') ? [path] : [];
-	});
 }
 
 export default function halftoneLevels() {

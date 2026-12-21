@@ -10,9 +10,10 @@
 // the "plausible" policy in BaseHead. Runs last, over the finished HTML, so the hashes match
 // what ships.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { htmlFiles } from './html-files.mjs';
 
 const PLAUSIBLE_ORIGIN = 'https://plausible.joekarlsson.io';
 
@@ -69,14 +70,6 @@ export function withScriptPolicy(html, read) {
 	}
 	const at = charset.index + charset[0].length;
 	return `${html.slice(0, at)}<meta http-equiv="Content-Security-Policy" content="${policy}">${importMap}${html.slice(at)}`;
-}
-
-function htmlFiles(dir) {
-	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) return htmlFiles(path);
-		return entry.name.endsWith('.html') ? [path] : [];
-	});
 }
 
 export default function scriptCsp() {

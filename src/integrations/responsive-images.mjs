@@ -15,7 +15,6 @@ import {
 	existsSync,
 	mkdirSync,
 	readFileSync,
-	readdirSync,
 	renameSync,
 	writeFileSync,
 } from 'node:fs';
@@ -25,6 +24,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { mapWithConcurrency } from './map-with-concurrency.mjs';
+import { htmlFiles } from './html-files.mjs';
 
 // 100 for the stats page's poster wall tiles (22px wide); 1200 for full-width photos on
 // a phone: 390px at 2.6x needs about 1000px
@@ -88,12 +88,6 @@ export function addStills(html, stillOf) {
 		const stillSet = srcset ? ` data-still-srcset="${stillSrcset(srcset)}"` : '';
 		return tag.replace(/^<img\b/, `<img data-still="${still}"${stillSet}`);
 	});
-}
-
-function htmlFiles(dir) {
-	return readdirSync(dir, { recursive: true })
-		.filter((file) => file.endsWith('.html'))
-		.map((file) => join(dir, file));
 }
 
 /**
