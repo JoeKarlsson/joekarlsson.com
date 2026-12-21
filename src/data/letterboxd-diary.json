@@ -1,11 +1,27 @@
 [
 	{
+		"title": "Grumpy Old Men",
+		"year": 1993,
+		"watched": "2026-12-21",
+		"logged": "2026-12-21",
+		"rating": 4,
+		"rewatch": true
+	},
+	{
 		"title": "Moomins and the Winter Wonderland",
 		"year": 2017,
 		"watched": "2026-12-18",
 		"logged": "2026-12-18",
 		"rating": 4,
 		"rewatch": false
+	},
+	{
+		"title": "The Holdovers",
+		"year": 2023,
+		"watched": "2026-12-18",
+		"logged": "2026-12-21",
+		"rating": 4.5,
+		"rewatch": true
 	},
 	{
 		"title": "The Departed",
