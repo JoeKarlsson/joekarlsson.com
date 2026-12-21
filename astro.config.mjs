@@ -33,6 +33,7 @@ import externalLinks from './src/integrations/external-links.mjs';
 import markdownPages from './src/integrations/markdown-pages.mjs';
 import responsiveImages from './src/integrations/responsive-images.mjs';
 import heroPreload from './src/integrations/hero-preload.mjs';
+import expectFirstScreen from './src/integrations/expect-first-screen.mjs';
 import minifyInlineScripts from './src/integrations/minify-inline-scripts.mjs';
 import halftoneLevels from './src/integrations/halftone-levels.mjs';
 import scriptCsp from './src/integrations/script-csp.mjs';
@@ -150,6 +151,7 @@ export default defineConfig({
 		}),
 		// Preloads each page's largest picture from the top of <head>
 		heroPreload(),
+		expectFirstScreen(),
 		// Before script-csp, so the hashes match the minified scripts
 		minifyInlineScripts(),
 		// Last: hashes each page's inline scripts as they ship (meta CSP + Trusted Types)

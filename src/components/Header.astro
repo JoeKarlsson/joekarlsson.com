@@ -25,7 +25,9 @@ function isActive(href: string, also: string[] = []): boolean {
 {/* order-first: on phones the bar sits above a page's hero (BaseLayout's hero slot), so
 the menu is the first thing on screen; from md up the homepage hero comes first */}
 <header class="pointer-events-none sticky top-2 z-50 flex justify-center px-2 pt-2 max-md:order-first max-md:px-4 md:top-3.5">
+	{/* id: pages hold first paint until the nav is parsed (integrations/expect-first-screen.mjs) */}
 	<nav
+		id="main-nav"
 		aria-label="Main"
 		class="group/nav pointer-events-auto relative flex max-w-full items-center gap-[0.19em] rounded-[0.67em] bg-paper p-[0.29em] font-display text-base leading-none whitespace-nowrap text-ink uppercase max-md:w-full [&_:focus-visible]:outline-ink max-md:justify-between max-md:gap-2.5 md:text-[min(21px,calc((100vw-var(--spine-w)-24px)/35))]"
 	>
