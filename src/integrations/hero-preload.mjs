@@ -4,8 +4,8 @@
 // review, 2026-12-21). This preloads it from the top of <head> instead.
 //
 // The picture is the first <img fetchpriority="high"> (home's headshot, a listing's first
-// card, a review's backdrop), or else a header video's poster (Masthead.astro), which is
-// what a phone shows and what a desktop paints before the clip plays. An <img> inside a
+// card, a review's backdrop, a post's header still under its clip), or else a header video's
+// poster (PosterHero's clips on /about/ and /talks/). An <img> inside a
 // <picture> that picks by format is skipped: the preload could download a second copy.
 // Attribute values are copied as the page has them, already escaped.
 import { readFileSync, writeFileSync } from 'node:fs';

@@ -40,6 +40,14 @@ describe('halftone levels', () => {
 		expect(html).not.toContain('data-halftone-invert');
 	});
 
+	it('measures a header clip with no poster from the still under it (data-halftone-still)', async () => {
+		const html = await withHalftoneLevels(
+			'<video data-halftone-still="/a-poster.webp" data-halftone="flat"></video>',
+			levelsFor,
+		);
+		expect(html).toContain(`<video style="${levelsStyle(dark)}" data-halftone-still`);
+	});
+
 	it('inverts a mostly white picture unless it opts out', async () => {
 		const html = await withHalftoneLevels(
 			'<img src="/light.webp" data-halftone="flat"><img src="/light.webp" data-halftone="flat" data-halftone-no-invert>',

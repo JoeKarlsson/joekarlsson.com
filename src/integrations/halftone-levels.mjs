@@ -54,7 +54,7 @@ export function levelsStyle({ low, high }) {
 const PICTURE = /<(?:img|video)\b(?:[^>"]|"[^"]*")*\sdata-halftone\b(?:[^>"]|"[^"]*")*>/g;
 
 /** The page with each pink picture's levels on its tag. `levelsFor(src)` gives a still's
- * levels, or null for a video with no poster (it keeps its plain levels). */
+ * levels, or null for a video with no poster or data-halftone-still (it keeps its plain levels). */
 export async function withHalftoneLevels(html, levelsFor) {
 	const tags = [...html.matchAll(PICTURE)].map(([tag]) => tag);
 	if (tags.length === 0) return html;
@@ -63,7 +63,7 @@ export async function withHalftoneLevels(html, levelsFor) {
 		const attribute = (name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 		const still = tag.startsWith('<img')
 			? attribute('src')
-			: (attribute('poster') ?? attribute('data-poster'));
+			: (attribute('poster') ?? attribute('data-poster') ?? attribute('data-halftone-still'));
 		const levels = still ? await levelsFor(still) : null;
 		if (!levels) continue;
 		// A clip with controls is never inverted: the filter paints the browser's controls

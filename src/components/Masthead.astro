@@ -27,6 +27,11 @@ const lines = mastheadLines(title);
 // A portrait photo (some newsletter card photos) is cropped to 16:9 like every other masthead,
 // so on a phone it doesn't fill the first screen before any text
 const portrait = Boolean(width && height && height > width);
+// The picture's measured width: 928px from 1280px up (it spans the margin column), at most
+// 640px from 768px. A phone takes the 800w copy at 2x and 3x: 266px is the slot that picks
+// it at 3x. The picture is gray under a pink multiply, so the 3x phone's extra detail
+// doesn't show, and the guide's still drops from 35 KB to 23 KB (DECISIONS.md 2026-12-21)
+const HERO_SIZES = '(min-width: 1280px) 928px, (min-width: 768px) 640px, 266px';
 ---
 
 <header class="masthead mb-10">
@@ -53,28 +58,45 @@ const portrait = Boolean(width && height && height > width);
 	<slot name="under-title" />
 	{/* controls on the video for the same WCAG 2.2.2 reason as rehype-gif-video;
 	in-view-play starts it, so a remembered pause or reduced motion keeps it still.
-	preload="none": a phone shows the poster (data-phone-still), and iPhone Safari pulled
+	preload="none": a phone shows the still under it (data-phone-still), and iPhone Safari pulled
 	the whole clip at load for "metadata" (406 KB on connect-ai-doom) */}
 	{/* The picture's frame, where its pink goes (global.css, "Pink pictures") */}
 	{(heroVideo || heroImage) && (
 		<div class="masthead-picture relative mx-auto max-w-[856px]" data-morph-target>
 			{heroVideo ? (
-				<video
-					src={heroVideo}
-					data-halftone={halftone}
-					poster={heroImage}
-					data-autoplay-in-view
-					data-phone-still
-					loop
-					muted
-					playsinline
-					controls
-					preload="none"
-					aria-label={heroAlt || title}
-					class="block h-auto max-h-[min(75vh,640px)] w-full object-cover"
-					width={width ?? 768}
-					height={height ?? 440}
-				/>
+				<>
+					{/* The still sits under the clip instead of being its poster, so a phone gets a
+				size from its srcset (a poster has one size) */}
+					<img
+						src={heroImage}
+						alt=""
+						data-still-only
+						data-halftone={halftone}
+						data-halftone-no-invert
+						sizes={HERO_SIZES}
+						loading="eager"
+						fetchpriority="high"
+						class="absolute inset-0 h-full w-full object-cover"
+						width={width ?? 768}
+						height={height ?? 440}
+					/>
+					<video
+						src={heroVideo}
+						data-halftone={halftone}
+						data-halftone-still={heroImage}
+						data-autoplay-in-view
+						data-phone-still
+						loop
+						muted
+						playsinline
+						controls
+						preload="none"
+						aria-label={heroAlt || title}
+						class="relative block h-auto max-h-[min(75vh,640px)] w-full object-cover"
+						width={width ?? 768}
+						height={height ?? 440}
+					/>
+				</>
 			) : (
 				<img
 					src={heroImage}
@@ -83,7 +105,7 @@ const portrait = Boolean(width && height && height > width);
 					data-halftone={halftone}
 					width={width}
 					height={height}
-					sizes="(min-width: 1024px) 856px, 100vw"
+					sizes={HERO_SIZES}
 					loading="eager"
 					fetchpriority="high"
 					class:list={[

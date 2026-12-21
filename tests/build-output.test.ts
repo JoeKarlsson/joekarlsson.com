@@ -1368,7 +1368,9 @@ describe('performance guards', () => {
 		const featured = readDist('work/index.html');
 		expect(featured).toContain('poster="/images/projects/connect-ai-doom-poster.webp"');
 		const page = readDist('work/connect-ai-doom/index.html');
-		expect(page).toContain('poster="/images/projects/connect-ai-doom-poster.webp"');
+		// The header shows its still as a picture under the clip (Masthead), not as a poster
+		expect(page).toContain('src="/images/projects/connect-ai-doom-poster.webp"');
+		expect(page).toContain('data-halftone-still="/images/projects/connect-ai-doom-poster.webp"');
 		expect(page).toContain('og/images/projects/connect-ai-doom.jpg');
 	});
 });

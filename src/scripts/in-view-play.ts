@@ -16,7 +16,8 @@ import { connectionHints, mayBoil } from '../utils/paper-hero-motion';
 
 // A clip marked data-phone-still (a post's montage loops) only autoplays where a paper
 // hero may boil: a wide screen, motion allowed, no Save-Data, no 2g/3g. Everywhere else
-// its poster, a still from the clip, is what shows; the controls still play it on request.
+// its still (a poster, or the picture under a post's header clip) is what shows; the
+// controls still play it on request.
 const wideScreen = matchMedia(DESKTOP_EMBED_QUERY);
 // A post's header video always plays on desktop (Joe, 2026-12-16): the slow-browser pause
 // is for the boiling decoration, so only the Pause motion button holds it still there
