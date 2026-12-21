@@ -5,6 +5,14 @@
   freezes them by setting .motion-paused on <html>.
 */
 
+/* A page rendered ahead for a hover (BaseHead's speculation rules) waits to be shown before
+   any animation starts, so its scribbles draw in front of the reader, not before */
+.prerendering *,
+.prerendering *::before,
+.prerendering *::after {
+	animation-play-state: paused !important;
+}
+
 /* UI motion tokens (~/.claude/knowledge/web-motion.md). Entrances decelerate into place;
    exits start slowly and speed away, about 20% shorter, since a decelerating exit spends
    its travel before the eye can follow it. Fades start at 0.001, not 0: Chromium skips

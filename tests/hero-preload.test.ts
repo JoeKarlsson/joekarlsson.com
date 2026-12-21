@@ -49,6 +49,15 @@ describe('hero preload', () => {
 		);
 	});
 
+	it('preloads a header poster hidden on phones only for wider screens', () => {
+		const html = page(
+			'<header class="grid"><div class="contents max-md:hidden"><video data-phone-still poster="/desk.webp"></video></div><div><h1>About</h1></div></header>',
+		);
+		expect(heroPreloadTag(html)).toBe(
+			'<link rel="preload" as="image" fetchpriority="high" href="/desk.webp" media="(min-width: 768px)">',
+		);
+	});
+
 	it('ignores a high-priority image mentioned in the head', () => {
 		const html = page(
 			'<p>no pictures</p>',

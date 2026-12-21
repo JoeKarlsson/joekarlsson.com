@@ -413,15 +413,32 @@ Markdown copies for agents and downloads. */}
 	// Keeps "Pause motion" on across pages (src/scripts/pause-motion.ts writes it), and
 	// keeps a slow browser's motion paused for the session (pause-motion-when-slow.ts).
 	// Set before paint, so nothing starts moving and then stops. Storage can be blocked.
-	try {
-		if (
-			localStorage.getItem('motion-paused') === '1' ||
-			sessionStorage.getItem('motion-slow') === '1'
-		) {
-			document.documentElement.classList.add('motion-paused');
+	const motionPaused = function () {
+		try {
+			return (
+				localStorage.getItem('motion-paused') === '1' ||
+				sessionStorage.getItem('motion-slow') === '1'
+			);
+		} catch {
+			// Not remembered; motion runs until paused on this page
+			return false;
 		}
-	} catch {
-		// Not remembered; motion runs until paused on this page
+	};
+	const pausedAtLoad = motionPaused();
+	if (pausedAtLoad) document.documentElement.classList.add('motion-paused');
+	// A page prerendered on hover (the speculation rules above) holds its animations at
+	// their start until it's shown (motion.css), and if Pause motion was pressed in
+	// between, reloads: its scripts already set themselves up for the old setting
+	if (document.prerendering) {
+		document.documentElement.classList.add('prerendering');
+		document.addEventListener(
+			'prerenderingchange',
+			function () {
+				if (motionPaused() !== pausedAtLoad) location.reload();
+				document.documentElement.classList.remove('prerendering');
+			},
+			{ once: true },
+		);
 	}
 </script>
 {/* Page changes are cross-document View Transitions (motion.css). The nav bar holds still

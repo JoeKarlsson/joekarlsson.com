@@ -53,9 +53,16 @@ export function heroPreloadTag(html) {
 			preload(src, srcset, sizes, `not all and ${media}`)
 		);
 	}
-	const video = html.slice(body).match(/<video\b[^>]*\sdata-phone-still\b[^>]*>/)?.[0];
-	const poster = video && attribute(video, 'poster');
-	return poster ? preload(poster) : null;
+	const video = html.slice(body).match(/<video\b[^>]*\sdata-phone-still\b[^>]*>/);
+	const poster = video && attribute(video[0], 'poster');
+	if (!poster) return null;
+	// PosterHero's decorative picture (/about/, /talks/) is hidden on phones, whose
+	// largest element is the title: preload it only for the screens that show it
+	const header = html.slice(0, body + video.index);
+	const openHeader = header.slice(header.lastIndexOf('<header'));
+	const phoneHidden =
+		!openHeader.includes('</header>') && /class="[^"]*\bmax-md:hidden\b/.test(openHeader);
+	return preload(poster, null, null, phoneHidden ? '(min-width: 768px)' : undefined);
 }
 
 /** The page with its picture's preload right after the viewport meta, or unchanged. */
