@@ -47,9 +47,6 @@ jobs:
           key: responsive-images-${{ hashFiles('src/integrations/responsive-images.mjs') }}-${{ github.sha }}
           restore-keys: responsive-images-${{ hashFiles('src/integrations/responsive-images.mjs') }}-
       - run: npm run build
-      # The unit tests that read dist/ run here, where dist/ and node_modules already are: as
-      # their own job after Build they waited ~95s on setup and the download for ~10s of tests
-      - run: npm run test:unit:dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: dist
@@ -60,6 +57,11 @@ jobs:
           # dist is mostly WebP, MP4 and WOFF2, already compressed: zipping it again only cost
           # upload time on the path every deploy waits on
           compression-level: 0
+      # The unit tests that read dist/ run here, where dist/ and node_modules already are: as
+      # their own job after Build they waited ~95s on setup and the download for ~10s of tests.
+      # After the upload, since the jobs that check the built site start as soon as dist is up
+      # (scripts/ci/wait-for-dist.mjs), and these tests fail Build either way
+      - run: npm run test:unit:dist
 
   markdown:
     name: Markdown Lint
