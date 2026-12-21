@@ -35,6 +35,8 @@ const TOOLING = [
 ];
 const CONTENT = [/^src\/content\//, /^src\/data\//, /^public\/(images|videos|email|papers)\//];
 
+const DEPLOY_BUILD_STEPS = ['scripts/update-now-feed.mjs'];
+
 const IMPORT = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"](\.{1,2}\/[^'"]+)['"]/g;
 const EXTENSIONS = ['', '.mjs', '.js', '.ts', '/index.mjs', '/index.js', '/index.ts'];
 const SOURCE = /\.(astro|ts|mjs|js|mts)$/;
@@ -49,8 +51,14 @@ function sourceFiles(dir) {
 
 /** The files under scripts/ the site's build imports, directly or through other scripts */
 export function buildReachableScripts(root = ROOT) {
-	const reachable = new Set();
-	const queue = [...sourceFiles(join(root, 'src')), join(root, 'astro.config.mjs')];
+	// deploy.sh runs the now-feed refresh into the build copy before building, so it and what it
+	// imports shape the site as much as anything a page imports
+	const reachable = new Set(DEPLOY_BUILD_STEPS);
+	const queue = [
+		...sourceFiles(join(root, 'src')),
+		join(root, 'astro.config.mjs'),
+		...DEPLOY_BUILD_STEPS.map((path) => join(root, path)),
+	];
 	while (queue.length) {
 		const file = queue.pop();
 		for (const [, specifier] of readFileSync(file, 'utf8').matchAll(IMPORT)) {

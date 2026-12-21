@@ -8,6 +8,8 @@ describe('change-kind', () => {
 		// ReviewPoster.astro imports update-reviews.mjs; NowFeed.astro imports now-feed-parsing.mjs
 		expect(reachable).toContain('scripts/update-reviews.mjs');
 		expect(reachable).toContain('scripts/now-feed-parsing.mjs');
+		// deploy.sh runs it into the build copy (npm run update:now)
+		expect(reachable).toContain('scripts/update-now-feed.mjs');
 		expect(reachable).not.toContain('scripts/prepush.sh');
 		expect(reachable).not.toContain('scripts/wait-for-ci.sh');
 	});
