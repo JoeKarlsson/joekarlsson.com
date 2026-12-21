@@ -401,6 +401,7 @@ echo "Done! Site available at $SITE_URL"
 if [[ "$DEPLOY_KIND" == "content" ]]; then
     # Nothing waited for CI's browser tests, so a watcher does, after this deploy exits, and a red
     # run puts up a notification on this Mac. Its log stays in ~/.cache until the next one.
+    rm -f "$HOME"/.cache/joekarlsson-ci-watch-*.log
     CI_WATCH_LOG="$HOME/.cache/joekarlsson-ci-watch-${TARGET:0:8}.log"
     nohup bash -c 'bash "$1" "$2" || osascript -e "display notification \"CI failed on ${2:0:8} after a content deploy: gh run list --workflow CI\" with title \"joekarlsson.com\""' \
         _ "$SCRIPT_DIR/scripts/wait-for-ci.sh" "$TARGET" >"$CI_WATCH_LOG" 2>&1 &
