@@ -66,7 +66,8 @@ const HERO_SIZES = '(min-width: 1280px) 928px, (min-width: 768px) 640px, 266px';
 			{heroVideo ? (
 				<>
 					{/* The still sits under the clip instead of being its poster, so a phone gets a
-				size from its srcset (a poster has one size) */}
+					size from its srcset (a poster has one size). The clip is relative so it stacks
+					above the still even without its halftone filter */}
 					<img
 						src={heroImage}
 						alt=""
