@@ -5,6 +5,7 @@ import {
 	readFileSync,
 	readSync,
 	readdirSync,
+	renameSync,
 	statSync,
 	writeFileSync,
 } from 'node:fs';
@@ -89,8 +90,12 @@ describe('published image metadata', () => {
 				leaks.push(`${file}: ${tags.map((t) => `0x${t.toString(16)}`).join(', ')}`);
 			else nextClean[file] = key;
 		}
+		// Written whole, then renamed into place: two runs in one checkout must never read
+		// each other's half-written file
 		mkdirSync(dirname(CLEAN_CACHE), { recursive: true });
-		writeFileSync(CLEAN_CACHE, JSON.stringify(nextClean));
+		const partial = `${CLEAN_CACHE}.${process.pid}`;
+		writeFileSync(partial, JSON.stringify(nextClean));
+		renameSync(partial, CLEAN_CACHE);
 		expect(leaks).toEqual([]);
 	});
 });
