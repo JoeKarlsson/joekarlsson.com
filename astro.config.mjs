@@ -32,6 +32,7 @@ import rehypeYouTubeEmbed from './src/plugins/rehype-youtube-embed.mjs';
 import externalLinks from './src/integrations/external-links.mjs';
 import markdownPages from './src/integrations/markdown-pages.mjs';
 import responsiveImages from './src/integrations/responsive-images.mjs';
+import heroPreload from './src/integrations/hero-preload.mjs';
 import minifyInlineScripts from './src/integrations/minify-inline-scripts.mjs';
 import halftoneLevels from './src/integrations/halftone-levels.mjs';
 import scriptCsp from './src/integrations/script-csp.mjs';
@@ -75,7 +76,13 @@ export default defineConfig({
 	site: 'https://www.joekarlsson.com',
 	// Renders four pages at a time instead of one: 863 pages took 3m 52s on the homelab
 	// test runner one by one, 56s four at a time
-	build: { concurrency: 4 },
+	// Every page's stylesheet ships inside its HTML: a linked one was found only at the end
+	// of a ~50 KB head (after the inlined Anton and the import map), and first paint waited
+	// on that second request; on a throttled phone, home's first paint went 1096 -> 536 ms
+	// with it inlined (performance review, 2026-12-21). Clicks between pages land on a
+	// prerendered page (BaseHead's speculation rules), so the lost cross-page cache costs
+	// a click nothing.
+	build: { concurrency: 4, inlineStylesheets: 'always' },
 	// Off for the Playwright run (playwright.config.ts sets ASTRO_E2E)
 	devToolbar: { enabled: process.env.ASTRO_E2E !== '1' },
 	// Self-hosted at build time, each with a fallback sized to its metrics, so text
@@ -141,6 +148,8 @@ export default defineConfig({
 				return lastmod ? { ...item, lastmod } : item;
 			},
 		}),
+		// Preloads each page's largest picture from the top of <head>
+		heroPreload(),
 		// Before script-csp, so the hashes match the minified scripts
 		minifyInlineScripts(),
 		// Last: hashes each page's inline scripts as they ship (meta CSP + Trusted Types)

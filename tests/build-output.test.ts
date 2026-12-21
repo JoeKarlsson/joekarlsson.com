@@ -15,6 +15,19 @@ function readDist(path: string): string {
 	return readFileSync(resolve(dist, path), 'utf-8');
 }
 
+/** Every distinct stylesheet the site ships: pages carry theirs inline (astro.config.mjs
+ * inlineStylesheets), plus any CSS file left in _astro. */
+function siteCss(): string {
+	const blocks = new Set<string>();
+	for (const file of readdirSync(dist, { recursive: true, encoding: 'utf-8' })) {
+		if (file.endsWith('.css')) blocks.add(readDist(file));
+		if (!file.endsWith('.html')) continue;
+		for (const [, css] of readDist(file).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g))
+			blocks.add(css);
+	}
+	return [...blocks].join('\n');
+}
+
 describe('robots.txt', () => {
 	const content = readDist('robots.txt');
 
@@ -1287,10 +1300,7 @@ describe('performance guards', () => {
 	// CSS animation that swaps filter: url(#a) for url(#b) froze every wobble on the
 	// phone. Wobbles animate the noise inside one filter instead (BaseLayout).
 	it('no animation swaps between SVG filters, and the boil and warble filters animate themselves', () => {
-		const css = readdirSync(resolve(dist, '_astro'))
-			.filter((file) => file.endsWith('.css'))
-			.map((file) => readDist(`_astro/${file}`))
-			.join('\n');
+		const css = siteCss();
 		const keyframes = [
 			...css.matchAll(/@keyframes\s*([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/g),
 		];
@@ -1312,10 +1322,7 @@ describe('performance guards', () => {
 	// The minifier folded `animation` plus `animation-timeline` into one shorthand with the
 	// timeline inside, which browsers drop, so the homepage line never drew as you scrolled
 	it("the homepage line's scroll-driven draw survives minifying", () => {
-		const css = readdirSync(resolve(dist, '_astro'))
-			.filter((file) => file.endsWith('.css'))
-			.map((file) => readDist(`_astro/${file}`))
-			.join('\n');
+		const css = siteCss();
 		const rule = css.match(/\.margin-thread path\{([^}]*)\}/)?.[1];
 		expect(rule).toContain('animation-timeline:scroll(root)');
 		expect(rule).not.toMatch(/animation:[^;]*scroll\(/);

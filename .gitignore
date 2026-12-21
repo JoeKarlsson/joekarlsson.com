@@ -66,3 +66,6 @@ src/pages/resume-fiveonefour-pdf.astro
 
 # Original photos/footage for media work (kept local, never committed)
 media-sources/
+
+# scripts/measure-wait.mjs results
+measure-wait-*.json

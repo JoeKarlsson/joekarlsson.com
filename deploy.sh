@@ -333,8 +333,9 @@ if [[ "$VERIFIED" -ne 1 ]]; then
     exit 1
 fi
 
-# Spot-check representative routes so a broken render is not reported as success
-FINGERPRINT=$(grep -oE '/_astro/[A-Za-z0-9_.-]+\.css' dist/index.html | head -1)
+# Spot-check representative routes so a broken render is not reported as success, plus a
+# hashed asset the homepage loads (its stylesheet ships inline, astro.config.mjs)
+FINGERPRINT=$(grep -oE '/_astro/[A-Za-z0-9_./-]+\.(js|css|woff2)' dist/index.html | head -1)
 FAILED=0
 for path in "/" "/blog/" "/about/" "/rss.xml" ${FINGERPRINT:+"$FINGERPRINT"}; do
     CODE=$(curl -sL --max-time 20 -o /dev/null -w "%{http_code}" "$SITE_URL$path" || true) # curl prints 000 when it can't connect, reported below

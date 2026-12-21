@@ -107,9 +107,13 @@ const reservedFromAiTraining = ['/art/', '/reviews/'].some((prefix) =>
 	Astro.url.pathname.startsWith(prefix),
 );
 
+// A link is rendered ahead from a 200 ms hover (moderate), so the click shows a finished
+// page. At press (conservative) the render started ~100 ms before the click landed and
+// the visitor waited on it anyway (performance review, 2026-12-21). Chrome keeps the two
+// newest moderate prerenders and holds back cross-origin iframes until a page is shown.
 const SPECULATION_RULES = {
 	prefetch: [{ where: SPECULATION_TARGETS, eagerness: 'moderate' }],
-	prerender: [{ where: SPECULATION_TARGETS, eagerness: 'conservative' }],
+	prerender: [{ where: SPECULATION_TARGETS, eagerness: 'moderate' }],
 };
 ---
 

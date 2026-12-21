@@ -35,7 +35,7 @@ const { id, title, poster, loop, hoverLoop, vertical } = Astro.props;
 		<video
 			tabindex="-1"
 			src={loop ?? hoverLoop}
-			poster={poster}
+			data-poster={poster}
 			data-halftone="flat"
 			data-autoplay-in-view={loop ? '' : undefined}
 			data-hover-play={hoverLoop ? '' : undefined}
