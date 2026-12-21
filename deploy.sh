@@ -61,9 +61,11 @@ LOCK_DIR="$(git rev-parse --path-format=absolute --git-common-dir)/deploy.lock"
 # one. Deploying it again would only redo the work, and an older commit would undo theirs.
 # FORCE_DEPLOY=1 deploys anyway, for a fresh now-feed with nothing new to ship. Checked
 # before building, so a deploy with nothing to ship skips the build, and again under the lock.
+LIVE_COMMIT=""
 exit_if_already_live() {
     local live fetch_status=0
     live=$(curl -sf --max-time 20 "$SITE_URL/deployed-commit.txt?deploy=$(date +%s)" | tr -dc '0-9a-f') || fetch_status=$?
+    LIVE_COMMIT=$live
     # Deploying is how a down site gets fixed, so an unreadable live commit doesn't stop it
     if [[ "$fetch_status" -ne 0 ]]; then
         echo "WARNING: couldn't read $SITE_URL/deployed-commit.txt (curl exit $fetch_status), so the already-live check is skipped." >&2
@@ -117,6 +119,23 @@ for entry in "$MAIN_DIR"/node_modules/* "$MAIN_DIR"/node_modules/.bin "$MAIN_DIR
 done
 if [[ -f "$MAIN_DIR/.env" ]]; then cp "$MAIN_DIR/.env" "$BUILD_DIR/.env"; fi
 
+# How much this deploy tests depends on what changed since the live commit (scripts/change-kind.mjs,
+# DECISIONS.md 2026-12-21): tooling ships nothing, content checks its own build and ships without
+# waiting for CI's browser tests, code waits for the full CI run. Read from the build copy, so it
+# sees the commit being shipped. An unreadable live commit, or one not behind this one, means code.
+# FULL_CI=1 always takes the full run; FORCE_DEPLOY=1 always ships.
+DEPLOY_KIND=code
+if [[ "${FULL_CI:-}" != "1" && -n "$LIVE_COMMIT" ]] && git cat-file -e "$LIVE_COMMIT^{commit}" 2>/dev/null &&
+    git merge-base --is-ancestor "$LIVE_COMMIT" "$TARGET"; then
+    DEPLOY_KIND=$(node "$BUILD_DIR/scripts/change-kind.mjs" "$LIVE_COMMIT" "$TARGET")
+fi
+echo "Change since live ${LIVE_COMMIT:0:8}: $DEPLOY_KIND"
+if [[ "$DEPLOY_KIND" == "tooling" && "${FORCE_DEPLOY:-}" != "1" ]]; then
+    echo "Nothing the site is built from changed since ${LIVE_COMMIT:0:8}, so there is nothing to deploy (FORCE_DEPLOY=1 to deploy anyway)."
+    echo "CI still checks the change: bash scripts/wait-for-ci.sh $TARGET"
+    exit 0
+fi
+
 # The build runs while CI does: both take about three and a half minutes, and one after
 # the other they were most of a deploy. Nothing ships until CI passes and the build checks out.
 build_copy() {
@@ -150,14 +169,17 @@ set -m
 build_copy >"$BUILD_LOG" 2>&1 &
 BUILD_PID=$!
 set +m
-start_phase "CI wait (the build runs alongside)" 480
-
-# A red CI stops the deploy (scripts/wait-for-ci.sh). SKIP_CI=1 ships without waiting,
+# A red CI stops a code deploy (scripts/wait-for-ci.sh). SKIP_CI=1 ships without waiting,
 # for when GitHub's runners are down. The lock comes after: holding it through the CI wait
 # made every other session's deploy fail for ten minutes at a time (2026-11-14).
-if [[ "${SKIP_CI:-}" == "1" ]]; then
+if [[ "$DEPLOY_KIND" == "content" ]]; then
+    start_phase "build (content change, so no CI wait)" 180
+    echo "Content-only change: the build is checked here and ships without waiting for CI"
+elif [[ "${SKIP_CI:-}" == "1" ]]; then
+    start_phase "build (SKIP_CI=1)" 180
     echo "SKIP_CI=1: deploying without waiting for GitHub CI"
 else
+    start_phase "CI wait (the build runs alongside)" 480
     bash "$SCRIPT_DIR/scripts/wait-for-ci.sh" "$TARGET"
 fi
 
@@ -170,7 +192,15 @@ fi
 BUILD_PID=""
 grep -E '^(Refreshing|Building|Validating|SKIP_NOW_REFRESH)|page\(s\) built in' "$BUILD_LOG" || true
 
-add_phase "build (during the CI wait)" "$(sed -n 's/^Build copy ready in \([0-9]*\)s$/\1/p' "$BUILD_LOG")" 300
+if [[ "$DEPLOY_KIND" == "content" ]]; then
+    # What CI's built-site jobs would catch in a content change, on the build about to ship: the
+    # unit tests that read dist/ (missing images, sitemap, embeds, budgets), dead internal links and
+    # broken feeds. Image budgets ran in the build. E2E, Pa11y and Script Policy run in CI after.
+    start_phase "content checks" 60
+    (cd "$BUILD_DIR" && npm run --silent test:unit:dist && npm run --silent test:links && npm run --silent test:feeds)
+elif [[ "${SKIP_CI:-}" != "1" ]]; then
+    add_phase "build (during the CI wait)" "$(sed -n 's/^Build copy ready in \([0-9]*\)s$/\1/p' "$BUILD_LOG")" 300
+fi
 
 # One deploy at a time; a second one waits its turn (scripts/deploy-lock.sh)
 start_phase "waiting for another deploy" 0
@@ -368,6 +398,15 @@ start_phase "IndexNow" 30
 node scripts/indexnow.mjs dist "$LIVE_MANIFEST"
 
 echo "Done! Site available at $SITE_URL"
+if [[ "$DEPLOY_KIND" == "content" ]]; then
+    # Nothing waited for CI's browser tests, so a watcher does, after this deploy exits, and a red
+    # run puts up a notification on this Mac. Its log stays in ~/.cache until the next one.
+    CI_WATCH_LOG="$HOME/.cache/joekarlsson-ci-watch-${TARGET:0:8}.log"
+    nohup bash -c 'bash "$1" "$2" || osascript -e "display notification \"CI failed on ${2:0:8} after a content deploy: gh run list --workflow CI\" with title \"joekarlsson.com\""' \
+        _ "$SCRIPT_DIR/scripts/wait-for-ci.sh" "$TARGET" >"$CI_WATCH_LOG" 2>&1 &
+    disown
+    echo "CI is still running on ${TARGET:0:8}; a red run puts up a notification (log: $CI_WATCH_LOG)"
+fi
 print_phases
 DEPLOY_PHASES_PRINTED=1
 report_deploy_speed "${TARGET:0:8}"
