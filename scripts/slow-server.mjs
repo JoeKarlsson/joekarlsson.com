@@ -35,8 +35,12 @@ const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '
 const brCache = new Map();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const root = path.resolve(dist);
+
 function resolveFile(urlPath) {
-	let p = path.join(dist, decodeURIComponent(urlPath.split('?')[0]));
+	let p = path.resolve(root, '.' + decodeURIComponent(urlPath.split('?')[0]));
+	// A ../ path would read files outside the site
+	if (p !== root && !p.startsWith(root + path.sep)) return null;
 	if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, 'index.html');
 	if (!fs.existsSync(p) && fs.existsSync(p + '.html')) p += '.html';
 	return fs.existsSync(p) ? p : null;
@@ -73,4 +77,4 @@ http
 		}
 		res.end();
 	})
-	.listen(Number(port), () => console.log(`slow server on ${port} rtt=${RTT}ms`));
+	.listen(Number(port), '127.0.0.1', () => console.log(`slow server on ${port} rtt=${RTT}ms`));

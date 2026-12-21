@@ -108,11 +108,13 @@ async function click(from, pattern) {
 		await sleep(Number(process.env.HOVER ?? 300)); // hover before the press
 		const pressAt = Date.now();
 		await link.click({ delay: 80 });
-		for (let i = 0; i < 2400; i++) {
-			const ok = await page.evaluate((href) => location.pathname === href, href).catch(() => false);
-			if (ok) break;
-			await sleep(25);
+		let arrived = false;
+		// The page's session closes while a prerendered page swaps in, so a failed check retries
+		for (let i = 0; i < 2400 && !arrived; i++) {
+			arrived = await page.evaluate((href) => location.pathname === href, href).catch(() => false);
+			if (!arrived) await sleep(25);
 		}
+		if (!arrived) throw new Error(`clicking ${href} on ${from} never reached it`);
 		const r = await page.evaluate(LCP);
 		return {
 			href,
