@@ -12,7 +12,8 @@ const BUILD_JOB = 'Build';
 // WAIT_FOR_DIST_POLL_MS lets tests/wait-for-dist.test.ts poll fast
 const POLL_MS = Number(process.env.WAIT_FOR_DIST_POLL_MS ?? 5_000);
 const DEADLINE_MS = 10 * 60_000;
-const run = `${GITHUB_API_URL ?? 'https://api.github.com'}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}`;
+const actions = `${GITHUB_API_URL ?? 'https://api.github.com'}/repos/${GITHUB_REPOSITORY}/actions`;
+const run = `${actions}/runs/${GITHUB_RUN_ID}`;
 
 async function getJson(url) {
 	const response = await fetch(url, {
@@ -23,14 +24,31 @@ async function getJson(url) {
 	return response.json();
 }
 
+// GitHub lists an artifact a second or two before it can serve it: run 50937474125's Pa11y job
+// asked for dist 2 seconds after the upload and got "No artifacts found for ID"
+async function canDownload(artifact) {
+	const response = await fetch(`${actions}/artifacts/${artifact.id}/zip`, {
+		headers: { authorization: `Bearer ${GITHUB_TOKEN}` },
+		redirect: 'manual',
+		signal: AbortSignal.timeout(15_000),
+	});
+	if (response.status === 302) return true;
+	if (response.status === 404) return false;
+	throw new Error(`${ARTIFACT} download link: HTTP ${response.status}`);
+}
+
 const started = Date.now();
 let apiFailures = 0;
 while (Date.now() - started < DEADLINE_MS) {
 	try {
 		const { artifacts } = await getJson(`${run}/artifacts?name=${ARTIFACT}`);
-		if (artifacts.some((artifact) => !artifact.expired)) {
-			console.log(`${ARTIFACT} is ready after ${Math.round((Date.now() - started) / 1000)}s`);
-			process.exit(0);
+		const dist = artifacts.find((artifact) => !artifact.expired);
+		if (dist) {
+			if (await canDownload(dist)) {
+				console.log(`${ARTIFACT} is ready after ${Math.round((Date.now() - started) / 1000)}s`);
+				process.exit(0);
+			}
+			console.log(`${ARTIFACT} is listed but can't be downloaded yet`);
 		}
 		const { jobs } = await getJson(`${run}/jobs?per_page=100`);
 		const build = jobs.find((job) => job.name === BUILD_JOB);

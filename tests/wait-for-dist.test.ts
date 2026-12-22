@@ -5,12 +5,27 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 // A stand-in for GitHub's API: each poll of the artifacts and jobs endpoints gets the next
 // answer from its list (the last one repeats), so a test can play out a Build in progress.
-function fakeGitHub({ artifacts, buildJobs }: { artifacts: unknown[][]; buildJobs: unknown[] }) {
+// `downloads` are the status codes for the artifact's download link.
+function fakeGitHub({
+	artifacts,
+	buildJobs,
+	downloads = [302],
+}: {
+	artifacts: unknown[][];
+	buildJobs: unknown[];
+	downloads?: number[];
+}) {
+	let downloadPolls = 0;
 	let artifactPolls = 0;
 	let jobPolls = 0;
 	const server = createServer((request, response) => {
 		response.setHeader('content-type', 'application/json');
-		if (request.url?.includes('/artifacts')) {
+		if (request.url?.endsWith('/actions/artifacts/7/zip')) {
+			response.statusCode = downloads[Math.min(downloadPolls++, downloads.length - 1)];
+			if (response.statusCode === 302)
+				response.setHeader('location', 'http://127.0.0.1:1/dist.zip');
+			response.end();
+		} else if (request.url?.includes('/artifacts')) {
 			const answer = artifacts[Math.min(artifactPolls++, artifacts.length - 1)];
 			response.end(JSON.stringify({ artifacts: answer }));
 		} else if (request.url?.includes('/jobs')) {
@@ -56,11 +71,23 @@ const building = { name: 'Build', status: 'in_progress', conclusion: null };
 describe('wait-for-dist.mjs', () => {
 	it('waits while Build runs, then succeeds once dist is uploaded', async () => {
 		const api = await fakeGitHub({
-			artifacts: [[], [], [{ name: 'dist', expired: false }]],
+			artifacts: [[], [], [{ id: 7, name: 'dist', expired: false }]],
 			buildJobs: [building],
 		});
 		const result = await waitForDist(api);
 		expect(result.status).toBe(0);
+		expect(result.output).toContain('dist is ready');
+	});
+
+	it("keeps waiting while dist is listed but can't be downloaded yet", async () => {
+		const api = await fakeGitHub({
+			artifacts: [[{ id: 7, name: 'dist', expired: false }]],
+			buildJobs: [building],
+			downloads: [404, 404, 302],
+		});
+		const result = await waitForDist(api);
+		expect(result.status).toBe(0);
+		expect(result.output.match(/can't be downloaded yet/g)).toHaveLength(2);
 		expect(result.output).toContain('dist is ready');
 	});
 
