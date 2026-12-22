@@ -8,6 +8,22 @@
 		"rewatch": true
 	},
 	{
+		"title": "Clayface",
+		"year": 2026,
+		"watched": "2026-12-19",
+		"logged": "2026-12-22",
+		"rating": 3,
+		"rewatch": false
+	},
+	{
+		"title": "La Bola Negra",
+		"year": 2026,
+		"watched": "2026-12-19",
+		"logged": "2026-12-21",
+		"rating": 4,
+		"rewatch": false
+	},
+	{
 		"title": "Moomins and the Winter Wonderland",
 		"year": 2017,
 		"watched": "2026-12-18",
