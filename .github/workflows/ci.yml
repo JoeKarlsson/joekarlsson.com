@@ -202,6 +202,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
+          github-token: ${{ github.token }}
           name: dist
           path: dist/
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
@@ -243,6 +244,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
+          github-token: ${{ github.token }}
           name: dist
           path: dist/
       - run: chmod +x scripts/validate-feeds.sh && bash scripts/validate-feeds.sh
@@ -281,6 +283,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
+          github-token: ${{ github.token }}
           name: dist
           path: dist/
       # Previously this backgrounded serve in one step and ran pa11y in
@@ -356,12 +359,14 @@ jobs:
         timeout-minutes: 2
         continue-on-error: true
         with:
+          github-token: ${{ github.token }}
           name: dist
           path: dist/
       - if: steps.download-dist.outcome == 'failure'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         timeout-minutes: 2
         with:
+          github-token: ${{ github.token }}
           name: dist
           path: dist/
       - name: Serve dist and load each page type

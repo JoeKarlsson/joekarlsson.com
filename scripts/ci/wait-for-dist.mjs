@@ -24,8 +24,10 @@ async function getJson(url) {
 	return response.json();
 }
 
-// GitHub lists an artifact a second or two before it can serve it: run 50937474125's Pa11y job
-// asked for dist 2 seconds after the upload and got "No artifacts found for ID"
+// GitHub can list an artifact moments before it can serve it: run 50937474125's Pa11y job asked for
+// dist 2 seconds after the upload and got "No artifacts found for ID". The download steps in ci.yml
+// pass github-token so they use this same endpoint; without it they ask GitHub's internal artifact
+// service, which this check says nothing about
 async function canDownload(artifact) {
 	const response = await fetch(`${actions}/artifacts/${artifact.id}/zip`, {
 		headers: { authorization: `Bearer ${GITHUB_TOKEN}` },
