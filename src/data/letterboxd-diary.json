@@ -1,11 +1,59 @@
 [
 	{
+		"title": "Ernest Saves Christmas",
+		"year": 1988,
+		"watched": "2026-12-21",
+		"logged": "2026-12-22",
+		"rating": 2.5,
+		"rewatch": false
+	},
+	{
 		"title": "Grumpy Old Men",
 		"year": 1993,
 		"watched": "2026-12-21",
 		"logged": "2026-12-21",
 		"rating": 4,
 		"rewatch": true
+	},
+	{
+		"title": "Little Women",
+		"year": 2019,
+		"watched": "2026-12-21",
+		"logged": "2026-12-22",
+		"rating": 4,
+		"rewatch": true
+	},
+	{
+		"title": "Mole's Christmas",
+		"year": 1994,
+		"watched": "2026-12-21",
+		"logged": "2026-12-22",
+		"rating": 3.5,
+		"rewatch": false
+	},
+	{
+		"title": "Ray Gunn",
+		"year": 2026,
+		"watched": "2026-12-21",
+		"logged": "2026-12-22",
+		"rating": 3,
+		"rewatch": false
+	},
+	{
+		"title": "The Polar Express",
+		"year": 2004,
+		"watched": "2026-12-21",
+		"logged": "2026-12-22",
+		"rating": 2,
+		"rewatch": false
+	},
+	{
+		"title": "The World of Peter Rabbit and Friends: The Tailor of Gloucester",
+		"year": 1993,
+		"watched": "2026-12-21",
+		"logged": "2026-12-22",
+		"rating": 3.5,
+		"rewatch": false
 	},
 	{
 		"title": "Clayface",
