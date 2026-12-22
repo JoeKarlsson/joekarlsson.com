@@ -37,11 +37,11 @@ heroAlt: 'A still from La Bola Negra (2026)'
 
 This film is a call to keep making art, even with fascists at your front door.
 
-Last winter they were at mine. I live in Saint Paul, Minnesota and I make [political art](/art/crop-art/beware-of-riot-dog/), and during [Operation Metro Surge](https://www.ksat.com/news/politics/2026/02/12/a-timeline-of-the-trump-administrations-immigration-crackdown-in-minnesota/), while the federal government was occupying the Twin Cities and kidnapping my neighbors, I got pretty disillusioned about how far art could actually go. Fascists don't care about my stupid art.
+Last winter they were at mine. I live in Saint Paul, Minnesota and I make [political art](/art/crop-art/), and during [Operation Metro Surge](https://www.ksat.com/news/politics/2026/02/12/a-timeline-of-the-trump-administrations-immigration-crackdown-in-minnesota/), while the federal government was occupying the Twin Cities and kidnapping my neighbors, I got pretty disillusioned about how far art could actually go. Fascists don't care about my stupid art.
 
 ![A crop art mosaic made of seeds: a black dog in a red bandana lunging forward under the words Cave Canem Tumultum.](/images/art/crop-art/beware-of-riot-dog/piece-matched.webp)
 
-_My stupid art: Beware of Riot Dog, made of seeds._
+_My stupid art: [Beware of Riot Dog](/art/crop-art/beware-of-riot-dog/), made of seeds._
 
 So I took serious steps to be more practical with my resistance, and even after we staved the fascists off (briefly), it was hard to go back. It wasn't until the summer, when I was making art again, that I started to see the power in it again.
 
