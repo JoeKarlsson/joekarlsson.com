@@ -47,9 +47,9 @@ So I took serious steps to be more practical with my resistance, and even after 
 
 La bola negra is about a play. Federico García Lorca was writing it when fascists killed him in 1936. It's about a young man rejected from a social club for being gay, and in the film Lorca says he's writing it to help young gay men.
 
-<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/reviews/la-bola-negra/help-people-like-us-poster.webp" width="1280" height="720" src="/images/reviews/la-bola-negra/help-people-like-us.mp4" aria-label="In black and white, across a cafe table, Lorca asks Rafael to protect the play if anything happens to him, because he thinks it can help people like them, but younger. Rafael asks how. So they don't end up like me and you, Lorca says."></video>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-spoiler data-poster="/images/reviews/la-bola-negra/help-people-like-us-poster.webp" width="1280" height="720" src="/images/reviews/la-bola-negra/help-people-like-us.mp4" aria-label="In black and white, across a cafe table, Lorca asks Rafael to protect the play if anything happens to him, because he thinks it can help people like them, but younger. Rafael asks how. So they don't end up like me and you, Lorca says."></video>
 
-_Lorca tells Rafael who the play is for._
+_||Lorca tells Rafael who the play is for.||_
 
 In real life, only [four pages of it survive](<https://en.wikipedia.org/wiki/The_Black_Ball_(film)>). The film imagines there was more, and finding it is what ties all these gay men together through time.
 
