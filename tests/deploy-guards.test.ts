@@ -237,7 +237,7 @@ describe('deploy.sh CI watcher after a content deploy', () => {
 			for (const dir of ['build', 'main', 'scripts', '.cache', 'bin']) mkdirSync(join(root, dir));
 			writeFileSync(
 				join(root, 'scripts/wait-for-ci.sh'),
-				'sleep 0.3\ngit init -q . && echo ok >"$HOME/result"\n',
+				'sleep 0.3\n/bin/pwd && echo ok >"$HOME/result"\n',
 			);
 			writeFileSync(join(root, 'bin/osascript'), '#!/bin/bash\necho notified >"$HOME/result"\n', {
 				mode: 0o755,
