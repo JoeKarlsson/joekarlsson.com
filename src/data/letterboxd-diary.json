@@ -1,5 +1,13 @@
 [
 	{
+		"title": "Carol",
+		"year": 2015,
+		"watched": "2026-12-22",
+		"logged": "2026-12-23",
+		"rating": 4,
+		"rewatch": false
+	},
+	{
 		"title": "The Thin Man",
 		"year": 1934,
 		"watched": "2026-12-22",
