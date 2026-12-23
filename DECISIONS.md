@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-23: Nudity is fine in a review's pictures (Don't Open Till Christmas). Joe: "we can have nudity on my site. That's fine". **Scope:** the site's review pages; not Plex or social posts.
 - 2026-12-21: A review picture that shows how cinematic a scene feels is a clip, not a still (La Bola Negra's fireworks). Joe: "That screen grab you took is terrible"; you "need motion to kind of show how cinematic that scene feels". **Scope:** a picture backing how a film looks or moves; stills stay fine for a face, a page or an object.
 - 2026-12-21: A review's frames come from Joe's own copy of the film, not its trailers, and each one shows what its paragraph argues (La Bola Negra's voting balls are out). Joe: "if we have a copy of the film... we don't need to use a teaser trailer"; "How does that support my argument at all?" **Scope:** films in his library; a film still only in theaters uses its trailers.
 - 2026-12-21: A post's header still is a sized picture under its clip instead of the clip's poster, and phones take its 800w copy (the homelab server guide's still drops from 35 KB to 23 KB); a 3x phone's extra detail doesn't show under the pink. Joe: "We can try doing a smaller header photo for phones. I'm fine with that".
