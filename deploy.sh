@@ -403,8 +403,9 @@ if [[ "$DEPLOY_KIND" == "content" ]]; then
     # run puts up a notification on this Mac. Its log stays in ~/.cache until the next one.
     rm -f "$HOME"/.cache/joekarlsson-ci-watch-*.log
     CI_WATCH_LOG="$HOME/.cache/joekarlsson-ci-watch-${TARGET:0:8}.log"
-    nohup bash -c 'bash "$1" "$2" || osascript -e "display notification \"CI failed on ${2:0:8} after a content deploy: gh run list --workflow CI\" with title \"joekarlsson.com\""' \
-        _ "$SCRIPT_DIR/scripts/wait-for-ci.sh" "$TARGET" >"$CI_WATCH_LOG" 2>&1 &
+    # From the main checkout: this deploy deletes its build copy on exit, and gh can't run in a deleted folder
+    nohup bash -c 'cd "$3" && bash "$1" "$2" || osascript -e "display notification \"CI failed on ${2:0:8} after a content deploy: gh run list --workflow CI\" with title \"joekarlsson.com\""' \
+        _ "$SCRIPT_DIR/scripts/wait-for-ci.sh" "$TARGET" "$MAIN_DIR" >"$CI_WATCH_LOG" 2>&1 &
     disown
     echo "CI is still running on ${TARGET:0:8}; a red run puts up a notification (log: $CI_WATCH_LOG)"
 fi

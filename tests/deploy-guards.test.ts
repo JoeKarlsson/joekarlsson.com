@@ -223,6 +223,46 @@ describe('deploy.sh lock', () => {
 	});
 });
 
+describe('deploy.sh CI watcher after a content deploy', () => {
+	// The deploy deletes its build copy on exit, and from there every gh call in the watcher failed:
+	// it never saw CI and put up a false "CI failed" each time (2026-12-23)
+	it('keeps working once the build copy is deleted', () => {
+		const block =
+			/^if \[\[ "\$DEPLOY_KIND" == "content" \]\]; then\n {4}# Nothing waited[\s\S]*?^fi$/m.exec(
+				deploy,
+			)?.[0];
+		expect(block).toBeDefined();
+		const root = mkdtempSync(join(tmpdir(), 'ci-watch-'));
+		try {
+			for (const dir of ['build', 'main', 'scripts', '.cache', 'bin']) mkdirSync(join(root, dir));
+			writeFileSync(
+				join(root, 'scripts/wait-for-ci.sh'),
+				'sleep 0.3\ngit init -q . && echo ok >"$HOME/result"\n',
+			);
+			writeFileSync(join(root, 'bin/osascript'), '#!/bin/bash\necho notified >"$HOME/result"\n', {
+				mode: 0o755,
+			});
+			const script = `cd "$HOME/build"\n${block}\ncd "$HOME" && rm -rf "$HOME/build"
+for _ in $(seq 1 50); do [[ -s "$HOME/result" ]] && break; sleep 0.1; done\ncat "$HOME/result"`;
+			const run = spawnSync('bash', ['-c', script], {
+				encoding: 'utf8',
+				env: {
+					...process.env,
+					HOME: root,
+					PATH: `${root}/bin:${process.env.PATH}`,
+					DEPLOY_KIND: 'content',
+					TARGET: 'abcdef1234567890',
+					SCRIPT_DIR: root,
+					MAIN_DIR: join(root, 'main'),
+				},
+			});
+			expect(run.stdout.trim().split('\n').at(-1)).toBe('ok');
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+});
+
 describe('.gitignore', () => {
 	it('ignores every .env variant and key files', () => {
 		const ignored = (file: string) => {
