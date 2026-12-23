@@ -308,16 +308,7 @@ jobs:
             sleep 1
           done
 
-          # Four pa11y-ci processes, each with its own browser: about 30s instead of 90s.
-          # Its own concurrency setting shares one browser and fails half the pages with
-          # "Target.closeTarget" errors.
-          node -e "const c=require('./.pa11yci.json');for(let i=0;i<4;i++)require('fs').writeFileSync('/tmp/pa11y-'+i+'.json',JSON.stringify({...c,urls:c.urls.filter((_,j)=>j%4===i)}))"
-          pids=()
-          for i in 0 1 2 3; do npx pa11y-ci --config /tmp/pa11y-$i.json > /tmp/pa11y-$i.log 2>&1 & pids+=($!); done
-          status=0
-          for pid in "${pids[@]}"; do wait "$pid" || status=1; done
-          cat /tmp/pa11y-*.log
-          exit $status
+          npm run test:a11y
 
   # e2e runs on the dev server, which sends no script policy, so this loads the built site
   # the way visitors get it and fails on anything its script CSP or Trusted Types blocks

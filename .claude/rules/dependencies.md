@@ -25,10 +25,12 @@ paths:
 Don't try to force-fix these:
 
 - `esbuild` CVE - Windows-only dev server issue, needs Astro v8+.
-- `brace-expansion` GHSA-mh99-v99m-4gvg (dev-only, via `pa11y-ci` and `serve` through `minimatch@3`). Overriding to `^5` silently breaks brace patterns: v5's CJS entry exports an object, so minimatch 3 throws `expand is not a function`. `npm test` never exercises pa11y-ci or serve, so it won't catch the break.
+- `brace-expansion` GHSA-mh99-v99m-4gvg (dev-only, via `serve` through `minimatch@3`). Overriding to `^5` silently breaks brace patterns: v5's CJS entry exports an object, so minimatch 3 throws `expand is not a function`. `npm test` never exercises serve, so it won't catch the break.
 - `typescript` 7 - blocked by `@astrojs/check`, which peers on `^5 || ^6`, so `typescript` stays pinned at `^6`.
 
 Two overrides patch dev-only DoS advisories ahead of their parents (2026-11-07): `minimatch@^10` > `^11.0.5` for eslint and typescript-eslint (they only use `new Minimatch`, `.match()` and `.pattern`, which 11 kept; eslint linted the same files with the same results), and `re2js` > `^2.9.1` for markdownlint, which pins 2.8.6 until markdownlint-cli2 takes markdownlint 0.42.1. Drop each once the parent's own range includes the fix.
+
+The accessibility check calls `pa11y` through `scripts/ci/pa11y.mjs`, not `pa11y-ci` (removed 2026-12-23): that wrapper pins cheerio, whose parse5 7 and domutils 3 have open advisories and no fix it accepts.
 
 Prefer `overrides` in `package.json` over `npm audit fix` when audit fix would downgrade a package (it once tried to take `@lhci/cli` from 0.15 to 0.6).
 
