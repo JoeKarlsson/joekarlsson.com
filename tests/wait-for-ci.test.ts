@@ -81,4 +81,10 @@ describe('wait-for-ci.sh', () => {
 		expect(result.reruns).toBe(0);
 		expect(result.status).toBe(1);
 	});
+
+	it('stops on a failed step whose job GitHub never closed', () => {
+		const result = runWaitForCi({ polls: ['Security Audit\tin_progress\t\tRun actions/checkout'] });
+		expect(result.status).toBe(1);
+		expect(result.stderr).toContain('Security Audit (step "Run actions/checkout", job still open)');
+	});
 });

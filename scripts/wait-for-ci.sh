@@ -68,6 +68,9 @@ while ((POLLS < 120)); do
         sleep 10
         continue
     fi
+    # GitHub can leave a job "in progress" for good after one of its steps failed (Security Audit's checkout,
+    # 2026-12-23), so a failed step counts without waiting for its job to close
+    FAILED+=${FAILED:+$'\n'}$(awk -F'\t' -v step="$STALLED_PULL_STEP" '$2 != "completed" && $4 != "" && $4 != step {print "  failed: " $1 " (step \"" $4 "\", job still open)"}' <<< "$BLOCKING")
     if [[ -n "$FAILED" ]]; then
         echo "ERROR: CI failed on $SHORT_SHA, so the deploy stopped. Fix CI, push, and deploy again." >&2
         echo "$FAILED" >&2
