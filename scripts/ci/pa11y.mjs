@@ -1,7 +1,8 @@
-// Checks every page in .pa11yci.json for accessibility problems, four at a time, each in its own
-// browser. Calls pa11y directly: the pa11y-ci wrapper brought in cheerio, and with it parse5 and
-// domutils versions that have open advisories and no fix cheerio accepts, for a sitemap option
-// this site never used.
+// Checks every page in .pa11yci.json for accessibility problems, four at a time. Each page gets its
+// own browser: sharing one failed half the pages with "Target.closeTarget" errors.
+// Calls pa11y directly: the pa11y-ci wrapper brought in cheerio, and with it parse5 and domutils
+// versions that have open advisories and no fix cheerio accepts, for a sitemap option this site
+// never used.
 // Exits 1 on any issue, on a page that can't be checked, or on an empty page list.
 // Usage: node scripts/ci/pa11y.mjs [config.json]
 import { readFileSync } from 'node:fs';

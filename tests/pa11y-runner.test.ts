@@ -1,7 +1,7 @@
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 // CI's accessibility job trusts this script's exit code, so a page with issues, a page that can't
 // load and an empty page list must each fail it
@@ -11,7 +11,9 @@ vi.mock('pa11y', () => ({ default: checkPage }));
 const originalArgument = process.argv[2];
 
 async function runWithPages(urls: string[]) {
-	const config = join(mkdtempSync(join(tmpdir(), 'pa11y-runner-')), 'config.json');
+	const folder = mkdtempSync(join(tmpdir(), 'pa11y-runner-'));
+	onTestFinished(() => rmSync(folder, { recursive: true }));
+	const config = join(folder, 'config.json');
 	writeFileSync(config, JSON.stringify({ defaults: { runners: ['axe'] }, urls }));
 	process.argv[2] = config;
 	vi.resetModules();
