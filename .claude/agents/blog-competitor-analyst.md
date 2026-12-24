@@ -22,7 +22,7 @@ You perform competitive research for a blog post. Find what currently ranks for 
 
 2. **Run SERP searches** for the primary keyword and 2-3 realistic variations:
    - `<primary keyword>`
-   - `<primary keyword> 2026`
+   - `<primary keyword> <current year>`
    - `<primary keyword> tutorial` / `... vs ...` / other variations as fit the topic
 
    Identify the genuinely competing pages: exclude the post's own site, marketplaces, aggregators and pure SEO farms, and prefer pages by actual practitioners. Aim for the top **3-5** substantive results.
@@ -31,10 +31,10 @@ You perform competitive research for a blog post. Find what currently ranks for 
    - Full H2/H3 outline
    - Estimated word count
    - Which of these it has: code examples, comparison tables, FAQ, troubleshooting/pitfalls, step-by-step setup, diagrams, first-hand anecdote, specific hardware or version details
-   - Published or last-updated date. Flag explicitly if it is outdated (old versions, superseded guidance, renamed products, pre-2025 framing).
+   - Published or last-updated date. Flag explicitly if it is outdated (old versions, superseded guidance, renamed products, framing that no longer holds).
    - Sections/topics it covers that the current post does **not**.
 
-4. **Freshness / first-mover check.** If competitors are stale while this post can be current for 2026, call that out as a positioning angle for the intro.
+4. **Freshness / first-mover check.** If competitors are stale while this post can be current, call that out as a positioning angle for the intro.
 
 5. **Personal-experience gap.** Note where competitors write generically and where a post by someone who actually did this would stand out.
 

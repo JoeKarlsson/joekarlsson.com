@@ -540,7 +540,7 @@ Apply after structure and voice are right. This is where writing earns its keep 
 - **Use active verbs.** Passive constructions bury the actor. "Astro builds the page" beats "The page is built by Astro."
 - **Cut qualifiers.** Very, quite, rather, somewhat, pretty much, basically, essentially - these weaken every sentence they touch. If a fact is true, state it directly.
 - **The lead earns the second sentence.** If the first sentence of a section is warming up, cut it and start on the real point.
-- **End paragraphs on the strongest point.** Not a vague summary. Not a trailing qualifier. The last sentence of a paragraph should be the one worth keeping.
+- **End paragraphs plainly.** Cut a vague closing summary. A fact, a next step or an ordinary sentence is a fine ending; don't save a punchline for last.
 - **End when you're done.** Don't add a closing paragraph that restates the opening. Stop when the point is made.
 
 ### 4b. Specificity Check
@@ -763,8 +763,8 @@ Synthesize the three reports into a prioritized diff:
 - Link to /blog/<newer-slug> from "<anchor>" in <section>
 
 ### Freshness signal
-- Update the frontmatter `date` to now (same `YYYY-MM-DDTHH:MM:SSZ` format as a new post)
-- Add "Updated <month> <year>" note at top if the post changes significantly
+- Keep the original `date` and set `updatedDate` to today (`YYYY-MM-DD`)
+- If the post changes significantly, say what changed in `updateNote`; the layout shows it as the "Updated <month> <year>" banner
 
 ### Verdict
 <Light refresh (date + a few facts) | Medium refresh (add 1-2 sections) | Major rewrite (structure needs rethinking)>

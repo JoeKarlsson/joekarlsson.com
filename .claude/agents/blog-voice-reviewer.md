@@ -75,7 +75,7 @@ Two-pass audit: answer "What makes this obviously AI-generated?" and "Which line
 - **Qualifiers to cut:** very, quite, rather, somewhat, pretty much, basically, essentially (flag each)
 - **Passive constructions:** flag any that bury the actor; suggest the active version
 - **Warm-up leads:** first sentence of a section that sets context instead of making a point
-- **Trailing paragraph endings:** paragraphs that end on a qualifier or vague summary instead of the strongest point
+- **Trailing paragraph endings:** paragraphs that end on a vague summary; suggest a cut or a plain ending, never a punchline
 - **Post ends when done:** flag any closing paragraph that restates the intro
 
 ## What to return

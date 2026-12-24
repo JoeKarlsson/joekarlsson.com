@@ -1,6 +1,14 @@
+---
+paths:
+  - 'src/content/blog/**'
+  - 'scripts/work-thumbnail-plan.json'
+  - 'scripts/generate-work-thumbnails.mjs'
+  - 'media-sources/work-thumbnails/**'
+---
+
 # Metaphor photo thumbnails
 
-A new post's thumbnail (its `heroImage`, so also its header and og:image) is a public-domain photo that works as a metaphor for the post, drawn in the site's pink-and-black look by `scripts/generate-work-thumbnails.mjs`. `/blog-new` (Phase 7) and `/import-cdata-posts` (step 7) both use this. The script and plan file say "work" because employer posts came first; they draw any post.
+A post's thumbnail (its `heroImage`, also its og:image) is drawn in the site's pink-and-black look by `scripts/generate-work-thumbnails.mjs`. For `/import-cdata-posts` (step 7) it's a public-domain photo that works as a metaphor for the post: follow every section below. For `/blog-new`, the header is a looping video and the card is a frame of that clip: Phase 7 covers choosing and cutting it, and this file covers only the look, mark and alt text. The script and plan file say "work" because employer posts came first; they draw any post.
 
 ## 1. Pick the metaphor
 

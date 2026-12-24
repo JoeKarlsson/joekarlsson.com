@@ -31,14 +31,14 @@ Spawn all four agents in one message so they run in parallel. Give each the URL,
 
 - `design-critic`: also pass the four screenshot paths.
 - `design-evidence`: also pass a scratchpad directory to run the detector in.
-- `motion-reviewer` (`~/.claude/agents/motion-reviewer.md`, the rules in `~/.claude/knowledge/web-motion.md`): also pass a scratchpad directory, and tell it to measure only this page at 1280 and 390 wide, with motion on, reduced motion and the saved pause, in Chromium and WebKit. The screenshots are stills, so motion bugs never show up in the other two reviews.
+- `motion-reviewer` (`~/.claude/agents/motion-reviewer.md`, the rules in `~/.claude/knowledge/web-motion.md`): also pass a scratchpad directory, and tell it to measure only this page at 1280 and 390 wide, with motion on, reduced motion and the saved pause, in Chromium and WebKit. The screenshots are stills, so motion bugs never show up in the other reviews.
 - `typography-reviewer` (`.claude/agents/typography-reviewer.md`, the rules in `docs/typography-sources.md`): also pass a scratchpad directory and the viewports to measure. It measures line length, leading, heading spacing, tracking, edges and optical alignment, captions, rags and punctuation in Firefox (Joe's browser) and confirms in Chromium and WebKit. For a whole-site type audit, run it alone with "whole site" and it picks one page of each template.
 
 If agents can't be spawned, do the design review yourself first, write it down, and only then run the detector, the motion checks and the typography measurements; start the report with `Single-context review (<reason>)` so Joe knows.
 
 ## 4. Merge them
 
-Don't paste the two reports one after the other. Weave them:
+Don't paste the four reports one after the other. Weave them:
 
 - Where the detector and the reviewer agree, that's the strongest finding; say both caught it.
 - Where the detector found something the reviewer missed, add it to the priority list at its own severity.
