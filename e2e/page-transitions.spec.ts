@@ -57,6 +57,15 @@ test('a section further right in the nav slides in from the right, and Back play
 	await expect.poll(() => typesOnArrival(page)).toEqual(['back']);
 });
 
+test('a page with breadcrumbs, a second nav in a header, still changes pages with the transition', async ({
+	page,
+}) => {
+	await page.goto('/blog/category/homelab/');
+	await page.locator('#main-nav a[href="/work/"]').click();
+	await page.waitForURL('**/work/');
+	await expect.poll(() => typesOnArrival(page)).toEqual(['forward']);
+});
+
 test('a project picture grows into its page header, and shrinks back on Back', async ({ page }) => {
 	await page.goto('/work/');
 	const picture = page.locator('#selected [data-morph]').first();

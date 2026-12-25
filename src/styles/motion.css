@@ -723,12 +723,12 @@
 		types: morph;
 	}
 	/* Page changes only: the lightbox's same-page transition leaves the bar under its backdrop */
-	:active-view-transition-type(forward, back) header nav {
+	:active-view-transition-type(forward, back) #main-nav {
 		view-transition-name: site-nav;
 	}
 	/* Only from the bar: a phone's open menu has no partner on the next page, where the
 	   menu is shut, so its full-width row would hang over the page */
-	:active-view-transition-type(forward, back) header nav:not([data-menu-open]) .nav-pill {
+	:active-view-transition-type(forward, back) #main-nav:not([data-menu-open]) .nav-pill {
 		view-transition-name: nav-pill;
 	}
 	::view-transition-group(nav-pill) {
