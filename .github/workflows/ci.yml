@@ -13,6 +13,22 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  # Dependabot can bump package.json but not a container image, so the image tag comes from package.json
+  playwright-version:
+    name: Playwright version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: read
+        run: |
+          version=$(jq -er '.devDependencies["@playwright/test"]' package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -314,6 +330,7 @@ jobs:
   # the way visitors get it and fails on anything its script CSP or Trusted Types blocks
   script-policy:
     name: Script Policy (built site)
+    needs: playwright-version
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -324,7 +341,7 @@ jobs:
     # Playwright's image has the browsers' system libraries; --with-deps fetched ~170 apt
     # packages a run, and a slow Azure mirror (2026-12-02) took 13 minutes and timed this out
     container:
-      image: mcr.microsoft.com/playwright:v1.66.1-resolute
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-resolute
       options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -541,6 +558,7 @@ jobs:
 
   e2e:
     name: E2E Tests (Playwright)
+    needs: playwright-version
     runs-on: ubuntu-latest
     # Split in three (two left shard 2 at 228s of tests on 2026-12-15): one job's tests took 226-280s, and with an uncached image pull (22s
     # cached, 215s cold on 2026-12-15) it was the run's last job and put the deploy's CI
@@ -555,7 +573,7 @@ jobs:
     # Playwright's image has the browsers' system libraries; --with-deps fetched ~170 apt
     # packages a run, and a slow Azure mirror (2026-12-02) took 13 minutes and timed this out
     container:
-      image: mcr.microsoft.com/playwright:v1.66.1-resolute
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-resolute
       options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
