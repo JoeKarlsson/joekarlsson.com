@@ -22,6 +22,8 @@ letterboxdAverage: 3.46
 slug: 'moomins-and-the-winter-wonderland'
 description: 'This whole movie is Moomins hibernating, getting cozy, staying warm together and fighting off the darkness with their friends.'
 letterboxdUrl: 'https://letterboxd.com/joekarlsson/film/moomins-and-the-winter-wonderland/'
+heroImage: '/images/reviews/moomins-and-the-winter-wonderland/backdrop.webp'
+heroAlt: 'A still from Moomins and the Winter Wonderland (2017)'
 poster: '/images/reviews/moomins-and-the-winter-wonderland/poster.webp'
 ---
 
