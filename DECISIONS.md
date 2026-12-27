@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-27: Review pictures (Jingle All the Way): two in a row never show the same thing or place, and the clip beats the still when both exist. Joe, on a blurry LEGO still above the ball pit clip: "Just pick one. I prefer video." A picture of a location shows the whole place (the Nicollet Island Pavilion from above, not its doors). **Scope:** pictures on review pages; a stack of two different places or films is fine.
 - 2026-12-27: The Snowman and the Snowdog review shows the snowdog turning real as a clip, not a still of him glowing, and carries a clip with sound of the original _Snowman_'s flying sequence. Its night-to-morning loop, blanket dent and kitchen hug stay. Joe: "Some of these should be video"; "Like, why don't we show that?" **Scope:** that review page.
 - 2026-12-23: Nudity is fine in a review's pictures (Don't Open Till Christmas). Joe: "we can have nudity on my site. That's fine". **Scope:** the site's review pages; not Plex or social posts.
 - 2026-12-21: A review picture that shows how cinematic a scene feels is a clip, not a still (La Bola Negra's fireworks). Joe: "That screen grab you took is terrible"; you "need motion to kind of show how cinematic that scene feels". **Scope:** a picture backing how a film looks or moves; stills stay fine for a face, a page or an object.
