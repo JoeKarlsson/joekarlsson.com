@@ -8,6 +8,14 @@
 		"rewatch": false
 	},
 	{
+		"title": "Eyes Wide Shut",
+		"year": 1999,
+		"watched": "2026-12-24",
+		"logged": "2026-12-27",
+		"rating": 4,
+		"rewatch": true
+	},
+	{
 		"title": "Brambly Hedge: Winter Story",
 		"year": 1996,
 		"watched": "2026-12-23",
