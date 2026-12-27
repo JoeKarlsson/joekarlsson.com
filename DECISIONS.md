@@ -4,6 +4,7 @@ Joe's standing verdicts for this site, one per line, dated. Read before any visu
 
 ## Look
 
+- 2026-12-27: The Snowman and the Snowdog review shows the snowdog turning real as a clip, not a still of him glowing, and carries a clip with sound of the original *Snowman*'s flying sequence. Its night-to-morning loop, blanket dent and kitchen hug stay. Joe: "Some of these should be video"; "Like, why don't we show that?" **Scope:** that review page.
 - 2026-12-23: Nudity is fine in a review's pictures (Don't Open Till Christmas). Joe: "we can have nudity on my site. That's fine". **Scope:** the site's review pages; not Plex or social posts.
 - 2026-12-21: A review picture that shows how cinematic a scene feels is a clip, not a still (La Bola Negra's fireworks). Joe: "That screen grab you took is terrible"; you "need motion to kind of show how cinematic that scene feels". **Scope:** a picture backing how a film looks or moves; stills stay fine for a face, a page or an object.
 - 2026-12-21: A review's frames come from Joe's own copy of the film, not its trailers, and each one shows what its paragraph argues (La Bola Negra's voting balls are out). Joe: "if we have a copy of the film... we don't need to use a teaser trailer"; "How does that support my argument at all?" **Scope:** films in his library; a film still only in theaters uses its trailers.
