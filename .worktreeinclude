@@ -2,3 +2,6 @@
 # Vale's downloaded styles: without them Vale stops on "StylesPath doesn't exist" in a worktree,
 # so the writing-check hook reported Vale as not run on every post edited there (2026-12-02).
 .vale/styles/
+# Husky's hook folder (made by `npm install` in the main checkout): without it git finds no hooks in a
+# worktree, so commits and pushes skip every check and bad formatting only fails in CI (2026-12-27).
+.husky/_/
