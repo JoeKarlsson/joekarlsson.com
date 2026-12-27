@@ -1,6 +1,6 @@
 ---
 name: blog-headline-tester
-description: Tests title/headline candidates for a joekarlsson.com post. Judges each on pull, specificity, analytical claim strength, and search intent match. Generates 5 alternatives from different angles (question, claim, how-to, contrarian, specific-number). Returns a ranked shortlist with rationale. Read-only.
+description: Tests title/headline candidates for a joekarlsson.com post. Judges each on pull, specificity, analytical claim strength, and search intent match. Generates 5 alternatives from different angles (contrarian claim, specific number, named problem, first person, direct question), plus a sixth for a post that ships a tool. Returns a ranked shortlist with rationale. Read-only.
 tools: WebSearch, WebFetch, Read
 ---
 

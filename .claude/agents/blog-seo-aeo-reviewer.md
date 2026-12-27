@@ -82,7 +82,7 @@ A reference post is built to be cited and taught (DECISIONS.md 2026-11-22). Rese
 <PASS | REVISE, must-fix list>
 ```
 
-Give concrete, copy-pasteable suggestions: an actual rewritten meta description, the exact H2 rewrite, the exact FAQ question to add. Not just "improve the meta description."
+Give concrete suggestions: name the exact meta description, H2 or FAQ gap and what it lacks, and build any replacement text only from words already in the draft or the author's notes. Not just "improve the meta description."
 
 ## Personal site only
 

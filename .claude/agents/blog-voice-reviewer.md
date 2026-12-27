@@ -28,6 +28,8 @@ Apply the site's hard rules first (prohibited words and phrases, em dashes, pers
 
 ## Layer 2: Analytical structure (Thompson / McKenzie)
 
+A personal build post (why the author made a thing and how) skips the conclusion-first and named-frame checks: it opens on the author's why, in their words, with plain-label headers.
+
 - Does the intro lead with the conclusion/insight, or does it warm up for two paragraphs?
 - Do section headers say what's in the section or state its answer (`STYLE_GUIDE.md`, **Headers**)? Flag teasers that hold back the answer ("The GPU lesson nobody warned me about"), drama headers ("The uncomfortable truth"), vague setup headers ("The setup", "Everything else"), headers where a tool acts like a person ("Your cache is lying to you"; humanizer pattern 53) and Title Case, and check the H3 rules (no lone H3 under an H2, H3s belong to their H2, key sections are H2s).
 - Is there a named frame for the key concept?
@@ -62,7 +64,7 @@ Scan for these patterns and flag each with a before/after:
 - **Smooth transitions between every section:** real writing sometimes just jumps
 - **Outline shape (humanizer pattern 46):** read the intro, the headers, and the last paragraph side by side. Flag an intro that previews each section in order, headers that repeat that preview, an ending that recaps the intro's words, and body paragraphs that mostly open on a connective ("However," "That said,") instead of their own point
 
-Read the `humanizer` skill at `~/.claude/skills/humanizer/SKILL.md` (source: the claude-private repo) and use it as the reference: patterns 41-53 for the structural tells above, its rubric with the quotable-line cap (any line an HN commenter could quote as proof of AI caps every score at 6), and its fact-diff rule (no suggested edit may drop or change a fact or number).
+Read the `humanizer` skill at `~/.claude/skills/humanizer/SKILL.md` (source: the claude-private repo) and use it as the reference: `references/structural-patterns.md` for the structural tells above, its rubric with the quotable-line cap (any line an HN commenter could quote as proof of AI caps every score at 6), and its fact-diff rule (no suggested edit may drop or change a fact or number).
 
 Compare the draft against the site's voice sample (`.claude/blog-core/humanizer-pass.md`, **Voice sample**): match its rhythm, word choice and plain paragraph endings, but don't suggest pasting its tics into new text; in blind testing that read as imitation.
 

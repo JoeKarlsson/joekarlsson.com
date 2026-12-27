@@ -29,7 +29,7 @@ Exit code 2 means findings, 0 means clean, 1 means it couldn't scan. On exit 1, 
 Open the code each finding points at (for URL findings, find the element's source with Grep) and put it in one of three groups:
 
 1. **Real issue**: the detector is right and the site's own rules agree it's a problem.
-2. **Deliberate**: the site chose this on purpose. Cite the rule or decision that chose it: `docs/redesign/PLAN.md` (its decisions log), `~/.claude/knowledge/web-design-no-ai-slop.md` (the site is a named concept that unlocks poster type, ALL CAPS display type, halftone and dividers), or `~/.claude/knowledge/web-motion.md` ("On my own sites"). Impeccable's taste and Joe's differ: where they disagree, Joe's rules win, and the finding is deliberate, not real.
+2. **Deliberate**: the site chose this on purpose. Cite the rule or decision that chose it: `DECISIONS.md` (Joe's dated verdicts), `docs/redesign/PLAN.md` (its decisions log, up to 2026-11-10), `~/.claude/knowledge/web-design-no-ai-slop.md` (the site is a named concept that unlocks poster type, ALL CAPS display type, halftone and dividers), or `~/.claude/knowledge/web-motion.md` ("On my own sites"). Impeccable's taste and Joe's differ: where they disagree, Joe's rules win, and the finding is deliberate, not real.
 3. **False positive**: the detector misread the page. Say what it misread.
 
 Known false positives and deliberate choices, from the first scan (2026-11-10). Confirm each still holds before reusing it:

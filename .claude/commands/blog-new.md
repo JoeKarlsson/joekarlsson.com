@@ -29,7 +29,7 @@ These come from posts Joe sent back. They override defaults elsewhere in this sk
 - **Employer stories stay vague on purpose.** Generic labels ("a docs team at a database company") are fine. Never ask for company, product, team or people names, don't flag the vagueness as an EEAT must-fix, and don't rewrite it as a composite. Get first-hand texture from process details instead. Why: they're real current and past employers, and naming them burns bridges.
 - **Run every phase** for a new post, or a post or project page whose copy changes a lot, even when Joe is iterating fast: the topic and outline gates come before any draft. Reviews run once, in parallel, on the finished draft (Phase 5), and a revision re-checks only what changed. Vale runs as `npm run test:voice` (part of `npm test`). Why: two launch posts skipped the pipeline and shipped headings Joe called "AI-generated slop."
 - **A post that grew out of a project still starts at Phase 1.** A research write-up, a paper or a README headed for the blog goes through this workflow from the topic gate, not as mockups that join the pipeline at the end. Why: a post drafted as scratch mockups got its outline gate, reviewers and humanizer last, and Joe found its problems one at a time over a day of rewrites.
-- **Drafts stay off `main` until the reviews pass.** Any session's `npm run deploy` ships the newest `origin/main`, so a draft pushed early can go live. Build it on a draft branch (a worktree is fine) and push to `main` only after Phase 8. A worktree whose `node_modules` links to the main checkout shares Astro's content cache: build with `npx astro build --force` or it inlines stale figures. Vale's styles are git-ignored, so in a worktree run it with the main checkout's config (`vale --config <main checkout>/.vale.ini <file>`). Before writing a test file, check whether one already exists at that path and add to it: a new test file once overwrote a regression test.
+- **Drafts stay off `main` until the reviews pass.** Any session's `npm run deploy` ships the newest `origin/main`, so a draft pushed early can go live. Build it on a draft branch (a worktree is fine) and push to `main` only after Phase 8. A worktree whose whole `node_modules` folder is a symlink to the main checkout's (CLAUDE.md, Checks: it should be a real folder of per-package links) shares Astro's content cache: build with `npx astro build --force` or it inlines stale figures. Vale's styles are git-ignored, so in a worktree run it with the main checkout's config (`vale --config <main checkout>/.vale.ini <file>`). Before writing a test file, check whether one already exists at that path and add to it: a new test file once overwrote a regression test.
 - **Fix AI tells by cutting or saying it plainly**, never by adding jokes, fragments or feelings.
 - **Every number and chart needs a reader takeaway.** Before keeping a stat or chart about Joe's own setup (rule counts, alert volumes, his before/after progress), write in one line what the reader does differently because of it; no line, cut it. Research numbers that tell the reader why to care stay. Why: Joe has cut charts on this point four times ("It's a meaningless number to anybody").
 - **Open it before asking for approval, at every gate.** Topic pitch, outline, draft, meme pitches, scenes, charts, hero card, final summary: write what Joe is approving to a file and open it on his screen yourself (`code <file>` for text he edits: the pitch, outline and draft; an HTML page opened in the browser for anything visual: scenes, charts, memes, hero cards), then call AskUserQuestion. A chat summary or a question box is not something he can review. Topic and outline go to `<scratchpad>/{slug}-proposal.md` and `<scratchpad>/{slug}-outline.md`. Why: Joe: "How can I approve something you never opened?"
@@ -200,7 +200,7 @@ Launch **Agent: `blog-internal-link-scout`** with the post's title, slug, and pr
 
 Use Part A findings to mark link placements in the outline. Save Part B for after the post ships.
 
-Before presenting the outline for approval, launch **Agent: `blog-positioning-reviewer`** in **OUTLINE mode** with the research brief and proposed outline. Incorporate its findings - making sure headers say what's in the section (not turning every header into a claim), adding the named frame if one is needed, and adjusting the intro so it leads with the conclusion.
+Before presenting the outline for approval, launch **Agent: `blog-positioning-reviewer`** in **OUTLINE mode** with the research brief and proposed outline. Incorporate its findings - making sure headers say what's in the section (not turning every header into a claim), and, except on a personal build post (Phase 3's scope), adding the named frame if one is needed and adjusting the intro so it leads with the conclusion.
 
 Write the full outline (with positioning improvements applied) to `<scratchpad>/{slug}-outline.md`, open it with `code`, build and `open` the visual plan page beside it (`.claude/blog-core/visuals.md`), then use AskUserQuestion:
 
@@ -304,7 +304,7 @@ These are the moves that separate analysis from topic coverage. They apply to wr
 
 > Core craft: adapters of the blog core (`.claude/blog-core.md`) read this section.
 
-AI writing has tells beyond word choice. Older models wrote uniform 15-25 word sentences in uniform paragraphs. Current models overcorrect: fragment stacks, a punchline closing every paragraph, staged reveals, performed honesty. That's what got the homelab post called "whole goddamn thing written by a model" on HN in October 2026, and several of the old rules in this section caused it. Vary length because the thoughts vary, not to create a beat. The `humanizer` skill (`~/.claude/skills/humanizer/SKILL.md` (source: the claude-private repo)), patterns 41-52, is the reference, and STYLE_GUIDE.md **Moves that read as AI even in my voice** has the short list.
+AI writing has tells beyond word choice. Older models wrote uniform 15-25 word sentences in uniform paragraphs. Current models overcorrect: fragment stacks, a punchline closing every paragraph, staged reveals, performed honesty. That's what got the homelab post called "whole goddamn thing written by a model" on HN in October 2026, and several of the old rules in this section caused it. Vary length because the thoughts vary, not to create a beat. The `humanizer` skill (`~/.claude/skills/humanizer/SKILL.md` (source: the claude-private repo)), its `references/structural-patterns.md`, is the reference, and STYLE_GUIDE.md **Moves that read as AI even in my voice** has the short list.
 
 #### Sentence-level rules
 
@@ -569,7 +569,7 @@ Reviews run once, in parallel, on the finished draft, before Joe sees it. Joe sh
 Launch these agents at the same time with the draft file path, and tell each one the post's lane (reference or story, from Phase 1a); a reference post gets their **Reference lane** checks. A reviewer whose area the post doesn't touch doesn't run.
 
 - **`blog-fact-checker`** (always) - every factual claim, version, command, config key and code sample against primary sources, every URL by HTTP check, and claims missing an inline source. Give it the source-researcher's findings from Phase 1c as context, not as a substitute for its own checks.
-- **`blog-voice-reviewer`** - Joe's voice rules (STYLE_GUIDE.md), analytical structure (Thompson/McKenzie: the intro leads with the conclusion, headers are mostly short plain labels with no teasers, opinions stated plainly) and the AI-pattern audit.
+- **`blog-voice-reviewer`** - Joe's voice rules (STYLE_GUIDE.md), analytical structure (Thompson/McKenzie: the intro leads with the conclusion, except on a personal build post; headers are mostly short plain labels with no teasers, opinions stated plainly) and the AI-pattern audit.
 - **`blog-eeat-reviewer`** - originality, first-hand experience, expertise signal, sourcing, trustworthiness. A post that passes fact-check but has zero original insight gets REVISE here.
 - **`blog-seo-aeo-reviewer`** - meta description, title, keyword placement, internal links, FAQ/AEO extractability, and that the closing lands.
 - **`blog-positioning-reviewer`** in **DRAFT mode** - the post delivers its thesis, the stance is consistent, and the words go where the argument needs them.
@@ -673,7 +673,7 @@ Use AskUserQuestion for final approval before committing.
 After final approval:
 
 ```bash
-git add src/content/blog/{slug}.md public/images/blog/{slug}/ cspell-custom.txt
+git add src/content/blog/{slug}.md public/images/blog/{slug}/ scripts/work-thumbnail-plan.json cspell-custom.txt
 git commit -m "feat: Add blog post - {title}"
 ```
 

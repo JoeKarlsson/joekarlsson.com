@@ -45,7 +45,7 @@ Don't paste the four reports one after the other. Weave them:
 - Typography findings go into the same list at their own severity: a misaligned edge, a broken measure or a fake italic or bold is P1; tracking, scale and punctuation are P2-P3. Where the critic and the typography reviewer both flag an edge or spacing, say both caught it.
 - Motion findings go into the same priority list. A reduced-motion or paused-state bug (something still moving, or stuck invisible) is P1; timing and easing fixes are P2-P3. Leave its WebKit fallback notes out unless a fallback is broken.
 - Drop the detector's deliberate items and false positives from the findings. Mention their count in one line, and add any new known items the evidence agent reports to its list in `.claude/agents/design-evidence.md`.
-- Check every finding against `docs/redesign/PLAN.md`'s decisions log before it reaches Joe. A choice he already made isn't a finding unless something about it is broken.
+- Check every finding against `DECISIONS.md` and the older decisions log in `docs/redesign/PLAN.md` before it reaches Joe. A choice he already made isn't a finding unless something about it is broken.
 
 ## 5. Report
 

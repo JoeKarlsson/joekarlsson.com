@@ -305,7 +305,7 @@ curl -s "${PLAUSIBLE_BASE_URL}/api/v2/query" \
 
 ### 5a. Search queries (if Google Search Console integrated)
 
-Check if any search query data is available through Plausible or note that GSC should be checked separately.
+Plausible already pulls Search Console's search terms for joekarlsson.com (see the Search Console note near the top). Use those.
 
 ### 5b. Device breakdown
 

@@ -23,7 +23,7 @@ Inputs: the research brief (competitor coverage + freshness findings), the propo
 
 1. **Whitespace.** Given what every competitor already covers, find the angles, questions, objections, or framings that **none** of them own and that this post credibly could. The test: "Could any writer who read the docs publish this exact section without doing it?" If yes, it is not whitespace. Propose 1-3 ownable angles. Do not manufacture differentiation: if this is a commodity topic with a thin angle, say so.
 
-2. **Analytical frame.** Does the outline lead with a conclusion or insight, or does it announce a topic and cover it generically? Apply the Thompson/McKenzie test:
+2. **Analytical frame.** Does the outline lead with a conclusion or insight, or does it announce a topic and cover it generically? Apply the Thompson/McKenzie test (a personal build post skips the conclusion-first and named-frame checks: it opens on the author's why, in their words):
    - Is there a thesis the reader knows by the end of the intro? Propose it in one sentence, stated plainly enough that someone could disagree.
    - Do section headers say what's in the section, mostly as short plain labels, with a claim that states its answer ("Desktop GPUs don't fit in a 2U server") only where the answer is the point, and no teasers ("The lesson nobody warned me about")? Read only the headers. Do they carry the thesis?
    - Is there a named frame for the key concept?

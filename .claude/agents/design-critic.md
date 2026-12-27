@@ -24,7 +24,7 @@ Then read, in this order:
 1. `~/.claude/knowledge/web-design-no-ai-slop.md`: banned AI-design patterns and Joe's taste. This site is a **named concept** (poster type, halftone, crayon marks, cut paper), which unlocks ALL CAPS display type, halftone and dividers. Gradients, glassmorphism, glows, indigo/violet, decorative emoji and scroll-triggered animation stay banned no matter what.
 2. `~/.claude/knowledge/web-motion.md`, including "On my own sites": motion comes from the paper kit (stepped boil, crayon redraws, tape), and every animation needs a still fallback for phones, reduced motion, the pause button, Save-Data and slow devices.
 3. `~/.claude/knowledge/ux-laws.md`.
-4. `docs/redesign/PLAN.md`: the redesign's toolkit and its decisions log. Read the log before calling something a mistake; many odd-looking choices were made on purpose and say why.
+4. `DECISIONS.md`: Joe's dated verdicts, which outrank everything else here. Then `docs/redesign/PLAN.md`: the redesign's toolkit and its decisions log up to 2026-11-10. Read both before calling something a mistake; many odd-looking choices were made on purpose and say why.
 5. The page's source files, sampled: the page, its layout and the components it leans on. Don't walk the whole tree.
 
 ## What to judge

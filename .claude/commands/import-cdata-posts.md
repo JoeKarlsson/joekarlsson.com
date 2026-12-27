@@ -157,6 +157,6 @@ Commit only your paths (the posts, their image dirs, `scripts/diagrams/<slug>/`,
 
 The animations Joe picked don't hold up the post. Build each through the `explainers` skill's gates 2-4 (or the `diagrams` skill for an animated figure), and ship them in a follow-up commit and deploy.
 
-**Never replace an image in place under a URL that has already been published.** Browsers cache images for about 4 hours, and Cloudflare has kept serving old images on their plain URLs even after a successful purge-everything. When an already-live image changes, give it a new filename and update the frontmatter. Thumbnails already handle this: `npm run thumbnails:work` names each card after a hash of its bytes.
+**Never replace an image in place under a URL that has already been published.** Browsers cache images for 30 days, and Cloudflare has kept serving old images on their plain URLs even after a successful purge-everything. When an already-live image changes, give it a new filename and update the frontmatter. Thumbnails already handle this: `npm run thumbnails:work` names each card after a hash of its bytes.
 
 In the report, list what was imported and skipped, each post's slug decision, what was redrawn and added, the animations Joe picked, and any content problems on CData's side that Joe may want to fix at the source (typos, broken formatting, factual oddities).
