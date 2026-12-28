@@ -32,6 +32,24 @@ describe('terminalCard', () => {
 		);
 		for (const line of plain.split('\n')) expect(line.length).toBeLessThanOrEqual(80);
 	});
+
+	it('wraps every text line to a narrower card, so a phone never breaks one again', () => {
+		const card = terminalCard(
+			{
+				runningContainers: 75,
+				proxmoxNodes: 2,
+				cpuThreads: 160,
+				latestTitle: 'Lidarr and its alternatives: self-hosted music downloaders in 2027',
+				latestUrl: 'https://joekarlsson.com/blog/lidarr/',
+			},
+			34,
+		);
+		const wrapped = stripVTControlCharacters(card)
+			.split('\n')
+			.filter((line) => !line.includes('https://') && !line.includes('get along'));
+		// Two spaces, the 10-character label column, then the text
+		for (const line of wrapped) expect(line.length).toBeLessThanOrEqual(2 + 10 + 34);
+	});
 });
 
 describe('terminalRuns', () => {

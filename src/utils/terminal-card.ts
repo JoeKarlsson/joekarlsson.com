@@ -41,20 +41,25 @@ function row(label: string, lines: string[]): string {
 		.join('\n');
 }
 
-export function terminalCard(data: TerminalCardData): string {
+/** `textWidth` is the longest a wrapped line's text gets, for a card shown narrower than a terminal. */
+export function terminalCard(data: TerminalCardData, textWidth = TEXT_WIDTH): string {
 	const intro = wrapWords(
 		`I build with data and AI agents, run ${data.runningContainers} containers at home, and write about the ones that break.`,
-		TEXT_WIDTH,
+		textWidth,
 	);
 	return [
 		'',
 		`  ${PINK}${BOLD}▌ JOE KARLSSON${RESET}`,
 		...intro.map((line) => `  ${pink('▌')} ${line}`),
 		'',
-		row('latest', [...wrapWords(data.latestTitle, TEXT_WIDTH), pink(data.latestUrl)]),
-		row('homelab', [
-			`${data.runningContainers} containers, ${data.proxmoxNodes} Proxmox nodes, ${data.cpuThreads} threads`,
-		]),
+		row('latest', [...wrapWords(data.latestTitle, textWidth), pink(data.latestUrl)]),
+		row(
+			'homelab',
+			wrapWords(
+				`${data.runningContainers} containers, ${data.proxmoxNodes} Proxmox nodes, ${data.cpuThreads} threads`,
+				textWidth,
+			),
+		),
 		row('letter', [`Works on My Machine  ${pink('https://joekarlsson.com/newsletter/')}`]),
 		'',
 		row('web', ['https://joekarlsson.com']),

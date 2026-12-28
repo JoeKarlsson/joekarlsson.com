@@ -149,13 +149,18 @@ const PODCASTS = [
 	},
 ];
 
-// What `curl -L joekarlsson.com/hi` prints, minus its sign-off line
+// What `curl -L joekarlsson.com/hi` prints, minus its sign-off line, wrapped short enough
+// that a phone never breaks a line again and drops the rest at the left edge
+const TERMINAL_TEXT_WIDTH = 34;
 const terminal = terminalRuns(
-	terminalCard({
-		...nowFeed.homelab,
-		latestTitle: ownPosts[0].data.title,
-		latestUrl: new URL(ownPosts[0].href, 'https://joekarlsson.com').href,
-	}),
+	terminalCard(
+		{
+			...nowFeed.homelab,
+			latestTitle: ownPosts[0].data.title,
+			latestUrl: new URL(ownPosts[0].href, 'https://joekarlsson.com').href,
+		},
+		TERMINAL_TEXT_WIDTH,
+	),
 )
 	// Its sign-off and pink links are too wide for the column; the labels and text stay
 	.filter((line) => !line.some((run) => run.text.includes('get along')))
