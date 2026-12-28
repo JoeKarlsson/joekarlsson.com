@@ -32,9 +32,13 @@ function fakeGitHub({
 				response.setHeader('location', `http://${request.headers.host}/blob/dist.tar`);
 			response.end();
 		} else if (request.url === '/blob/dist.tar') {
-			// A cut-off download first, when a test asks for one
+			// A cut-off download promises the whole file, then drops the connection. Ending a short
+			// response normally would leave the cut for tar to notice, and tars differ on that
 			const tar = distTar();
-			response.end(blobPolls++ < cutOffDownloads ? tar.subarray(0, 700) : tar);
+			response.setHeader('content-length', tar.length);
+			if (blobPolls++ < cutOffDownloads)
+				response.write(tar.subarray(0, 700), () => response.destroy());
+			else response.end(tar);
 		} else if (request.url?.includes('/artifacts')) {
 			const answer = artifacts[Math.min(artifactPolls++, artifacts.length - 1)];
 			response.end(JSON.stringify({ artifacts: answer }));
@@ -127,6 +131,7 @@ describe('wait-for-dist.mjs', () => {
 		});
 		const result = await waitForDist(api);
 		expect(result.status).toBe(0);
+		expect(result.output).toContain('Polling GitHub failed (1 in a row)');
 		expect(unpacked()).toBe(PAGE);
 	});
 
