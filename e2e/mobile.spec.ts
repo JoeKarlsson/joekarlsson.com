@@ -492,9 +492,11 @@ test.describe('Phone layout', () => {
 		});
 		await expect(nav).toHaveAttribute('data-context-on');
 		// The section you're in, not the post's title; a tap opens the section list
-		const section = (await nav.locator('[data-context-title]').textContent())!;
 		const list = page.locator('#section-jump');
-		await expect(list.locator('[aria-current="location"]')).toHaveText(section);
+		const current = list.locator('[aria-current="location"]');
+		await expect(current).toHaveCount(1);
+		const section = (await current.textContent())!.trim();
+		await expect(nav.locator('[data-context-title]')).toHaveText(section);
 		await nav.locator('.reading-context').click();
 		await expect(list).toBeVisible();
 		await page.keyboard.press('Escape');

@@ -1,6 +1,6 @@
 // Which section of an article is being read: the last heading at or above a line under the
-// nav. "On this page" (TableOfContents.astro), the laptop rail (SectionJump.astro) and the
-// phone bar (reading-context.ts) all light the same one.
+// nav. "On this page" (TableOfContents.astro), the spine (SpineRail.astro) and the
+// phone bar (SectionJump.astro, reading-context.ts) all light the same one.
 
 /** Just past the lowest spot a jump lands: chapter openers leave room for their numeral. */
 function readingLine(headings: (HTMLElement | null)[]): number {
