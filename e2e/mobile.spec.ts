@@ -149,6 +149,12 @@ test.describe('Phone layout', () => {
 		expect(shorts[0].height).toBeGreaterThan(review.height);
 	});
 
+	test('the homepage skips the terminal card and Hot takes', async ({ page }) => {
+		await page.goto('/');
+		await expect(page.locator('main pre')).toBeHidden();
+		await expect(page.getByText('Hot takes', { exact: true })).toBeHidden();
+	});
+
 	test('/about drops Previously at and lines up As seen on', async ({ page }) => {
 		await page.goto('/about/');
 		await expect(page.locator('.previously-at')).toBeHidden();

@@ -12,11 +12,13 @@ interface Props {
 	collapse?: boolean;
 	// A title that runs to two lines on phones, which need room between them
 	wraps?: boolean;
+	// Which drawing of the crayon line runs under it (SectionRule)
+	line?: number;
 }
 
 import SectionRule from './SectionRule.astro';
 
-const { title, href, linkLabel, id, collapse, wraps } = Astro.props;
+const { title, href, linkLabel, id, collapse, wraps, line } = Astro.props;
 ---
 
 <header class="relative flex items-end justify-between gap-6 pb-2">
@@ -44,4 +46,4 @@ const { title, href, linkLabel, id, collapse, wraps } = Astro.props;
 	)}
 </header>
 {/* A folded era's label sits close under its own line */}
-<SectionRule class:list={['mb-7', collapse && 'max-md:mb-3']} />
+<SectionRule line={line} class:list={['mb-7', collapse && 'max-md:mb-3']} />

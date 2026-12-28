@@ -3,25 +3,34 @@
 // (DECISIONS.md, 2026-11-16: pink Anton headers with a squiggle line all the way across).
 // Sits right after the heading; it draws in once and stays.
 import Scribble from './Scribble.astro';
-import { CHALK, double } from '../data/scribbles';
+import { CHALK, double, underline } from '../data/scribbles';
 
 // The two long strokes only: the mark's short tail strokes read as a stray dash at full width
-const path = double.path.split(/(?=M)/).slice(0, 2).join(' ');
+const twoStrokes = double.path.split(/(?=M)/).slice(0, 2).join(' ');
+const LINES = [
+	{ ...double, path: twoStrokes },
+	underline,
+	{ ...double, path: twoStrokes, flip: '-scale-x-100' },
+	{ ...double, path: twoStrokes, flip: '-scale-y-100' },
+	{ ...underline, flip: '-scale-x-100' },
+];
 
 interface Props {
 	class?: string;
+	// Which drawing of the line: a page with several headers gives each its own
+	line?: number;
 }
-const { class: className = '-mt-3 mb-6' } = Astro.props;
+const { class: className = '-mt-3 mb-6', line = 0 } = Astro.props;
+const { flip, ...mark } = { flip: '', ...LINES[line % LINES.length] };
 ---
 
 <div class:list={['section-rule relative h-[22px]', className]} aria-hidden="true">
 	<Scribble
-		{...double}
-		path={path}
+		{...mark}
 		once
 		color={CHALK}
 		strokeWidth={14}
 		duration="6s"
-		class="inset-0 size-full"
+		class={`inset-0 size-full ${flip}`}
 	/>
 </div>

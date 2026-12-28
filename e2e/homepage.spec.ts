@@ -27,6 +27,21 @@ test.describe('Homepage', () => {
 		await expect(page.locator('main pre')).toContainText(/run \d+ containers/);
 	});
 
+	test('the posts beside the lead come from different subjects, none of them in Most read', async ({
+		page,
+	}) => {
+		const side = page.locator('section[aria-labelledby="writing"] ul > li');
+		await expect(side).toHaveCount(3);
+		const subjects = await side.locator('p').allInnerTexts();
+		expect(new Set(subjects).size).toBe(3);
+		const hrefs = (links: Element[]) => links.map((a) => a.getAttribute('href'));
+		const mostRead = await page
+			.locator('section[aria-labelledby="most-read"] a')
+			.evaluateAll(hrefs);
+		for (const href of await side.locator('a').evaluateAll(hrefs))
+			expect(mostRead).not.toContain(href);
+	});
+
 	test('the hero panel leads with my name, then one line on what I do', async ({ page }) => {
 		const panel = page
 			.locator('h1')

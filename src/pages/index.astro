@@ -16,7 +16,18 @@ import YouTubeFacade from '../components/YouTubeFacade.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DEFAULT_HERO_IMAGE, SITE_DESCRIPTION } from '../consts';
 import { projects } from '../data/projects';
-import { ARROW, CHALK, COIL, HERO_COIL, MARKS } from '../data/scribbles';
+import {
+	book,
+	cable,
+	cat,
+	CHALK,
+	COIL,
+	duck,
+	HERO_COIL,
+	MARKS,
+	pot,
+	toilet,
+} from '../data/scribbles';
 import { shortPosterPath, shorts } from '../data/shorts';
 import nowFeed from '../data/now-feed.json';
 import popularPosts from '../data/popular-posts.json';
@@ -30,7 +41,7 @@ import { joinLastWord } from '../plugins/rehype-no-widows.mjs';
 
 const allPosts = await getFeedPosts();
 const ownPosts = allPosts.filter(isOwnPost);
-const [leadPost, ...sidePosts] = ownPosts.slice(0, 4);
+const leadPost = ownPosts[0];
 // All six subject categories (BLOG_CATEGORIES), most posts first
 const topics = getCategoryCounts(allPosts.filter((p) => !p.isNewsletter));
 
@@ -43,6 +54,19 @@ const mostRead = Object.entries(popularPosts.visitorsByPath)
 	})
 	.slice(0, 5);
 const topVisitors = mostRead[0].visitors;
+
+// Beside the newest post: the newest from three other subjects, so the section shows the
+// range of what I write about even in a month of homelab posts, and nothing Most read repeats
+const shown = new Set([leadPost, ...mostRead.map(({ post }) => post)]);
+const subjects = new Set([leadPost.data.categories[0]]);
+const sidePosts = ownPosts
+	.filter((post) => {
+		const subject = post.data.categories[0];
+		if (shown.has(post) || !subject || subjects.has(subject)) return false;
+		subjects.add(subject);
+		return true;
+	})
+	.slice(0, 3);
 
 // A line I picked from a post, set big between Writing and Most read
 const pullQuote = {
@@ -66,17 +90,20 @@ function work(title: string) {
 		clip: cardClip(project.video),
 	};
 }
-const dvd = work('DVD Screensaver');
-// Full width, so the spread plays the full-size clip, not the card copy
+const SPREAD_WORK = 'Babel Strip';
+const spreadProject = work(SPREAD_WORK);
 const spreadWork = {
-	name: 'Nothing But Corners',
-	...dvd,
-	clip: dvd.clip.replace('-card.mp4', '.mp4'),
+	name: SPREAD_WORK,
+	...spreadProject,
+	// Full width, so the spread plays the full-size clip, not the card copy
+	clip: spreadProject.clip.replace('-card.mp4', '.mp4'),
 };
-const works = ['PixelPane', 'Connect AI × DOOM', 'Punc', 'Screencast Director'].map((title) => ({
-	title,
-	...work(title),
-}));
+const works = ['Bechdel Script Test', 'Connect AI × DOOM', 'Screencast Director', 'Punc'].map(
+	(title) => ({
+		title,
+		...work(title),
+	}),
+);
 
 const talks = await getCollection('talks');
 const talk = (slug: string) => {
@@ -324,12 +351,12 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 	<section class={SECTION} aria-labelledby="writing">
 		<SectionMasthead id="writing" title="Writing" href="/blog/" linkLabel="All posts">
 			<Scribble
-				{...MARKS.rays}
+				{...cable}
 				once
-				color="#ff4fd8"
-				strokeWidth={10}
+				color={CHALK}
+				strokeWidth={5}
 				duration="6s"
-				class="-top-[0.15em] left-[calc(100%+0.15em)] h-[0.45em] w-[0.6em] max-md:hidden"
+				class="-top-[0.05em] left-[calc(100%+0.15em)] h-[0.8em] w-[1.3em] max-md:hidden"
 			/>
 		</SectionMasthead>
 		<nav
@@ -345,50 +372,52 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 				</a>
 			))}
 		</nav>
-		<div class="grid gap-7 md:grid-cols-12 md:gap-12">
-			<article class="relative md:col-span-8 -mx-4 sm:-mx-7 md:mr-0">
-				<a href={leadPost.href} tabindex="-1" aria-hidden="true" class="block">
+		{/* Wide screens: the picture and the side posts share a row, and the headline runs on
+		under both. The picture reaches --lap below the side posts, and the headline's first
+		line cuts into that strip (the float keeps it to the picture's side) */}
+		<div class="grid gap-7 [--lap:clamp(40px,8vw,118px)] lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0">
+			<article class="relative -mx-4 sm:-mx-7 lg:contents">
+				<a
+					href={leadPost.href}
+					tabindex="-1"
+					aria-hidden="true"
+					class="relative block lg:col-span-8 lg:row-start-1 lg:-ml-7"
+				>
 					<img
 						data-morph={leadPost.href}
 						src={leadPost.data.heroImage || DEFAULT_HERO_IMAGE}
 						alt=""
 						aria-hidden="true"
 						data-halftone={halftoneMode(leadPost.data.heroImage || DEFAULT_HERO_IMAGE)}
-						sizes="(min-width: 768px) 60vw, 100vw"
+						sizes="(min-width: 1024px) 60vw, 100vw"
 						decoding="async"
-						class="block aspect-[16/10] w-full object-cover"
+						class="block aspect-[16/10] w-full object-cover lg:h-full lg:min-h-full"
 					/>
 				</a>
 				{/* The headline overlaps the bottom of the picture on a black slab, magazine style */}
-				<h3 class="relative -mt-[clamp(40px,8vw,118px)] w-fit max-w-[min(620px,92%)] bg-ink px-4 pt-3 font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.9] font-normal text-paper uppercase sm:px-7">
-					<a href={leadPost.href} class="text-paper no-underline hover:text-pink">
-						{/* A question headline stops at its question; the rest is the description below */}
-						{leadPost.data.title.split('?')[0]}
-						{leadPost.data.title.includes('?') && '?'}
-					</a>
-					<Scribble
-						path={ARROW}
-						viewBox="0 0 260 140"
-						once
-						color="#ff4fd8"
-						strokeWidth={7}
-						duration="5s"
-						class="-right-[220px] bottom-[10%] hidden h-[100px] w-[190px] -rotate-6 lg:block"
-					/>
-				</h3>
-				<div class="px-4 sm:px-7">
-					<MetaParts class="mt-2 text-sm text-muted">
-						<time datetime={leadPost.data.date.toISOString()}>
-							{formatDate(leadPost.data.date)}
-						</time>{' '}
-						{leadPost.data.categories[0] && <span>{leadPost.data.categories[0]}</span>}
-					</MetaParts>
-					<p class="mt-3 max-w-[52ch] font-serif text-[1.1875rem] leading-normal text-paper">
-						{leadPost.data.description.replace(/^[^?]*\?\s*/, '')}
-					</p>
+				<div class="relative -mt-(--lap) lg:col-span-12 lg:row-start-2 lg:-ml-7">
+					<h3 class="relative w-fit max-w-[92%] bg-ink px-4 pt-3 font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.9] font-normal text-paper uppercase sm:px-7 lg:min-h-(--lap) lg:w-auto lg:max-w-none lg:bg-[linear-gradient(var(--color-ink),var(--color-ink))] lg:bg-size-[52%_100%] lg:bg-no-repeat lg:bg-transparent">
+						<span class="float-right hidden h-[0.85em] w-[47%] lg:block" aria-hidden="true" />
+						<a href={leadPost.href} class="text-paper no-underline hover:text-pink">
+							{/* A question headline stops at its question; the rest is the description below */}
+							{leadPost.data.title.split('?')[0]}
+							{leadPost.data.title.includes('?') && '?'}
+						</a>
+					</h3>
+					<div class="px-4 sm:px-7">
+						<MetaParts class="mt-2 text-sm text-muted">
+							<time datetime={leadPost.data.date.toISOString()}>
+								{formatDate(leadPost.data.date)}
+							</time>{' '}
+							{leadPost.data.categories[0] && <span>{leadPost.data.categories[0]}</span>}
+						</MetaParts>
+						<p class="mt-3 max-w-[52ch] font-serif text-[1.1875rem] leading-normal text-paper">
+							{leadPost.data.description.replace(/^[^?]*\?\s*/, '')}
+						</p>
+					</div>
 				</div>
 			</article>
-			<ul class="flex flex-col gap-7 md:col-span-4">
+			<ul class="flex flex-col gap-7 md:max-lg:grid md:max-lg:grid-cols-3 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:pb-[calc(var(--lap)+1rem)]">
 				{sidePosts.map((post, i) => (
 					<li class="ring-host group relative">
 						<p class="mb-1.5 text-sm font-semibold text-pink">
@@ -403,7 +432,7 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 									alt=""
 									aria-hidden="true"
 									data-halftone={halftoneMode(post.data.heroImage || DEFAULT_HERO_IMAGE)}
-									sizes="(min-width: 768px) 30vw, 100vw"
+									sizes="(min-width: 1024px) 30vw, 100vw"
 									loading="lazy"
 									decoding="async"
 									class="block aspect-video w-full rounded-lg object-cover"
@@ -413,7 +442,7 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 						)}
 						<a
 							href={post.href}
-							class="text-[1.375rem] leading-tight font-semibold text-balance text-paper no-underline group-hover:text-pink"
+							class="text-[1.375rem] leading-tight font-semibold text-balance text-paper no-underline group-hover:text-pink max-md:-my-2 max-md:inline-block max-md:py-2"
 						>
 							{post.data.title}
 						</a>
@@ -446,7 +475,7 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 	</figure>
 
 	<section class={SECTION} aria-labelledby="most-read">
-		<SectionMasthead id="most-read" title="Most read" />
+		<SectionMasthead id="most-read" title="Most read" line={1} />
 		<ol class="relative flex flex-col gap-5">
 			{mostRead.map(({ post, visitors }) => (
 				<li class="group">
@@ -462,12 +491,12 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 				</li>
 			))}
 			<Scribble
-				{...MARKS.burst}
+				{...book}
 				once
-				color="#ff4fd8"
-				strokeWidth={6}
+				color={CHALK}
+				strokeWidth={5}
 				duration="7s"
-				class="right-[6%] bottom-[8%] hidden size-[110px] md:block"
+				class="right-[4%] bottom-[4%] hidden h-[126px] w-[180px] -rotate-6 xl:block"
 			/>
 		</ol>
 	</section>
@@ -487,12 +516,12 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 		<span aria-hidden="true" class="relative group-hover:text-pink">
 			Ship the
 			<Scribble
-				{...MARKS.rays}
+				{...pot}
 				color={CHALK}
-				strokeWidth={11}
-				duration="6s"
+				strokeWidth={6}
+				duration="9s"
 				delay="0.6s"
-				class="-top-[0.45em] -left-[0.35em] h-[0.45em] w-[0.6em]"
+				class="-top-[0.72em] -left-[0.3em] h-[0.72em] w-[0.8em] -rotate-6"
 			/>
 		</span>
 		<span class="slot-window" aria-hidden="true">
@@ -512,39 +541,42 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 	</a>
 
 	<section class={SECTION.replace('md:pt-32', 'md:pt-0')} aria-labelledby="works">
-		<SectionMasthead id="works" title="Works" href="/work/" linkLabel="All works">
+		<SectionMasthead id="works" title="Works" href="/work/" linkLabel="All works" line={2}>
 			<Scribble
-				{...MARKS.burst}
+				{...duck}
 				once
-				color="#ff4fd8"
+				color={CHALK}
 				strokeWidth={6}
 				duration="6s"
-				class="-top-[0.2em] left-[calc(100%+0.2em)] size-[0.55em] max-md:hidden"
+				class="-top-[0.1em] left-[calc(100%+0.15em)] size-[0.9em] max-md:hidden"
 			/>
 		</SectionMasthead>
 		<a
 			href={spreadWork.href}
 			class="ring-host spread group relative -mx-4 block text-ink no-underline sm:-mx-7"
 		>
-			<span class="relative block">
-				<video
-					tabindex="-1"
-					class="block aspect-[16/8.3] w-full object-cover object-top"
-					src={spreadWork.clip}
-					data-poster={spreadWork.poster}
-					data-halftone="flat"
-					data-morph={spreadWork.href}
-					data-autoplay-in-view
-					data-phone-still
-					muted
-					loop
-					playsinline
-					preload="none"
-					aria-hidden="true"
-				></video>
-				<HoverBox index={0} featured />
+			{/* The whole 16:9 picture in a pink field, so a dark clip's edge never melts into the page */}
+			<span class="block bg-pink p-4 md:p-7">
+				<span class="relative block">
+					<video
+						tabindex="-1"
+						class="block aspect-video w-full object-cover"
+						src={spreadWork.clip}
+						data-poster={spreadWork.poster}
+						data-halftone="flat"
+						data-morph={spreadWork.href}
+						data-autoplay-in-view
+						data-phone-still
+						muted
+						loop
+						playsinline
+						preload="none"
+						aria-hidden="true"
+					></video>
+					<HoverBox index={0} featured />
+				</span>
 			</span>
-			<span class="relative z-10 mx-4 -mt-6 block w-fit max-w-[calc(100%-2rem)] bg-pink px-5 pt-3 pb-4 sm:mx-7">
+			<span class="block bg-pink px-4 pb-5 md:px-7 md:pb-7">
 				<span class="block font-display text-[clamp(2.25rem,5.5vw,4.75rem)] leading-[0.9] uppercase">
 					{spreadWork.name}
 				</span>
@@ -589,19 +621,20 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 	</section>
 
 	<section class={SECTION} aria-labelledby="talks">
-		<SectionMasthead id="talks" title="Talks" href="/talks/" linkLabel="All talks">
+		<SectionMasthead id="talks" title="Talks" href="/talks/" linkLabel="All talks" line={3}>
 			<Scribble
-				{...MARKS.hatch}
+				{...toilet}
 				once
 				color={CHALK}
+				strokeWidth={6}
 				duration="6s"
-				class="top-[20%] left-[calc(100%+0.3em)] h-[0.5em] w-[1.3em] max-md:hidden"
+				class="-top-[0.1em] left-[calc(100%+0.15em)] size-[0.9em] max-md:hidden"
 			/>
 		</SectionMasthead>
 		<div class="grid gap-10 md:grid-cols-12 md:gap-12">
 			<a
 				href={spreadTalk.href}
-				class="ring-host spread group relative -mx-4 block no-underline sm:-mx-7 md:col-span-8 md:mx-0"
+				class="ring-host spread group relative -mx-4 block no-underline sm:-mx-7 md:col-span-8 md:col-start-1 md:row-start-1 md:mx-0"
 			>
 				<span class="relative block">
 					<video
@@ -621,14 +654,17 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 					></video>
 					<HoverBox index={2} featured />
 				</span>
-				<span class="relative z-10 mx-4 -mt-10 block w-fit max-w-[calc(100%-2rem)] bg-ink px-5 pt-3 pb-4 sm:mx-7 md:-mt-12">
+				<span class="relative z-10 mx-4 -mt-10 block w-fit max-w-[calc(100%-2rem)] bg-ink px-3.5 pt-3 pb-4 sm:mx-7 sm:px-5 md:-mt-12">
 					<span class="block text-sm font-semibold text-pink">{spreadTalk.kicker}</span>
 					<span class="block font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[0.9] text-paper uppercase group-hover:text-pink">
 						The Art of <span class="text-pink">Computer&nbsp;Science</span>
 					</span>
 				</span>
 			</a>
-			<ul class="paste-wall grid gap-10 md:col-span-4" style="--wall:2">
+			<ul
+				class="paste-wall grid gap-10 md:col-span-4 md:col-start-9 md:row-start-1"
+				style="--wall:2"
+			>
 				{talkCards.map((t, i) => (
 					<li>
 						<a href={t.href} class="ring-host group block no-underline">
@@ -659,18 +695,28 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 					</li>
 				))}
 			</ul>
+			{/* Last on phones, after every talk; beside them on wider screens, under the TEDx one */}
+			<p class="font-serif text-[clamp(1.375rem,2.2vw,2rem)] leading-tight text-paper md:col-span-8 md:col-start-1 md:row-start-1 md:self-end">
+				Want one of these talks at your event?{' '}
+				<a
+					href="/contact/"
+					class="inline-block border-b-2 border-pink py-2 whitespace-nowrap text-paper no-underline hover:text-pink"
+				>
+					Book me <span aria-hidden="true">→</span>
+				</a>
+			</p>
 		</div>
 	</section>
 
 	<section class={SECTION} aria-labelledby="odds">
-		<SectionMasthead id="odds" title="Odds & ends">
+		<SectionMasthead id="odds" title="Odds & ends" line={4}>
 			<Scribble
-				{...MARKS.asterisk}
+				{...cat}
 				once
 				color={CHALK}
-				strokeWidth={8}
+				strokeWidth={6}
 				duration="6s"
-				class="-top-[0.1em] left-[calc(100%+0.1em)] size-[0.45em] max-md:hidden"
+				class="-top-[0.1em] left-[calc(100%+0.15em)] h-[0.8em] w-[0.9em] max-md:hidden"
 			/>
 		</SectionMasthead>
 		<div class="grid gap-7 md:grid-cols-12 md:gap-12">
@@ -769,11 +815,13 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 				</a>
 			</div>
 
-			<div class="torn relative bg-paper px-5 py-7 text-ink md:col-span-12 md:px-7">
+			{/* Hot takes and the terminal card are for wider screens: phones skip both (DECISIONS.md
+			2026-12-28) */}
+			<div class="torn relative bg-paper px-7 py-7 text-ink max-md:hidden md:col-span-12">
 				<h3 class="mb-5 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.05] font-normal text-ink uppercase">
 					Hot takes
 				</h3>
-				<ul class="paste-wall grid gap-6 md:grid-cols-3" style="--wall:4">
+				<ul class="paste-wall grid gap-6 lg:grid-cols-3" style="--wall:4">
 					{hotTakes.map((r) => (
 						<li>
 							<a
@@ -818,7 +866,7 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 				</ul>
 			</div>
 
-			<div class="md:col-span-4">
+			<div class="md:col-span-3 lg:col-span-4">
 				<h3 class="mb-2 text-sm font-semibold text-pink">Podcasts</h3>
 				<ul class="grid grid-cols-2 gap-2">
 					{PODCASTS.map((p) => (
@@ -846,22 +894,22 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 					All podcasts <span aria-hidden="true">→</span>
 				</a>
 			</div>
-			<div class="flex min-w-0 flex-col md:col-span-5">
+			<div class="flex min-w-0 flex-col max-md:hidden md:col-span-5">
 				<pre
 					tabindex="0"
 					aria-label="Sample output of curl -L joekarlsson.com/hi"
-					class="flex-1 overflow-x-auto max-md:whitespace-pre-wrap border-2 border-paper bg-[#0b0b0b] px-4 py-3.5 font-mono text-[11px] leading-[1.7] text-[#e6e6e6] md:text-[13px]"
+					class="flex-1 overflow-x-auto border-2 border-paper bg-[#0b0b0b] px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-[#e6e6e6]"
 				><span class="text-muted">$</span> curl -L joekarlsson.com/hi
 {terminal.map((line) => <>{line.map((run) => <span class:list={[run.pink && 'text-pink', run.muted && 'text-muted', run.bold && 'font-bold']}>{run.text}</span>)}{'\n'}</>)}</pre>
 			</div>
-			<figure class="flex flex-col md:col-span-3">
+			<figure class="flex flex-col md:col-span-4 lg:col-span-3">
 				{/* The clip's frame, where its pink goes (global.css, "Pink pictures") */}
 				<div class="relative flex min-h-[220px] flex-1">
 					<video
 						tabindex="-1"
-						class="block w-full object-cover"
+						class="block w-full object-cover object-[76%_50%]"
 						src="/images/home/cat-wide.mp4"
-						data-poster="/images/home/cat-wide-poster.webp"
+						data-poster="/images/home/cat-face-poster.webp"
 						data-halftone="flat"
 						data-autoplay-in-view
 						data-phone-still
@@ -872,14 +920,34 @@ const SECTION = 'relative mx-auto max-w-[90rem] px-4 pt-12 sm:px-7 md:pt-32';
 						aria-label="Photocopied video of Joe’s cat on the litter box wiring"
 					></video>
 				</div>
-				<figcaption class="mt-2 text-[0.9375rem] text-paper">The cat</figcaption>
+				<figcaption class="mt-2 text-[0.9375rem] text-paper">
+					My cat checks the wiring on the litter&nbsp;box.
+				</figcaption>
 			</figure>
 		</div>
 	</section>
 
+	{/* Phones have no drawing board, so the page ends on two of its drawings instead */}
+	<div class="relative mx-4 mt-12 h-[300px] md:hidden" aria-hidden="true">
+		<Scribble
+			{...MARKS.face}
+			once
+			color={CHALK}
+			strokeWidth={4}
+			class="top-0 left-[2%] h-[270px] w-[52%] -rotate-3"
+		/>
+		<Scribble
+			{...MARKS.flower}
+			once
+			color="#ff4fd8"
+			strokeWidth={4}
+			class="top-[30px] right-0 h-[250px] w-[46%] rotate-6"
+		/>
+	</div>
+
 	{/* The full width like the hero, sitting right on the footer: the negative margin takes
 	back main's bottom padding (phones hide the board, so they keep it) */}
-	<div class="mt-20 md:mt-32 md:-mb-20">
+	<div class="md:mt-32 md:-mb-20">
 		<DrawingBoard />
 	</div>
 </BaseLayout>

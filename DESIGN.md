@@ -28,6 +28,7 @@ PINK-SCRIBBLE.md doesn't cover screen sizes, so they're here. Breakpoints are Ta
   - The spine is hidden and the page gets its width (`--spine-w: 0`, `global.css`).
   - The nav becomes the JK logo and a pink MENU button that drops the links as 44 px rows (`Header.astro`).
   - Card walls stand straight instead of leaning.
+  - The homepage skips the terminal card, Hot takes and the drawing board, and ends on two crayon drawings.
   - Crayon lines draw 1.5 times thicker. Heading links and in-line meta links get 44 px tap boxes.
   - `/work` and Where to next switch to compact rows; ticker bands are hidden (`e2e/mobile.spec.ts`).
 - **48rem and up:**
