@@ -1,5 +1,4 @@
 ---
-import { joinLastWord } from '../plugins/rehype-no-widows.mjs';
 import SectionMasthead from '../components/SectionMasthead.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/prose.css';
@@ -9,37 +8,54 @@ import KeepExploring from '../components/KeepExploring.astro';
 import PosterHero from '../components/PosterHero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Scribble from '../components/Scribble.astro';
-import { ERAS, REEL_SLICE_SECONDS, REEL_VIDEO, SELECTED_WORKS, projects } from '../data/projects';
+import ShortsRow from '../components/ShortsRow.astro';
+import WorkRow from '../components/WorkRow.astro';
+import {
+	ERAS,
+	REEL_SLICE_SECONDS,
+	REEL_VIDEO,
+	REEL_WORKS,
+	SELECTED_WORKS,
+	projects,
+} from '../data/projects';
 import { CHALK, MARKS } from '../data/scribbles';
-import { HERO_LEAD, META, MORE_LINK, PAGE_CONTAINER, TEXT_LINK } from '../utils/ui';
+import { shorts } from '../data/shorts';
+import { HERO_LEAD, MORE_LINK, PAGE_CONTAINER, TEXT_LINK } from '../utils/ui';
 import { SOCIAL_LINKS } from '../consts';
-import { cardClip, halftoneMode } from '../utils/halftone';
 
-const selected = SELECTED_WORKS.map((title) => {
+const named = (title: string) => {
 	const project = projects.find((p) => p.title === title);
-	if (!project) throw new Error(`SELECTED_WORKS names "${title}", which isn't in projects.ts`);
+	if (!project) throw new Error(`/work names "${title}", which isn't in projects.ts`);
 	return project;
-});
+};
+const inEra = (date: string, era: (typeof ERAS)[number]) =>
+	Number(date.slice(0, 4)) >= era.from && Number(date.slice(0, 4)) <= era.to;
+const selected = SELECTED_WORKS.map(named);
 const eras = ERAS.map((era) => ({
 	...era,
+	lead: named(era.lead),
 	projects: projects
-		.filter((p) => !SELECTED_WORKS.includes(p.title))
-		.filter((p) => Number(p.date.slice(0, 4)) >= era.from && Number(p.date.slice(0, 4)) <= era.to)
+		.filter((p) => !SELECTED_WORKS.includes(p.title) && p.title !== era.lead)
+		.filter((p) => inEra(p.date, era))
 		.sort((a, b) => b.date.localeCompare(a.date)),
+	// The video years show the videos
+	shorts: era.slug === 'era-2021' ? shorts.filter((s) => inEra(s.date, era)) : [],
 }));
 const workUrl = (p: (typeof projects)[number]) =>
 	(p.page && `/work/${p.page.slug}/`) || p.sourceUrl || p.blogUrl || p.demoUrl || '#';
 // The pink band pushes the newest piece that isn't already a selected work
-const [newestPiece] = eras.flatMap((era) => era.projects);
+const [newestPiece] = eras
+	.flatMap((era) => [era.lead, ...era.projects])
+	.sort((a, b) => b.date.localeCompare(a.date));
 if (!newestPiece) throw new Error('No project outside SELECTED_WORKS for the featured band');
 const newestPieceMonth = new Date(`${newestPiece.date}-01T00:00:00Z`).toLocaleDateString('en-US', {
 	timeZone: 'UTC',
 	month: 'short',
 	year: 'numeric',
 });
-const pieces = (n: number) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
-const reelPieces = selected.map((p) => ({ title: p.title, href: workUrl(p) }));
-const reelLines = selected.map((p) => p.page?.tagline ?? p.description);
+const reel = REEL_WORKS.map(named);
+const reelPieces = reel.map((p) => ({ title: p.title, href: workUrl(p) }));
+const reelLines = reel.map((p) => p.page?.tagline ?? p.description);
 // Phones tight, wide screens with room between sections, like the homepage
 const SECTION = 'relative mb-12 md:mb-32';
 ---
@@ -80,7 +96,7 @@ const SECTION = 'relative mb-12 md:mb-32';
 						muted
 						playsinline
 						preload="none"
-						aria-label={`Clips of my selected works: ${SELECTED_WORKS.join(', ')}`}
+						aria-label={`Clips of my selected works: ${REEL_WORKS.join(', ')}`}
 						data-autoplay-in-view
 						data-phone-still
 						data-halftone="flat"
@@ -122,56 +138,12 @@ const SECTION = 'relative mb-12 md:mb-32';
 			{/* Big rows, the clip alternating sides from md up */}
 			<div class="grid gap-y-12 md:gap-y-16">
 				{selected.map((project, i) => (
-					<a
+					<WorkRow
+						project={project}
 						href={workUrl(project)}
-						class:list={[
-							'plausible-event-name=Selected+Work+Click ring-host group grid items-center gap-6 no-underline md:gap-10',
-							i % 2
-								? 'md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'
-								: 'md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]',
-						]}
-					>
-						<span class:list={['relative block', i % 2 && 'md:order-2']}>
-							<span class="block overflow-hidden rounded-xl bg-ink" data-morph={workUrl(project)}>
-								{project.video ? (
-									<video
-										tabindex="-1"
-										src={cardClip(project.video)}
-										poster={project.poster ?? project.image}
-										loop
-										muted
-										playsinline
-										preload="none"
-										aria-label={project.imageAlt}
-										data-autoplay-in-view
-										data-phone-still
-										data-halftone="flat"
-										class="block aspect-video w-full object-cover"
-									/>
-								) : (
-									<img
-										src={project.card?.src ?? project.image}
-										alt={project.card?.alt ?? project.imageAlt}
-										data-halftone={halftoneMode(project.card?.src ?? project.image)}
-										width="1120"
-										height="630"
-										class="block aspect-video w-full object-cover"
-										loading="lazy"
-									/>
-								)}
-							</span>
-							<HoverBox index={i} />
-						</span>
-						<span class="block">
-							<span class="mb-3 block font-display text-[clamp(2.4rem,1.6rem+3.2vw,4.25rem)] leading-[0.95] text-balance text-paper uppercase group-hover:text-pink">
-								{project.title}
-							</span>
-							<span class="block font-serif text-xl leading-snug text-balance text-paper">
-								{project.page?.tagline ?? project.description}
-							</span>
-							<span class={`mt-2 block ${META}`}>{project.date.slice(0, 4)}</span>
-						</span>
-					</a>
+						index={i}
+						eventName="Selected+Work+Click"
+					/>
 				))}
 			</div>
 		</section>
@@ -220,11 +192,14 @@ const SECTION = 'relative mb-12 md:mb-32';
 					you’re reading and paper&nbsp;doesn’t.
 				</p>
 				<p>
-					Some of my work isn’t code at all. I’ve started painting, mostly subconscious scribbling
-					and color field work, and it’s where I chase what I’m drawn to most: the strange, the
-					surreal and the unexplained. Every scribble on this site started as one of those drawings.
-					Now that AI can generate almost anything, I think a person’s hand and taste are the most
-					important things they have to offer.
+					<a class={TEXT_LINK} href="/art/">
+						Some of my work isn’t code at all
+					</a>
+					. I’ve started painting, mostly subconscious scribbling and color field work, and it’s
+					where I chase what I’m drawn to most: the strange, the surreal and the unexplained. Every
+					scribble on this site started as one of those drawings. Now that AI can generate almost
+					anything, I think a person’s hand and taste are the most important things they have to
+					offer.
 				</p>
 				<p>
 					In 1959,{' '}
@@ -241,22 +216,23 @@ const SECTION = 'relative mb-12 md:mb-32';
 			</div>
 		</section>
 
-		{/* A quick index of the eras below, two columns like /about/'s Follow me */}
-		<nav aria-label="Eras" class="mb-12 grid gap-x-10 md:mb-32 md:grid-cols-2">
+		{/* A quick index of the eras below, one poster-type row each */}
+		<nav aria-label="Eras" class="mb-12 grid md:mb-32">
 			{eras.map((era, i) => (
 				<IndexRow
 					href={`#${era.slug}`}
-					label={era.years}
-					meta={pieces(era.projects.length)}
+					label={era.name}
+					meta={era.years}
 					index={i}
 					compact
+					class="max-[24rem]:flex-wrap"
 				/>
 			))}
 		</nav>
 
 		{eras.map((era, i) => (
 			<section id={era.slug} class={SECTION}>
-				<SectionMasthead title={era.years}>
+				<SectionMasthead title={era.name} wraps>
 					<Scribble
 						{...MARKS.rays}
 						color={i % 2 ? '#ff4fd8' : CHALK}
@@ -265,17 +241,31 @@ const SECTION = 'relative mb-12 md:mb-32';
 						class="top-[20%] left-[calc(100%+0.3em)] h-[0.45em] w-[0.6em] max-md:hidden"
 					/>
 				</SectionMasthead>
-				<p class={`mb-8 ${HERO_LEAD}`}>{era.label}</p>
-				{era.note && <p class={`mb-8 max-w-[40em] ${META}`}>{joinLastWord(era.note)}</p>}
+				<p class={`mb-8 ${HERO_LEAD}`}>{era.years}</p>
+				{/* Each era opens on one piece run big, the clip on the other side each time */}
+				<WorkRow project={era.lead} href={workUrl(era.lead)} index={i} eventName="Era+Lead+Click" />
+				{era.shorts.length > 0 && (
+					/* relative: the carousel's arrow is placed by its nearest positioned parent */
+					<div class="relative mt-12 md:mt-16">
+						<ShortsRow shorts={era.shorts} columns={4} />
+						<p class="mt-6">
+							<a href="/talks/#short-videos" class={MORE_LINK}>
+								All Shorts →
+							</a>
+						</p>
+					</div>
+				)}
 				{/* Phones: one column of compact rows (ProjectCard), so the gap between them tightens */}
-				<div
-					style={`--wall:${i}`}
-					class="era-grid paste-wall grid gap-x-8 gap-y-6 md:grid-cols-2 md:gap-y-14 lg:grid-cols-3"
-				>
-					{era.projects.map((project, j) => (
-						<ProjectCard project={project} index={j} />
-					))}
-				</div>
+				{era.projects.length > 0 && (
+					<div
+						style={`--wall:${i}`}
+						class="era-grid paste-wall mt-12 grid gap-x-8 gap-y-6 md:mt-16 md:grid-cols-2 md:gap-y-14 lg:grid-cols-3"
+					>
+						{era.projects.map((project, j) => (
+							<ProjectCard project={project} index={j + 1} />
+						))}
+					</div>
+				)}
 			</section>
 		))}
 
@@ -288,11 +278,8 @@ const SECTION = 'relative mb-12 md:mb-32';
 		<KeepExploring
 			heading="Where to next"
 			from="/work/"
-			posts={[
-				'why-i-use-doom-to-visualize-mcp-data',
-				'followspot-local-whisper-teleprompter',
-				'pixelpane-pixel-art-home-assistant',
-			]}
+			talk="the-art-of-computer-science"
+			posts={['hackers-and-painters-ai-agents', 'cognitive-case-for-play-in-technical-work']}
 		/>
 	</div>
 </BaseLayout>

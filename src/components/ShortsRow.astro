@@ -1,0 +1,46 @@
+---
+// A row of my YouTube Shorts (/talks/, and the video years on /work/), newest first. Each is a
+// click-to-play upright player (YouTubeFacade `vertical`) with a pink poster from my NAS copy
+// (npm run talks:covers). Wide screens show the whole row; narrower ones swipe sideways, the
+// next one peeking in from the edge.
+import { type Short, shortPosterPath } from '../data/shorts';
+import { TEXT_LINK } from '../utils/ui';
+import MetaParts from './MetaParts.astro';
+import YouTubeFacade from './YouTubeFacade.astro';
+
+interface Props {
+	shorts: Short[];
+	// How many fit across on wide screens
+	columns: 4 | 6;
+}
+
+const { shorts, columns } = Astro.props;
+const month = (date: string) =>
+	new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+---
+
+<div
+	class:list={[
+		'shorts-reel -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-2 sm:-mx-7 sm:scroll-px-7 sm:px-7 lg:mx-0 lg:grid lg:gap-x-6 lg:overflow-visible lg:p-0',
+		columns === 6 ? 'lg:grid-cols-6' : 'lg:grid-cols-4',
+	]}
+>
+	{shorts
+		.toSorted((a, b) => b.date.localeCompare(a.date))
+		.map((s) => (
+			<article class="w-[40%] shrink-0 snap-start sm:w-[30%] md:w-[22%] lg:w-auto">
+				<YouTubeFacade id={s.id} title={s.title} poster={shortPosterPath(s)} vertical />
+				<MetaParts class="mt-3 text-sm font-semibold text-pink" parts={['Short', month(s.date)]} />
+				<h3 class="mt-1 text-base leading-snug font-semibold text-balance text-paper">
+					<a
+						href={`https://www.youtube.com/shorts/${s.id}`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class={`${TEXT_LINK} block`}
+					>
+						{s.title}
+					</a>
+				</h3>
+			</article>
+		))}
+</div>

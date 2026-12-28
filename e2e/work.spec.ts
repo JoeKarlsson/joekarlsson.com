@@ -19,28 +19,34 @@ test.describe('Work Page', () => {
 
 	// Every project shows once: the selected works in their section, the rest in their era
 	test('lists every project once, selected works first', async ({ page }) => {
-		const selected = page.locator('section#selected > div > a');
+		const rows = page.locator('section .work-row');
 		const eraCards = page.locator('section .project-card');
-		expect((await selected.count()) + (await eraCards.count())).toBe(projects.length);
+		expect((await rows.count()) + (await eraCards.count())).toBe(projects.length);
 		const ids = await page.locator('main section[id]').evaluateAll((s) => s.map((el) => el.id));
 		expect(ids.slice(0, 2)).toEqual(['selected', 'statement']);
 	});
 
-	// The index above the eras jumps to each one, and its counts match the section
-	test('the eras index jumps to each era with the right count', async ({ page }) => {
+	test('the eras index names each era and jumps to it', async ({ page }) => {
 		const links = page.locator('nav[aria-label="Eras"] a');
 		expect(await links.count()).toBeGreaterThan(1);
 		for (const link of await links.all()) {
 			const id = (await link.getAttribute('href'))!.slice(1);
-			const count = Number(
-				(await link.locator('span').last().textContent())!.match(/^(\d+) pieces?$/)![1],
-			);
-			await expect(page.locator(`section[id="${id}"] .project-card`), id).toHaveCount(count);
+			const name = (await link.locator('span').first().textContent())!.trim();
+			await expect(page.locator(`section[id="${id}"] h2`), id).toContainText(name);
 		}
 		const last = links.last();
 		const id = (await last.getAttribute('href'))!.slice(1);
 		await last.click();
 		await expect(page.locator(`section[id="${id}"] h2`)).toBeInViewport();
+	});
+
+	test('the eras index fits the narrowest phone, years and all', async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 640 });
+		const rights = await page
+			.locator('nav[aria-label="Eras"] a > span')
+			.evaluateAll((spans) => spans.map((s) => s.getBoundingClientRect().right));
+		expect(rights.length).toBeGreaterThan(2);
+		for (const right of rights) expect(right).toBeLessThanOrEqual(320);
 	});
 
 	// The hero reel plays each selected work in turn; its caption and link follow the one on screen

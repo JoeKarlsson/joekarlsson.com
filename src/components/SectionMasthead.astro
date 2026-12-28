@@ -10,11 +10,13 @@ interface Props {
 	id?: string;
 	// Talks' eras fold behind a +/- on phones (src/scripts/phone-collapse.ts)
 	collapse?: boolean;
+	// A title that runs to two lines on phones, which need room between them
+	wraps?: boolean;
 }
 
 import SectionRule from './SectionRule.astro';
 
-const { title, href, linkLabel, id, collapse } = Astro.props;
+const { title, href, linkLabel, id, collapse, wraps } = Astro.props;
 ---
 
 <header class="relative flex items-end justify-between gap-6 pb-2">
@@ -24,6 +26,7 @@ const { title, href, linkLabel, id, collapse } = Astro.props;
 		class:list={[
 			'relative font-display text-[clamp(3.25rem,9vw,7.5rem)] leading-[0.8] font-normal text-pink uppercase',
 			collapse && 'max-md:w-full',
+			wraps && 'text-balance max-md:leading-[0.95]',
 		]}
 	>
 		{title}

@@ -22,20 +22,22 @@ const isExternal = primaryUrl.startsWith('http');
 // Only a page on this site can receive the picture (BaseHead.astro)
 const morph = isExternal ? undefined : primaryUrl;
 const still = project.card ?? { src: project.image, alt: project.imageAlt };
+const year = project.date.slice(0, 4);
 const metaLine = [
-	project.date.slice(0, 4),
+	year,
 	project.stars ? `${project.stars} stars` : null,
 	project.tech.slice(0, 3).join(', '),
 ];
+const tagline = project.tagline ?? project.page?.tagline ?? project.description;
 ---
 
 {/*
-	Phones: a compact row, a small still beside the title, year and stack, so the 25
-	projects run about four screens instead of seventeen. The clip and the description
-	are for wider screens: at thumbnail size a clip's text can't be read. The clip's
-	poster is data-poster, set as it nears the screen (src/scripts/in-view-play.ts):
-	a poster attribute downloads at load even on a hidden clip, so every phone pulled
-	all of them.
+	Phones: a compact row, a small still beside the title, tagline and year, with only the
+	demo linked beside it: the row opens the project, whose page has the source and the post
+	(a project with no page keeps its post's link). The clip is for wider screens: at
+	thumbnail size its text can't be read. The clip's poster is data-poster, set as it nears
+	the screen (src/scripts/in-view-play.ts): a poster attribute downloads at load even on a
+	hidden clip, so every phone pulled all of them.
 */}
 <article class="project-card">
 	<a
@@ -44,7 +46,7 @@ const metaLine = [
 		rel={isExternal ? 'noopener noreferrer' : undefined}
 		class="plausible-event-name=Project+Click ring-host group block no-underline max-md:grid max-md:grid-cols-[112px_1fr] max-md:items-start max-md:gap-x-4"
 	>
-		<span class="relative block max-md:row-span-3">
+		<span class="relative block max-md:row-span-4">
 			{project.video && (
 				<img
 					src={project.image}
@@ -90,19 +92,25 @@ const metaLine = [
 			)}
 			<HoverBox index={index} />
 		</span>
-		<h3 class="mt-4 font-display text-[clamp(1.75rem,2.4vw,2.25rem)] leading-none font-normal text-balance text-paper uppercase group-hover:text-pink max-md:mt-0 max-md:line-clamp-3 max-md:text-2xl">
+		<h3 class="mt-4 font-display text-[clamp(1.75rem,2.4vw,2.25rem)] leading-none font-normal text-balance text-paper uppercase group-hover:text-pink max-md:mt-0 max-md:text-2xl">
 			{project.title}
 		</h3>
-		<p class="mt-2 line-clamp-2 text-paper max-md:hidden">{joinLastWord(project.description)}</p>
-		<MetaParts class="mt-1 text-sm text-muted" parts={metaLine} />
+		<p class="mt-2 text-paper max-md:mt-1.5 max-md:leading-snug">{joinLastWord(tagline)}</p>
+		<MetaParts class="mt-1 text-sm text-muted max-md:hidden" parts={metaLine} />
+		<p class="mt-1 text-sm text-muted md:hidden">{year}</p>
 	</a>
 	{(project.page || project.sourceUrl || project.demoUrl || project.blogUrl) && (
-		<div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 max-md:mt-0 max-md:ml-[128px] max-md:[&>a]:min-h-11">
+		<div
+			class:list={[
+				'mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 max-md:mt-0 max-md:ml-[128px] max-md:[&>a]:min-h-11',
+				!project.demoUrl && (project.page || !project.blogUrl) && 'max-md:hidden',
+			]}
+		>
 			{/* The card itself goes to the page too, but nothing else on it says there is one */}
 			{project.page && (
 				<a
 					href={`/work/${project.page.slug}/`}
-					class="flex min-h-6 items-center gap-1 text-sm text-pink no-underline hover:text-paper"
+					class="flex min-h-6 items-center gap-1 text-sm text-pink no-underline hover:text-paper max-md:hidden"
 				>
 					<svg
 						aria-hidden="true"
@@ -127,7 +135,7 @@ const metaLine = [
 					href={project.sourceUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="flex min-h-6 items-center gap-1 text-sm text-pink no-underline hover:text-paper"
+					class="flex min-h-6 items-center gap-1 text-sm text-pink no-underline hover:text-paper max-md:hidden"
 				>
 					<svg aria-hidden="true" class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
 						<path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
@@ -164,7 +172,10 @@ const metaLine = [
 			{project.blogUrl && (
 				<a
 					href={project.blogUrl}
-					class="flex min-h-6 items-center gap-1 text-sm text-pink no-underline hover:text-paper"
+					class:list={[
+						'flex min-h-6 items-center gap-1 text-sm text-pink no-underline hover:text-paper',
+						project.page && 'max-md:hidden',
+					]}
 				>
 					<svg
 						aria-hidden="true"

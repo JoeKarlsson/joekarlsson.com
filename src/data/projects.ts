@@ -86,6 +86,9 @@ export interface Project {
 	// stays within the ~60 Google shows (tests/build-output.test.ts)
 	seoTitle?: string;
 	description: string;
+	// One line for its /work/ card, when it has no `page` or the page's tagline doesn't say
+	// what the thing is without the intro under it
+	tagline?: string;
 	image: string;
 	imageAlt: string;
 	// An animated diagram for the card on /work/ when there's no clip, in place of `image`,
@@ -137,37 +140,42 @@ export const ERAS: {
 	years: string;
 	from: number;
 	to: number;
-	label: string;
-	note?: string;
+	// The section's heading; the years sit small under it
+	name: string;
+	// The piece the era opens on, run big; the rest are cards under it
+	lead: string;
 }[] = [
 	{
 		slug: 'era-2026',
 		years: '2026–2027',
 		from: 2026,
 		to: 2027,
-		label: 'PixelPane, FollowSpot and the homelab',
+		name: 'The homelab years',
+		lead: 'PixelPane',
 	},
 	{
 		slug: 'era-2021',
 		years: '2021–2025',
 		from: 2021,
 		to: 2025,
-		label: 'The video years',
-		note: 'I spent most of these years making short videos on TikTok, so there are fewer pieces here.',
+		name: 'The video years',
+		lead: '3D-Printed Postcard Rack Planter',
 	},
 	{
 		slug: 'era-2018',
 		years: '2018–2020',
 		from: 2018,
 		to: 2020,
-		label: 'Conference talks and the internet of toilets',
+		name: 'Internet of toilets',
+		lead: 'Digital Graffiti Wall',
 	},
 	{
 		slug: 'era-2015',
 		years: '2015–2017',
 		from: 2015,
 		to: 2017,
-		label: 'Humanities questions, answered in code',
+		name: 'Humanities in code',
+		lead: 'Rose Hobart',
 	},
 ];
 
@@ -176,9 +184,17 @@ export const ERAS: {
 // names the piece on screen from it
 export const REEL_SLICE_SECONDS = 2.4;
 // Images cache for 30 days: a new cut needs a new name, or returning visitors see the old one
-export const REEL_VIDEO = '/images/projects/selected-works-reel-4.mp4';
+export const REEL_VIDEO = '/images/projects/selected-works-reel-5.mp4';
 
-export const SELECTED_WORKS = ['Babel Strip', 'Punc', 'Bechdel Script Test', 'Connect AI × DOOM'];
+export const SELECTED_WORKS = [
+	'Babel Strip',
+	'Art Projector',
+	'Bechdel Script Test',
+	'Connect AI × DOOM',
+];
+// The hero reel opens on the last one, so the first screen doesn't show the same piece twice:
+// the first selected work sits right under it
+export const REEL_WORKS = [...SELECTED_WORKS.slice(-1), ...SELECTED_WORKS.slice(0, -1)];
 
 // Every string curled as the page shows it (doesn’t, “now playing”); code to copy keeps its quotes
 export const projects: Project[] = curlEveryString(
@@ -288,6 +304,7 @@ export const projects: Project[] = curlEveryString(
 				'A Roku app I wrote that turns a cheap projector into an ambient light: real footage of fish, moon jellies, embers and lightning, floating on black across a ceiling or wall. It runs on the projector, and Home Assistant can drive it.',
 			image: `${ART_PROJECTOR_DIR}/ceiling-jellies-poster.webp`,
 			video: `${ART_PROJECTOR_DIR}/ceiling-jellies.mp4`,
+			reelStart: 1,
 			imageAlt:
 				'My office at night: pink moon jellies drifting across the ceiling above my desk and monitors, projected by Art Projector',
 			date: '2026-11',
@@ -1072,6 +1089,7 @@ export const projects: Project[] = curlEveryString(
 		},
 		{
 			title: 'Best Buy Product Locator',
+			tagline: 'Finds what you’re browsing on Amazon at a Best Buy near you.',
 			shareTitle: 'Best Buy Product Locator: Is the thing on Amazon at a Best Buy near you?',
 			description:
 				"Two-day shipping too slow for you? A Chrome extension that tells you if the product you're browsing on Amazon, Walmart or Target is at a Best Buy near you for pickup today.",
@@ -1123,6 +1141,7 @@ export const projects: Project[] = curlEveryString(
 		},
 		{
 			title: 'GAPTCHA',
+			tagline: 'An augmented reality scavenger hunt.',
 			shareTitle: 'GAPTCHA: An augmented reality scavenger hunt from a 2017 hackathon',
 			description:
 				'An augmented reality scavenger hunt. Scan a printed marker and a 3D arrow points you toward a hidden checkpoint.',
@@ -1206,6 +1225,7 @@ export const projects: Project[] = curlEveryString(
 		},
 		{
 			title: 'Pixelate',
+			tagline: 'Turns any photo into big square pixels.',
 			shareTitle: 'Pixelate: Turn any image into blocks in the browser',
 			description:
 				'A small web app that turns any photo into big square pixels. Pick a photo, drag the slider to set the block size, and save it as a PNG. Nothing gets uploaded.',
@@ -1269,6 +1289,7 @@ export const projects: Project[] = curlEveryString(
 		},
 		{
 			title: 'Night Out',
+			tagline: 'Vote with your friends on where to go tonight.',
 			shareTitle: 'Night Out: Vote with your friends on where to go tonight',
 			description:
 				'Vote with your friends on where to go tonight. It finds the bars near you, you pick the ones in the running, and everyone votes from a shared link.',
@@ -1405,7 +1426,6 @@ export const projects: Project[] = curlEveryString(
 				'Punc takes the words out of a book and leaves the punctuation where it was. Pick one off the shelf or bring your own.',
 			image: '/images/projects/punc-poster.webp',
 			video: '/images/projects/punc.mp4',
-			reelStart: 3,
 			imageAlt:
 				"Punc's site: the shelf of books shown as punctuation, then Alice's Adventures in Wonderland with 26,777 words removed and 8,076 marks left, and the book's punctuation laid out in reading order",
 			date: '2016-02',
@@ -2073,6 +2093,7 @@ export const projects: Project[] = curlEveryString(
 		},
 		{
 			title: 'Data Structures & Algorithms in JS',
+			tagline: 'The data structures I taught at DevLeague, in plain JavaScript.',
 			description:
 				'Common data structures and algorithms implemented in JavaScript. Created as teaching material when I was an instructor at DevLeague. It covers linked lists, trees, graphs and sorting.',
 			image: '/images/projects/data-structures/thumb-c08eb31a.webp',
@@ -2085,6 +2106,7 @@ export const projects: Project[] = curlEveryString(
 		},
 		{
 			title: 'Guide to Client-Server Communication',
+			tagline: 'Every way a client and a server can talk, with examples.',
 			description:
 				'Every way a client and server communicate - HTTP, WebSockets, SSE, GraphQL and gRPC, each with examples.',
 			// node scripts/boiling-thumbnail.mjs public/images/blog/complete-guide-node-client-server-communication/transports.svg public/images/projects/client-server-communication --view 5,3,635,357
@@ -2144,6 +2166,7 @@ export const projects: Project[] = curlEveryString(
 		},
 		{
 			title: 'Python Sudoku Generator & Solver',
+			tagline: 'Makes its own Sudoku boards, then solves them.',
 			description:
 				'A Python program that generates unique Sudoku boards at 4 difficulty levels, and solves them by backtracking.',
 			image: '/images/projects/sudoku-generator/thumb-c56a3a9d.webp',

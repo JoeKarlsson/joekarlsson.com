@@ -1,23 +1,10 @@
 ---
 // A handful of my YouTube Shorts on /talks/, under the featured talks: the explainers and
-// builds, not the memes. Each is a click-to-play upright player (YouTubeFacade `vertical`)
-// with a pink poster from my NAS copy (npm run talks:covers), newest first. Wide screens show
-// all six in a row; narrower ones swipe sideways, the next one peeking in from the edge.
+// builds, not the memes.
 import SectionMasthead from './SectionMasthead.astro';
-import {
-	SHORTS_TOTAL_VIEWS,
-	TIKTOK_URL,
-	YOUTUBE_SHORTS_URL,
-	shortPosterPath,
-	shorts,
-} from '../data/shorts';
+import { SHORTS_TOTAL_VIEWS, TIKTOK_URL, YOUTUBE_SHORTS_URL, shorts } from '../data/shorts';
 import { HERO_LEAD, TEXT_LINK } from '../utils/ui';
-import MetaParts from './MetaParts.astro';
-import YouTubeFacade from './YouTubeFacade.astro';
-
-const month = (date: string) =>
-	new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-const watch = (id: string) => `https://www.youtube.com/shorts/${id}`;
+import ShortsRow from './ShortsRow.astro';
 ---
 
 <section id="short-videos" class="relative mb-12 md:mb-32">
@@ -34,27 +21,5 @@ const watch = (id: string) => `https://www.youtube.com/shorts/${id}`;
 		</a>
 		.
 	</p>
-	<div class="shorts-reel -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-2 sm:-mx-7 sm:scroll-px-7 sm:px-7 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-x-6 lg:overflow-visible lg:p-0">
-		{[...shorts]
-			.sort((a, b) => b.date.localeCompare(a.date))
-			.map((s) => (
-				<article class="w-[40%] shrink-0 snap-start sm:w-[30%] md:w-[22%] lg:w-auto">
-					<YouTubeFacade id={s.id} title={s.title} poster={shortPosterPath(s)} vertical />
-					<MetaParts
-						class="mt-3 text-sm font-semibold text-pink"
-						parts={['Short', month(s.date)]}
-					/>
-					<h3 class="mt-1 text-base leading-snug font-semibold text-balance text-paper">
-						<a
-							href={watch(s.id)}
-							target="_blank"
-							rel="noopener noreferrer"
-							class={`${TEXT_LINK} block`}
-						>
-							{s.title}
-						</a>
-					</h3>
-				</article>
-			))}
-	</div>
+	<ShortsRow shorts={shorts} columns={6} />
 </section>

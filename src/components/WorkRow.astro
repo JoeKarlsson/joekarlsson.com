@@ -1,0 +1,74 @@
+---
+// One piece run big on /work/: its clip on one side, its name and tagline on the other.
+// The selected works are all rows like this, and each era opens on one. The clip's poster is
+// data-poster, set as it nears the screen (src/scripts/in-view-play.ts), as on ProjectCard.
+import type { Project } from '../data/projects';
+import { cardClip, halftoneMode } from '../utils/halftone';
+import { META } from '../utils/ui';
+import HoverBox from './HoverBox.astro';
+
+interface Props {
+	project: Project;
+	href: string;
+	// Position in its list: the clip alternates sides from md up, and picks the hover box
+	index?: number;
+	// Plausible event name
+	eventName: string;
+}
+
+const { project, href, index = 0, eventName } = Astro.props;
+const clipOnRight = index % 2 === 1;
+const still = project.card ?? { src: project.image, alt: project.imageAlt };
+---
+
+<a
+	href={href}
+	class:list={[
+		`work-row plausible-event-name=${eventName}`,
+		'ring-host group grid items-center gap-6 no-underline md:gap-10',
+		clipOnRight
+			? 'md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'
+			: 'md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]',
+	]}
+>
+	<span class:list={['relative block', clipOnRight && 'md:order-2']}>
+		<span class="block overflow-hidden rounded-xl bg-ink" data-morph={href}>
+			{project.video ? (
+				<video
+					tabindex="-1"
+					src={cardClip(project.video)}
+					data-poster={project.poster ?? project.image}
+					loop
+					muted
+					playsinline
+					preload="none"
+					aria-label={project.imageAlt}
+					data-autoplay-in-view
+					data-phone-still
+					data-halftone="flat"
+					class="block aspect-video w-full object-cover"
+				/>
+			) : (
+				<img
+					src={still.src}
+					alt={still.alt}
+					data-halftone={halftoneMode(still.src)}
+					width="1120"
+					height="630"
+					class="block aspect-video w-full object-cover"
+					loading="lazy"
+				/>
+			)}
+		</span>
+		<HoverBox index={index} />
+	</span>
+	<div>
+		<h3 class="mb-3 font-display text-[clamp(2.4rem,1.6rem+3.2vw,4.25rem)] leading-[0.95] font-normal text-balance text-paper uppercase group-hover:text-pink">
+			{project.title}
+		</h3>
+		<span class="block font-serif text-xl leading-snug text-balance text-paper">
+			{project.tagline ?? project.page?.tagline ?? project.description}
+		</span>
+		<span class={`mt-2 block ${META}`}>{project.date.slice(0, 4)}</span>
+	</div>
+</a>

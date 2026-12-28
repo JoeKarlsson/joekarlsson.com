@@ -1,5 +1,5 @@
 // Cuts the /work/ hero reel: a REEL_SLICE_SECONDS slice of each selected work's clip, in
-// SELECTED_WORKS order, starting at its `reelStart`, plus a poster from the first slice.
+// REEL_WORKS order, starting at its `reelStart`, plus a poster from the first slice.
 // Every clip is 16:9 already, so the reel is too and the hero shows it uncropped.
 // Re-run after changing SELECTED_WORKS or a reelStart.
 //
@@ -9,12 +9,7 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
-import {
-	REEL_SLICE_SECONDS,
-	REEL_VIDEO,
-	SELECTED_WORKS,
-	projects,
-} from '../../src/data/projects.ts';
+import { REEL_SLICE_SECONDS, REEL_VIDEO, REEL_WORKS, projects } from '../../src/data/projects.ts';
 
 const run = promisify(execFile);
 // The hero shows it about 540px wide; drawn in pink, 800 holds up on a retina screen
@@ -25,7 +20,7 @@ const HEIGHT = 450;
 const FPS = 15;
 const CRF = 34;
 
-const slices = SELECTED_WORKS.map((title) => {
+const slices = REEL_WORKS.map((title) => {
 	const project = projects.find((p) => p.title === title);
 	if (!project?.video || project.reelStart === undefined) {
 		throw new Error(`Selected work "${title}" needs a video and a reelStart for the reel`);
