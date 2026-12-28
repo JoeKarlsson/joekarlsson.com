@@ -298,10 +298,6 @@ test.describe('Phone layout', () => {
 		await tall('details.group\\/toc summary, details.group\\/toc a');
 		// The # is clipped to 1px on touch (no invisible tap target) but stays reachable by keyboard
 		await expect(page.locator('.prose .heading-anchor').first()).toHaveCSS('width', '1px');
-
-		// /uses pins bunch up too close to tap apart at phone width, so phones skip them
-		await page.goto('/uses/');
-		await expect(page.locator('a.uses-pin').first()).toBeHidden();
 	});
 
 	test('/uses opens the first group of each section, and a pin opens a folded group', async ({
@@ -313,14 +309,42 @@ test.describe('Phone layout', () => {
 		for (const section of sections) {
 			await expect(section.locator('.uses-group [data-collapse-body]').first()).toBeVisible();
 		}
-		// Turned sideways the pins come back, but the folds were set at load and stay
+		// The folds are set at load and stay when the phone is turned sideways
 		await page.setViewportSize({ width: 900, height: 700 });
-		const keyboard = page.locator('#on-the-desk-custom-vortex-pok3r');
-		await expect(keyboard).toBeHidden();
-		await page.locator('#on-the-desk a.uses-pin[aria-label^="5:"]').click();
-		await expect(keyboard).toBeVisible();
+		const streamDeck = page.locator('#desk-elgato-stream-deck');
+		await expect(streamDeck).toBeHidden();
+		await page.locator('#desk a.uses-pin[data-pin="desk-elgato-stream-deck"]').click();
+		await expect(streamDeck).toBeVisible();
 		// and circles the name it points at
-		await expect(keyboard.locator('svg.hover-ring')).toBeVisible();
+		await expect(streamDeck.locator('svg.hover-ring')).toBeVisible();
+	});
+
+	test('/uses: a tap near a number on a photo opens and circles that entry', async ({ page }) => {
+		await page.goto('/uses/');
+		const pin = page.locator('#desk a.uses-pin[data-pin="desk-wiim-pro"]');
+		await pin.scrollIntoViewIfNeeded();
+		await expect(pin).toBeVisible();
+		const { x, y, width, height } = (await pin.boundingBox())!;
+		// Off to the side of the 15: the voice puck's 16 is close by and must not win
+		await page.touchscreen.tap(x + width / 2 + 8, y + height / 2 + 6);
+		const entry = page.locator('#desk-wiim-pro');
+		await expect(entry).toBeInViewport();
+		await expect(entry.locator('svg.hover-ring')).toBeVisible();
+		await expect(page.locator('.uses-item.is-held')).toHaveCount(1);
+	});
+
+	test('/uses: the jump list opens a folded entry and circles it', async ({ page }) => {
+		await page.goto('/uses/');
+		const gateway = page.locator('#homelab-unifi-cloud-gateway-ultra');
+		await expect(gateway).toBeHidden();
+		await page.locator('a[data-uses-jump]', { hasText: 'Network' }).click();
+		await expect(gateway).toBeInViewport();
+		await expect(gateway.locator('svg.hover-ring')).toBeVisible();
+		// The keyboard carries on from there, not from the jump list
+		await expect(gateway).toBeFocused();
+		// and its number leads back to the photo
+		await gateway.locator('a[data-uses-number]').click();
+		await expect(page.locator('#pin-homelab-unifi-cloud-gateway-ultra')).toBeInViewport();
 	});
 
 	test('folds stay still while the page loads and ease open on tap', async ({ page }) => {
@@ -359,17 +383,17 @@ test.describe('Phone layout', () => {
 		});
 		await page.goto('/uses/');
 		await page.setViewportSize({ width: 1100, height: 800 });
-		const keyboard = page.locator('#on-the-desk-custom-vortex-pok3r');
-		const pin = page.locator('#on-the-desk a.uses-pin[aria-label^="5:"]');
+		const streamDeck = page.locator('#desk-elgato-stream-deck');
+		const pin = page.locator('#desk a.uses-pin[data-pin="desk-elgato-stream-deck"]');
 		await pin.hover();
-		await expect(keyboard).toBeVisible();
+		await expect(streamDeck).toBeVisible();
 		await page.mouse.move(0, 0);
-		await expect(keyboard).toBeHidden();
-		const group = page.locator('#on-the-desk .uses-group', { has: keyboard });
+		await expect(streamDeck).toBeHidden();
+		const group = page.locator('#desk .uses-group', { has: streamDeck });
 		await group.locator('[data-collapse-toggle]').hover();
-		await expect(keyboard).toBeVisible();
+		await expect(streamDeck).toBeVisible();
 		await page.mouse.move(0, 0);
-		await expect(keyboard).toBeHidden();
+		await expect(streamDeck).toBeHidden();
 		await page.close();
 	});
 

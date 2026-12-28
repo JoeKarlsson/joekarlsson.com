@@ -81,7 +81,7 @@ export function initPhoneCollapse() {
 		button.dataset.collapseToggle = '';
 		button.setAttribute('aria-controls', body.id);
 		button.className =
-			'flex min-h-11 w-full cursor-pointer items-baseline justify-between gap-4 text-left';
+			'flex min-h-11 w-full cursor-pointer items-baseline justify-between gap-4 text-left [text-transform:inherit]';
 		button.append(label, sign);
 		heading.append(button);
 

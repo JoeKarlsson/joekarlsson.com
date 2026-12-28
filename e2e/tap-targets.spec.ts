@@ -81,6 +81,8 @@ for (const width of [320, 390]) {
 						.filter((el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
 						.filter((el) => !el.closest('[inert], [aria-hidden="true"]'))
 						.filter((el) => !inSentence(el) && !clipped(el) && !folded(el))
+						// A link that passes its taps on isn't a target: /uses' photo picks the nearest pin
+						.filter((el) => getComputedStyle(el).pointerEvents !== 'none')
 						.map((el) => ({ el, box: el.getBoundingClientRect(), reach: reachable(el) }));
 
 					const small = targets

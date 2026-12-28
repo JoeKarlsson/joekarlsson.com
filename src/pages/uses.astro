@@ -1,17 +1,16 @@
 ---
-// /uses: each section is built around one real photo of the gear, marked up in crayon.
-// Numbered pins on the photo match the numbers in the list beside it; hovering either
-// circles both, and clicking a pin brings its entry up beside the photo (wider screens
-// only: phones skip the pins and fold the list, phone-collapse.ts). Content lives
-// in src/data/uses.ts.
+// /uses: each section is built around real photos of the gear, marked up in crayon.
+// Numbered pins on a photo match the numbers in the list under it (beside it, for the
+// tall rack); hovering either circles both, and clicking a pin brings its entry up.
+// Phones fold the longer lists (phone-collapse.ts). Content lives in src/data/uses.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KeepExploring from '../components/KeepExploring.astro';
 import PosterHero from '../components/PosterHero.astro';
 import Scribble from '../components/Scribble.astro';
 import { GROUP_HEADING, HERO_LEAD, PAGE_CONTAINER, SECTION_HEADING, TEXT_LINK } from '../utils/ui';
 import nowFeed from '../data/now-feed.json';
-import { ARROW, CHALK, MARKS, RINGS } from '../data/scribbles';
-import { USES_SECTIONS } from '../data/uses';
+import { CHALK, MARKS, RINGS } from '../data/scribbles';
+import { USES_JUMPS, USES_SECTIONS, type Crop } from '../data/uses';
 import { joinLastWord } from '../plugins/rehype-no-widows.mjs';
 import { getPinnedPost } from '../utils/posts';
 import {
@@ -34,14 +33,20 @@ const html = (s: string) =>
 		.replaceAll('data-text-link', `class="${TEXT_LINK}"`)
 		.replaceAll('{runningContainers}', String(nowFeed.homelab.runningContainers));
 
+/** On phones a name that is a link gets a 44px tall tap area without moving the text. */
+const NAME_TAP = 'max-md:inline-block max-md:min-w-11 max-md:py-3 max-md:-my-3';
+/** A name with one link in it takes the same tap area; two links that wrap would overlap. */
+const nameHtml = (s: string) =>
+	s.split('<a ').length === 2 ? html(s).replace(TEXT_LINK, `${TEXT_LINK} ${NAME_TAP}`) : html(s);
+
 const slugify = (s: string) =>
 	s
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-|-$/g, '');
 
-// A few small marks per section, placed by hand: on the photo's corners (`shot`), beside
-// the heading (`head`) and above the list (`list`). They bleed past their boxes on purpose.
+// A few small marks per section, placed by hand on the first photo's corners (`shot`) and
+// beside the heading (`head`). They bleed past their boxes on purpose.
 type Mark = {
 	path: string;
 	viewBox?: string;
@@ -60,68 +65,66 @@ const mark = (
 	delay = '0s',
 ): Mark => ({ ...MARKS[name], color, strokeWidth, class: className, duration, delay });
 
-const SECTION_MARKS: { shot: Mark[]; head: Mark[]; list: Mark[] }[] = [
-	{
+const SECTION_MARKS: Record<string, { shot: Mark[]; head: Mark[] }> = {
+	desk: {
 		shot: [
-			mark('burst', CHALK, 6, '-top-[9%] -left-[4%] h-[24%] w-[15%]', '8s', '1.2s'),
-			mark('hatch', CHALK, 5, '-right-[5%] -bottom-[10%] h-[16%] w-[18%]', '10s', '2s'),
+			mark('burst', CHALK, 6, '-top-[7%] -left-[3%] h-[16%] w-[10%]', '8s', '1.2s'),
+			mark('hatch', CHALK, 5, '-right-[2%] -bottom-[6%] h-[10%] w-[11%]', '10s', '2s'),
 		],
-		head: [],
-		list: [
-			{
-				path: ARROW,
-				viewBox: '0 0 260 140',
-				color: PINK,
-				strokeWidth: 6,
-				class: '-top-[60px] -left-[120px] h-[80px] w-[150px] -scale-x-100',
-				duration: '9s',
-				delay: '1s',
-			},
-		],
-	},
-	{
-		shot: [mark('hatch', PINK, 5, '-bottom-[10%] -left-[5%] h-[16%] w-[18%]', '9s', '1.4s')],
 		head: [mark('asterisk', PINK, 7, '-top-[30px] -right-[56px] size-[46px]', '8s')],
-		list: [mark('pointer', CHALK, 6, '-top-[56px] -left-[40px] h-[48px] w-[120px]', '9s', '1s')],
 	},
-	{
-		shot: [mark('asterisk', PINK, 7, '-top-[10%] right-[4%] h-[16%] w-[9%]', '7s', '1.6s')],
+	recording: {
+		shot: [mark('asterisk', PINK, 7, '-top-[7%] right-[4%] h-[11%] w-[6%]', '7s', '1.6s')],
 		head: [mark('burstDense', PINK, 5, '-top-[30px] -right-[80px] size-[64px]', '9s')],
-		list: [mark('tally', CHALK, 6, '-top-[70px] right-0 h-[56px] w-[110px]', '10s', '0.6s')],
 	},
-	{
-		shot: [mark('rays', CHALK, 7, '-top-[14%] -right-[4%] h-[16%] w-[14%]', '8s', '1s')],
-		head: [],
-		list: [mark('pointer', PINK, 6, '-top-[56px] -left-[40px] h-[48px] w-[120px]', '9s', '1.4s')],
-	},
-	{
-		shot: [mark('burst', PINK, 6, 'top-[52%] -right-[14%] h-[14%] w-[24%]', '8s', '1.4s')],
+	homelab: {
+		shot: [mark('burst', PINK, 6, '-top-[7%] -right-[7%] h-[14%] w-[24%]', '8s', '1.4s')],
 		head: [mark('rays', PINK, 7, '-top-[44px] -right-[72px] h-[56px] w-[70px]', '8s')],
-		list: [mark('hatch', PINK, 5, '-top-[74px] right-0 h-[60px] w-[120px]', '10s', '0.8s')],
 	},
-	{
-		shot: [mark('check', CHALK, 8, '-bottom-[14%] -left-[6%] h-[18%] w-[16%]', '7s', '2s')],
+	'smart-home': {
+		shot: [mark('check', CHALK, 8, '-bottom-[9%] -left-[2%] h-[16%] w-[9%]', '7s', '2s')],
 		head: [mark('asterisk', CHALK, 7, '-top-[30px] -right-[60px] size-[46px]', '7s')],
-		list: [mark('tally', PINK, 6, '-top-[70px] right-0 h-[56px] w-[110px]', '10s', '0.6s')],
 	},
-];
+	'dev-tools': {
+		shot: [mark('hatch', PINK, 5, '-bottom-[7%] -left-[2%] h-[13%] w-[11%]', '9s', '1.4s')],
+		head: [],
+	},
+};
+
+/** The picture's size and place behind its window, as CSS lengths in % of the window's width. */
+const cropVars = (name: string, crop: Crop, { width, height }: { width: number; height: number }) =>
+	`--${name}-aspect:${crop.aspect};--${name}-width:${crop.zoom * 100}%;` +
+	`--${name}-left:${-crop.x * crop.zoom * 100}%;` +
+	`--${name}-top:${-crop.y * crop.zoom * (height / width) * 100}%;`;
 const GROUP_UNDERLINES = ['underline', 'double', 'lines'] as const;
 
-// Number the pinned items in list order, per section
+// Number the pinned items in list order, through each section
 const sections = USES_SECTIONS.map((section) => {
 	let n = 0;
 	return {
 		...section,
-		groups: section.groups.map((group) => ({
-			...group,
-			items: group.items.map((item) => ({
-				...item,
-				id: `${section.slug}-${slugify(item.name)}`,
-				number: item.pin ? ++n : undefined,
+		blocks: section.blocks.map((block) => ({
+			...block,
+			groups: block.groups.map((group) => ({
+				...group,
+				items: group.items.map((item) => ({
+					...item,
+					id: `${section.slug}-${slugify(item.name)}`,
+					number: item.pin ? ++n : undefined,
+				})),
 			})),
 		})),
 	};
 });
+const ids = new Set(
+	sections.flatMap((s) => [
+		s.slug,
+		...s.blocks.flatMap((b) => b.groups.flatMap((g) => g.items.map((item) => item.id))),
+	]),
+);
+for (const { label, id } of USES_JUMPS)
+	if (!ids.has(id))
+		throw new Error(`/uses jump list: "${label}" points at #${id}, not on the page`);
 import SectionRule from '../components/SectionRule.astro';
 ---
 
@@ -180,9 +183,24 @@ import SectionRule from '../components/SectionRule.astro';
 			<p class="mt-3 text-sm text-muted">{AMAZON_DISCLOSURE}</p>
 		</PosterHero>
 
+		<nav aria-label="Jump to" class="-mt-2 mb-12 md:mb-16">
+			<ul class="flex flex-wrap gap-x-6 md:gap-x-9">
+				{USES_JUMPS.map(({ label, id }) => (
+					<li>
+						<a
+							href={`#${id}`}
+							data-uses-jump
+							class="inline-flex min-h-11 min-w-11 items-center font-display text-[clamp(1.625rem,3vw,2.5rem)] leading-none text-paper uppercase no-underline hover:text-pink"
+						>
+							{label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+
 		{sections.map((section, si) => {
-			const marks = SECTION_MARKS[si];
-			const pinned = section.groups.flatMap((g) => g.items).filter((item) => item.pin);
+			const marks = SECTION_MARKS[section.slug];
 			return (
 				<section
 					id={section.slug}
@@ -201,142 +219,164 @@ import SectionRule from '../components/SectionRule.astro';
 							set:html={html(joinLastWordOfHtml(section.introHtml))}
 						/>
 					)}
-					<div
-						class:list={[
-							'grid items-start gap-12',
-							section.photo.tall
-								? 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]'
-								: 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]',
-						]}
-					>
-						<div
-							class:list={[
-								'uses-shot relative lg:sticky lg:top-[100px]',
-								// one column below lg: a full-width rack photo would be 1,200px tall on a tablet
-								section.photo.tall && 'md:max-lg:max-w-md',
-							]}
-						>
-							<img
-								src={section.photo.src}
-								alt={section.photo.alt}
-								data-halftone="flat"
-								class="block w-full rounded-xl"
-								width={section.photo.width}
-								height={section.photo.height}
-								sizes="(min-width: 1024px) 50vw, 100vw"
-								loading={si === 0 ? 'eager' : 'lazy'}
-							/>
-							{pinned.map((item, pi) => (
-								<a
-									href={`#${item.id}`}
-									class="uses-pin ring-host"
-									data-pin={item.id}
-									style={`left:${item.pin![0]}%;top:${item.pin![1]}%`}
-									aria-label={`${item.number}: ${item.name}`}
-								>
-									{item.number}
-									<Scribble
-										path={RINGS[pi % RINGS.length]}
-										viewBox="0 0 520 150"
-										color={PINK}
-										strokeWidth={4}
-										ring
-										class="-top-[13px] -left-[41px] h-[70px] w-[140px]"
-									/>
-								</a>
-							))}
-							{marks.shot.map((m) => (
-								<Scribble {...m} />
-							))}
-						</div>
-						{/* A tall photo's wide list column would run 85 characters a line */}
-						<div class:list={['relative', section.photo.tall && 'max-w-[32em]']}>
-							{marks.list.map((m) => (
-								<Scribble {...m} />
-							))}
-							{section.groups.map((group, gi) => (
-								<div class="uses-group" data-phone-collapse={gi === 0 ? 'open' : ''}>
-									<h3
-										data-collapse-heading
-										class:list={[GROUP_HEADING, 'relative mb-4 w-fit max-md:w-full']}
+					{section.blocks.map(({ photo, groups }, bi) => {
+						const pinned = groups.flatMap((g) => g.items).filter((item) => item.pin);
+						const wide = photo?.crop;
+						const phone = photo?.phoneCrop;
+						return (
+							<div
+								class:list={[
+									bi > 0 && 'mt-12 md:mt-16',
+									photo?.tall &&
+										'grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12',
+								]}
+							>
+								{photo && (
+									<div
+										class:list={[
+											'uses-shot relative',
+											// one column below lg: a full-width rack photo would be 1,200px tall on a tablet
+											photo.tall ? 'md:max-lg:max-w-md lg:sticky lg:top-[100px]' : 'mb-10',
+										]}
+										data-side={photo.tall || undefined}
 									>
-										{group.name}
-										<Scribble
-											{...MARKS[GROUP_UNDERLINES[(gi + si) % 3]]}
-											color={(gi + si) % 2 ? CHALK : PINK}
-											strokeWidth={5}
-											duration={`${9 + gi}s`}
-											delay={`${gi * 0.4}s`}
-											class="-bottom-[0.38em] left-0 h-[0.3em] w-full"
-										/>
-									</h3>
-									<ul data-collapse-body class="space-y-4">
-										{group.items.map((item, ii) => (
-											<li
-												id={item.id}
-												data-pin={item.number ? item.id : undefined}
-												class="uses-item grid grid-cols-[34px_1fr] gap-2"
-											>
-												<span
-													class="font-display text-[1.375rem] leading-tight text-pink"
-													aria-hidden="true"
+										<div
+											class:list={[
+												'uses-window overflow-hidden rounded-xl',
+												wide && 'crop-wide',
+												phone && 'crop-phone',
+											]}
+											style={
+												(wide ? cropVars('wide', wide, photo) : '') +
+													(phone ? cropVars('phone', phone, photo) : '') || undefined
+											}
+										>
+											<div class="uses-canvas relative">
+												<img
+													src={photo.src}
+													alt={photo.alt}
+													data-halftone="flat"
+													class="block w-full"
+													width={photo.width}
+													height={photo.height}
+													sizes={
+														photo.tall
+															? '(min-width: 1024px) 40vw, 100vw'
+															: `(min-width: 1152px) ${Math.round(1096 * (wide?.zoom ?? 1))}px, ${Math.round(100 * (phone?.zoom ?? 1))}vw`
+													}
+													loading={si === 0 && bi === 0 ? 'eager' : 'lazy'}
+												/>
+												{pinned.map((item, pi) => (
+													<a
+														href={`#${item.id}`}
+														id={`pin-${item.id}`}
+														class="uses-pin ring-host"
+														data-pin={item.id}
+														style={`left:${item.pin![0]}%;top:${item.pin![1]}%`}
+														aria-label={`${item.number}: ${item.name}`}
+													>
+														{item.number}
+														<Scribble
+															path={RINGS[pi % RINGS.length]}
+															viewBox="0 0 520 150"
+															color={PINK}
+															strokeWidth={4}
+															ring
+															class="-top-[13px] -left-[41px] h-[70px] w-[140px]"
+														/>
+													</a>
+												))}
+											</div>
+										</div>
+										{bi === 0 && marks.shot.map((m) => <Scribble {...m} />)}
+									</div>
+								)}
+								<div class:list={[photo?.tall && 'max-w-[32em]']}>
+									{groups.map((group, gi) => {
+										// Phones open the first list under each picture, plus the desk's webcam, mic and lights
+										const startsOpen = photo && (gi === 0 || (section.slug === 'desk' && bi === 0));
+										const numbered = group.items.some((item) => item.number);
+										return (
+											<div class="uses-group" data-phone-collapse={startsOpen ? 'open' : ''}>
+												<h3
+													data-collapse-heading
+													class:list={[GROUP_HEADING, 'relative mb-4 w-fit max-md:w-full']}
 												>
-													{item.number}
-												</span>
-												<div class="text-paper">
-													<p class="relative w-fit font-semibold">
-														{item.url ? (
-															<a
-																href={withAmazonTag(item.url)}
-																target="_blank"
-																rel={
-																	isAmazonUrl(item.url)
-																		? 'sponsored noopener noreferrer'
-																		: 'noopener noreferrer'
-																}
-																class={`${TEXT_LINK} max-md:inline-block max-md:min-w-11 max-md:py-3 max-md:-my-3`}
-															>
-																{item.name}
-															</a>
-														) : item.nameHtml ? (
-															<span set:html={html(item.nameHtml)} />
-														) : (
-															item.name
-														)}
-														{/* The odd name gets a crayon circle that stays */}
-														{(ii + gi + si) % 7 === 3 && (
-															<Scribble
-																path={RINGS[(ii + gi + si) % RINGS.length]}
-																viewBox="0 0 520 150"
-																stretch
-																color={CHALK}
-																strokeWidth={4}
-																duration="10s"
-																delay={`${ii * 0.3}s`}
-																class="-top-[30%] -left-[10%] h-[160%] w-[120%]"
-															/>
-														)}
-														{/* Clicking its pin circles the name in pink, with the pin's own ring */}
-														{item.number && (
-															<Scribble
-																path={RINGS[(item.number - 1) % RINGS.length]}
-																viewBox="0 0 520 150"
-																color={PINK}
-																strokeWidth={4}
-																ring
-																class="-top-[30%] -left-[10%] h-[160%] w-[120%]"
-															/>
-														)}
-													</p>
-													<p set:html={html(joinLastWordOfHtml(item.descHtml))} />
-												</div>
-											</li>
-										))}
-									</ul>
+													{group.name}
+													<Scribble
+														{...MARKS[GROUP_UNDERLINES[(gi + si) % 3]]}
+														color={(gi + si) % 2 ? CHALK : PINK}
+														strokeWidth={5}
+														duration={`${9 + gi}s`}
+														delay={`${gi * 0.4}s`}
+														class="-bottom-[0.38em] left-0 h-[0.3em] w-full"
+													/>
+												</h3>
+												<ul data-collapse-body class:list={['uses-list', !photo?.tall && 'two-up']}>
+													{group.items.map((item) => (
+														<li
+															id={item.id}
+															data-pin={item.number ? item.id : undefined}
+															class:list={[
+																'uses-item grid content-start',
+																// Only a list with numbers in it keeps a column for them
+																numbered ? 'grid-cols-[44px_1fr]' : 'grid-cols-1',
+															]}
+														>
+															{item.number && (
+																<a
+																	href={`#pin-${item.id}`}
+																	data-uses-number={item.id}
+																	aria-label={`Show ${item.number} in the photo`}
+																	class="-mt-2 flex size-11 items-center font-display text-[1.375rem] leading-none text-pink no-underline hover:text-paper"
+																>
+																	{item.number}
+																</a>
+															)}
+															<div class:list={['text-paper', numbered && 'col-start-2']}>
+																<p class="relative w-fit font-semibold">
+																	{item.url ? (
+																		<a
+																			href={withAmazonTag(item.url)}
+																			{...(item.url.startsWith('/')
+																				? {}
+																				: {
+																						target: '_blank',
+																						rel: isAmazonUrl(item.url)
+																							? 'sponsored noopener noreferrer'
+																							: 'noopener noreferrer',
+																					})}
+																			class={`${TEXT_LINK} ${NAME_TAP}`}
+																		>
+																			{item.name}
+																		</a>
+																	) : item.nameHtml ? (
+																		<span set:html={nameHtml(item.nameHtml)} />
+																	) : (
+																		item.name
+																	)}
+																	{/* The one circle on a name: this is the thing you pointed at or jumped to */}
+																	<Scribble
+																		path={RINGS[(item.number ?? 0) % RINGS.length]}
+																		viewBox="0 0 520 150"
+																		color={PINK}
+																		strokeWidth={4}
+																		ring
+																		class="-top-1 -left-3 h-[calc(100%+8px)] w-[calc(100%+24px)]"
+																	/>
+																</p>
+																<p set:html={html(joinLastWordOfHtml(item.descHtml))} />
+															</div>
+														</li>
+													))}
+												</ul>
+											</div>
+										);
+									})}
 								</div>
-							))}
-						</div>
-					</div>
+							</div>
+						);
+					})}
 				</section>
 			);
 		})}
@@ -365,15 +405,39 @@ import SectionRule from '../components/SectionRule.astro';
 	.uses-group + .uses-group {
 		margin-top: 40px;
 	}
-	/* Phones fold each group to its heading (phone-collapse.ts); folded ones sit closer.
-	   The pins go: at phone width they bunch up too close to tap apart, and the
-	   numbered list says the same thing */
+	.uses-item {
+		padding-bottom: 20px;
+		scroll-margin-block: 110px 32px;
+	}
+	/* :not([hidden]) so a list folded at phone width stays folded when the page is widened */
+	@media (width >= 48rem) {
+		.two-up:not([hidden]) {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: 48px;
+		}
+	}
+	/* A cropped picture: the window keeps its shape and the picture sits behind it, blown up */
+	@media (width >= 48rem) {
+		.crop-wide {
+			aspect-ratio: var(--wide-aspect);
+		}
+		.crop-wide .uses-canvas {
+			width: var(--wide-width);
+			margin: var(--wide-top) 0 0 var(--wide-left);
+		}
+	}
+	/* Phones fold each group to its heading (phone-collapse.ts); folded ones sit closer */
 	@media (width < 48rem) {
 		.uses-group + .uses-group {
 			margin-top: 24px;
 		}
-		.uses-shot .uses-pin {
-			display: none;
+		.crop-phone {
+			aspect-ratio: var(--phone-aspect);
+		}
+		.crop-phone .uses-canvas {
+			width: var(--phone-width);
+			margin: var(--phone-top) 0 0 var(--phone-left);
 		}
 	}
 	/* A pin: a big chalk number with a black outline so it reads on any part of the photo.
@@ -389,31 +453,42 @@ import SectionRule from '../components/SectionRule.astro';
 		height: 44px;
 		transform: translate(-50%, -50%);
 		font-family: var(--font-anton);
-		font-size: 30px;
+		font-size: 34px;
 		line-height: 1;
 		color: #ece6da; /* CHALK */
 		-webkit-text-stroke: 6px #000;
 		paint-order: stroke fill;
 		text-decoration: none;
 	}
+	/* Pink focus would vanish on a pink photo */
+	.uses-pin:focus-visible {
+		outline: 3px solid #ece6da; /* CHALK */
+		box-shadow: 0 0 0 7px #000;
+	}
+	/* On phones the squares overlap, so the photo takes the tap and the script picks the
+	   nearest number */
+	@media (width < 48rem) {
+		.uses-pin {
+			font-size: 22px;
+			-webkit-text-stroke-width: 5px;
+			pointer-events: none;
+			scroll-margin-block: 110px;
+		}
+		/* A ring would run over the next number; the picked one turns pink */
+		.uses-pin :global(.hover-ring) {
+			display: none;
+		}
+	}
 	.uses-pin.is-lit,
 	.uses-item.is-lit p:first-child,
 	.uses-item.is-lit p:first-child a {
 		color: #ff4fd8;
 	}
-	/* A lit pin keeps its ring drawn, like a hovered one */
-	:global(.ring-host.is-lit .hover-ring) {
-		visibility: visible;
-		stroke-dashoffset: 0;
-	}
-	/* The entry a clicked pin points at gets the same ring round its name; a chalk
-	   circle already on that name steps aside so there's one ring, not two */
+	/* A lit pin keeps its ring drawn, like a hovered one, and so does the entry it points at */
+	:global(.ring-host.is-lit .hover-ring),
 	.uses-item.is-held :global(.hover-ring) {
 		visibility: visible;
 		stroke-dashoffset: 0;
-	}
-	.uses-item.is-held :global(svg.redraw) {
-		visibility: hidden;
 	}
 </style>
 
@@ -422,9 +497,8 @@ import SectionRule from '../components/SectionRule.astro';
 
 	initPhoneCollapse();
 
-	// Pins and list entries light each other up on hover. Clicking a pin brings its entry
-	// up level with the photo's top, but never so far that the sticky photo runs out of
-	// section and scrolls away; the pair stays lit until another pin is clicked.
+	// Pins and list entries light each other up on hover. Clicking a pin (or tapping near
+	// one on a phone) or a jump link circles its entry until another is picked.
 	const STICKY_TOP = 100;
 	const pairOf = (id: string) => document.querySelectorAll<HTMLElement>(`[data-pin="${id}"]`);
 
@@ -436,26 +510,94 @@ import SectionRule from '../components/SectionRule.astro';
 		);
 	});
 
+	function hold(entry: HTMLElement) {
+		document.querySelectorAll('.is-held').forEach((x) => x.classList.remove('is-held', 'is-lit'));
+		[entry, ...pairOf(entry.id)].forEach((x) => x.classList.add('is-held', 'is-lit'));
+	}
+
+	async function showEntry(entry: HTMLElement) {
+		hold(entry);
+		// Open the entry's group first if it's folded. It eases open from nothing, so wait
+		// for its full height or the scroll aims at where the entry was
+		if (openFoldAround(entry)) {
+			const list = entry.closest('[data-collapse-body]')!;
+			await Promise.allSettled(list.getAnimations().map((animation) => animation.finished));
+		}
+		const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+		const pin = document.querySelector(`.uses-pin[data-pin="${entry.id}"]`);
+		const side = pin?.closest<HTMLElement>('.uses-shot[data-side]');
+		if (side && matchMedia('(width >= 64rem)').matches) {
+			// Level with the photo's top, but never so far that the sticky photo runs out of
+			// section and scrolls away
+			const wanted = scrollY + entry.getBoundingClientRect().top - STICKY_TOP;
+			const photoStillFits =
+				scrollY +
+				side.parentElement!.getBoundingClientRect().bottom -
+				side.offsetHeight -
+				STICKY_TOP;
+			scrollTo({ top: Math.min(wanted, photoStillFits), behavior });
+		} else {
+			// Only as far as it takes to see the entry, so its number in the photo stays on screen
+			entry.scrollIntoView({ block: 'nearest', behavior });
+		}
+	}
+
 	document.querySelectorAll<HTMLAnchorElement>('a.uses-pin').forEach((pin) => {
-		const entry = document.getElementById(pin.dataset.pin!);
-		const shot = pin.closest<HTMLElement>('.uses-shot');
-		if (!entry || !shot) throw new Error(`/uses pin ${pin.dataset.pin} has no entry or photo`);
+		const entry = document.getElementById(pin.dataset.pin!)!;
 		// A folded group (page loaded narrow, then widened) shows while its pin is hovered
 		pin.addEventListener('mouseenter', () => previewFoldAround(entry, true));
 		pin.addEventListener('mouseleave', () => previewFoldAround(entry, false));
 		pin.addEventListener('click', (event) => {
 			event.preventDefault();
-			// Open the entry's group first if it's folded, so the scroll lands on it
-			openFoldAround(entry);
-			const wanted = scrollY + entry.getBoundingClientRect().top - STICKY_TOP;
-			const photoStillFits =
-				scrollY +
-				shot.parentElement!.getBoundingClientRect().bottom -
-				shot.offsetHeight -
-				STICKY_TOP;
-			scrollTo({ top: Math.min(wanted, photoStillFits), behavior: 'smooth' });
-			document.querySelectorAll('.is-held').forEach((x) => x.classList.remove('is-held', 'is-lit'));
-			pairOf(pin.dataset.pin!).forEach((x) => x.classList.add('is-held', 'is-lit'));
+			event.stopPropagation();
+			showEntry(entry);
+		});
+	});
+
+	// An entry's number goes back to its pin, for when the photo has scrolled away
+	document.querySelectorAll<HTMLAnchorElement>('[data-uses-number]').forEach((number) => {
+		const entry = document.getElementById(number.dataset.usesNumber!)!;
+		const pin = document.getElementById(number.hash.slice(1))!;
+		number.addEventListener('click', (event) => {
+			event.preventDefault();
+			hold(entry);
+			const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			pin.scrollIntoView({ block: 'center', behavior: still ? 'instant' : 'smooth' });
+			pin.focus({ preventScroll: true });
+		});
+	});
+
+	// Phones: a tap on the photo goes to the nearest number, if one is within a fingertip
+	const FINGERTIP = 32;
+	document.querySelectorAll<HTMLElement>('.uses-canvas').forEach((canvas) => {
+		canvas.addEventListener('click', ({ clientX, clientY }) => {
+			if (!matchMedia('(width < 48rem)').matches) return;
+			const near = [...canvas.querySelectorAll<HTMLElement>('.uses-pin')]
+				.map((pin) => {
+					const { left, top, width, height } = pin.getBoundingClientRect();
+					return {
+						pin,
+						away: Math.hypot(left + width / 2 - clientX, top + height / 2 - clientY),
+					};
+				})
+				.sort((a, b) => a.away - b.away)[0];
+			if (near && near.away <= FINGERTIP)
+				showEntry(document.getElementById(near.pin.dataset.pin!)!);
+		});
+	});
+
+	// A jump link goes to its entry the way a pin does; one to a whole section just jumps
+	document.querySelectorAll<HTMLAnchorElement>('[data-uses-jump]').forEach((link) => {
+		const target = document.getElementById(link.hash.slice(1))!;
+		if (!target.classList.contains('uses-item')) return;
+		link.addEventListener('click', async (event) => {
+			if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+			event.preventDefault();
+			history.pushState(history.state, '', link.hash);
+			await showEntry(target);
+			// The keyboard carries on from the entry, as it would after a plain jump
+			target.tabIndex = -1;
+			target.focus({ preventScroll: true });
 		});
 	});
 </script>
