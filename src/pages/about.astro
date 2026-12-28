@@ -84,8 +84,6 @@ const followMe = [
 	{ label: 'More', meta: 'Everywhere else', href: '/contact/', icon: 'more' },
 ] as const;
 
-// The mark that spills off each card's corner, cycling so neighbors differ
-
 const previousCompanies = [
 	{ name: 'CloudQuery', logo: '/images/logos/cloudquery.webp', url: 'https://www.cloudquery.io/' },
 	{ name: 'Tinybird', logo: '/images/logos/tinybird.webp', url: 'https://www.tinybird.co/' },
@@ -462,27 +460,25 @@ import { LEAD_STORY } from '../data/coverage';
 				>
 					I was good at programming as long as I was making things I wanted to&nbsp;make.
 				</p>
-				<div class="mb-12 md:mb-16">
-					<div class="max-w-[32em] space-y-5 leading-relaxed text-paper">
-						<p>
-							I got a computer science degree and went straight into Microsoft SharePoint consulting
-							during the Ballmer years. I was bad at coding, and SharePoint did not make it more
-							fun. It was a dark&nbsp;time.
-						</p>
-						<p>
-							I fell back in love with programming in Hawaii. I met a group of developers at the
-							local coding bootcamp who had so much joy building whatever they wanted, and I
-							realized I was good at programming as long as I was making things I wanted to make.
-						</p>
-						<p>
-							Now I make crop art, I build fixes for small problems at home, like the old Kindle
-							that became the house dashboard, and I even like the drudgery of maintaining software
-							day in and day&nbsp;out.
-						</p>
-						<p>
-							If you'd rather read the documentation, I have a <a href="/man/">man&nbsp;page</a>.
-						</p>
-					</div>
+				<div class="mb-12 max-w-[32em] space-y-5 leading-relaxed text-paper md:mb-16">
+					<p>
+						I got a computer science degree and went straight into Microsoft SharePoint consulting
+						during the Ballmer years. I was bad at coding, and SharePoint did not make it more fun.
+						It was a dark&nbsp;time.
+					</p>
+					<p>
+						I fell back in love with programming in Hawaii. I met a group of developers at the local
+						coding bootcamp who had so much joy building whatever they wanted, and I realized I was
+						good at programming as long as I was making things I wanted to make.
+					</p>
+					<p>
+						Now I make crop art, I build fixes for small problems at home, like the old Kindle that
+						became the house dashboard, and I even like the drudgery of maintaining software day in
+						and day&nbsp;out.
+					</p>
+					<p>
+						If you'd rather read the documentation, I have a <a href="/man/">man&nbsp;page</a>.
+					</p>
 				</div>
 
 				<h2 id="videos" class={`${SECTION_HEADING}`}>

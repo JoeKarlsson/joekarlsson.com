@@ -601,12 +601,6 @@
 			translate 0.2s cubic-bezier(0.65, 0, 0.35, 1);
 	}
 
-	@media (hover: hover) {
-		.commit-strip rect {
-			transition: opacity 0.12s var(--ease-enter);
-		}
-	}
-
 	html:not(.motion-paused) #posts-grid.sort-in > * {
 		animation: menu-row-in var(--duration-enter) var(--ease-enter) calc(var(--row-i, 8) * 30ms)
 			backwards;
