@@ -37,10 +37,11 @@ async function findHiddenContent(page: Page): Promise<Hidden[]> {
 			}
 			return parts.join('>');
 		};
-		// .heading-anchor: the "#" beside a post heading, shown by CSS on hover and focus
+		// .heading-anchor: the "#" beside a post heading, shown by CSS on hover and focus.
+		// .spine-rail: needs a script to place it, so "On this page" stands in (checked below)
 		const hiddenOnPurpose = (el: Element) =>
 			el.closest(
-				'[hidden], [aria-hidden="true"], template, dialog:not([open]), noscript, .heading-anchor',
+				'[hidden], [aria-hidden="true"], template, dialog:not([open]), noscript, .heading-anchor, .spine-rail',
 			) !== null ||
 			(el.closest('details:not([open])') !== null && !el.closest('summary'));
 		const screenReaderOnly = (el: Element) => {
@@ -89,6 +90,10 @@ test.describe('Readable without JavaScript', () => {
 				const response = await offPage.goto(path);
 				expect(response?.status(), `${path} loads`).toBeLessThan(400);
 				const hiddenWithoutScripts = await findHiddenContent(offPage);
+				for (const link of await offPage.locator('.spine-rail-list a').all()) {
+					const href = await link.getAttribute('href');
+					await expect(offPage.locator(`#toc-nav a[href="${href}"]`)).toBeVisible();
+				}
 
 				// Opacity and visibility are script-dependent hiding by definition here (no script
 				// ran). Display none and zero size can be plain responsive CSS, so those only count
