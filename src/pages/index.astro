@@ -149,9 +149,10 @@ const PODCASTS = [
 	},
 ];
 
-// What `curl -L joekarlsson.com/hi` prints, minus its sign-off line, wrapped short enough
-// that a phone never breaks a line again and drops the rest at the left edge
-const TERMINAL_TEXT_WIDTH = 34;
+// What `curl -L joekarlsson.com/hi` prints, minus its sign-off line, wrapped to the
+// length of its GitHub address: with the 12-character label column that's 42, and a 360px
+// phone fits 44. A longer line breaks again there and drops its end at the left edge
+const TERMINAL_TEXT_WIDTH = 30;
 const terminal = terminalRuns(
 	terminalCard(
 		{
