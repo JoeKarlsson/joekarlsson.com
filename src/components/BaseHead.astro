@@ -2,7 +2,14 @@
 import { Font } from 'astro:assets';
 import antonLatin from '../assets/fonts/anton-latin.woff2?inline';
 import '../styles/global.css';
-import { NAV_LINKS, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '../consts';
+import {
+	NAV_LINKS,
+	SITE_DESCRIPTION,
+	SITE_TITLE,
+	SITE_URL,
+	SOCIAL_LINKS,
+	SUBSCRIBE_LINK,
+} from '../consts';
 import { roles } from '../data/resume';
 import { DEFAULT_OG_IMAGE, ogJpegPath } from '../utils/og-image';
 import { jsonForScript } from '../utils/json-for-script';
@@ -88,7 +95,10 @@ const PROFILE_URLS = [
 ];
 
 // The nav's sections left to right, each as the paths it covers: page changes slide by them
-const navSections = NAV_LINKS.map(({ href, also = [] }) => [href, ...also]);
+const navSections = [...NAV_LINKS, { ...SUBSCRIBE_LINK, also: [] }].map(({ href, also = [] }) => [
+	href,
+	...also,
+]);
 // Same-origin pages only, minus feeds, the Markdown copies for agents and downloads.
 // A trailing wildcard doesn't match the bare path, so /cdn-cgi is listed in both forms.
 const SPECULATION_TARGETS = {

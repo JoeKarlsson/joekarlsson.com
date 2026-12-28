@@ -1,9 +1,10 @@
 ---
-import { NAV_LINKS } from '../consts';
+import { NAV_LINKS, SUBSCRIBE_LINK } from '../consts';
 import Logo from './Logo.astro';
 
 const pathname = new URL(Astro.request.url).pathname;
 const currentPath = pathname.replace(/\/$/, '') || '/';
+const onNewsletter = isActive(SUBSCRIBE_LINK.href);
 
 function isActive(href: string, also: string[] = []): boolean {
 	return [href, ...also].some((path) => {
@@ -15,10 +16,10 @@ function isActive(href: string, also: string[] = []): boolean {
 ---
 
 {/*
-	One row, always. Spacing is in em, so the whole bar scales with its type: from md
-	up the type shrinks until the bar (about 35em wide) fits the window.
-	Phones: the bar runs the full width, the JK logo on the left and a pink MENU on the
-	right under the thumb, both 44px tall. MENU drops the section links below the bar,
+	One row, always, no wider than its links. Spacing is in em, so the whole bar scales with
+	its type: from md up the type shrinks until the bar (about 35em wide) fits the window.
+	Phones: the JK logo on the left, Subscribe and a pink MENU on the right under the thumb,
+	all 44px tall. MENU drops the section links below the bar,
 	with Pause motion as the last row. On a post, once its title scrolls under the bar,
 	the middle shows where you are (reading-context.ts).
 */}
@@ -29,7 +30,7 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 	<nav
 		id="main-nav"
 		aria-label="Main"
-		class="group/nav pointer-events-auto relative flex max-w-full items-center gap-[0.19em] rounded-[0.67em] bg-paper p-[0.29em] font-display text-base leading-none whitespace-nowrap text-ink uppercase max-md:w-full [&_:focus-visible]:outline-ink max-md:justify-between max-md:gap-2.5 md:text-[min(21px,calc((100vw-var(--spine-w)-24px)/35))]"
+		class="group/nav pointer-events-auto relative flex max-w-full items-center gap-[0.19em] rounded-[0.67em] bg-paper p-[0.29em] font-display text-base leading-none whitespace-nowrap text-ink uppercase [&_:focus-visible]:outline-ink max-md:w-full max-md:gap-2 md:text-[min(21px,calc((100vw-var(--spine-w)-24px)/35.5))]"
 	>
 		{/* The name is the home link; on the homepage it goes pink like any current page */}
 		<a
@@ -69,6 +70,18 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 				</svg>
 			</span>
 		</button>
+		{/* Phones: gives way to where you are on a post, and to the menu's own Subscribe row */}
+		<a
+			href={SUBSCRIBE_LINK.href}
+			aria-current={onNewsletter ? 'page' : undefined}
+			class:list={[
+				'bar-subscribe plausible-event-name=Nav+Subscribe+Click sticker ml-auto flex h-11 shrink-0 items-center rounded-md px-3 text-lg tracking-[0.04em] no-underline group-data-[menu-open]/nav:invisible md:hidden',
+				onNewsletter ? 'relative isolate text-ink' : 'bg-ink text-pink',
+			]}
+		>
+			{onNewsletter && <span aria-hidden="true" class="nav-pill" />}
+			{SUBSCRIBE_LINK.label}
+		</a>
 		<button
 			type="button"
 			data-nav-menu-toggle
@@ -132,17 +145,29 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 					{label}
 				</a>
 			))}
+			<a
+				href={SUBSCRIBE_LINK.href}
+				style={`--row: ${NAV_LINKS.length}`}
+				aria-current={onNewsletter ? 'page' : undefined}
+				class:list={[
+					'menu-link plausible-event-name=Nav+Subscribe+Click sticker shrink-0 rounded-[0.38em] tracking-[0.04em] px-[0.6em] py-[0.38em] no-underline max-md:mt-2',
+					onNewsletter ? 'relative isolate text-ink' : 'bg-ink text-pink hover:text-paper',
+				]}
+			>
+				{onNewsletter && <span aria-hidden="true" class="nav-pill" />}
+				{SUBSCRIBE_LINK.label}
+			</a>
 			{/* Pause bars, pressed in pink while motion is paused (aria-pressed): one name and
 			one icon in both states, so nothing reads "Pause" over a play triangle. Phones spell
 			the name out, since it's a row in the menu */}
 			<button
 				type="button"
 				data-pause-motion
-				style={`--row: ${NAV_LINKS.length}`}
+				style={`--row: ${NAV_LINKS.length + 1}`}
 				aria-pressed="false"
 				aria-label="Pause motion"
 				title="Pause motion"
-				class="pause-button sticker group shrink-0 cursor-pointer rounded-[0.38em] bg-ink p-[0.38em] text-paper hover:text-pink aria-pressed:bg-pink aria-pressed:text-ink"
+				class="pause-button sticker group shrink-0 cursor-pointer rounded-[0.38em] p-[0.38em] text-ink hover:bg-ink hover:text-pink aria-pressed:bg-pink aria-pressed:text-ink"
 			>
 				<svg viewBox="0 0 16 16" class="size-[1em]" fill="currentColor" aria-hidden="true">
 					<rect x="3" y="2" width="3.5" height="12"></rect>
@@ -203,10 +228,13 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 		nav[data-context-on] .reading-context {
 			display: flex;
 		}
+		nav[data-context-on] .bar-subscribe {
+			display: none;
+		}
 		nav[data-context-on] .read-line {
 			display: block;
 		}
-		/* The menu's rows: big links, then Pause motion with its name spelled out */
+		/* The menu's rows: big links, Subscribe the loudest, then Pause motion spelled out */
 		.menu-link {
 			display: flex;
 			min-height: 52px;
@@ -216,13 +244,10 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 			border-radius: 6px; /* the panel's 0.67em corner less its 0.29em padding, at the phone bar's 16px */
 		}
 		.pause-button {
-			margin-top: 12px;
 			display: flex;
 			min-height: 48px;
 			align-items: center;
 			gap: 10px;
-			border: 2px solid #000;
-			background: transparent;
 			padding-inline: 12px;
 			font-family: var(--font-hanken-grotesk);
 			font-weight: 600;

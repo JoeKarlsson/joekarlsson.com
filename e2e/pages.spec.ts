@@ -229,12 +229,47 @@ test('review search finds a curled title from a straight-quote query', async ({ 
 // budget as live DOM) and become full posters when shown
 test('review posters past the first page load folded and unfold on Show more', async ({ page }) => {
 	await page.goto('/reviews/');
-	const firstFolded = page.locator('[data-review-grid] > li').nth(48);
+	const firstFolded = page
+		.locator('[data-review-grid] > li:not([data-spotlight], [data-spotlit])')
+		.nth(48);
 	await expect(firstFolded).toHaveAttribute('hidden', 'until-found');
 	expect(await page.locator('[data-review-grid] > li[hidden] img').count()).toBe(0);
 	await page.getByRole('button', { name: 'Show more reviews' }).click();
 	await expect(firstFolded.locator('img')).toBeVisible();
 	await expect(firstFolded.locator('a')).toBeFocused();
+});
+
+// The big words over the wall each open their own films; Joe's lines run between the posters
+// only on the untouched wall, and come back in their places
+test('the big words filter the review wall, and All puts it back as it opened', async ({
+	page,
+}) => {
+	await page.goto('/reviews/');
+	const order = () =>
+		page
+			.locator('[data-review-grid] > li:visible')
+			.evaluateAll((all) => all.map((li) => li.querySelector('a')!.getAttribute('href')));
+	const opened = await order();
+	const spotlights = page.locator('[data-review-grid] > li[data-spotlight]:visible');
+	await expect(spotlights).toHaveCount(3);
+
+	await page.getByRole('button', { name: /^Five stars/ }).click();
+	await expect(spotlights).toHaveCount(0);
+	const ratings = await page
+		.locator('[data-review-grid] > li:visible')
+		.evaluateAll((all) => all.map((li) => (li as HTMLElement).dataset.rating));
+	expect(new Set(ratings)).toEqual(new Set(['5']));
+
+	await page.getByRole('button', { name: /^Me vs/ }).click();
+	await expect(page.locator('[data-review-grid] > li:visible').first()).toContainText('Letterboxd');
+
+	// A search from inside a big word looks through every film
+	await page.locator('#review-search').fill('eyes wide shut');
+	await expect(page.locator('[data-review-grid] > li:visible').first()).toContainText('Eyes Wide');
+	await page.locator('#review-search').fill('zzzz');
+	await page.getByRole('button', { name: 'Show every review' }).click();
+	expect(await order()).toEqual(opened);
+	await expect(page.getByRole('button', { name: 'All', exact: true })).toBeInViewport();
 });
 
 // A link into a folded poster's title (a search result's #:~:text=) unfolds it and lands on it
@@ -244,7 +279,7 @@ test('a text-fragment link to a folded review poster scrolls to the unfolded pos
 }) => {
 	test.skip(browserName === 'webkit', 'WebKit has no hidden="until-found"');
 	await page.goto('/reviews/');
-	const folded = page.locator('[data-review-grid] > li[hidden]').nth(200);
+	const folded = page.locator('[data-review-grid] > li[hidden="until-found"]').nth(200);
 	const title = (await folded.locator('a').textContent())!.trim();
 	// A text fragment applies only on a fresh load; "-" is part of its syntax
 	await page.goto('about:blank');

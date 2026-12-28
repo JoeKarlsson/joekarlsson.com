@@ -1,0 +1,63 @@
+---
+// One of Joe's own lines run big between the posters on /reviews/ (ReviewFinder): the film's
+// poster, larger, with the line beside it. Two poster rows tall and four columns wide on
+// desktop, leaning less than the posters, so the wall carries on next to it; the full row on anything narrower.
+import type { CollectionEntry } from 'astro:content';
+import { halftoneMode } from '../utils/halftone';
+import { stars } from '../../scripts/update-reviews.mjs';
+
+interface Props {
+	review: CollectionEntry<'reviews'>;
+	// The poster it follows, as that poster's place in the list
+	after: number;
+	// The poster goes on the right of the line instead of the left
+	flip: boolean;
+}
+
+const { review, after, flip } = Astro.props;
+const { title, year, rating, poster, slug, description } = review.data;
+---
+
+<li
+	data-spotlight={after}
+	class="col-span-full md:rotate-[0.4deg]! min-[75rem]:col-[1/5] min-[75rem]:row-span-2"
+>
+	<a
+		href={`/reviews/${slug}/`}
+		class:list={[
+			'plausible-event-name=Review+Spotlight+Click group grid h-full md:grid-cols-2 overflow-hidden rounded-xl bg-pink text-ink no-underline focus-visible:outline-paper',
+			flip
+				? 'grid-cols-[3fr_2fr] lg:max-[75rem]:grid-cols-[2fr_1fr]'
+				: 'grid-cols-[2fr_3fr] lg:max-[75rem]:grid-cols-[1fr_2fr]',
+		]}
+	>
+		{/* The picture's own frame, where its pink goes (global.css, "Pink pictures") */}
+		<span class:list={['relative block min-h-full', flip && 'order-last']}>
+			<img
+				src={poster}
+				alt=""
+				aria-hidden="true"
+				data-halftone={halftoneMode(poster!)}
+				width="400"
+				height="600"
+				loading="lazy"
+				class="absolute inset-0 size-full object-cover"
+			/>
+		</span>
+		<span class="flex min-h-60 flex-col justify-between gap-6 p-4 sm:p-6 md:min-h-96 md:p-8">
+			<span class="font-serif text-[clamp(1.375rem,0.7rem+2.6vw,3.25rem)] leading-[1.12] font-semibold text-balance italic decoration-2 underline-offset-4 group-hover:underline">
+				{description}
+			</span>
+			<span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+				<span class="font-display text-2xl leading-none text-balance uppercase md:text-3xl">
+					{title}
+				</span>
+				<span class="font-semibold">{year}</span>
+				<span class="text-xl leading-none">
+					<span aria-hidden="true">{stars(rating!)}</span>
+					<span class="sr-only">Rated {rating} out of 5</span>
+				</span>
+			</span>
+		</span>
+	</a>
+</li>

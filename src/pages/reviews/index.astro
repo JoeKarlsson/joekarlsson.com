@@ -1,6 +1,7 @@
 ---
 // /reviews/: every film Joe has reviewed on Letterboxd as a poster wall, newest first,
-// under the same PosterHero as Blog and Talks (the newest review's backdrop beside it).
+// under the same PosterHero as Blog and Talks (a picked review's picture and line beside the
+// newest one), with a few of Joe's own lines run big between the posters.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReviewFinder from '../../components/ReviewFinder.astro';
@@ -9,14 +10,30 @@ import PosterHero from '../../components/PosterHero.astro';
 import HoverBox from '../../components/HoverBox.astro';
 import Scribble from '../../components/Scribble.astro';
 import { CHALK, MARKS } from '../../data/scribbles';
-import { HERO_LEAD, MORE_LINK, PAGE_CONTAINER, formatDate } from '../../utils/ui';
+import { reviewStats } from '../../utils/review-stats';
+import { HERO_LEAD, PAGE_CONTAINER, formatDate } from '../../utils/ui';
 import { halftoneMode } from '../../utils/halftone';
 import { stars } from '../../../scripts/update-reviews.mjs';
 
 const reviews = (await getCollection('reviews')).sort(
 	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
-const newest = reviews.find((r) => r.data.heroImage) ?? reviews[0];
+const newest = reviews[0];
+const hasWholeLine = ({ data: { description } }: (typeof reviews)[number]) =>
+	!/…$|spoiler/i.test(description);
+
+// Picked by hand: reviews Joe stands behind, for the line and a picture that holds up in pink
+const HEADER_PICK = 'kikis-delivery-service-1';
+const SPOTLIGHTS = ['after-hours', 'smokey-and-the-bandit', 'wicker'];
+const pick = reviews.find((r) => r.data.slug === HEADER_PICK)!;
+
+// Where he and Letterboxd disagree most, for the ending. Clifford is the biggest gap, but Joe
+// would rather show another (the homepage's Hot takes skip it too)
+const { higher, lower } = reviewStats(reviews.map((r) => r.data));
+const disagreements = [
+	...lower.filter((r) => r.poster && r.slug !== 'clifford').slice(0, 2),
+	...higher.filter((r) => r.poster).slice(0, 1),
+];
 const firstYear = Math.min(...reviews.map((r) => r.data.date.getUTCFullYear()));
 ---
 
@@ -31,40 +48,53 @@ const firstYear = Math.min(...reviews.map((r) => r.data.date.getUTCFullYear()));
 			wordRatio={3.3}
 			featured={{
 				label: 'New',
-				title: `${newest.data.title} (${newest.data.year})`,
+				// His line first; the importer cuts long ones off, and a spoiler's says only that
+				title: hasWholeLine(newest) ? newest.data.description : newest.data.title,
 				href: `/reviews/${newest.data.slug}/`,
-				meta: [newest.data.rating && stars(newest.data.rating), formatDate(newest.data.date)]
+				meta: [
+					hasWholeLine(newest) && `${newest.data.title} (${newest.data.year})`,
+					newest.data.rating && stars(newest.data.rating),
+					formatDate(newest.data.date),
+				]
 					.filter(Boolean)
 					.join('  '),
 			}}
 		>
+			{/* Phones skip the picture, so the posters come up sooner (its 1px in sizes has them
+			fetch the smallest copy) */}
 			<a
 				slot="media"
-				href={`/reviews/${newest.data.slug}/`}
-				class="ring-host group relative z-10 block no-underline"
+				href={`/reviews/${HEADER_PICK}/`}
+				class="ring-host group relative z-10 block no-underline max-md:hidden"
 			>
-				<span class="block overflow-hidden rounded-xl bg-ink md:absolute md:inset-0">
+				<span class="absolute inset-0 block overflow-hidden rounded-xl bg-ink">
 					{/* The picture's own frame, where its pink goes (global.css, "Pink pictures") */}
-					<span class="relative block md:absolute md:inset-0">
+					<span class="absolute inset-0 block">
 						<img
-							src={newest.data.heroImage}
+							src={pick.data.heroImage}
 							alt=""
 							aria-hidden="true"
-							data-halftone={halftoneMode(newest.data.heroImage!)}
+							data-halftone={halftoneMode(pick.data.heroImage!)}
 							width="1200"
 							height="675"
-							sizes="(min-width: 768px) 50vw, 100vw"
-							class="block aspect-video w-full object-cover md:aspect-auto md:size-full"
+							sizes="(min-width: 768px) 50vw, 1px"
+							class="block size-full object-cover object-top"
 							loading="eager"
-							data-morph={`/reviews/${newest.data.slug}/`}
+							data-morph={`/reviews/${HEADER_PICK}/`}
 							fetchpriority="high"
 						/>
 					</span>
-					<span class="block bg-ink px-6 pt-4 pb-5 md:absolute md:inset-x-0 md:bottom-0 md:z-10">
-						<span class="block font-display text-[clamp(1.625rem,2.6vw,2.5rem)] leading-[0.95] text-balance text-paper uppercase group-hover:text-pink">
-							{newest.data.title}
+					<span class="absolute inset-x-0 bottom-0 z-10 block bg-ink px-6 pt-4 pb-5">
+						<span class="block font-serif text-[clamp(1.5rem,2.3vw,2.25rem)] leading-[1.1] font-semibold text-balance text-paper italic group-hover:text-pink">
+							{pick.data.description}
 						</span>
-						<span class="mt-2 block text-sm text-muted">{newest.data.description}</span>
+						<span class="mt-2 block text-sm text-muted">
+							{pick.data.title} ({pick.data.year}){' '}
+							<span class="ml-1 text-base text-pink">
+								<span aria-hidden="true">{stars(pick.data.rating!)}</span>
+								<span class="sr-only">Rated {pick.data.rating} out of 5</span>
+							</span>
+						</span>
 					</span>
 				</span>
 				<Scribble
@@ -78,19 +108,15 @@ const firstYear = Math.min(...reviews.map((r) => r.data.date.getUTCFullYear()));
 				<HoverBox featured />
 			</a>
 			<p class={HERO_LEAD}>
-				<span class="max-md:hidden">
-					{reviews.length} reviews since {firstYear}.
-				</span>{' '}
-				<a href="/reviews/stats/" class={MORE_LINK}>
-					See the stats
-				</a>
+				{reviews.length} reviews since {firstYear}.
 			</p>
 		</PosterHero>
 
-		<ReviewFinder reviews={reviews} />
+		<ReviewFinder reviews={reviews} spotlights={SPOTLIGHTS} />
 		<KeepExploring
 			heading="By the numbers"
 			from="/reviews/"
+			proof={disagreements}
 			door={{
 				href: '/reviews/stats/',
 				label: 'See the stats',

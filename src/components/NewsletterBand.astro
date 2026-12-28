@@ -7,9 +7,10 @@ import Scribble from './Scribble.astro';
 const ECHO_TITLE = 'Works on my machine';
 ---
 
-<div class="newsletter-band relative">
+{/* --echo-size: the stack's type. The form under it runs to the stack's right edge, 8.83em */}
+<div class="newsletter-band relative [--echo-size:clamp(24px,calc((100vw-var(--spine-w))*0.09),150px)]">
 	<h2
-		class="echo font-display text-[clamp(24px,calc((100vw-var(--spine-w))*0.09),150px)] whitespace-nowrap text-ink uppercase"
+		class="echo font-display text-(length:--echo-size) whitespace-nowrap text-ink uppercase"
 		style="--echo-fill:#000;--echo-stroke:#000"
 	>
 		<span class="sr-only">{ECHO_TITLE}</span>
@@ -31,13 +32,13 @@ const ECHO_TITLE = 'Works on my machine';
 		duration="10s"
 		class="-top-[154px] right-[1%] z-10 h-[260px] w-[56%]"
 	/>
+	{/* The arrow, turned to run down from the end of the stack and point at the Subscribe button */}
 	<Scribble
-		{...MARKS.burstDense}
+		{...MARKS.arrow}
 		color="#000"
-		strokeWidth={6}
+		strokeWidth={8}
 		duration="8s"
-		delay="2s"
-		class="right-[6%] -bottom-[36px] hidden size-[150px] md:block"
+		class="bottom-[calc(4px+var(--echo-size)*3.9)] left-[calc(var(--echo-size)*8.95)] hidden h-[calc(var(--echo-size)*0.872)] w-[calc(var(--echo-size)*3.9)] origin-bottom-left rotate-90 md:block"
 	/>
 	<NewsletterCTA />
 </div>

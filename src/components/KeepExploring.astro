@@ -5,10 +5,11 @@
 // - `talk`: with `posts`, a talk's slug to lead with, big under the arrow
 // - `newest`: cards for my newest few posts
 // - `door`: one giant link with a sentence on why
+// - `proof`: with `door`, films where my stars and Letterboxd's average sit furthest apart
 // - `pickRandom`: a random post from the archive, with a button to pick another
 // Each click is a Plausible event with which page led where.
 import { readFileSync } from 'node:fs';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { DEFAULT_HERO_IMAGE } from '../consts';
 import { MARKS } from '../data/scribbles';
 import { halftoneMode, isPretreatedThumbnail } from '../utils/halftone';
@@ -16,6 +17,7 @@ import { isOwnPost } from '../utils/posts';
 import { joinLastWord } from '../plugins/rehype-no-widows.mjs';
 import { jsonForScript } from '../utils/json-for-script';
 import { SECTION_HEADING } from '../utils/ui';
+import { stars } from '../../scripts/update-reviews.mjs';
 import HoverBox from './HoverBox.astro';
 import MetaParts from './MetaParts.astro';
 import Scribble from './Scribble.astro';
@@ -28,6 +30,7 @@ interface Props {
 	talk?: string;
 	newest?: number;
 	door?: { href: string; label: string; blurb: string };
+	proof?: CollectionEntry<'reviews'>['data'][];
 	pickRandom?: boolean;
 	// At the end of an article: the first card's picture runs the full width, the rest are
 	// compact rows under it at every size, as on phones
@@ -43,6 +46,7 @@ const {
 	talk,
 	newest = 0,
 	door,
+	proof = [],
 	pickRandom = false,
 	stacked = false,
 	eventName = 'Keep+Exploring+Click',
@@ -189,17 +193,52 @@ const firstRandom = randomPool[0];
 	)}
 
 	{door && (
-		<div class="ml-auto grid w-fit max-w-[min(100%,640px)] gap-3">
-			<a
-				href={door.href}
-				class:list={[
-					'font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] text-pink uppercase no-underline hover:text-paper',
-					track(door.href, 1),
-				]}
-			>
-				{door.label}&nbsp;<span aria-hidden="true">→</span>
-			</a>
-			<p class="max-w-[46ch] text-lg text-pretty text-paper">{joinLastWord(door.blurb)}</p>
+		<div class:list={[proof.length > 0 && 'grid gap-10 md:grid-cols-2 md:items-end']}>
+			{proof.length > 0 && (
+				<ul class="grid grid-cols-3 gap-4 md:gap-5">
+					{proof.map(({ slug, title, rating, poster, letterboxdAverage }) => (
+						<li>
+							<a href={`/reviews/${slug}/`} class="group block text-paper no-underline">
+								<span class="relative block">
+									<img
+										src={poster}
+										alt=""
+										aria-hidden="true"
+										data-halftone={halftoneMode(poster!)}
+										width="400"
+										height="600"
+										sizes="(min-width: 768px) 180px, 33vw"
+										loading="lazy"
+										class="block aspect-[2/3] w-full rounded-md object-cover"
+									/>
+								</span>
+								<span class="mt-3 block leading-snug font-semibold text-balance group-hover:text-pink">
+									{title}
+								</span>
+								<span class="mt-1 block text-xl leading-tight text-pink">
+									<span aria-hidden="true">{stars(rating!)}</span>
+									<span class="sr-only">I gave it {rating} out of 5</span>
+								</span>
+								<span class="block text-sm text-muted">
+									Letterboxd {letterboxdAverage!.toFixed(1)}
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			)}
+			<div class="ml-auto grid w-fit max-w-[min(100%,640px)] gap-3">
+				<a
+					href={door.href}
+					class:list={[
+						'font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] text-pink uppercase no-underline hover:text-paper',
+						track(door.href, 1),
+					]}
+				>
+					{door.label}&nbsp;<span aria-hidden="true">→</span>
+				</a>
+				<p class="max-w-[46ch] text-lg text-pretty text-paper">{joinLastWord(door.blurb)}</p>
+			</div>
 		</div>
 	)}
 

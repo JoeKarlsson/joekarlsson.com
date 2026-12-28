@@ -122,7 +122,7 @@ test.describe('Phone layout', () => {
 		expect(fill).toBe('rgb(0, 0, 0)');
 
 		const links = await page
-			.locator('footer nav[aria-label="Footer"] a')
+			.locator('footer :is(nav, ul) a')
 			.evaluateAll((all) => all.map((a) => a.getBoundingClientRect().toJSON()));
 		for (const link of links) {
 			expect(link.right).toBeLessThanOrEqual(390);

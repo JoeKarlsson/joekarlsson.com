@@ -60,9 +60,9 @@ test.describe('Mobile Navigation', () => {
 			'Blog',
 			'About',
 			'Works',
-			'Newsletter',
 			'Uses',
 			'Contact',
+			'Subscribe',
 		]) {
 			await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
 		}

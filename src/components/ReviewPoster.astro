@@ -8,7 +8,7 @@ interface Props {
 	review: CollectionEntry<'reviews'>;
 }
 
-const { title, year, rating, poster, slug } = Astro.props.review.data;
+const { title, year, rating, poster, slug, letterboxdAverage } = Astro.props.review.data;
 ---
 
 <a href={`/reviews/${slug}/`} class="group block no-underline">
@@ -39,9 +39,9 @@ const { title, year, rating, poster, slug } = Astro.props.review.data;
 		)}
 	</span>
 	{/* The year rides on the stars line, so the title clamp never hides it */}
-	<span class="mt-2 flex justify-between gap-2 text-sm">
+	<span class="mt-2 flex items-baseline justify-between gap-2 text-sm">
 		{rating ? (
-			<span class="text-pink">
+			<span class="text-xl leading-none tracking-tight text-pink">
 				<span aria-hidden="true">{stars(rating)}</span>
 				<span class="sr-only">Rated {rating} out of 5</span>
 			</span>
@@ -54,4 +54,10 @@ const { title, year, rating, poster, slug } = Astro.props.review.data;
 	<span class="line-clamp-2 leading-snug text-balance text-paper group-hover:text-pink">
 		{title}
 	</span>
+	{/* Everyone else's average, while the wall shows where Joe parts ways with it */}
+	{letterboxdAverage && (
+		<span class="hidden text-sm text-muted group-data-[versus]/wall:block">
+			Letterboxd {letterboxdAverage.toFixed(1)}
+		</span>
+	)}
 </a>

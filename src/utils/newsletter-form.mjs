@@ -36,7 +36,7 @@ export function newsletterForm(location) {
 			className: [
 				'newsletter-signup',
 				'flex',
-				'max-w-[520px]',
+				...(isFooter ? ['md:max-w-[calc(var(--echo-size)*8.83)]'] : ['max-w-[520px]']),
 				'flex-col',
 				'gap-2',
 				'sm:flex-row',
@@ -83,16 +83,32 @@ export function newsletterForm(location) {
 					'min-w-0',
 					'flex-1',
 					...(isStrip ? ['rounded-md'] : []),
-					'bg-ink',
 					'px-4',
 					'py-3',
-					'text-base',
-					'text-paper',
-					'placeholder-muted',
-					// The site's 2px focus ring (global.css), in ink on the pink footer
+					// The footer's field and button are the stack's sixth line: the field its outline,
+					// the button its filled-in word
 					...(isFooter
-						? ['focus-visible:outline-ink']
-						: ['border', 'border-muted', 'transition-colors', 'focus:border-pink']),
+						? [
+								'border-[3px]',
+								'border-ink',
+								'text-xl',
+								'font-semibold',
+								'text-ink',
+								'placeholder-ink/70',
+								'focus-visible:outline-ink',
+								'md:px-6',
+								'md:text-[clamp(1.5rem,2.6vw,2.5rem)]',
+							]
+						: [
+								'bg-ink',
+								'text-base',
+								'text-paper',
+								'placeholder-muted',
+								'border',
+								'border-muted',
+								'transition-colors',
+								'focus:border-pink',
+							]),
 				],
 			}),
 			el(
@@ -101,17 +117,35 @@ export function newsletterForm(location) {
 					type: 'submit',
 					className: [
 						'sticker',
-						'min-w-[8.5em]',
 						'cursor-pointer',
 						'rounded-md',
 						'border',
 						'border-transparent',
-						'px-[17px]',
-						'py-[11px]',
-						'font-semibold',
 						...(isFooter
-							? ['bg-ink', 'text-pink', 'hover:text-paper']
-							: ['bg-pink', 'text-ink', 'hover:bg-paper']),
+							? [
+									'md:min-w-[6.6em]',
+									'bg-ink',
+									'px-6',
+									'py-4',
+									'font-display',
+									'text-3xl',
+									'leading-none',
+									'text-pink',
+									'uppercase',
+									'hover:text-paper',
+									'md:px-[0.5em]',
+									'md:py-[0.35em]',
+									'md:text-[clamp(2.25rem,4.4vw,4.5rem)]',
+								]
+							: [
+									'min-w-[8.5em]',
+									'px-[17px]',
+									'py-[11px]',
+									'font-semibold',
+									'bg-pink',
+									'text-ink',
+									'hover:bg-paper',
+								]),
 					],
 				},
 				[{ type: 'text', value: 'Subscribe' }],

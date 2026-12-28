@@ -1,17 +1,22 @@
 ---
-// The /reviews/ poster wall with Letterboxd-style controls in one panel: search (film or
-// director), then dropdowns to sort and to filter by genre, release decade, stars and the year
-// Joe watched it. It all runs in the browser over data-* attributes on each poster (no extra
+// The /reviews/ poster wall. Over it: big words for the ways into Joe's taste (his five stars,
+// his worst, where he and Letterboxd disagree), then search (film or director) and dropdowns to
+// sort and to filter by genre, release decade, stars and the year Joe watched it, which phones
+// fold behind a Filter button. A few of his own lines run big between the posters until
+// someone searches, filters or sorts. It all runs in the browser over data-* attributes on each poster (no extra
 // JSON), and the wall shows 48 posters at a time, more on a click, like the blog's list.
 import type { CollectionEntry } from 'astro:content';
 import ReviewPoster from './ReviewPoster.astro';
+import ReviewSpotlight from './ReviewSpotlight.astro';
 import { SECONDARY_BUTTON } from '../utils/ui';
 
 interface Props {
 	reviews: CollectionEntry<'reviews'>[];
+	// Slugs of the reviews whose line runs big between the posters, in order
+	spotlights: string[];
 }
 
-const { reviews } = Astro.props;
+const { reviews, spotlights } = Astro.props;
 
 type Review = CollectionEntry<'reviews'>;
 // Distinct values with counts, most common first (or newest first for years)
@@ -43,13 +48,64 @@ const watchedYears = options(
 
 // Posters shown before Show more; the script's PAGE_SIZE must match
 const FIRST_PAGE = 48;
+
+// A spotlight fills four of the wall's six columns for two rows and four posters fill the rest,
+// so one after 12 posters and then every 16 keeps all 48 in whole rows, at two and four
+// columns too: no gaps, and Tab follows the page
+const SPOTLIGHT_AFTER = [12, 28, 44];
+const spotlightAt = new Map(
+	spotlights.map((slug, i) => {
+		const review = reviews.find((r) => r.data.slug === slug);
+		if (!review) throw new Error(`Review spotlight "${slug}" isn't a review`);
+		if (!SPOTLIGHT_AFTER[i]) throw new Error(`No place on the wall for spotlight "${slug}"`);
+		// The importer cuts long ones off with an ellipsis
+		if (review.data.description.endsWith('…'))
+			throw new Error(`Review spotlight "${slug}" has a cut-off line`);
+		return [SPOTLIGHT_AFTER[i], { review, flip: i % 2 === 1 }] as const;
+	}),
+);
+// A spotlighted film isn't shown a second time as a plain poster
+const wallOrder = reviews.filter((r) => !spotlights.includes(r.data.slug));
+const wallIndex = new Map(wallOrder.map((r, i) => [r.data.slug, i]));
+
+const gap = (r: Review) =>
+	r.data.rating && r.data.letterboxdAverage
+		? Math.abs(r.data.rating - r.data.letterboxdAverage)
+		: 0;
+const PRESETS = [
+	{ value: '', label: 'All', count: undefined },
+	{ value: 'five', label: 'Five stars', count: countBy((r) => r.data.rating === 5) },
+	{
+		value: 'worst',
+		label: 'The worst',
+		count: countBy((r) => !!r.data.rating && r.data.rating <= 1.5),
+	},
+	{ value: 'versus', label: 'Me vs. Letterboxd', count: countBy((r) => gap(r) >= 1) },
+];
 const LABEL = 'mb-1.5 block text-sm text-muted';
+const FOLDED = 'max-md:hidden max-md:group-data-[open]/filters:block';
 const SELECT =
 	'w-full cursor-pointer border border-muted bg-ink px-3 py-2.5 text-paper transition-colors focus:border-pink';
 ---
 
 <div class="mb-6 border-y border-t-paper border-b-surface-4 py-5 sm:py-7" data-review-finder>
 	<search>
+		<div
+			role="group"
+			aria-label="Ways into the reviews"
+			class="mb-5 flex flex-wrap items-baseline gap-x-4 sm:gap-x-6 gap-y-1 font-display text-[clamp(1.75rem,1.3rem+1.9vw,3rem)] leading-none uppercase md:mb-7 md:gap-x-8 md:gap-y-3"
+		>
+			{PRESETS.map(({ value, label, count }) => (
+				<button
+					type="button"
+					data-preset={value}
+					aria-pressed={value ? 'false' : 'true'}
+					class="min-w-11 cursor-pointer py-2 text-left text-paper uppercase underline-offset-4 hover:text-pink aria-pressed:text-pink aria-pressed:underline md:pointer-fine:py-0"
+				>
+					{label} {count && <span class="font-sans text-base text-muted">{count}</span>}
+				</button>
+			))}
+		</div>
 		<div class="flex gap-3">
 			<div class="relative min-w-0 flex-1">
 				<label for="review-search" class="sr-only">
@@ -58,7 +114,7 @@ const SELECT =
 				<input
 					type="search"
 					id="review-search"
-					placeholder="Search by film or director"
+					placeholder="Film or director"
 					autocapitalize="none"
 					autocorrect="off"
 					spellcheck="false"
@@ -89,7 +145,10 @@ const SELECT =
 				Stats
 			</a>
 		</div>
-		<div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+		<div
+			class="group/filters mt-4 grid grid-cols-2 items-end gap-3 md:grid-cols-3 lg:grid-cols-5"
+			data-review-filters
+		>
 			<div>
 				<label for="review-sort" class={LABEL}>
 					Sort
@@ -101,9 +160,29 @@ const SELECT =
 					<option value="year">Newest films</option>
 					<option value="oldest">Oldest films</option>
 					<option value="title">A–Z</option>
+					<option value="versus">Biggest gap</option>
 				</select>
 			</div>
-			<div>
+			{/* Phones: the other four wait behind this, so the posters come up sooner */}
+			<button
+				type="button"
+				aria-expanded="false"
+				data-filter-toggle
+				class="flex h-11 cursor-pointer items-center justify-between border border-muted px-3 text-left text-paper aria-expanded:border-pink aria-expanded:text-pink data-active:border-pink md:hidden"
+			>
+				<span data-filter-label>Filter</span>
+				<svg
+					viewBox="0 0 12 8"
+					class="w-3 in-aria-expanded:rotate-180"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					aria-hidden="true"
+				>
+					<path d="M1.5 1.5 6 6l4.5-4.5"></path>
+				</svg>
+			</button>
+			<div class={FOLDED}>
 				<label for="review-genre" class={LABEL}>
 					Genre
 				</label>
@@ -116,7 +195,7 @@ const SELECT =
 					))}
 				</select>
 			</div>
-			<div>
+			<div class={FOLDED}>
 				<label for="review-decade" class={LABEL}>
 					Decade
 				</label>
@@ -129,20 +208,21 @@ const SELECT =
 					))}
 				</select>
 			</div>
-			<div>
+			<div class={FOLDED}>
 				<label for="review-stars" class={LABEL}>
 					Rating
 				</label>
 				<select id="review-stars" class={SELECT} data-control="stars">
 					<option value="">Any rating</option>
 					{starBuckets.map(([s, n]) => (
-						<option value={s}>
-							{s < 5 ? `${s}+ stars` : '5 stars'} ({n})
+						<option value={s} aria-label={`${s} stars${s < 5 ? ' and up' : ''}, ${n} reviews`}>
+							{'★'.repeat(s)}
+							{s < 5 ? ' and up' : ''} ({n})
 						</option>
 					))}
 				</select>
 			</div>
-			<div class="max-md:col-span-2">
+			<div class={FOLDED}>
 				<label for="review-watched" class={LABEL}>
 					Watched in
 				</label>
@@ -159,47 +239,72 @@ const SELECT =
 	</search>
 </div>
 
-<p class="mb-4 text-sm text-muted" aria-live="polite" data-review-count>
-	{reviews.length} reviews
-</p>
-<p
-	class="hidden py-12 font-display text-[clamp(2rem,4vw,3.5rem)] leading-none text-paper uppercase"
-	data-review-empty
->
-	No reviews match
-</p>
+<div class="mb-1 flex min-h-11 flex-wrap items-center gap-x-4 text-sm text-muted">
+	<p aria-live="polite" data-review-count>
+		{reviews.length} reviews
+	</p>
+	<button
+		type="button"
+		class="hidden cursor-pointer py-3 font-semibold text-pink hover:text-paper"
+		data-review-clear
+	>
+		Clear
+	</button>
+</div>
+<div class="hidden py-12" data-review-empty>
+	<p
+		class="mb-6 font-display text-[clamp(2rem,4vw,3.5rem)] leading-none text-balance text-paper uppercase [overflow-wrap:anywhere]"
+		data-review-empty-text
+	>
+		No reviews match
+	</p>
+	<button type="button" class={SECONDARY_BUTTON} data-review-clear-all>
+		Show every review
+	</button>
+</div>
 
 <ul
-	class="paste-wall relative grid grid-cols-[repeat(auto-fill,minmax(min(9.5rem,calc(50%-0.625rem)),1fr))] gap-x-5 gap-y-8"
+	class="paste-wall relative group/wall grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4 min-[75rem]:grid-cols-6"
 	aria-label="Film reviews"
 	data-review-grid
 >
-	{reviews.map((r, i) => (
-		<li
-			hidden={i >= FIRST_PAGE ? 'until-found' : undefined}
-			data-search={plain(`${r.data.title} ${r.data.director ?? ''}`)}
-			data-order={i}
-			data-rating={r.data.rating ?? 0}
-			data-year={r.data.year}
-			data-watched={r.data.date.getUTCFullYear()}
-			data-genres={`|${r.data.genres.join('|')}|`}
-			data-title={r.data.title.toLowerCase().replace(/^(the|a|an) /, '')}
-		>
-			{i < FIRST_PAGE ? (
-				<ReviewPoster review={r} />
-			) : (
-				<>
-					{/* A folded poster is its title for find in page, with the poster itself in an inert
+	{reviews.map((r, i) => {
+		const place = wallIndex.get(r.data.slug);
+		const spotlight = place === undefined ? undefined : spotlightAt.get(place);
+		return (
+			<>
+				{spotlight && place && (
+					<ReviewSpotlight review={spotlight.review} flip={spotlight.flip} after={place} />
+				)}
+				<li
+					hidden={place === undefined ? true : place >= FIRST_PAGE ? 'until-found' : undefined}
+					data-spotlit={place === undefined ? '' : undefined}
+					data-search={plain(`${r.data.title} ${r.data.director ?? ''}`)}
+					data-order={i}
+					data-rating={r.data.rating ?? 0}
+					data-gap={gap(r).toFixed(2)}
+					data-year={r.data.year}
+					data-watched={r.data.date.getUTCFullYear()}
+					data-genres={`|${r.data.genres.join('|')}|`}
+					data-title={r.data.title.toLowerCase().replace(/^(the|a|an) /, '')}
+				>
+					{place !== undefined && place < FIRST_PAGE ? (
+						<ReviewPoster review={r} />
+					) : (
+						<>
+							{/* A folded poster is its title for find in page, with the poster itself in an inert
 					template until it's shown: 513 full posters in the page cost /reviews/ a third of
 					its load-time style and layout work and failed Lighthouse's blocking-time budget */}
-					<a href={`/reviews/${r.data.slug}/`}>{r.data.title}</a>
-					<template>
-						<ReviewPoster review={r} />
-					</template>
-				</>
-			)}
-		</li>
-	))}
+							<a href={`/reviews/${r.data.slug}/`}>{r.data.title}</a>
+							<template>
+								<ReviewPoster review={r} />
+							</template>
+						</>
+					)}
+				</li>
+			</>
+		);
+	})}
 </ul>
 {/* More posters on a click, not as you scroll, so the page's ending and footer stay reachable */}
 <div class="mt-8 flex justify-center" data-review-more>
@@ -216,11 +321,20 @@ const SELECT =
 		const grid = document.querySelector<HTMLElement>('[data-review-grid]')!;
 		const count = document.querySelector<HTMLElement>('[data-review-count]')!;
 		const empty = document.querySelector<HTMLElement>('[data-review-empty]')!;
+		const emptyText = document.querySelector<HTMLElement>('[data-review-empty-text]')!;
+		const clear = document.querySelector<HTMLElement>('[data-review-clear]')!;
 		const more = document.querySelector<HTMLElement>('[data-review-more]')!;
 		const search = finder.querySelector<HTMLInputElement>('#review-search')!;
-		const control = (name: string) =>
-			finder.querySelector<HTMLSelectElement>(`[data-control="${name}"]`)!.value;
-		const items = [...grid.querySelectorAll<HTMLLIElement>('li')];
+		const selects = [...finder.querySelectorAll('select')];
+		const select = (name: string) => selects.find((s) => s.dataset.control === name)!;
+		const control = (name: string) => select(name).value;
+		const presets = [...finder.querySelectorAll<HTMLButtonElement>('[data-preset]')];
+		const items = [...grid.querySelectorAll<HTMLLIElement>('li:not([data-spotlight])')];
+		const filterToggle = finder.querySelector<HTMLButtonElement>('[data-filter-toggle]')!;
+		const filterLabel = filterToggle.querySelector('[data-filter-label]')!;
+		const spotlights = [...grid.querySelectorAll<HTMLLIElement>('[data-spotlight]')];
+		// The posters the wall opens with: a spotlighted film isn't shown twice
+		const wall = items.filter((li) => li.dataset.spotlit === undefined);
 		const n = (v: string | undefined) => Number(v);
 		const byOrder = (a: DOMStringMap, b: DOMStringMap) => n(a.order) - n(b.order);
 		const compare: Record<string, (a: DOMStringMap, b: DOMStringMap) => number> = {
@@ -231,8 +345,17 @@ const SELECT =
 			year: (a, b) => n(b.year) - n(a.year) || byOrder(a, b),
 			oldest: (a, b) => n(a.year) - n(b.year) || byOrder(a, b),
 			title: (a, b) => a.title!.localeCompare(b.title!),
+			versus: (a, b) => n(b.gap) - n(a.gap) || byOrder(a, b),
 		};
-		let matches: HTMLLIElement[] = items;
+		// The big words: which films each one keeps, and the order it opens in
+		const presetRules: Record<string, { sort: string; keep: (d: DOMStringMap) => boolean }> = {
+			'': { sort: 'newest', keep: () => true },
+			five: { sort: 'newest', keep: (d) => n(d.rating) === 5 },
+			worst: { sort: 'lowest', keep: (d) => n(d.rating) > 0 && n(d.rating) <= 1.5 },
+			versus: { sort: 'versus', keep: (d) => n(d.gap) >= 1 },
+		};
+		let preset = '';
+		let matches: HTMLLIElement[] = wall;
 		let limit = PAGE_SIZE;
 
 		const unfold = (li: HTMLLIElement) => {
@@ -270,6 +393,9 @@ const SELECT =
 		function sort() {
 			items.sort((a, b) => compare[control('sort')](a.dataset, b.dataset));
 			grid.append(...items);
+			// Sorting moved every poster past them: put each back before the poster it leads
+			if (control('sort') === 'newest')
+				spotlights.forEach((el) => wall[n(el.dataset.spotlight)].before(el));
 		}
 
 		function update() {
@@ -280,8 +406,24 @@ const SELECT =
 				.replace(/[‘’]/g, "'")
 				.toLowerCase();
 			const [genre, decade, stars, watched] = ['genre', 'decade', 'stars', 'watched'].map(control);
-			matches = items.filter(({ dataset: d }) => {
+			const untouched =
+				!query &&
+				!preset &&
+				!genre &&
+				!decade &&
+				!stars &&
+				!watched &&
+				control('sort') === 'newest';
+			spotlights.forEach((el) => (el.hidden = !untouched));
+			// Folded away on phones, so the button says how many are on
+			const active = [genre, decade, stars, watched].filter(Boolean).length;
+			filterLabel.textContent = active ? `Filter (${active})` : 'Filter';
+			filterToggle.toggleAttribute('data-active', active > 0);
+			clear.classList.toggle('hidden', untouched);
+			grid.toggleAttribute('data-versus', control('sort') === 'versus');
+			matches = (untouched ? wall : items).filter(({ dataset: d }) => {
 				return (
+					presetRules[preset].keep(d) &&
 					(!query || d.search!.includes(query)) &&
 					(!genre || d.genres!.includes(`|${genre}|`)) &&
 					(!decade || Math.floor(n(d.year) / 10) * 10 === n(decade)) &&
@@ -291,18 +433,62 @@ const SELECT =
 			});
 			limit = PAGE_SIZE;
 			show();
-			const sortName =
-				finder.querySelector<HTMLSelectElement>('[data-control="sort"]')!.selectedOptions[0].text;
-			count.textContent = `${matches.length} ${matches.length === 1 ? 'review' : 'reviews'}, sorted by ${sortName.toLowerCase()}`;
+			const total = untouched ? items.length : matches.length;
+			const sortName = select('sort').selectedOptions[0].text;
+			count.textContent = `${total} ${total === 1 ? 'review' : 'reviews'}, sorted by ${sortName.toLowerCase()}`;
+			emptyText.textContent = search.value.trim()
+				? `Nothing for “${search.value.trim()}”`
+				: 'No reviews match';
+			// The empty message has its own way out
+			if (!matches.length) clear.classList.add('hidden');
 			empty.classList.toggle('hidden', matches.length > 0);
 		}
 
-		search.addEventListener('input', update);
-		finder.querySelectorAll('select').forEach((select) =>
-			select.addEventListener('change', () => {
-				if (select.dataset.control === 'sort') sort();
+		// A search or a star rating looks through every film, not only the open big word's, so
+		// "carol" is found from Me vs. Letterboxd too
+		function leavePreset() {
+			if (!preset) return;
+			press('');
+			if (control('sort') !== 'newest') {
+				select('sort').value = 'newest';
+				sort();
+			}
+		}
+		search.addEventListener('input', () => {
+			leavePreset();
+			update();
+		});
+		selects.forEach((changed) =>
+			changed.addEventListener('change', () => {
+				if (changed.dataset.control === 'sort') sort();
+				if (changed.dataset.control === 'stars') leavePreset();
 				update();
 			}),
+		);
+		function press(value: string) {
+			preset = value;
+			presets.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === value)));
+		}
+		// A big word starts over: its own films in its own order, with the search and dropdowns cleared
+		function open(value: string) {
+			press(value);
+			search.value = '';
+			selects.forEach((s) => (s.selectedIndex = 0));
+			select('sort').value = presetRules[value].sort;
+			sort();
+			update();
+		}
+		presets.forEach((b) => b.addEventListener('click', () => open(b.dataset.preset!)));
+		for (const button of document.querySelectorAll('[data-review-clear], [data-review-clear-all]'))
+			button.addEventListener('click', () => {
+				open('');
+				// The button that was clicked is gone now. All, not the search field, which would
+				// bring up a phone's keyboard over the posters
+				presets[0].focus();
+			});
+		const filters = finder.querySelector<HTMLElement>('[data-review-filters]')!;
+		filterToggle.addEventListener('click', () =>
+			filterToggle.setAttribute('aria-expanded', String(filters.toggleAttribute('data-open'))),
 		);
 		// Focus moves to the first new poster: the button may hide once everything shows, and
 		// the new posters sit before it in the tab order
