@@ -333,6 +333,48 @@ test.describe('Phone layout', () => {
 		await expect(page.locator('.uses-item.is-held')).toHaveCount(1);
 	});
 
+	test('/uses: a second pick made while a list is still opening wins', async ({ page }) => {
+		await page.goto('/uses/');
+		await page.evaluate(() => {
+			const jump = (id: string) =>
+				document.querySelector<HTMLElement>(`a[data-uses-jump][href="#${id}"]`)!.click();
+			jump('homelab-unifi-cloud-gateway-ultra');
+			jump('desk-two-14-macbook-pros');
+		});
+		const laptop = page.locator('#desk-two-14-macbook-pros');
+		// Both lists are done opening once nothing on the page is still moving
+		await page.waitForFunction(() =>
+			[...document.querySelectorAll('[data-collapse-body]')].every(
+				(list) => list.getAnimations().length === 0,
+			),
+		);
+		await expect(laptop).toBeFocused();
+		await expect(laptop).toBeInViewport();
+	});
+
+	test('/uses: on desktop a pin hands focus to its entry, and its number leaves the photo where it was', async ({
+		browser,
+	}) => {
+		const page = await browser.newPage({
+			viewport: { width: 1280, height: 800 },
+			isMobile: false,
+			hasTouch: false,
+			deviceScaleFactor: 1,
+		});
+		await page.goto('/uses/');
+		await page.locator('#pin-desk-razer-goliathus-extended-chroma').press('Enter');
+		const entry = page.locator('#desk-razer-goliathus-extended-chroma');
+		await expect(entry).toBeFocused();
+		await entry.locator('a[data-uses-number]').click();
+		await expect(page.locator('#pin-desk-razer-goliathus-extended-chroma')).toBeFocused();
+		const drift = await page
+			.locator('.crop-wide')
+			.evaluateAll((windows) => windows.map((window) => window.scrollTop));
+		expect(drift.length).toBeGreaterThan(2);
+		expect(Math.max(...drift)).toBe(0);
+		await page.close();
+	});
+
 	test('/uses: the jump list opens a folded entry and circles it', async ({ page }) => {
 		await page.goto('/uses/');
 		const gateway = page.locator('#homelab-unifi-cloud-gateway-ultra');

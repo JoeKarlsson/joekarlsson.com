@@ -242,7 +242,8 @@ import SectionRule from '../components/SectionRule.astro';
 									>
 										<div
 											class:list={[
-												'overflow-hidden rounded-xl',
+												// clip, not hidden: scrollIntoView can still scroll a hidden box and shift the photo
+												'min-h-0 overflow-clip rounded-xl',
 												wide && 'crop-wide',
 												phone && 'crop-phone',
 											]}
@@ -261,7 +262,7 @@ import SectionRule from '../components/SectionRule.astro';
 													height={photo.height}
 													sizes={
 														photo.tall
-															? '(min-width: 1024px) 40vw, 100vw'
+															? '(min-width: 1024px) 40vw, (min-width: 768px) 448px, 100vw'
 															: `(min-width: 1152px) ${Math.round(1096 * (wide?.zoom ?? 1))}px, (min-width: 768px) ${Math.round(100 * (wide?.zoom ?? 1))}vw, ${Math.round(100 * (phone?.zoom ?? 1))}vw`
 													}
 													loading={si === 0 && bi === 0 ? 'eager' : 'lazy'}
@@ -512,6 +513,9 @@ import SectionRule from '../components/SectionRule.astro';
 		);
 	});
 
+	// Cmd, Ctrl or Shift: the link opens in a new tab or window as usual
+	const opensElsewhere = (event: MouseEvent) => event.metaKey || event.ctrlKey || event.shiftKey;
+
 	function hold(entry: HTMLElement) {
 		document.querySelectorAll('.is-held').forEach((x) => x.classList.remove('is-held', 'is-lit'));
 		[entry, ...pairOf(entry.id)].forEach((x) => x.classList.add('is-held', 'is-lit'));
@@ -524,6 +528,8 @@ import SectionRule from '../components/SectionRule.astro';
 		if (openFoldAround(entry)) {
 			const list = entry.closest('[data-collapse-body]')!;
 			await Promise.allSettled(list.getAnimations().map((animation) => animation.finished));
+			// Another entry was picked while this one's list was opening
+			if (!entry.classList.contains('is-held')) return;
 		}
 		const behavior = scrollBehavior();
 		const pin = document.querySelector(`.uses-pin[data-pin="${entry.id}"]`);
@@ -542,6 +548,9 @@ import SectionRule from '../components/SectionRule.astro';
 			// Only as far as it takes to see the entry, so its number in the photo stays on screen
 			entry.scrollIntoView({ block: 'nearest', behavior });
 		}
+		// The keyboard carries on from the entry, as it would after a plain jump
+		entry.tabIndex = -1;
+		entry.focus({ preventScroll: true });
 	}
 
 	document.querySelectorAll<HTMLAnchorElement>('a.uses-pin').forEach((pin) => {
@@ -550,6 +559,7 @@ import SectionRule from '../components/SectionRule.astro';
 		pin.addEventListener('mouseenter', () => previewFoldAround(entry, true));
 		pin.addEventListener('mouseleave', () => previewFoldAround(entry, false));
 		pin.addEventListener('click', (event) => {
+			if (opensElsewhere(event)) return;
 			event.preventDefault();
 			event.stopPropagation();
 			showEntry(entry);
@@ -561,6 +571,7 @@ import SectionRule from '../components/SectionRule.astro';
 		const entry = document.getElementById(number.dataset.usesNumber!)!;
 		const pin = document.getElementById(number.hash.slice(1))!;
 		number.addEventListener('click', (event) => {
+			if (opensElsewhere(event)) return;
 			event.preventDefault();
 			hold(entry);
 			pin.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
@@ -591,14 +602,11 @@ import SectionRule from '../components/SectionRule.astro';
 	document.querySelectorAll<HTMLAnchorElement>('[data-uses-jump]').forEach((link) => {
 		const target = document.getElementById(link.hash.slice(1))!;
 		if (!target.classList.contains('uses-item')) return;
-		link.addEventListener('click', async (event) => {
-			if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+		link.addEventListener('click', (event) => {
+			if (opensElsewhere(event)) return;
 			event.preventDefault();
 			history.pushState(history.state, '', link.hash);
-			await showEntry(target);
-			// The keyboard carries on from the entry, as it would after a plain jump
-			target.tabIndex = -1;
-			target.focus({ preventScroll: true });
+			showEntry(target);
 		});
 	});
 </script>
