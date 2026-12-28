@@ -49,7 +49,7 @@ export const roles: Role[] = curlEveryString([
 		logo: '/images/logos/cloudquery.webp',
 		tech: ['GCP', 'AWS', 'Azure', 'ClickHouse', 'Python', 'SQL'],
 		summary:
-			"Built DevRel from scratch and ran all of it: content, community, docs, events and video. Organic traffic grew 4x in 3 months. After the merger, the same content approach grew env0's organic traffic 106% in 3 weeks.",
+			'Built DevRel from scratch and ran all of it: content, community, docs, events and video. Organic traffic went from about 1,350 to 5,600+ visitors a week in under 3 months, and trial signups rose 61% during the same push.',
 		bullets: [
 			'Built the Developer Relations function from scratch and ran all of it: content, community, docs, events, and video. Also owned the marketing site, docs, and developer hub, from the first Google result to trial activation',
 			'Grew organic traffic 4x in under 3 months (about 1,350 to 5,600+ visitors a week). 426 keywords reached the top 10, including "cloud governance framework" (11 to 2) and "IT asset management" (43 to 7), and two target keywords hit #1',

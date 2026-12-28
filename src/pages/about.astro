@@ -8,14 +8,14 @@ import {
 	MORE_LINK,
 	PAGE_CONTAINER,
 	PRIMARY_BUTTON,
-	SECONDARY_BUTTON,
 	SECTION_HEADING,
 	SIDEBAR_GRID,
+	TEXT_LINK,
 } from '../utils/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PosterHero from '../components/PosterHero.astro';
 import KeepExploring from '../components/KeepExploring.astro';
-import NowFeed from '../components/NowFeed.astro';
+import RecentFilms from '../components/RecentFilms.astro';
 import HoverBox from '../components/HoverBox.astro';
 import IndexRow from '../components/IndexRow.astro';
 import SocialIcon from '../components/SocialIcon.astro';
@@ -25,67 +25,58 @@ import TableOfContents from '../components/TableOfContents.astro';
 import { SOCIAL_LINKS } from '../consts';
 import { roles } from '../data/resume';
 import { formatTalkDate, newestLinkedTalk } from '../data/talks';
-import { CHALK, MARKS, RINGS } from '../data/scribbles';
+import { CHALK, MARKS } from '../data/scribbles';
 import { projects } from '../data/projects';
 import { ART_PIECES, artPath } from '../data/art';
-import { getFeedPosts, isOwnPost } from '../utils/posts';
 import { halftoneMode } from '../utils/halftone';
 
 // The pink band pushes the latest talk, as proof of the work
 const latestTalk = newestLinkedTalk();
 const aboutHeadings = [
-	{ slug: 'what-i-do', text: 'What I do' },
+	{ slug: 'things-i-built', text: 'Things I built' },
 	{ slug: 'career', text: 'Career' },
 	{ slug: 'how-i-got-here', text: 'How I got here' },
+	{ slug: 'videos', text: 'Talks' },
 	{ slug: 'as-seen-on', text: 'As seen on' },
 	{ slug: 'written-about', text: 'Written about' },
-	{ slug: 'videos', text: 'Videos' },
-	{ slug: 'now', text: 'Right now' },
 	{ slug: 'art', text: 'Art' },
+	{ slug: 'now', text: 'Lately watched' },
 	{ slug: 'follow-me', text: 'Follow me' },
 ];
 
-// What I do. Make stuff and Writing and videos cycle through my newest projects and posts, so the
-// pictures and the "Newest" line change every time I ship something
-const FRAMES = 4;
-const newestProjects = projects.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, FRAMES);
-const newestPosts = (await getFeedPosts())
-	.filter((post) => isOwnPost(post) && post.data.heroImage)
-	.slice(0, FRAMES);
-
-// A long post title, cut at a word near 50 characters so the Writing and videos line stays short
-function shortTitle(title: string): string {
-	if (title.length <= 50) return `${title}.`;
-	return `${title.slice(0, 50).replace(/\s+\S*$/, '')}…`;
-}
-
-const whatIDo = [
+// The headline's proof: three things I built, picked by hand. The first runs full width
+const builds = [
 	{
-		title: 'Developer marketing',
-		href: '/blog/running-devrel/',
-		frames: [{ src: '/images/blog/running-devrel/hero.webp', alt: 'Hands typing on a laptop' }],
-		text: 'Docs, SEO, demos and talks that get developers to try a product.',
+		project: 'Connect AI × DOOM',
+		title: 'MCP × DOOM',
+		text: 'Ask Claude a business question and it builds a Doom level from the answer. Every monster is a live record from your apps.',
 	},
 	{
-		title: 'Make stuff',
-		href: '/work/',
-		frames: newestProjects.map((project) => ({ src: project.image, alt: project.imageAlt })),
-		text: `Side projects, hardware hacks and art. Newest: ${newestProjects[0].title}.`,
+		project: 'IoT Kitty Litter Box',
+		title: 'IoT Kitty Litter Box',
+		text: 'It weighs my cat every time he uses it and sends me a notification. I’ve given the talk about it 14 times.',
 	},
 	{
-		title: 'Writing and videos',
-		href: '/blog/',
-		frames: newestPosts.map((post) => ({
-			src: post.data.heroImage as string,
-			alt: post.data.heroAlt ?? post.data.title,
-		})),
-		text: `Blog posts, videos and the Works on My Machine newsletter. Newest: ${shortTitle(newestPosts[0].data.title)}`,
+		project: 'Punc',
+		title: 'Punc',
+		text: 'It takes the words out of a book and leaves the punctuation where it was.',
 	},
-];
+].map((build, i) => {
+	const project = projects.find((p) => p.title === build.project);
+	if (!project?.page)
+		throw new Error(`/about names a project that isn't in src/data/projects.ts: ${build.project}`);
+	return {
+		...build,
+		href: `/work/${project.page.slug}/`,
+		// The first is shown largest, so it takes the bigger still
+		image: i === 0 ? project.image : (project.poster ?? project.image),
+		imageAlt: project.imageAlt,
+	};
+});
 
 // My main accounts, in the order the contact page ranks them, then the rest there
 const followMe = [
-	{ label: 'LinkedIn', meta: 'Work', href: SOCIAL_LINKS.linkedin, icon: 'linkedin' },
+	{ label: 'LinkedIn', meta: 'Work & speaking', href: SOCIAL_LINKS.linkedin, icon: 'linkedin' },
 	{ label: 'Bluesky', meta: '@joekarlsson.com', href: SOCIAL_LINKS.bluesky, icon: 'bluesky' },
 	{ label: 'GitHub', meta: 'Code', href: SOCIAL_LINKS.github, icon: 'github' },
 	{ label: 'YouTube', meta: 'Videos', href: SOCIAL_LINKS.youtube, icon: 'youtube' },
@@ -111,7 +102,9 @@ const previousCompanies = [
 // Company, title, years and summary come from the resume, so /about, /resume and
 // llms.txt can't disagree
 const career = roles.map((role) => ({
-	company: role.company,
+	// "CloudQuery (now env0)": the new name goes small beside the old one
+	company: role.company.replace(/ \(.*\)$/, ''),
+	renamed: role.company.match(/\(.*\)$/)?.[0],
 	role: role.title,
 	logo: role.logo,
 	years: `${role.startYear}–${role.endYear ?? 'present'}`,
@@ -192,7 +185,7 @@ const moreVideos = [
 // The three pieces /about shows, read from the art section so titles, photos and alt text
 // live in one place
 const cropArtPieces = [
-	'beware-of-riot-dog',
+	'30th-anniversary-of-fargo',
 	'seeds-of-remembrance',
 	'60th-anniversary-of-the-sound-of-music',
 ].map((slug) => {
@@ -221,7 +214,7 @@ import { LEAD_STORY } from '../data/coverage';
 		pink is drawn live (global.css, "Pink pictures"); in-view-play stops it with
 		pause-motion and reduced motion. */}
 		<PosterHero
-			decorativeMedia
+			portrait
 			title="About"
 			wordRatio={2.4}
 			featured={{
@@ -265,7 +258,7 @@ import { LEAD_STORY } from '../data/coverage';
 					class="-bottom-[7%] -left-[4%] z-10 h-[14%] w-[70%]"
 				/>
 			</div>
-			<p class="relative w-fit font-display text-[clamp(2.25rem,3.6vw,3.5rem)] leading-none text-paper uppercase">
+			<p class="relative w-fit font-display text-[clamp(2.75rem,4.4vw,4.25rem)] leading-none text-paper uppercase">
 				Joe Karlsson
 				<Scribble
 					{...MARKS.underline}
@@ -276,8 +269,11 @@ import { LEAD_STORY } from '../data/coverage';
 					class="-bottom-[0.3em] left-0 h-[0.25em] w-full"
 				/>
 			</p>
-			<p class="mt-4 text-lg text-paper">Developer Marketing Engineer (He/They)</p>
-			<div class="mt-5 flex flex-wrap gap-3">
+			<p class="mt-4 text-lg leading-snug text-balance text-paper">
+				<span class="font-semibold">Principal Developer Marketing Engineer at CData</span>{' '}
+				<span class="text-muted">(He/They)</span>
+			</p>
+			<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
 				<a
 					href="/resume/"
 					class={`plausible-event-name=About+CTA+Click plausible-event-destination=resume ${PRIMARY_BUTTON}`}
@@ -288,7 +284,7 @@ import { LEAD_STORY } from '../data/coverage';
 					href="/joe-karlsson-resume.pdf"
 					target="_blank"
 					rel="noopener noreferrer"
-					class={`plausible-event-name=About+CTA+Click plausible-event-destination=pdf-download ${SECONDARY_BUTTON}`}
+					class={`plausible-event-name=About+CTA+Click plausible-event-destination=pdf-download ${MORE_LINK}`}
 				>
 					Download PDF
 				</a>
@@ -306,7 +302,7 @@ import { LEAD_STORY } from '../data/coverage';
 					<p class={`max-w-[32em] ${HERO_LEAD}`}>
 						I run developer marketing for CData's MCP platform. Before that I spent about 15 years
 						writing software, teaching it in Honolulu, and explaining it in talks and videos.
-						Outside of work I make crop art, tinker with my homelab, and watch a lot of movies.
+						Outside of work I make crop art, tinker with my homelab, and watch a lot of&nbsp;movies.
 					</p>
 				</div>
 
@@ -348,10 +344,8 @@ import { LEAD_STORY } from '../data/coverage';
 					</ul>
 				</div>
 
-				{/* What I do is off on phones (heading and list): the page reads straight from the
-				intro into Career */}
-				<h2 id="what-i-do" class={`${SECTION_HEADING} max-md:hidden`}>
-					What I do
+				<h2 id="things-i-built" class={SECTION_HEADING}>
+					Things I built
 					<Scribble
 						{...MARKS.rays}
 						color={'#ff4fd8'}
@@ -360,88 +354,86 @@ import { LEAD_STORY } from '../data/coverage';
 						class="-top-[0.45em] -left-[0.4em] h-[0.45em] w-[0.6em]"
 					/>
 				</h2>
-				<SectionRule class="-mt-3 mb-6 max-md:hidden" />
-				<div class="what-i-do mb-12 md:mb-16 grid max-md:hidden md:grid-cols-[minmax(0,1fr)_220px_280px] md:gap-x-8">
-					{whatIDo.map((area, i) => (
-						<a
-							href={area.href}
-							class="ring-host group grid items-end gap-x-8 gap-y-3 border-t border-surface-4 py-4 text-paper no-underline md:col-span-3 md:grid-cols-subgrid"
-						>
-							<span class="font-display text-[clamp(2.125rem,4vw,3.5rem)] leading-[0.98] uppercase group-hover:text-pink">
-								{area.title}
-							</span>
-							<span class="relative block aspect-video w-full max-w-md md:max-w-none">
-								{area.frames.map((frame, f) => (
-									<span
-										class:list={['absolute inset-0', area.frames.length > 1 && 'frame']}
-										style={`--frame: ${f}`}
-									>
-										<img
-											src={frame.src}
-											alt={f === 0 ? frame.alt : ''}
-											aria-hidden={f === 0 ? undefined : 'true'}
-											data-halftone={halftoneMode(frame.src)}
-											class="block size-full rounded-lg object-cover"
-											width="220"
-											height="124"
-											loading="lazy"
-										/>
-									</span>
-								))}
-								<HoverBox index={i} />
-							</span>
-							<span class="text-sm text-muted">{area.text}</span>
-						</a>
+				<SectionRule />
+				<ul class="mb-6 grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-8">
+					{builds.map((build, i) => (
+						<li class:list={[i === 0 && 'col-span-2']}>
+							<a href={build.href} class="ring-host group block text-paper no-underline">
+								<span class="relative block">
+									<img
+										src={build.image}
+										alt={build.imageAlt}
+										data-halftone={halftoneMode(build.image)}
+										class:list={[
+											'block w-full rounded-lg object-cover',
+											i === 0 ? 'aspect-[960/604]' : 'aspect-video',
+										]}
+										width="960"
+										height={i === 0 ? 604 : 540}
+										loading="lazy"
+									/>
+									<HoverBox index={i} />
+								</span>
+								<span
+									class:list={[
+										'mt-4 block font-display leading-[0.98] uppercase group-hover:text-pink',
+										i === 0
+											? 'text-[clamp(2.5rem,5vw,4.5rem)]'
+											: 'text-[clamp(1.75rem,3vw,2.75rem)]',
+									]}
+								>
+									{build.title}
+								</span>
+								<span class="mt-2 block max-w-[32em] leading-relaxed">
+									{joinLastWord(build.text)}
+								</span>
+							</a>
+						</li>
 					))}
-				</div>
+				</ul>
+				<p class="mb-12 md:mb-16">
+					<a href="/work/" class={MORE_LINK}>
+						Everything else I&rsquo;ve built &rarr;
+					</a>
+				</p>
 
 				<h2 id="career" class={`${SECTION_HEADING}`}>
 					Career
 				</h2>
 				<SectionRule />
 				<div class="mb-6">
-					{career.map((job, i) => (
-						<div class="job ring-host border-t border-surface-4">
-							<button
-								type="button"
-								class="flex w-full cursor-pointer flex-wrap items-baseline justify-between gap-x-6 pt-1.5 pb-0.5 text-left text-paper"
-							>
-								<span class="relative inline-flex items-center font-display text-[clamp(2.125rem,4vw,3.5rem)] leading-[0.98] uppercase">
-									<span class="relative mr-4 inline-block size-[0.8em]">
-										<img
-											src={job.logo}
-											alt=""
-											aria-hidden="true"
-											data-halftone="flat"
-											data-halftone-no-invert
-											class="block size-full rounded-sm object-contain"
-											width="48"
-											height="48"
-											loading="lazy"
-										/>
-									</span>
-									{job.company}
-									<Scribble
-										path={RINGS[i % RINGS.length]}
-										color={i % 2 ? CHALK : '#ff4fd8'}
-										viewBox="0 0 520 150"
-										strokeWidth={7}
-										ring
-										class="-top-[22%] -left-[35px] h-[150%] w-[calc(100%+70px)]"
+					{career.map((job) => (
+						<div class="border-t border-surface-4 pt-2 pb-5">
+							<div class="flex flex-wrap items-baseline justify-between gap-x-6">
+								<h3 class="inline-flex items-center font-display text-[clamp(2.125rem,4vw,3.5rem)] leading-[0.98] font-normal text-paper uppercase">
+									<img
+										src={job.logo}
+										alt=""
+										aria-hidden="true"
+										data-halftone="flat"
+										data-halftone-no-invert
+										class="mr-4 block size-[0.8em] rounded-sm object-contain"
+										width="48"
+										height="48"
+										loading="lazy"
 									/>
-								</span>
-								<span class="text-right text-sm text-muted">
+									<span>
+										{job.company}
+										{job.renamed && (
+											<span class="ml-2 font-sans text-sm text-muted normal-case">
+												{job.renamed}
+											</span>
+										)}
+									</span>
+								</h3>
+								<p class="text-sm text-muted">
 									{job.role}
 									<span class="ml-3 text-paper">{job.years}</span>
-								</span>
-							</button>
-							<div class="job-body">
-								<div>
-									<p class="max-w-[32em] pt-1 pb-5 pl-[calc(clamp(34px,4vw,56px)*0.8+1rem)] leading-relaxed text-paper">
-										{joinLastWord(job.text)}
-									</p>
-								</div>
+								</p>
 							</div>
+							<p class="mt-1 max-w-[32em] leading-relaxed text-paper md:pl-[calc(clamp(34px,4vw,56px)*0.8+1rem)]">
+								{joinLastWord(job.text)}
+							</p>
 						</div>
 					))}
 				</div>
@@ -463,25 +455,127 @@ import { LEAD_STORY } from '../data/coverage';
 					How I got here
 				</h2>
 				<SectionRule />
-				<div class="mb-12 md:mb-16 max-w-[32em] space-y-5 leading-relaxed text-paper">
-					<p>
-						I got a computer science degree and went straight into Microsoft SharePoint consulting
-						during the Ballmer years. I was bad at coding, and SharePoint did not make it more fun.
-						It was a dark&nbsp;time.
-					</p>
-					<p>
-						I fell back in love with programming in Hawaii. I met a group of developers at the local
-						coding bootcamp who had so much joy building whatever they wanted, and I realized I was
-						good at programming as long as I was making things I wanted to make.
-					</p>
-					<p>
-						Now I make crop art, I build fixes for small problems at home, like the old Kindle that
-						became the house dashboard, and I even like the drudgery of maintaining software day in
-						and day&nbsp;out.
-					</p>
-					<p>
-						If you'd rather read the documentation, I have a <a href="/man/">man&nbsp;page</a>.
-					</p>
+				{/* Pulled from the second paragraph, so it's hidden from screen readers here */}
+				<p
+					aria-hidden="true"
+					class="font-serif mb-8 max-w-[20em] text-[clamp(2rem,3.4vw,3.25rem)] leading-[1.12] text-balance text-paper italic"
+				>
+					I was good at programming as long as I was making things I wanted to&nbsp;make.
+				</p>
+				<div class="mb-12 md:mb-16">
+					<div class="max-w-[32em] space-y-5 leading-relaxed text-paper">
+						<p>
+							I got a computer science degree and went straight into Microsoft SharePoint consulting
+							during the Ballmer years. I was bad at coding, and SharePoint did not make it more
+							fun. It was a dark&nbsp;time.
+						</p>
+						<p>
+							I fell back in love with programming in Hawaii. I met a group of developers at the
+							local coding bootcamp who had so much joy building whatever they wanted, and I
+							realized I was good at programming as long as I was making things I wanted to make.
+						</p>
+						<p>
+							Now I make crop art, I build fixes for small problems at home, like the old Kindle
+							that became the house dashboard, and I even like the drudgery of maintaining software
+							day in and day&nbsp;out.
+						</p>
+						<p>
+							If you'd rather read the documentation, I have a <a href="/man/">man&nbsp;page</a>.
+						</p>
+					</div>
+				</div>
+
+				<h2 id="videos" class={`${SECTION_HEADING}`}>
+					Talks
+				</h2>
+				<SectionRule />
+				<p class="mb-8 max-w-[32em] leading-relaxed text-paper">
+					I’ve given a TEDx talk, keynoted MongoDB World, and done 100+ conference talks, workshops
+					and podcasts since 2019. Want one at your event?{' '}
+					<a href="/contact/" class={TEXT_LINK}>
+						Get in&nbsp;touch
+					</a>
+					.
+				</p>
+				<div class="mb-12 md:mb-16">
+					<div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
+						<div>
+							<div class="relative">
+								<YouTubeFacade
+									id="GiNa2jen-lg"
+									title="The Art of Computer Science - TEDx Talk by Joe Karlsson"
+									poster="/images/talks/tedx-art-of-computer-science-still.webp"
+									loop="/images/talks/tedx-art-of-computer-science-montage.mp4"
+								>
+									<span class="absolute top-3 left-3 z-30 rounded-md bg-paper px-2 py-1.5">
+										<img
+											src="/images/talks/tedxyouth-lake-manalapan-logo.webp"
+											alt=""
+											aria-hidden="true"
+											class="block h-5 w-auto"
+											width="300"
+											height="46"
+										/>
+									</span>
+									<span class="absolute bottom-4 left-4 z-30 rounded-md bg-ink px-3 pt-1.5 pb-0.5 text-left font-display text-[clamp(1.125rem,2vw,1.875rem)] leading-none whitespace-nowrap text-paper uppercase">
+										The Art of Computer Science
+									</span>
+								</YouTubeFacade>
+								<Scribble
+									{...MARKS.box}
+									color={CHALK}
+									duration="10s"
+									delay="0.8s"
+									class="-inset-[4%] z-20 h-[108%] w-[108%]"
+								/>
+							</div>
+						</div>
+						{/* On wide screens the reel is pinned to the TEDx player's height */}
+						<div class="relative">
+							<ul class="space-y-4 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-between lg:space-y-0">
+								{moreVideos.map((video, i) => (
+									<li>
+										<a
+											href={`https://www.youtube.com/watch?v=${video.id}`}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="ring-host group grid grid-cols-[120px_1fr] items-center gap-4 no-underline"
+										>
+											<span class="relative block">
+												<img
+													src={`/images/youtube/${video.id}.webp`}
+													alt=""
+													aria-hidden="true"
+													data-halftone="flat"
+													data-halftone-no-invert
+													class="block aspect-video w-full rounded-lg object-cover"
+													loading="lazy"
+												/>
+												<HoverBox index={i} />
+											</span>
+											<span class="text-sm leading-snug font-semibold text-balance text-paper group-hover:text-pink">
+												{video.title}
+											</span>
+										</a>
+									</li>
+								))}
+								<li>
+									<a
+										href="/talks/"
+										class="ring-host group grid grid-cols-[120px_1fr] items-center gap-4 text-paper no-underline"
+									>
+										<span class="relative grid aspect-video place-items-center rounded-lg bg-pink text-ink">
+											<SocialIcon name="youtube" class="size-9" />
+											<HoverBox index={moreVideos.length} />
+										</span>
+										<span class="font-display text-3xl leading-none uppercase group-hover:text-pink">
+											All my talks &rarr;
+										</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
 				</div>
 
 				<h2 id="as-seen-on" class={`${SECTION_HEADING}`}>
@@ -587,6 +681,9 @@ import { LEAD_STORY } from '../data/coverage';
 						<span class="block border-l-[3px] border-pink pl-4 font-serif text-lg italic">
 							“{LEAD_STORY.quote}”
 						</span>
+						<span class="mt-3 block text-sm text-muted">
+							That’s me, on the radio. The dog is my piece, Beware of Riot&nbsp;Dog.
+						</span>
 					</span>
 				</a>
 				<h3 class:list={[GROUP_HEADING, 'mb-6']}>Cited in research</h3>
@@ -594,112 +691,6 @@ import { LEAD_STORY } from '../data/coverage';
 				<a href="/featured/" class:list={[MORE_LINK, 'mb-12 inline-block md:mb-16']}>
 					Everything written about me, threads included &rarr;
 				</a>
-
-				<h2 id="videos" class={`${SECTION_HEADING}`}>
-					Videos
-				</h2>
-				<SectionRule />
-				<div class="mb-12 md:mb-16">
-					<div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
-						<div>
-							<div class="relative">
-								<YouTubeFacade
-									id="GiNa2jen-lg"
-									title="The Art of Computer Science - TEDx Talk by Joe Karlsson"
-									poster="/images/talks/tedx-art-of-computer-science-still.webp"
-									loop="/images/talks/tedx-art-of-computer-science-montage.mp4"
-								>
-									<span class="absolute top-3 left-3 z-30 rounded-md bg-paper px-2 py-1.5">
-										<img
-											src="/images/talks/tedxyouth-lake-manalapan-logo.webp"
-											alt=""
-											aria-hidden="true"
-											class="block h-5 w-auto"
-											width="300"
-											height="46"
-										/>
-									</span>
-									<span class="absolute bottom-4 left-4 z-30 rounded-md bg-ink px-3 pt-1.5 pb-0.5 text-left font-display text-[clamp(1.125rem,2vw,1.875rem)] leading-none whitespace-nowrap text-paper uppercase">
-										The Art of Computer Science
-									</span>
-								</YouTubeFacade>
-								<Scribble
-									{...MARKS.box}
-									color={CHALK}
-									duration="10s"
-									delay="0.8s"
-									class="-inset-[4%] z-20 h-[108%] w-[108%]"
-								/>
-							</div>
-						</div>
-						{/* On wide screens the reel is pinned to the TEDx player's height */}
-						<div class="relative">
-							<ul class="space-y-4 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-between lg:space-y-0">
-								{moreVideos.map((video, i) => (
-									<li>
-										<a
-											href={`https://www.youtube.com/watch?v=${video.id}`}
-											target="_blank"
-											rel="noopener noreferrer"
-											class="ring-host group grid grid-cols-[120px_1fr] items-center gap-4 no-underline"
-										>
-											<span class="relative block">
-												<img
-													src={`/images/youtube/${video.id}.webp`}
-													alt=""
-													aria-hidden="true"
-													data-halftone="flat"
-													data-halftone-no-invert
-													class="block aspect-video w-full rounded-lg object-cover"
-													loading="lazy"
-												/>
-												<HoverBox index={i} />
-											</span>
-											<span class="text-sm leading-snug font-semibold text-balance text-paper group-hover:text-pink">
-												{video.title}
-											</span>
-										</a>
-									</li>
-								))}
-								<li>
-									<a
-										href="/talks/"
-										class="ring-host group grid grid-cols-[120px_1fr] items-center gap-4 text-paper no-underline"
-									>
-										<span class="relative grid aspect-video place-items-center rounded-lg bg-pink text-ink">
-											<SocialIcon name="youtube" class="size-9" />
-											<HoverBox index={moreVideos.length} />
-										</span>
-										<span class="font-display text-3xl leading-none uppercase group-hover:text-pink">
-											All my talks &rarr;
-										</span>
-									</a>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-
-				<h2 id="now" class={`${SECTION_HEADING}`}>
-					Right now
-					<Scribble
-						{...MARKS.asterisk}
-						color={'#ff4fd8'}
-						duration="9s"
-						delay="0.0s"
-						class="-top-[0.15em] -right-[0.8em] size-[0.6em]"
-					/>
-				</h2>
-				<SectionRule />
-				{/* Over three screens on a phone, so phones fold it behind the summary (the script
-				below closes it there); open everywhere else, and without JavaScript */}
-				<details open class="now-fold group/now mb-12 md:mb-16">
-					<summary class="mb-2 inline-flex min-h-11 cursor-pointer list-none items-center font-semibold text-pink md:hidden [&::-webkit-details-marker]:hidden">
-						<span class="group-open/now:hidden">Show what I’m up to&nbsp;↓</span>
-						<span class="hidden group-open/now:inline">Hide it ↑</span>
-					</summary>
-					<NowFeed />
-				</details>
 
 				<h2 id="art" class={`${SECTION_HEADING}`}>
 					Art
@@ -709,7 +700,8 @@ import { LEAD_STORY } from '../data/coverage';
 					<p class="mb-6 max-w-[32em] text-paper">
 						I make art. Lately that’s crop art, pictures made by gluing seeds and grains to
 						cardboard. I had two pieces in the Seeds of Justice exhibit in 2025, then entered the
-						Minnesota State Fair Crop Art competition for the first time.
+						Minnesota State Fair Crop Art competition for the first time. In 2026 I entered
+						two&nbsp;more.
 					</p>
 					{/* Phones: a sideways gallery like As seen on, so three tall pieces take one row
 					instead of three screens. From sm up, a grid of three */}
@@ -744,6 +736,12 @@ import { LEAD_STORY } from '../data/coverage';
 						</a>
 					</p>
 				</div>
+
+				<h2 id="now" class={SECTION_HEADING}>
+					Lately watched
+				</h2>
+				<SectionRule />
+				<RecentFilms />
 
 				<h2 id="follow-me" class={`${SECTION_HEADING}`}>
 					Follow me
@@ -786,106 +784,3 @@ import { LEAD_STORY } from '../data/coverage';
 		</div>
 	</div>
 </BaseLayout>
-
-<script>
-	for (const button of document.querySelectorAll<HTMLButtonElement>('.job > button')) {
-		const job = button.parentElement!;
-		// Set here, not in the markup: without scripts the rows stay open and the button does nothing
-		button.setAttribute('aria-expanded', 'false');
-		button.addEventListener('click', () => {
-			const isOpen = job.classList.toggle('is-open');
-			button.setAttribute('aria-expanded', String(isOpen));
-			// Closed by a click under the pointer: hover mustn't hold it open until the pointer leaves
-			job.classList.toggle('is-shut', !isOpen && job.matches(':hover'));
-		});
-		job.addEventListener('mouseleave', () => job.classList.remove('is-shut'));
-	}
-
-	// "Right now" starts folded on phones only; the summary that opens it is md:hidden,
-	// so from md up it has to stay open
-	const nowFold = document.querySelector<HTMLDetailsElement>('details.now-fold');
-	const isPhone = window.matchMedia('(width < 48rem)');
-	if (nowFold && isPhone.matches) nowFold.open = false;
-	isPhone.addEventListener('change', () => {
-		if (nowFold && !isPhone.matches) nowFold.open = true;
-	});
-</script>
-
-<style>
-	/* A career row eases open on hover and closes 20% faster; clicking keeps it open, and a
-	   click closes it even under the pointer. Animating the grid
-	   row from 0fr to 1fr works in every current browser, unlike height: auto. Hover opens a
-	   row only under a mouse (a tap's sticky :hover would hold a closed row open) and only
-	   after a 150ms rest, so a pointer sweeping down the list doesn't open every row. */
-	/* visibility too, so a closed row's text is gone for screen readers and find in page,
-	   matching aria-expanded; it flips back only once the close has played */
-	/* Folded only when scripts run: without them the button can't open a row on a phone,
-	   so every row stays open */
-	@media (scripting: enabled) {
-		.job-body {
-			grid-template-rows: 0fr;
-			opacity: 0;
-			visibility: hidden;
-		}
-	}
-	.job-body {
-		display: grid;
-		transition:
-			grid-template-rows 0.24s ease-in-out,
-			opacity 0.2s var(--ease-exit),
-			visibility 0.24s;
-	}
-	.job-body > * {
-		overflow: hidden;
-	}
-	.job.is-open .job-body {
-		grid-template-rows: 1fr;
-		opacity: 1;
-		visibility: visible;
-		transition-duration: 0.3s, 0.25s, 0s;
-		transition-timing-function: var(--ease-enter), ease-out;
-	}
-	@media (hover: hover) {
-		.job:hover:not(.is-open, .is-shut) .job-body {
-			grid-template-rows: 1fr;
-			opacity: 1;
-			visibility: visible;
-			transition-duration: 0.3s, 0.25s, 0s;
-			transition-delay: 0.15s;
-			transition-timing-function: var(--ease-enter), ease-out;
-		}
-	}
-	/* What I do thumbnails cut through four frames, three seconds each: a hard cut,
-	   like the site's other stepped motion, not a smooth crossfade */
-	.frame {
-		opacity: 0;
-		animation: frame-cycle 12s steps(1, end) infinite;
-		animation-delay: calc((var(--frame) - 4) * 3s);
-	}
-	@keyframes frame-cycle {
-		0% {
-			opacity: 0;
-		}
-		4%,
-		25% {
-			opacity: 1;
-		}
-		29%,
-		100% {
-			opacity: 0;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		/* 0s, not none: none also drops the hover rest, so a passing pointer would flash rows
-		   open. !important, since the open and hover rules are more specific */
-		.job-body {
-			transition-duration: 0s !important;
-		}
-		.frame {
-			animation: none;
-		}
-		.frame:first-child {
-			opacity: 1;
-		}
-	}
-</style>

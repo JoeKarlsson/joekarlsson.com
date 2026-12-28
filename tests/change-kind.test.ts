@@ -5,7 +5,7 @@ const reachable = buildReachableScripts();
 
 describe('change-kind', () => {
 	it('finds the scripts the site imports, and not the ones it does not', () => {
-		// ReviewPoster.astro imports update-reviews.mjs; NowFeed.astro imports now-feed-parsing.mjs
+		// ReviewPoster.astro imports update-reviews.mjs; RecentFilms.astro imports now-feed-parsing.mjs
 		expect(reachable).toContain('scripts/update-reviews.mjs');
 		expect(reachable).toContain('scripts/now-feed-parsing.mjs');
 		// deploy.sh runs it into the build copy (npm run update:now)

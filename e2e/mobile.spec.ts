@@ -149,24 +149,17 @@ test.describe('Phone layout', () => {
 		expect(shorts[0].height).toBeGreaterThan(review.height);
 	});
 
-	test('/about drops Previously at, lines up As seen on, and folds Right now', async ({ page }) => {
+	test('/about drops Previously at and lines up As seen on', async ({ page }) => {
 		await page.goto('/about/');
 		await expect(page.locator('.previously-at')).toBeHidden();
 
 		const firstCard = await box(page, '.as-seen-on li');
 		expect(firstCard.x).toBeGreaterThanOrEqual(16);
-
-		const fold = page.locator('details.now-fold');
-		await expect(fold).not.toHaveAttribute('open');
-		await fold.locator('summary').click();
-		await expect(fold).toHaveAttribute('open');
 	});
 
 	test('/about has no Hawaii photo, and its art swipes sideways', async ({ page }) => {
 		await page.goto('/about/');
 		await expect(page.locator('img[src*="joe-hawaii"]')).toHaveCount(0);
-		await expect(page.locator('#what-i-do')).toBeHidden();
-		await expect(page.locator('.what-i-do')).toBeHidden();
 		const gallery = page.locator('.art-gallery');
 		const { scrollWidth, clientWidth } = await gallery.evaluate((el) => ({
 			scrollWidth: el.scrollWidth,
@@ -178,7 +171,7 @@ test.describe('Phone layout', () => {
 	test('pages open on their title, skipping decorative pictures of Joe, but keep featured content', async ({
 		page,
 	}) => {
-		for (const path of ['/about/', '/uses/', '/resume/', '/contact/', '/talks/']) {
+		for (const path of ['/uses/', '/resume/', '/contact/', '/talks/']) {
 			await page.goto(path);
 			await expect(page.locator('.poster-media-decorative > *').first(), path).toBeHidden();
 		}
@@ -189,6 +182,10 @@ test.describe('Phone layout', () => {
 				path,
 			).toBeVisible();
 		}
+		// About's portrait is the page's content; it takes the talk band's place on phones
+		await page.goto('/about/');
+		await expect(page.locator('#first-screen video, #first-screen img').first()).toBeVisible();
+		await expect(page.locator('#first-screen [data-featured-band]')).toBeHidden();
 		// /work's hero media is the reel of selected works
 		await page.goto('/work/');
 		await expect(page.locator('header a[data-reel-pieces]')).toBeVisible();
@@ -495,7 +492,7 @@ test.describe('Phone layout', () => {
 test.describe('Desktop keeps its layout', () => {
 	test.use(DESKTOP);
 
-	test('the homepage hero stays above the nav, tickers run, Right now is open', async ({
+	test('the homepage hero stays above the nav, and /about shows Previously at', async ({
 		page,
 	}) => {
 		await page.goto('/');
@@ -506,9 +503,7 @@ test.describe('Desktop keeps its layout', () => {
 		await expect(page.locator('[data-featured-band]').first()).toBeVisible();
 
 		await page.goto('/about/');
-		await expect(page.locator('details.now-fold')).toHaveAttribute('open');
 		await expect(page.locator('.previously-at')).toBeVisible();
-		await expect(page.locator('.what-i-do')).toBeVisible();
 	});
 
 	test('project pages still embed their demos', async ({ page }) => {

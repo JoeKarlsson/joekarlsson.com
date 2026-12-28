@@ -1,0 +1,72 @@
+---
+// My four newest film reviews, from the site's own /reviews/, on /about
+import HoverBox from './HoverBox.astro';
+import { getCollection } from 'astro:content';
+import { truncateAtWord } from '../../scripts/now-feed-parsing.mjs';
+import { halftoneMode } from '../utils/halftone';
+
+const films = (await getCollection('reviews'))
+	.filter((r) => r.data.poster)
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.slice(0, 4)
+	.map(({ data }) => ({
+		title: data.title,
+		year: data.year,
+		rating: data.rating ?? null,
+		reviewExcerpt: truncateAtWord(data.description, 160),
+		url: `/reviews/${data.slug}/`,
+		poster: data.poster!,
+	}));
+
+// The title of a linked item reads as a link before hover: underlined in pink,
+// turning pink when its card (`group`) is hovered or focused
+const LINK_TITLE =
+	'text-paper underline decoration-pink underline-offset-4 group-hover:text-pink group-focus-visible:text-pink';
+
+function ratingStars(rating: number) {
+	return '★'.repeat(Math.floor(rating)) + (rating % 1 ? '½' : '');
+}
+---
+
+<div class="mb-12 md:mb-16">
+	<div class="grid gap-6 grid-cols-2 sm:grid-cols-4">
+		{films.map((film, i) => (
+			<div>
+				<a
+					href={film.url}
+					class="plausible-event-name=Now+Feed+Click plausible-event-source=reviews ring-host group block no-underline"
+				>
+					<span class="relative mb-2 block">
+						<img
+							src={film.poster}
+							alt=""
+							aria-hidden="true"
+							width="200"
+							height="300"
+							loading="lazy"
+							data-halftone={halftoneMode(film.poster)}
+							class="block w-full rounded-lg"
+						/>
+						<HoverBox index={i} />
+					</span>
+					<p class="text-sm font-semibold">
+						<span class={LINK_TITLE}>{film.title}</span> <span class="text-muted">{film.year}</span>
+					</p>
+				</a>
+				{film.rating !== null && (
+					<p class="text-sm text-pink">
+						<span aria-hidden="true">{ratingStars(film.rating)}</span>
+						<span class="sr-only">Rated {film.rating} out of 5</span>
+					</p>
+				)}
+				{film.reviewExcerpt && <p class="mt-1 text-sm text-muted">{film.reviewExcerpt}</p>}
+			</div>
+		))}
+	</div>
+	<a
+		href="/reviews/"
+		class="mt-6 inline-block py-2 font-display text-3xl leading-none text-paper uppercase no-underline hover:text-pink"
+	>
+		All my film reviews &rarr;
+	</a>
+</div>
