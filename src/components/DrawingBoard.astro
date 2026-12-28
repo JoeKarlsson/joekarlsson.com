@@ -123,13 +123,13 @@ const PINK = '#ff4fd8';
 			class={placement}
 		/>
 	))}
-	{/* Runs off the board's bottom edge into the next section */}
+	{/* Stays on the board: past its edge it would be pink on the pink footer, over the links */}
 	<Scribble
 		{...MARKS.lines}
 		color={PINK}
 		duration="12s"
 		delay="4s"
-		class="right-[4%] -bottom-[70px] z-10 h-[120px] w-[46%]"
+		class="right-[4%] bottom-2 z-10 h-[120px] w-[46%]"
 	/>
 	{/* A mouse over the board draws with this dot in the picked crayon's color (board-pen in
 	motion.css, drawing-board.ts) */}
