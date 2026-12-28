@@ -53,7 +53,7 @@ I've been making a lot more video lately. Some of it needs tight monologues, and
 
 ## Why not Descript, Camtasia or Screen Studio
 
-There are a few great apps for this, and I use them: [Descript](https://www.descript.com/), [Camtasia](https://www.techsmith.com/camtasia/) and [Screen Studio](https://screen.studio/). Most of them trim silence. Some have nice transitions. Descript lets you edit a video by editing its transcript, which I love. But none of them had everything I wanted in one place, and as of October 2026 I couldn't find a way in any of them to bring my own AI: pick the model, use a local Whisper model, or see and change the prompts it follows.
+There are a few great apps for this, and I've used them all: [Descript](https://www.descript.com/), [Camtasia](https://www.techsmith.com/camtasia/) and [Screen Studio](https://screen.studio/). Most of them trim silence. Some have nice transitions. Descript lets you edit a video by editing its transcript, which I love. But none of them had everything I wanted in one place, and as of October 2026 I couldn't find a way in any of them to bring my own AI: pick the model, use a local Whisper model, or see and change the prompts it follows.
 
 The pro tools aren't the answer for me either. I'm not a strong enough editor to get much out of Premiere or After Effects, and I don't care enough to become one.
 

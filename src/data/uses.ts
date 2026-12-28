@@ -394,13 +394,7 @@ export const USES_SECTIONS: UsesSection[] = curlEveryString([
 								name: 'Screencast Director',
 								url: '/work/screencast-director/',
 								descHtml:
-									'the screen recorder I built, because editing is my least favorite part. It cuts the silence, speeds up quiet typing and zooms to my clicks, so I start from a drafted edit. <a href="/blog/screencast-director-screen-recorder/" data-text-link >How it works</a>.',
-							},
-							{
-								name: 'Camtasia',
-								url: 'https://www.techsmith.com/camtasia.html',
-								descHtml:
-									'what I edit tutorial videos in. Premiere does more, but Camtasia is faster when all I need is record, edit, export.',
+									'the screen recorder I built to replace Camtasia, because editing is my least favorite part. It cuts the silence, speeds up quiet typing and zooms to my clicks, so I start from a drafted edit. <a href="/blog/screencast-director-screen-recorder/" data-text-link >How it works</a>.',
 							},
 							{
 								name: 'Screen Studio',
@@ -474,7 +468,7 @@ export const USES_SECTIONS: UsesSection[] = curlEveryString([
 								name: 'Synology DS418play',
 								url: 'https://www.synology.com/en-global/products/DS418play',
 								descHtml:
-									'4-bay NAS serving NFS to the containers for media, photos, documents, and backups.',
+									"my first piece of homelab gear, and it's been rock steady for years. I picked it because it was easy to use, and I love how intuitive the interface is. It won't scale very far, but it's a great place to start self-hosting. These days its 4 bays hold my media, photos, documents and backups, shared with the containers over NFS.",
 								pin: [42, 35],
 							},
 							{
@@ -511,7 +505,8 @@ export const USES_SECTIONS: UsesSection[] = curlEveryString([
 							{
 								name: 'MikroTik CRS317',
 								url: 'https://mikrotik.com/product/crs317_1g_16s_rm',
-								descHtml: '10G backbone switch, 20 Gbps to each server.',
+								descHtml:
+									"10G backbone switch, 20 Gbps to each server. I picked it because it's very capable and has room to grow. If I did it over, I'd get a UniFi 10G switch with PoE.",
 								pin: [72, 21],
 							},
 							{
