@@ -43,7 +43,8 @@ jobs:
           # for the same package still shows. Listing them kept the issue open with
           # nothing anyone could do.
           #   typescript 7: @astrojs/check and typescript-eslint peer-depend on <= 6 (2026-11-09)
-          HELD_BACK="typescript"
+          #   lighthouse, chrome-launcher: pinned to the versions @lhci/cli installs (2026-12-28)
+          HELD_BACK="typescript lighthouse chrome-launcher"
           awk -v held=" $HELD_BACK " 'NR == 1 || !(index(held, " " $1 " ") && $2 == $3)' \
             /tmp/outdated-all.txt > /tmp/outdated-raw.txt
           if [ "$(wc -l < /tmp/outdated-raw.txt)" -gt 1 ]; then
