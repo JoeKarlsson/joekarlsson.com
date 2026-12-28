@@ -15,7 +15,7 @@ export default defineConfig({
 	// html alone printed nothing to the CI log; github annotates failures and flakes on the run
 	reporter: process.env.CI ? [['github'], ['list'], ['html', { open: 'never' }]] : 'html',
 	use: {
-		baseURL: `http://localhost:${port}`,
+		baseURL: `http://127.0.0.1:${port}`,
 		trace: 'on-first-retry',
 		screenshot: 'only-on-failure',
 	},
@@ -47,10 +47,12 @@ export default defineConfig({
 		},
 	],
 	webServer: {
+		// One address, not localhost: Astro listened on ::1 only, and Firefox now and then got
+		// connection refused while the server was up, as if it had tried 127.0.0.1
 		// --ignore-lock keeps it in the foreground: Astro 7 backgrounds `astro dev` when it
 		// detects a coding agent, and Playwright would see the command exit
-		command: `npm run dev -- --port ${port} --ignore-lock`,
-		url: `http://localhost:${port}`,
+		command: `npm run dev -- --host 127.0.0.1 --port ${port} --ignore-lock`,
+		url: `http://127.0.0.1:${port}`,
 		// The dev toolbar adds its own h1s and buttons, which tests would count as the page's
 		env: { ASTRO_E2E: '1' },
 		// Each worktree serves its own build: reusing a server already on the port would test another checkout.
