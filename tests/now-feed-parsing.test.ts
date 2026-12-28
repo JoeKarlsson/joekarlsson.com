@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-	coverFileName,
 	httpsUrlOn,
 	nextGitHubPage,
 	summarizeGitHubProfile,
@@ -81,13 +80,5 @@ describe('now-feed URL and id guards', () => {
 		);
 		expect(nextGitHubPage(undefined)).toBeUndefined();
 		expect(() => nextGitHubPage('<https://evil.example/x>; rel="next"')).toThrow();
-	});
-
-	it('only turns plain ids into cover file names', () => {
-		expect(coverFileName('podcast', '22fc3916-1f4a-42a4-890f-ff8c09a6030c')).toBe(
-			'podcast-22fc3916-1f4a-42a4-890f-ff8c09a6030c.webp',
-		);
-		for (const id of ['../../x', 'a/b', '', 'undefined/..'])
-			expect(() => coverFileName('film', id)).toThrow();
 	});
 });

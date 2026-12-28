@@ -1,86 +1,11 @@
 {
-	"updatedAt": "2026-11-14",
-	"shippingWindowDays": 30,
-	"shippedRepos": [
-		{
-			"name": "joekarlsson.com",
-			"description": "Personal website and blog: joekarlsson.com",
-			"url": "https://github.com/JoeKarlsson/joekarlsson.com",
-			"language": "JavaScript",
-			"commitCount": 727,
-			"dailyCommitCounts": [
-				13, 0, 0, 0, 0, 0, 0, 0, 0, 10, 8, 0, 7, 4, 12, 0, 0, 0, 8, 13, 169, 74, 44, 25, 119, 85,
-				19, 45, 32, 40
-			],
-			"latestCommitMessage": "fix: Film reviews lean less on the same words: stacked \"genuinely\" and..."
-		},
-		{
-			"name": "dotfiles",
-			"description": "My dotfiles",
-			"url": "https://github.com/JoeKarlsson/dotfiles",
-			"language": "TypeScript",
-			"commitCount": 111,
-			"dailyCommitCounts": [
-				1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 5, 1, 6, 0, 9, 7, 0, 10, 0, 22, 4, 2, 0, 1, 1, 15, 4, 10, 11,
-				0
-			],
-			"latestCommitMessage": "chore: Save bklit.com as a chart and graph ideas reference, separate..."
-		},
-		{
-			"name": "punc",
-			"description": "What does a book look like without words? Punc strips books down to their punctuation. Browse 89 Project Gutenberg classics or open your own .txt.",
-			"url": "https://github.com/JoeKarlsson/punc",
-			"language": "TypeScript",
-			"commitCount": 73,
-			"dailyCommitCounts": [
-				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 14, 24, 0, 9, 5, 11, 5, 4, 0, 0
-			],
-			"latestCommitMessage": "chore: The phone page-turn test allows WebKit's sub-pixel scroll..."
-		},
-		{
-			"name": "client-side-field-level-encryption-csfle-mongodb-node-demo",
-			"description": "A sample implementation of field level encryption in MongoDB, meant to accompany the CSFLE guide at https://www.mongodb.com/docs/manual/core/csfle/",
-			"url": "https://github.com/JoeKarlsson/client-side-field-level-encryption-csfle-mongodb-node-demo",
-			"language": "JavaScript",
-			"commitCount": 1,
-			"dailyCommitCounts": [
-				0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0
-			],
-			"latestCommitMessage": "fix: The demo runs on MongoDB driver 7 (ClientEncryption from mongodb..."
-		}
-	],
-	"podcastEpisodes": [
-		{
-			"episodeTitle": "A Best Picture Power Rankings Shake-up, and the Rocky Cosplay of ‘I Play Rocky.’ Plus: Ron Howard!",
-			"podcastTitle": "The Big Picture",
-			"url": "https://podcasts.apple.com/us/podcast/the-big-picture/id1439252196?uo=4",
-			"cover": "/images/now/podcast-22fc3916-1f4a-42a4-890f-ff8c09a6030c.webp"
-		},
-		{
-			"episodeTitle": "The Terror of ‘Godzilla Minus Zero’ and Sean’s Favorite Godzilla Movies. Plus: The Joy of ‘Club Kid,’ With Jordan Firstman!",
-			"podcastTitle": "The Big Picture",
-			"url": "https://podcasts.apple.com/us/podcast/the-big-picture/id1439252196?uo=4",
-			"cover": "/images/now/podcast-22fc3916-1f4a-42a4-890f-ff8c09a6030c.webp"
-		},
-		{
-			"episodeTitle": "‘Wild Horse Nine’ Is a Hilarious American Tragedy. Plus: ‘Possible Love’ and ‘Once Upon a Time in Harlem’.",
-			"podcastTitle": "The Big Picture",
-			"url": "https://podcasts.apple.com/us/podcast/the-big-picture/id1439252196?uo=4",
-			"cover": "/images/now/podcast-22fc3916-1f4a-42a4-890f-ff8c09a6030c.webp"
-		},
-		{
-			"episodeTitle": "Casino with Emily Yoshida",
-			"podcastTitle": "Blank Check",
-			"url": "https://podcasts.apple.com/us/podcast/blank-check-with-griffin-david/id981330533",
-			"cover": "/images/now/podcast-ab4a04d4-3b5e-4bdc-b6ba-af9a721e2351.webp"
-		}
-	],
-	"homelab": { "runningContainers": 72, "proxmoxNodes": 2, "cpuThreads": 160, "memoryGB": 252 },
+	"updatedAt": "2026-12-28",
+	"homelab": { "runningContainers": 76, "proxmoxNodes": 2, "cpuThreads": 160, "memoryGB": 252 },
 	"github": {
-		"followers": 549,
-		"publicRepos": 60,
-		"stars": 659,
-		"forks": 226,
+		"followers": 546,
+		"publicRepos": 70,
+		"stars": 668,
+		"forks": 227,
 		"topRepos": [
 			{
 				"name": "data-structures",
@@ -98,7 +23,7 @@
 				"name": "python-sudoku-generator-solver",
 				"url": "https://github.com/JoeKarlsson/python-sudoku-generator-solver",
 				"description": "Python based sudoku generator that can create unique Sudoku board based on 4 difficulty levels. This code also includes a brute force sudoku solver that is capable of solving even the most difficult sudoku puzzles!",
-				"stars": 95
+				"stars": 97
 			}
 		]
 	}

@@ -40,13 +40,6 @@ export function nextGitHubPage(linkHeader) {
 	return next;
 }
 
-/** Cover file names come from feed ids; only plain ids may become a path. */
-export function coverFileName(prefix, id) {
-	if (!/^[A-Za-z0-9-]{1,64}$/.test(String(id)))
-		throw new Error(`Unexpected ${prefix} id: ${String(id).slice(0, 80)}`);
-	return `${prefix}-${id}.webp`;
-}
-
 /**
  * Follower, repo, star and fork counts for llms.txt, from the GitHub user and their
  * owned repos. Forks and private repos don't count: they aren't my public work.
