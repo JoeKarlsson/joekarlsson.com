@@ -141,7 +141,7 @@ fi
 build_copy() {
     local started=$SECONDS
     cd "$BUILD_DIR"
-    # Audiobookshelf and Prometheus are only reachable on the LAN, so the now-feed snapshot
+    # Prometheus is only reachable on the LAN, so the now-feed snapshot
     # is taken here, in the build copy, and baked into the build (it used to be committed in
     # the session's checkout, where it collided with every rebase). A failure stops the
     # deploy rather than shipping stale data. SKIP_NOW_REFRESH=1 builds with the committed
