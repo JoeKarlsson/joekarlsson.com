@@ -8,7 +8,7 @@ categories: ['Cloud']
 writtenFor: 'CloudQuery'
 tags: ['Tutorials', 'Security']
 heroImage: '/images/blog/find-commits-by-departed-employees-with-sql/thumb-02ffb86c.webp'
-heroAlt: 'Workers at a factory time clock beside a rack of punch cards'
+heroAlt: 'Two men in face masks at a workbench, under a row of gloves hung up to dry'
 canonicalUrl: 'https://www.cloudquery.io/blog/find-commits-by-departed-employees-with-sql'
 contentNotice: 'This post was originally published on CloudQuery blog.'
 tldr: 'The Git Source Integration syncs commit history. Join with Okta or Azure AD to identify commits by former employees for compliance audits and security reviews.'

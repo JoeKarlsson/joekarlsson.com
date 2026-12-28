@@ -7,7 +7,7 @@ description: 'MongoDB aggregation pipeline queries vs SQL queries, side by side.
 categories: ['Web Dev']
 writtenFor: 'MongoDB'
 heroImage: '/images/blog/mongodb-aggregation-pipeline-queries-vs-sql-queries/thumb-5f6b0af5.webp'
-heroAlt: 'Water rushing down a long pipe channel'
+heroAlt: 'A conveyor belt carrying crushed rock through a tunnel'
 contentNotice: false
 tldr: 'A side-by-side cheat sheet translating common SQL queries (GROUP BY, SUM, JOIN, etc.) into MongoDB Aggregation Pipeline stages. If you know SQL and are learning MongoDB, this is the Rosetta Stone you need.'
 updatedDate: 2026-11-12

@@ -10,7 +10,7 @@ heroImage: '/images/blog/what-is-an-aws-cloud-asset-inventory/thumb-56d60c47.web
 canonicalUrl: 'https://www.cloudquery.io/blog/what-is-an-aws-cloud-asset-inventory'
 contentNotice: 'This post was originally published on CloudQuery blog.'
 tldr: 'AWS Cloud Asset Inventory is a full record of all your AWS resources (compute, storage, databases, networking, and IAM), essential for cost optimization, security compliance, and operational efficiency. Organizations can build inventories using AWS Config, Systems Manager, third-party tools like CloudQuery, or custom solutions. AWS Config provides native integration but can be expensive for large environments, while third-party solutions offer multi-cloud support and cost advantages. The right choice depends on your environment size, budget, and multi-cloud requirements.'
-heroAlt: "A clerk's machine typing entries onto an inventory form"
+heroAlt: "A typewriter filling in a St. Bernard's record card"
 updatedDate: 2026-11-12
 corrections:
   - date: 2026-11-12

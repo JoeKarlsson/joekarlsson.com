@@ -73,7 +73,7 @@ marginNotes:
     text: 'how the script parser behind the site started, in 2015'
     post: 'bechdel-test-script-parser-works'
 heroImage: '/images/blog/script-vs-screen/thumb-5167b29f.webp'
-heroAlt: "A film projector's reels turning"
+heroAlt: 'A steam engine turning its flywheel'
 heroVideo: '/images/blog/script-vs-screen/archival-f79c57a3.mp4'
 mastheadImage: '/images/blog/script-vs-screen/archival-f79c57a3.webp'
 ---

@@ -7,7 +7,7 @@ description: 'How to use MongoDB Client-Side Field Level Encryption (CSFLE) with
 categories: ['Web Dev']
 writtenFor: 'MongoDB'
 heroImage: '/images/blog/how-to-use-mongodb-client-side-field-level-encryption-csfle-with-node-js/thumb-15961c5c.webp'
-heroAlt: 'A machine punching coded paper tape'
+heroAlt: 'A chart recorder feeding out ruled paper under a dial'
 tldr: 'I walk through setting up MongoDB Client-Side Field Level Encryption (CSFLE) with Node.js so sensitive fields like SSNs and medical records are encrypted before they ever leave your app. Includes key setup, JSON schema config, and a Docker option if your local setup fights you.'
 updatedDate: 2026-11-12
 corrections:

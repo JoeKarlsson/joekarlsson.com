@@ -7,7 +7,7 @@ description: 'How I reversed an SEO traffic decline caused partly by AI Overview
 categories: ['Career']
 tags: ['SEO', 'Claude Code', 'AI Overviews', 'GEO', 'developer advocacy', 'content strategy']
 heroImage: '/images/blog/reversing-seo-traffic-decline-ai-overviews/thumb-642cbbfb.webp'
-heroAlt: 'A deserted street under streetlamps'
+heroAlt: 'Palm trees and a streetlamp against a dusk sky'
 tldr: 'Our traffic was declining - impressions down, clicks down. Diagnosing it turned up two different failure modes happening at the same time on different pages, and most SEO recovery advice only addresses one of them. When an AI Overview appears, organic CTR drops by about 61%, per Seer Interactive. A weekly multi-source audit combining GSC, Ahrefs, Plausible, and HubSpot gives you the signal to tell them apart and prioritize fixes. Four weeks in: +57% organic traffic, +316% impressions, +440% docs traffic, average position up 5.2 places. With Claude Code doing the fixes, diagnosis is the hard part.'
 faq:
   - question: 'Why are my impressions going up but clicks staying flat?'

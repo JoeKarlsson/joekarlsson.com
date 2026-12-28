@@ -7,7 +7,7 @@ description: 'Screencast Director is an open source macOS screen recorder that d
 categories: ['Web Dev', 'Career']
 tags: ['video production', 'screen recording', 'macOS', 'Claude', 'whisper.cpp', 'open source']
 heroImage: '/images/blog/screencast-director-screen-recorder/thumb-fd4d4a0e.webp'
-heroAlt: 'A film editor at work among stacked film cans'
+heroAlt: 'A carpenter planing the edge of a wooden box'
 tldr: "Editing is my least favorite part of making videos, so I built Screencast Director, a macOS screen recorder that drafts the edit for me. Talk through a demo once: while you're talking it plays in real time, typing without talking gets sped up, and silence gets cut. It zooms to your clicks, captions what you said, and drops retakes. Then you adjust it on a timeline or tell an AI model what to change, and unlike Descript, Camtasia or Screen Studio, you pick the model, the local Whisper model and the prompts. It's a native Mac app, and it's open source."
 updatedDate: 2026-11-10
 corrections:

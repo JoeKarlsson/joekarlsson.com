@@ -474,7 +474,7 @@
 			"video": "/images/blog/find-commits-by-departed-employees-with-sql/archival-f3c39ee8.mp4",
 			"at": 1.03
 		},
-		"alt": "Workers at a factory time clock beside a rack of punch cards",
+		"alt": "Two men in face masks at a workbench, under a row of gloves hung up to dry",
 		"look": "taped",
 		"tilt": -2,
 		"mark": {
@@ -649,7 +649,7 @@
 			"video": "/images/blog/introduction-to-cloudquery-aws/archival-604f8058.mp4",
 			"at": 0.99
 		},
-		"alt": "A survey crew raising a pole beside a dirt road",
+		"alt": "A barrier gate raised across a dirt road",
 		"look": "flat",
 		"mark": {
 			"name": "rays",
@@ -702,7 +702,7 @@
 			"video": "/images/blog/introducing-cloudquery-insights/archival-7215e322.mp4",
 			"at": 0.86
 		},
-		"alt": "Two men studying notes pinned to a board",
+		"alt": "Two men in hats putting up a notice on a freight car",
 		"look": "flat",
 		"mark": {
 			"name": "tally",
@@ -742,7 +742,7 @@
 			"video": "/images/blog/what-is-an-aws-cloud-asset-inventory/archival-b866826d.mp4",
 			"at": 0.86
 		},
-		"alt": "A clerk's machine typing entries onto an inventory form",
+		"alt": "A typewriter filling in a St. Bernard's record card",
 		"look": "taped",
 		"tilt": -3,
 		"mark": {
@@ -770,7 +770,7 @@
 			"at": 0.86
 		},
 		"look": "taped",
-		"alt": "A mechanic wrestling a car body panel into place",
+		"alt": "A man fitting the hood onto a small homemade car",
 		"mark": {
 			"name": "rays",
 			"at": [87, 3, 10, 17],
@@ -875,7 +875,7 @@
 			"at": 1.28
 		},
 		"look": "taped",
-		"alt": "A typesetting machine casting lines of metal type",
+		"alt": "An old office machine with a long row of levers",
 		"mark": {
 			"name": "rays",
 			"at": [87, 3, 10, 17],
@@ -888,7 +888,7 @@
 			"at": 0.99
 		},
 		"look": "flat",
-		"alt": "Telegraph operators tapping out messages",
+		"alt": "Two men testing a small machine on a workshop bench",
 		"mark": {
 			"name": "rays",
 			"at": [87, 3, 10, 17],
@@ -913,7 +913,7 @@
 			"video": "/images/blog/integrate-abuseipdb-with-cloudquery/archival-fd2cba6a.mp4",
 			"at": 0.86
 		},
-		"alt": "A man in a bowler hat standing in a lineup",
+		"alt": "A man in a black hat squinting in the sun at an outdoor rally",
 		"look": "flat",
 		"mark": {
 			"name": "rays",
@@ -1413,7 +1413,7 @@
 			"at": 0.86
 		},
 		"look": "flat",
-		"alt": "A machine punching coded paper tape",
+		"alt": "A chart recorder feeding out ruled paper under a dial",
 		"mark": {
 			"name": "burst",
 			"at": [87, 3, 10, 17],
@@ -1425,7 +1425,7 @@
 			"video": "/images/blog/mongodb-aggregation-pipeline-queries-vs-sql-queries/archival-2349a749.mp4",
 			"at": 0.86
 		},
-		"alt": "Water rushing down a long pipe channel",
+		"alt": "A conveyor belt carrying crushed rock through a tunnel",
 		"look": "taped",
 		"tilt": -2,
 		"mark": {
@@ -1440,7 +1440,7 @@
 			"at": 1.03
 		},
 		"look": "flat",
-		"alt": "Sparks flying in a forge",
+		"alt": "Sparks flying off hot metal in a workshop",
 		"mark": {
 			"name": "check",
 			"at": [87, 3, 10, 17],
@@ -1453,7 +1453,7 @@
 			"at": 0.99
 		},
 		"look": "taped",
-		"alt": "Boxes moving along a conveyor line",
+		"alt": "A long conveyor and its buckets climbing a dredging rig",
 		"mark": {
 			"name": "asterisk",
 			"at": [87, 3, 10, 17],
@@ -1626,7 +1626,7 @@
 			"at": 1.49
 		},
 		"look": "taped",
-		"alt": "A worker polishing metal record stampers",
+		"alt": "A silversmith hammering the rim of a tray",
 		"mark": {
 			"name": "check",
 			"at": [87, 3, 10, 17],
@@ -1698,7 +1698,7 @@
 			"at": 1.07
 		},
 		"look": "taped",
-		"alt": "Shoppers sorting through cans on a counter",
+		"alt": "Women in aprons canning food at an outdoor table",
 		"mark": {
 			"name": "flower",
 			"at": [87, 3, 10, 17],
@@ -1711,7 +1711,7 @@
 			"at": 1.07
 		},
 		"look": "taped",
-		"alt": "An overhead conveyor carrying parts through a factory",
+		"alt": "A long steel conveyor running through a dredging rig",
 		"mark": {
 			"name": "star",
 			"at": [87, 3, 10, 17],
@@ -1857,7 +1857,7 @@
 			"at": 0.86
 		},
 		"look": "taped",
-		"alt": "A man leaning over a pinball game table, playing",
+		"alt": "A man working a board of knobs and wires",
 		"mark": {
 			"name": "check",
 			"at": [86, 4, 11, 19],
@@ -1935,7 +1935,7 @@
 			"at": 0.9
 		},
 		"look": "taped",
-		"alt": "A film projector's reels turning",
+		"alt": "A steam engine turning its flywheel",
 		"mark": {
 			"name": "asterisk",
 			"at": [87, 3, 10, 17],
@@ -1958,7 +1958,7 @@
 			"video": "/images/blog/screencast-director-screen-recorder/archival-9b6cd9a9.mp4",
 			"at": 0.99
 		},
-		"alt": "A film editor at work among stacked film cans"
+		"alt": "A carpenter planing the edge of a wooden box"
 	},
 	"running-devrel": {
 		"look": "taped",
@@ -2021,7 +2021,7 @@
 			"video": "/images/blog/reversing-seo-traffic-decline-ai-overviews/archival-fe027357-2026-11-28.mp4",
 			"at": 0.96
 		},
-		"alt": "A deserted street under streetlamps"
+		"alt": "Palm trees and a streetlamp against a dusk sky"
 	},
 	"doom-mcp-server": {
 		"look": "taped",

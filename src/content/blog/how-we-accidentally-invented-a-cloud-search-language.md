@@ -8,7 +8,7 @@ categories: ['Cloud']
 writtenFor: 'CloudQuery'
 tags: ['Parsing', 'DSL', 'Engineering', 'JavaScript']
 heroImage: '/images/blog/how-we-accidentally-invented-a-cloud-search-language/thumb-1d67fbef.webp'
-heroAlt: 'Telegraph operators tapping out messages'
+heroAlt: 'Two men testing a small machine on a workshop bench'
 canonicalUrl: 'https://www.cloudquery.io/blog/we-built-a-search-language-for-cloudquery'
 tldr: 'A "simple" search bar turned into a full domain-specific language (DSL) for cloud queries. Regex melted. Peggy rescued us. Along the way we learned more about Chomsky, compilers, and a few surprises about UX.'
 marginNotes:

@@ -7,7 +7,7 @@ description: 'New to data structures? Learn how linked lists work, how they diff
 categories: ['Web Dev']
 writtenFor: 'MongoDB'
 heroImage: '/images/blog/linked-lists-and-mongodb-a-gentle-introduction/thumb-2c89a4e5.webp'
-heroAlt: 'Sparks flying in a forge'
+heroAlt: 'Sparks flying off hot metal in a workshop'
 contentNotice: 'I wrote this tutorial in 2020 for MongoDB Node.js driver v3.x. I have since updated the code for the current driver (v7).'
 tldr: 'I implement a linked list from scratch using Node.js and MongoDB, covering add, find, insert, and delete operations. It is a good way to learn both data structures and MongoDB CRUD basics at the same time.'
 updatedDate: 2026-11-12

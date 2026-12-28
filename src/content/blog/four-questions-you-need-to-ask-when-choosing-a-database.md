@@ -7,7 +7,7 @@ description: 'Four questions to ask when choosing a database: does it solve your
 writtenFor: 'SingleStore'
 categories: ['Web Dev']
 heroImage: '/images/blog/four-questions-you-need-to-ask-when-choosing-a-database/thumb-c9463c3b.webp'
-heroAlt: 'Shoppers sorting through cans on a counter'
+heroAlt: 'Women in aprons canning food at an outdoor table'
 contentNotice: false
 tldr: 'Before picking a database, ask yourself four things: does it solve my actual problem, does it fit my tech stack, can my team learn it, and what will it cost as we scale? I give you the specific sub-questions for each.'
 marginNotes:
