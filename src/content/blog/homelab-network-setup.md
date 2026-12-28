@@ -4,6 +4,7 @@ seoTitle: 'Homelab Network Setup: My Upgrade Path'
 date: 2026-12-17T05:00:00Z
 slug: 'homelab-network-setup'
 heroVideo: '/images/blog/homelab-network-setup/archival-7a4574cb.mp4'
+mastheadImage: '/images/blog/homelab-network-setup/archival-7a4574cb.webp'
 description: 'My homelab network setup, from a rented Comcast router to six VLANs and 10G: the questions that drove each upgrade, where I would start today, and what is next.'
 categories: ['Homelab']
 lane: 'story'

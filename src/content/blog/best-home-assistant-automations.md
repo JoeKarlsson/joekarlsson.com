@@ -11,6 +11,7 @@ tags: ['Home Assistant', 'Smart Home', 'Automation', 'Local AI']
 heroImage: '/images/blog/best-home-assistant-automations/thumb-3834ac85.webp'
 heroAlt: 'An operator at a 1950s control desk of dials, gauges and switches'
 heroVideo: '/images/blog/best-home-assistant-automations/archival-533f0d39.mp4'
+mastheadImage: '/images/blog/best-home-assistant-automations/archival-533f0d39.webp'
 tldr: "As of November 2026 (Home Assistant 2026.11), after 10 years and 134 running automations, these are the Home Assistant automations worth building, in the order I'd build them. Start with basics that pass the guest test: motion lighting where a physical switch always wins, arriving and leaving, and leak, smoke, and CO2 alerts. Then add context to those basics: lights that know a movie is playing, one laundry notification instead of two, and modes that turn themselves off. Go advanced by rebuilding a basic from scratch, like replacing motion timers with Bayesian room presence and mmWave radar, or moving local AI from rewriting alerts to making yes-or-no calls. Automations break as devices change, so I run health checks to catch problems and use continue_on_error so one broken step doesn't stop the rest."
 faq:
   - question: 'What are the best Home Assistant automations for beginners?'

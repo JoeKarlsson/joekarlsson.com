@@ -11,6 +11,7 @@ tldr: "Of 3,711 movie scripts I checked in November 2026, the films fans rate hi
 heroImage: '/images/blog/bechdel-test-movie-scripts/thumb-b87e8f15.webp'
 heroAlt: 'Teenage girls sitting in a circle on a lawn, talking with each other'
 heroVideo: '/images/blog/bechdel-test-movie-scripts/archival-a9b07147.mp4'
+mastheadImage: '/images/blog/bechdel-test-movie-scripts/archival-a9b07147.webp'
 faq:
   - question: 'How many movies pass the Bechdel test?'
     answer: "About half to 60%, depending on who's counting. My parser passes 62% of 3,711 screenplays. bechdeltest.com's readers pass 53% of the 2,314 of those films they've rated, and 57.5% of the 11,032 films on their site. A 2023 study of the 1,200 top-grossing films from 1980 to 2019 found 49.6%."

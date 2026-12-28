@@ -29,7 +29,7 @@ faq:
     answer: "Hermes Agent is Nous Research's open-source AI agent that you run on your own server. In this build it handles the voice, calls the models you pick and your MCP servers, and answers through the board."
   - question: 'How much does it cost to run?'
     answer: 'The board is a one-time $40. With Muse, Meta pays for the model. With Hermes you pay for whatever models your server calls, and that bill is why I cut back how often I use it.'
-mastheadImage: '/images/blog/esp32-ai-desk-gadget/masthead-c9d675bd.webp'
+mastheadImage: '/images/blog/esp32-ai-desk-gadget/archival-3f2b2dc6.webp'
 ---
 
 Meta started selling the [Muse Charm](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/ 'cite: Meta, December 2026') in December 2026 for $299: a pocket-sized device you talk to Meta's AI through. Mine is a $40 board that looks like a Dragon Ball radar and answers from a server in my house, not Meta's.

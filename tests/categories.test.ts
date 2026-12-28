@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { categorySlug, getCategoryCounts, getWrittenForCounts } from '../src/utils/categories';
+import {
+	categorySlug,
+	getCategoryCounts,
+	getCurrentTopics,
+	getWrittenForCounts,
+} from '../src/utils/categories';
 
 const post = (...categories: string[]) => ({ data: { categories } });
 
@@ -42,5 +47,26 @@ describe('getCategoryCounts', () => {
 
 	it('returns nothing for no posts', () => {
 		expect(getCategoryCounts([])).toEqual([]);
+	});
+});
+
+describe('getCurrentTopics', () => {
+	it("leads with the last year's own topics, not old posts or work posts", () => {
+		const on = (date: string, category: string, writtenFor?: string) => ({
+			data: { date: new Date(date), categories: [category], writtenFor },
+		});
+		const topics = getCurrentTopics([
+			on('2026-12-01', 'Homelab'),
+			on('2026-11-01', 'Cloud', 'CData'),
+			on('2026-10-01', 'Cloud', 'CData'),
+			on('2020-01-01', 'Web Dev'),
+			on('2020-02-01', 'Web Dev'),
+			on('2020-03-01', 'Web Dev'),
+		]);
+		expect(topics.map((t) => [t.name, t.count])).toEqual([
+			['Homelab', 1],
+			['Web Dev', 3],
+			['Cloud', 2],
+		]);
 	});
 });

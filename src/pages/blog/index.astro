@@ -4,30 +4,49 @@ import HoverBox from '../../components/HoverBox.astro';
 import MetaParts from '../../components/MetaParts.astro';
 import Scribble from '../../components/Scribble.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { DEFAULT_HERO_IMAGE } from '../../consts';
-import { HERO_LEAD, PAGE_CONTAINER, TEXT_LINK, formatDate } from '../../utils/ui';
+import { PAGE_CONTAINER, TEXT_LINK, formatDate } from '../../utils/ui';
 import { halftoneMode } from '../../utils/halftone';
 import { CHALK, MARKS } from '../../data/scribbles';
 import PosterHero from '../../components/PosterHero.astro';
 import PostFinder from '../../components/PostFinder.astro';
-import { getCategoryCounts } from '../../utils/categories';
+import { getCurrentTopics } from '../../utils/categories';
 import { getFeedPosts, getReadingTime } from '../../utils/posts';
 
 const allPosts = await getFeedPosts();
 
-const featuredSlug = 'homelab-two-years-later';
-const featuredPost = allPosts.find((p) => p.data.slug === featuredSlug);
-const posts = allPosts.filter((p) => p.data.slug !== featuredSlug);
+const pinned = (slug: string) => {
+	const post = allPosts.find((p) => p.data.slug === slug);
+	if (!post) throw new Error(`The blog has no post "${slug}"`);
+	return post;
+};
+// The header's two picks: the big picture, and the pink band's place to start (the
+// most-read post). The newest post doesn't need the band: it's the list's first row
+const featuredPost = pinned('bechdel-test-movie-scripts');
+// Its thumbnail is a taped print, which this frame would crop; this is the bare picture
+const featuredImage = featuredPost.data.mastheadImage!;
+const startHere = pinned('how-to-get-started-building-a-homelab-server');
+
+// Run big between the rows: my strongest posts, each from a different subject
+const SPOTLIGHTS = [
+	{
+		slug: 'why-i-use-doom-to-visualize-mcp-data',
+		line: 'An AI agent pulls live records out of your apps, and every record becomes a monster.',
+		focus: '50% 8%',
+	},
+	{
+		slug: 'ship-the-ugly-pot',
+		line: 'The way to good work runs through a pile of bad work, not around it.',
+		focus: '50% 60%',
+	},
+	{
+		slug: 'building-a-real-time-digital-graffiti-wall',
+		line: 'Everyone in the room draws from their phone, and it shows up on a wall of LEDs.',
+		focus: '50% 45%',
+	},
+];
 
 // Blog posts only: newsletter posts have no category page
-const blogPosts = allPosts.filter((p) => !p.isNewsletter);
-const categories = getCategoryCounts(blogPosts);
-// The pink band pushes the newest blog post
-const newestPost = blogPosts.find((p) => p.data.slug !== featuredSlug);
-if (!newestPost) throw new Error('The blog has no post for the featured band');
-
-const firstPostYear = Math.min(...allPosts.map((p) => p.data.date.getUTCFullYear()));
-const featuredReadingTime = featuredPost ? getReadingTime(featuredPost.body || '') : 0;
+const categories = getCurrentTopics(allPosts.filter((p) => !p.isNewsletter));
 ---
 
 <BaseLayout
@@ -36,91 +55,77 @@ const featuredReadingTime = featuredPost ? getReadingTime(featuredPost.body || '
 	schemaType="CollectionPage"
 >
 	<div class={PAGE_CONTAINER}>
-		{/* Mirrors the homepage hero: the featured post's picture (its title on a dark
-		strip) beside the pink band with the newest post and a dark panel whose BLOG fills it.
-		Only the picture is clipped; the marks sit in front. On phones the picture is a
-		16:9 banner with the title under it, so it doesn't fill the screen. */}
+		{/* The featured post's picture (its title on a dark strip) beside the pink band with the
+		post to start with and a dark panel with BLOG. Only the picture is clipped; the marks sit
+		in front. Phones skip the picture, so the topics and first posts come up sooner */}
 		<PosterHero
 			title="Blog"
 			wordRatio={1.86}
 			featured={{
-				label: 'New',
-				title: newestPost.data.title,
-				href: newestPost.href,
-				meta: formatDate(newestPost.data.date),
+				label: 'Start here',
+				title: startHere.data.title,
+				href: startHere.href,
+				meta: 'My most-read post',
 			}}
 		>
-			{featuredPost && (
-				<a
-					slot="media"
-					href={featuredPost.href}
-					class="ring-host group relative z-10 block no-underline"
-				>
-					<span class="block overflow-hidden rounded-xl bg-ink md:absolute md:inset-0">
-						{/* The picture's own frame, where its pink goes (global.css, "Pink pictures") */}
-						<span class="relative block md:absolute md:inset-0">
-							<img
-								src={featuredPost.data.heroImage || DEFAULT_HERO_IMAGE}
-								alt=""
-								aria-hidden="true"
-								data-halftone={halftoneMode(featuredPost.data.heroImage || DEFAULT_HERO_IMAGE)}
-								width="1120"
-								height="630"
-								sizes="(min-width: 768px) 50vw, 100vw"
-								class="block aspect-video w-full object-cover md:aspect-auto md:size-full"
-								loading="eager"
-								data-morph={featuredPost.href}
-								fetchpriority="high"
-							/>
-						</span>
-						<span class="block bg-ink px-6 pt-4 pb-5 md:absolute md:inset-x-0 md:bottom-0 md:z-10">
-							<span class="block font-display text-[clamp(1.625rem,2.6vw,2.5rem)] leading-[0.95] text-balance text-paper uppercase group-hover:text-pink">
-								{featuredPost.data.title}
-							</span>
-							<MetaParts
-								class="mt-2 text-sm text-muted"
-								parts={[
-									formatDate(featuredPost.data.date),
-									featuredReadingTime > 0 && `${featuredReadingTime} min read`,
-								]}
-							/>
-						</span>
+			<a
+				slot="media"
+				href={featuredPost.href}
+				class="ring-host group relative z-10 block no-underline max-md:hidden"
+			>
+				<span class="block overflow-hidden rounded-xl bg-ink md:absolute md:inset-0">
+					{/* The picture's own frame, where its pink goes (global.css, "Pink pictures") */}
+					<span class="relative block md:absolute md:inset-0">
+						<img
+							src={featuredImage}
+							alt=""
+							aria-hidden="true"
+							data-halftone={halftoneMode(featuredImage)}
+							width="1120"
+							height="630"
+							sizes="(min-width: 768px) 50vw, 100vw"
+							class="block aspect-video w-full object-cover md:aspect-auto md:size-full"
+							loading="eager"
+							data-morph={featuredPost.href}
+							fetchpriority="high"
+						/>
 					</span>
-					<Scribble
-						{...MARKS.burst}
-						color={CHALK}
-						strokeWidth={6}
-						duration="8s"
-						delay="1.6s"
-						class="-top-[7%] -left-[7%] z-10 size-[22%]"
-					/>
-					<Scribble
-						{...MARKS.lines}
-						color={CHALK}
-						duration="11s"
-						delay="1s"
-						class="-bottom-[7%] -left-[6%] z-10 h-[12%] w-[70%]"
-					/>
-					<HoverBox featured />
-				</a>
-			)}
-			{/* Phones skip the count: the title panel is just BLOG */}
-			<p class={`${HERO_LEAD} max-md:hidden`}>
-				{allPosts.length} posts since {firstPostYear}
-			</p>
+					<span class="block bg-ink px-6 pt-4 pb-5 md:absolute md:inset-x-0 md:bottom-0 md:z-10">
+						<span class="block font-display text-[clamp(1.625rem,2.6vw,2.5rem)] leading-[0.95] text-balance text-paper uppercase group-hover:text-pink">
+							{featuredPost.data.title}
+						</span>
+						<MetaParts
+							class="mt-2 text-sm text-muted"
+							parts={[
+								formatDate(featuredPost.data.date),
+								`${getReadingTime(featuredPost.body || '')} min read`,
+							]}
+						/>
+					</span>
+				</span>
+				<Scribble
+					{...MARKS.burst}
+					color={CHALK}
+					strokeWidth={6}
+					duration="8s"
+					delay="1.6s"
+					class="-top-[7%] -left-[7%] z-10 size-[22%]"
+				/>
+				<Scribble
+					{...MARKS.lines}
+					color={CHALK}
+					duration="11s"
+					delay="1s"
+					class="-bottom-[7%] -left-[6%] z-10 h-[12%] w-[70%]"
+				/>
+				<HoverBox featured />
+			</a>
 		</PosterHero>
 
-		{/* Papers stay out of the post list; this is the way in to /papers/ */}
-		<p class="mb-6 text-base text-muted">
-			Some posts have a long form:{' '}
-			<a class={TEXT_LINK} href="/papers/">
-				research papers
-			</a>
-			, with PDFs and citations.
-		</p>
-
 		<PostFinder
-			posts={posts}
+			posts={allPosts}
+			spotlights={SPOTLIGHTS}
+			shownAbove={[startHere.data.slug]}
 			filter={{
 				label: 'Blog categories',
 				items: categories,
@@ -128,6 +133,14 @@ const featuredReadingTime = featuredPost ? getReadingTime(featuredPost.body || '
 				allLink: true,
 			}}
 		/>
+		{/* Papers stay out of the post list; this is the way in to /papers/ */}
+		<p class="mt-8 text-base text-muted">
+			Some posts have a long form:{' '}
+			<a class={TEXT_LINK} href="/papers/">
+				research papers
+			</a>
+			, with PDFs and citations.
+		</p>
 		<KeepExploring heading="Pick one for me" from="/blog/" pickRandom />
 	</div>
 </BaseLayout>

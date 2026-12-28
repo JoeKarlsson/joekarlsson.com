@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import PageTitle from '../../../components/PageTitle.astro';
 import PostFinder from '../../../components/PostFinder.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { categorySlug, getCategoryCounts, type BlogCategory } from '../../../utils/categories';
+import { categorySlug, getCurrentTopics, type BlogCategory } from '../../../utils/categories';
 
 // Each finishes "{count} ...", so the meta description lands at 120-160 characters
 const CATEGORY_DESCRIPTIONS: Record<BlogCategory, string> = {
@@ -45,7 +45,7 @@ export async function getStaticPaths() {
 const { category, posts } = Astro.props;
 
 const allBlogPosts = await getCollection('blog');
-const categories = getCategoryCounts(allBlogPosts);
+const categories = getCurrentTopics(allBlogPosts);
 const feedPosts = await getFeedPosts();
 // Same count as the blog index header, which also lists newsletter posts
 const allPostCount = feedPosts.length;

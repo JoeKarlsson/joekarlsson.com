@@ -21,6 +21,10 @@ interface Props {
 	date: Date;
 	slug: string;
 	heroImage?: string;
+	// The picture with no taped border: a print's frame leaves too little picture at 112px
+	cleanImage?: string;
+	// Off keeps the description for the list's search without showing it
+	showDescription?: boolean;
 	categories?: string[];
 	writtenFor?: string;
 	readingTime?: number;
@@ -53,6 +57,8 @@ const {
 	date,
 	slug,
 	heroImage,
+	cleanImage,
+	showDescription = true,
 	categories,
 	writtenFor,
 	readingTime,
@@ -74,7 +80,7 @@ const formattedDate = formatDate(date);
 		{/* data-morph on the picture alone, so the hover box and corner mark don't fly into
 		the post's header with it (BaseHead.astro). Its own frame holds its pink and flies
 		with it (global.css, "Pink pictures") */}
-		<span class="relative block rounded-lg">
+		<span class:list={['relative block rounded-lg', cleanImage && 'max-sm:hidden']}>
 			<img
 				data-morph={url}
 				src={image}
@@ -89,6 +95,23 @@ const formattedDate = formatDate(date);
 				class="block aspect-video w-full rounded-lg object-cover"
 			/>
 		</span>
+		{cleanImage && (
+			<span class="relative block rounded-lg sm:hidden">
+				<img
+					data-morph={url}
+					src={cleanImage}
+					alt=""
+					aria-hidden="true"
+					data-halftone={halftoneMode(cleanImage)}
+					width="560"
+					height="315"
+					sizes="112px"
+					loading="lazy"
+					decoding="async"
+					class="block aspect-video w-full rounded-lg object-cover"
+				/>
+			</span>
+		)}
 		{mark && markIndex !== undefined && (
 			<Scribble
 				{...mark}
@@ -103,7 +126,10 @@ const formattedDate = formatDate(date);
 	<div>
 		<MetaParts class="pointer-events-none relative z-10 mb-1.5 gap-y-3 text-sm text-muted [&_a]:pointer-events-auto">
 			<time datetime={date.toISOString()}>{formattedDate}</time>{' '}
-			{readingTime && <span>{readingTime} min read</span>}{' '}
+			{readingTime && (
+				// Phones keep the date and topic on one line
+				<span class:list={[categories?.length && 'max-sm:hidden']}>{readingTime} min read</span>
+			)}{' '}
 			{categories && categories.length > 0 && <span>{categories.join(', ')}</span>}{' '}
 			{popular && (
 				<span title="One of my 10 most-read posts">
@@ -117,12 +143,14 @@ const formattedDate = formatDate(date);
 		clickable, it is. The meta line sits above it, passing clicks through except on its links */}
 		<a
 			href={url}
-			class="card-link text-lg leading-tight font-semibold text-balance text-paper no-underline group-hover:text-pink after:absolute after:inset-0 sm:text-[clamp(1.25rem,2.2vw,1.75rem)]"
+			class="card-link block text-lg leading-tight font-semibold text-balance text-paper no-underline group-hover:text-pink after:absolute after:inset-0 sm:text-[clamp(1.25rem,2.2vw,1.75rem)]"
 		>
 			{title}
 		</a>
 		{description && (
-			<p class="mt-2 line-clamp-2 max-w-[60ch] text-paper">{joinLastWord(description)}</p>
+			<p class:list={['mt-2 line-clamp-2 max-w-[60ch] text-paper', !showDescription && 'hidden']}>
+				{joinLastWord(description)}
+			</p>
 		)}
 	</div>
 </li>

@@ -1,13 +1,12 @@
 ---
 // Every list of posts (the blog index, category pages, written-for pages): one panel
-// with search, the Newest/Popular sort and a filter row, then the post rows, 12 at a
-// time, more on a click. Search and sort run in the browser over the posts
+// with the topics, search and the Newest/Popular sort, then the post rows, 16 at first
+// and 48 more on a click. The blog index runs a few picked posts big between them. Search and sort run in the browser over the posts
 // passed in.
 import type { ComponentProps } from 'astro/types';
 import BlogCard from './BlogCard.astro';
 import BlogFilterNav from './BlogFilterNav.astro';
-import Scribble from './Scribble.astro';
-import { ARROW } from '../data/scribbles';
+import PostSpotlight from './PostSpotlight.astro';
 import popularPosts from '../data/popular-posts.json';
 import { type FeedPost, getReadingTime } from '../utils/posts';
 import { categorySlug } from '../utils/categories';
@@ -15,17 +14,42 @@ import { SECONDARY_BUTTON } from '../utils/ui';
 
 interface Props {
 	posts: FeedPost[];
-	// The filter row under search: blog categories or who the posts were written for
-	filter: Omit<ComponentProps<typeof BlogFilterNav>, 'class'>;
+	// The filter row above search: blog categories or who the posts were written for
+	filter: Omit<ComponentProps<typeof BlogFilterNav>, 'class' | 'big'>;
+	// Posts run big between the rows while the list is in its default order
+	spotlights?: { slug: string; line: string; focus: string }[];
+	// Posts the page already shows elsewhere (its header). Like the spotlights, they skip
+	// their row in the default order and come back for search and Popular
+	shownAbove?: string[];
 }
 
-const { posts, filter } = Astro.props;
+const { posts, filter, spotlights = [], shownAbove = [] } = Astro.props;
 
 // A category or written-for page doesn't repeat its own tag on every row
 const isPageTag = (name: string, basePath: typeof filter.basePath) =>
 	filter.basePath === basePath && categorySlug(name) === filter.currentSlug;
 
-const POSTS_PER_PAGE = 12;
+const FIRST_POSTS = 16;
+const MORE_POSTS = 48;
+const ROWS_PER_SPOTLIGHT = 4;
+
+const spotlightPosts = spotlights.map((spotlight) => {
+	const post = posts.find((p) => p.data.slug === spotlight.slug);
+	if (!post) throw new Error(`Spotlight "${spotlight.slug}" isn't in this list`);
+	return { ...spotlight, post };
+});
+const shownElsewhere = new Set([...shownAbove, ...spotlights.map((s) => s.slug)]);
+const isShownElsewhere = posts.map((p) => shownElsewhere.has(p.data.slug));
+// Each spotlight sits in the markup right after the row it follows on screen, so the Tab
+// order and the page without JavaScript match
+const spotlightAfter = new Map(
+	posts
+		.filter((p) => !shownElsewhere.has(p.data.slug))
+		.flatMap((p, i) => {
+			const n = (i + 1) / ROWS_PER_SPOTLIGHT - 1;
+			return spotlightPosts[n] ? [[p.href, n] as const] : [];
+		}),
+);
 
 // The ten most-read posts in this list get a flame
 const visitorsByPath = popularPosts.visitorsByPath as Record<string, number>;
@@ -49,18 +73,9 @@ const SORT_INACTIVE =
 	'sort-btn cursor-pointer rounded-md px-3 py-1.5 text-paper hover:text-pink max-md:min-h-11';
 ---
 
-{/* One bar for finding posts: search and sort on top, then the categories,
-	which go to their own pages */}
-<div class="relative mb-8 border-y border-t-paper border-b-surface-4 py-5 sm:py-7">
-	<Scribble
-		path={ARROW}
-		color="#ff4fd8"
-		viewBox="0 0 260 140"
-		strokeWidth={7}
-		duration="6s"
-		delay="1.4s"
-		class="ignores-mouse -right-[1%] -bottom-[70px] z-10 hidden h-[90px] w-[150px] rotate-[30deg] lg:block"
-	/>
+{/* One bar for finding posts: the topics, which go to their own pages, then search and sort */}
+<div class="relative border-t border-paper py-5 sm:py-7">
+	<BlogFilterNav {...filter} big={filter.basePath === '/blog/category/'} class="mb-5 md:mb-7" />
 	<search class="flex flex-col gap-4 sm:flex-row sm:items-center">
 		<div class="relative flex-1">
 			<label for="blog-search" class="sr-only">
@@ -74,7 +89,7 @@ const SORT_INACTIVE =
 				autocorrect="off"
 				spellcheck="false"
 				enterkeyhint="search"
-				class="w-full border border-muted bg-ink py-3 pr-4 pl-11 text-lg text-paper placeholder-muted transition-colors focus:border-pink"
+				class="w-full border border-muted bg-ink py-2.5 pr-4 pl-11 text-lg text-paper placeholder-muted transition-colors focus:border-pink"
 			/>
 			<svg
 				class="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-muted"
@@ -110,7 +125,6 @@ const SORT_INACTIVE =
 			</button>
 		</div>
 	</search>
-	<BlogFilterNav {...filter} class="mt-5 border-t border-surface-4 pt-5" />
 </div>
 
 <p id="results-count" class="mb-4 text-sm text-muted" aria-live="polite"></p>
@@ -123,39 +137,68 @@ const SORT_INACTIVE =
 </div>
 
 <ul id="posts-grid" class="flex flex-col">
-	{posts.map((post, i) => (
-		<BlogCard
-			title={post.data.title}
-			description={post.data.description}
-			date={post.data.date}
-			slug={post.data.slug}
-			heroImage={post.data.heroImage}
-			categories={post.data.categories?.filter((c) => !isPageTag(c, '/blog/category/'))}
-			writtenFor={
-				post.data.writtenFor && !isPageTag(post.data.writtenFor, '/blog/written-for/')
-					? post.data.writtenFor
-					: undefined
-			}
-			readingTime={getReadingTime(post.body || '')}
-			href={post.href}
-			popular={topPostHrefs.has(post.href)}
-			markIndex={i % 5 === 2 ? Math.floor(i / 5) : undefined}
-			index={i}
-		/>
-	))}
+	{posts.map((post, i) => {
+		const spotlightIndex = spotlightAfter.get(post.href);
+		const spotlight = spotlightIndex === undefined ? undefined : spotlightPosts[spotlightIndex];
+		return (
+			<>
+				<BlogCard
+					title={post.data.title}
+					description={post.data.description}
+					date={post.data.date}
+					slug={post.data.slug}
+					heroImage={post.data.heroImage}
+					cleanImage={post.data.mastheadImage}
+					showDescription={false}
+					categories={post.data.categories?.filter((c) => !isPageTag(c, '/blog/category/'))}
+					writtenFor={
+						post.data.writtenFor && !isPageTag(post.data.writtenFor, '/blog/written-for/')
+							? post.data.writtenFor
+							: undefined
+					}
+					readingTime={getReadingTime(post.body || '')}
+					href={post.href}
+					popular={topPostHrefs.has(post.href)}
+					markIndex={i % 5 === 2 ? Math.floor(i / 5) : undefined}
+					index={i}
+				/>
+				{spotlight && spotlightIndex !== undefined && (
+					<PostSpotlight
+						post={spotlight.post}
+						line={spotlight.line}
+						focus={spotlight.focus}
+						index={spotlightIndex}
+						afterRow={(spotlightIndex + 1) * ROWS_PER_SPOTLIGHT - 1}
+					/>
+				)}
+			</>
+		);
+	})}
 </ul>
 
 {/* More posts on a click, not as you scroll, so the page's ending and footer stay reachable */}
 <div id="load-more" class="mt-8 flex justify-center">
 	<button type="button" class={SECONDARY_BUTTON}>
-		Show more posts
+		Show more posts <span data-posts-left class="font-normal"></span>
 	</button>
 </div>
 
-<script is:inline define:vars={{ visitors, POSTS_PER_PAGE, SORT_ACTIVE, SORT_INACTIVE }}>
+<script
+	is:inline
+	define:vars={{
+		visitors,
+		isShownElsewhere,
+		FIRST_POSTS,
+		MORE_POSTS,
+		SORT_ACTIVE,
+		SORT_INACTIVE,
+	}}
+>
 	(function () {
 		const grid = document.getElementById('posts-grid');
-		const cards = Array.from(grid.children);
+		const cards = Array.from(grid.querySelectorAll(':scope > li:not([data-spotlight])'));
+		const spotlights = grid.querySelectorAll('[data-spotlight]');
+		const postsLeft = document.querySelector('[data-posts-left]');
 		const searchInput = document.getElementById('blog-search');
 		const sentinel = document.getElementById('load-more');
 		const noResults = document.getElementById('no-results');
@@ -165,7 +208,7 @@ const SORT_INACTIVE =
 
 		let currentSort = 'newest';
 		let searchQuery = '';
-		let visibleCount = POSTS_PER_PAGE;
+		let visibleCount = FIRST_POSTS;
 		const canFindHidden = 'onbeforematch' in document.body;
 		// Find in page reached a folded card: show the list down to it
 		grid.addEventListener(
@@ -253,13 +296,19 @@ const SORT_INACTIVE =
 				squashed: words.join(''),
 				date: new Date(card.querySelector('time').dateTime).getTime(),
 				visitors: visitors[i],
+				shownElsewhere: isShownElsewhere[i],
 				score: 0,
 			};
 		});
 
+		function isDefaultView() {
+			return currentSort === 'newest' && !normalizeForSearch(searchQuery);
+		}
+
 		function getFiltered() {
 			const q = normalizeForSearch(searchQuery);
-			let filtered = cardData;
+			// The default view: posts already big on the page don't get a row too
+			let filtered = isDefaultView() ? cardData.filter((c) => !c.shownElsewhere) : [...cardData];
 			if (q) {
 				cardData.forEach((card) => (card.score = searchScore(q, card)));
 				filtered = cardData.filter((card) => card.score > 0);
@@ -296,6 +345,9 @@ const SORT_INACTIVE =
 				}
 			});
 
+			spotlights.forEach((el) => (el.style.display = isDefaultView() ? '' : 'none'));
+			postsLeft.textContent = `(${total - showing} left)`;
+
 			if (searchQuery) {
 				// The count is a live region: update it once typing pauses, not on every key
 				clearTimeout(countTimer);
@@ -319,7 +371,7 @@ const SORT_INACTIVE =
 		let searchTimeout;
 		searchInput.addEventListener('input', (e) => {
 			searchQuery = e.target.value;
-			visibleCount = POSTS_PER_PAGE;
+			visibleCount = FIRST_POSTS;
 			render();
 			// Debounced tracking - only track after user stops typing
 			clearTimeout(searchTimeout);
@@ -368,9 +420,10 @@ const SORT_INACTIVE =
 		// Focus moves to the first new post: the button may hide once everything shows, and
 		// the new rows sit before it in the tab order
 		sentinel.querySelector('button').addEventListener('click', () => {
-			visibleCount += POSTS_PER_PAGE;
+			const firstNewIndex = visibleCount;
+			visibleCount += MORE_POSTS;
 			render();
-			const firstNew = getFiltered()[visibleCount - POSTS_PER_PAGE];
+			const firstNew = getFiltered()[firstNewIndex];
 			firstNew?.el.querySelector('a:not([tabindex="-1"])')?.focus();
 		});
 

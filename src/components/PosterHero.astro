@@ -62,7 +62,7 @@ const { title, wordRatio, featured, decorativeMedia = false, portrait = false } 
 			/>
 			{/* z-10: the huge title's text box reaches above its line (leading 0.84) and
 			would otherwise sit over this slot's buttons and take their clicks */}
-			{featured && (
+			{featured && Astro.slots.has('default') && (
 				<div class="relative z-10">
 					<slot />
 				</div>

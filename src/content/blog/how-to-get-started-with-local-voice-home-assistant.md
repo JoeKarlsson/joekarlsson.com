@@ -7,7 +7,7 @@ description: 'Replace Alexa with a voice assistant that runs at home: how local 
 categories: ['Homelab']
 tags: ['Home Assistant', 'Smart Home', 'Voice']
 tldr: 'A local voice assistant in Home Assistant is four pieces: a speaker that hears the wake word, speech-to-text, something that works out what you meant, and text-to-speech. You can start on a Raspberry Pi or a Home Assistant Green with Speech-to-Phrase and Piper, which handles device control in under a second with no GPU. A mini PC adds Whisper for open-ended speech, and a graphics card makes a local LLM practical. Before buying anything, test models on the hardware you have, and rerun that test every few months.'
-heroImage: '/images/blog/how-to-get-started-with-local-voice-home-assistant/thumb-22d57ef9.webp'
+heroImage: '/images/blog/how-to-get-started-with-local-voice-home-assistant/thumb-c186403a.webp'
 heroAlt: 'A teenage Boy Scout in headphones tunes a radio set on a plywood table on sawhorses, under a tent at camp'
 ---
 

@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 // Post rows the list script is currently showing (it hides the rest with display: none)
-const SHOWN_ROWS = '#posts-grid > li:visible';
-const POSTS_PER_PAGE = 12;
+const SHOWN_ROWS = '#posts-grid > li:not([data-spotlight]):visible';
+const SPOTLIGHTS = '#posts-grid > [data-spotlight]:visible';
+const FIRST_POSTS = 16;
+const MORE_POSTS = 48;
 
 test.describe('Blog Index Page', () => {
 	test.beforeEach(async ({ page }) => {
@@ -10,20 +12,61 @@ test.describe('Blog Index Page', () => {
 	});
 
 	test('shows the first page of posts, and more on Show more', async ({ page }) => {
-		await expect(page.locator(SHOWN_ROWS)).toHaveCount(POSTS_PER_PAGE);
+		await expect(page.locator(SHOWN_ROWS)).toHaveCount(FIRST_POSTS);
 
 		await page.getByRole('button', { name: 'Show more posts' }).click();
-		await expect(page.locator(SHOWN_ROWS)).toHaveCount(POSTS_PER_PAGE * 2);
+		await expect(page.locator(SHOWN_ROWS)).toHaveCount(FIRST_POSTS + MORE_POSTS);
+	});
+
+	test('picked posts run big between the rows, and only in the default order', async ({ page }) => {
+		await expect(page.locator(SPOTLIGHTS)).toHaveCount(3);
+		// Each comes after four more rows
+		const kinds = await page.locator('#posts-grid > li:visible').evaluateAll((items) =>
+			items
+				.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+				.map((item) => (item.hasAttribute('data-spotlight') ? 'B' : 'r'))
+				.join(''),
+		);
+		expect(kinds).toBe('rrrrBrrrrBrrrrBrrrr');
+
+		// A picked post has no row of its own until search or Popular needs it
+		const slug = 'why-i-use-doom-to-visualize-mcp-data';
+		const row = page.locator(`${SHOWN_ROWS} >> a.card-link[href="/blog/${slug}/"]`);
+		await expect(row).toHaveCount(0);
+		await page.getByPlaceholder(/search/i).fill('mcp server inside doom');
+		await expect(row).toHaveCount(1);
+		await expect(page.locator(SPOTLIGHTS)).toHaveCount(0);
+		await page.getByPlaceholder(/search/i).fill('');
+		await expect(page.locator(SPOTLIGHTS)).toHaveCount(3);
+		await page.getByRole('button', { name: 'Popular' }).click();
+		await expect(page.locator(SPOTLIGHTS)).toHaveCount(0);
+	});
+
+	test('phones can reach the post whose big picture they skip', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		const href = await page.locator('#first-screen > div > a').first().getAttribute('href');
+		await expect(page.locator(`#posts-grid a.card-link[href="${href}"]`)).toBeVisible();
+	});
+
+	test('Pick another swaps the post, its picture and its topic together', async ({ page }) => {
+		const box = page.locator('[data-random-post]');
+		const link = box.locator('[data-random-link]');
+		const before = await link.getAttribute('href');
+		await box.getByRole('button', { name: 'Pick another' }).click();
+		await expect(link).not.toHaveAttribute('href', before!);
+		const slug = (await link.getAttribute('href'))!.split('/')[2];
+		await expect(box.locator('img')).toHaveAttribute('src', new RegExp(`/${slug}/`));
+		await expect(box.locator('[data-random-topic]')).not.toBeEmpty();
 	});
 
 	test('a row opens its post from anywhere, and its Written for link still opens its own page', async ({
 		page,
 	}) => {
-		const row = page.locator('#posts-grid > li:visible').first();
+		const row = page.locator(SHOWN_ROWS).first();
 		const href = await row.locator('a.card-link').getAttribute('href');
-		// A real click on the description, which the title link's ::after covers
+		// A real click on the date line, which the title link's ::after covers
 		await row.scrollIntoViewIfNeeded();
-		const box = (await row.locator('p').first().boundingBox())!;
+		const box = (await row.locator('time').first().boundingBox())!;
 		await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 		await expect(page).toHaveURL(new RegExp(`${href}$`));
 
@@ -38,7 +81,7 @@ test.describe('Blog Index Page', () => {
 		await expect(page.locator('#results-count')).toHaveText(/^\d+ posts? found$/);
 		const rows = page.locator(SHOWN_ROWS);
 		expect(await rows.count()).toBeGreaterThan(0);
-		expect(await rows.count()).toBeLessThanOrEqual(POSTS_PER_PAGE);
+		expect(await rows.count()).toBeLessThanOrEqual(FIRST_POSTS);
 	});
 
 	test('search forgives spacing and typos', async ({ page }) => {

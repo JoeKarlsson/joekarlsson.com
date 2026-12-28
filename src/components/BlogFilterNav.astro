@@ -15,6 +15,8 @@ interface Props {
 	allHref?: '/blog/' | '/art/';
 	// Shown before the links, e.g. "Written for"
 	heading?: string;
+	// Anton words that wrap, for the blog's topics
+	big?: boolean;
 	class?: string;
 }
 
@@ -26,11 +28,21 @@ const {
 	allLink = false,
 	allHref = '/blog/',
 	heading,
+	big = false,
 	class: className,
 } = Astro.props;
 ---
 
-<nav class:list={[FILTER_ROW, className]} aria-label={label} data-filter-row>
+<nav
+	class:list={[
+		big
+			? 'flex flex-wrap items-baseline gap-x-6 gap-y-1 font-display text-[clamp(1.75rem,1.3rem+1.9vw,3rem)] leading-none uppercase md:gap-x-8 [&>a]:text-left md:gap-y-3'
+			: FILTER_ROW,
+		className,
+	]}
+	aria-label={label}
+	data-filter-row
+>
 	{heading && <span class="text-muted">{heading}</span>}
 	{allLink && (
 		<a
@@ -47,7 +59,7 @@ const {
 			class={slug === currentSlug ? FILTER_ACTIVE : FILTER_INACTIVE}
 			aria-current={slug === currentSlug ? 'page' : undefined}
 		>
-			{name} <span class="text-muted">{count}</span>
+			{name} <span class:list={['text-muted', big && 'font-sans text-base']}>{count}</span>
 		</a>
 	))}
 </nav>

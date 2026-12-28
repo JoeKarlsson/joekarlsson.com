@@ -7,6 +7,7 @@ updateNote: 'My quarantine is automatic now: a device that touches the tripwire 
 slug: 'how-to-get-started-with-homelab-security'
 description: 'Homelab security for beginners, in five steps: phone alerts, VLANs, vulnerability scans, traffic inspection and auto-quarantine. A Claude prompt for each.'
 heroVideo: '/images/blog/how-to-get-started-with-homelab-security/archival-6085bfb3.mp4'
+mastheadImage: '/images/blog/how-to-get-started-with-homelab-security/archival-6085bfb3.webp'
 categories: ['Homelab']
 lane: 'story'
 tldr: "Start with alerts, not security tools: an uptime checker that reaches your phone. Then put your gadgets on their own VLAN, scan what you expose, turn on your router's IPS, and set one tripwire. My version moves a misbehaving device onto an empty network on its own, and a push lets me release it if it was a false alarm."

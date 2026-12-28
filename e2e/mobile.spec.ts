@@ -181,13 +181,12 @@ test.describe('Phone layout', () => {
 			await page.goto(path);
 			await expect(page.locator('.poster-media-decorative > *').first(), path).toBeHidden();
 		}
-		for (const path of ['/blog/', '/newsletter/']) {
-			await page.goto(path);
-			await expect(
-				page.locator('header [slot="media"], header > div > a').first(),
-				path,
-			).toBeVisible();
-		}
+		await page.goto('/newsletter/');
+		await expect(page.locator('header [slot="media"], header > div > a').first()).toBeVisible();
+		// The blog skips its big picture, so the topics and posts come sooner
+		await page.goto('/blog/');
+		await expect(page.locator('#first-screen > div > a').first()).toBeHidden();
+		await expect(page.locator('#first-screen [data-featured-band]')).toBeVisible();
 		// Contact opens on its name, then the two ways to reach Joe, then his picture
 		await page.goto('/contact/');
 		const tops = await page

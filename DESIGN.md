@@ -30,6 +30,7 @@ PINK-SCRIBBLE.md doesn't cover screen sizes, so they're here. Breakpoints are Ta
   - Card walls stand straight instead of leaning.
   - The homepage skips the terminal card, Hot takes and the drawing board, and ends on two crayon drawings.
   - Crayon lines draw 1.5 times thicker. Heading links and in-line meta links get 44 px tap boxes.
+  - `/blog` skips its header picture, and its rows are picture, date and topic, title.
   - `/work` and Where to next switch to compact rows; ticker bands are hidden (`e2e/mobile.spec.ts`).
 - **48rem and up:**
   - The section name runs up a 132 px spine on the left, and the page shifts right to make room.

@@ -1,0 +1,82 @@
+---
+// One picked post run big between the rows of the blog list (PostFinder): its picture
+// across the full column, then the title in Anton and one line on why to read it.
+import type { FeedPost } from '../utils/posts';
+import { getReadingTime } from '../utils/posts';
+import { CHALK, MARKS } from '../data/scribbles';
+import { halftoneMode } from '../utils/halftone';
+import { formatDate } from '../utils/ui';
+import HoverBox from './HoverBox.astro';
+import MetaParts from './MetaParts.astro';
+import Scribble from './Scribble.astro';
+
+interface Props {
+	post: FeedPost;
+	line: string;
+	// Where the picture's subject sits, since wide screens crop it to 21:9
+	focus: string;
+	// Position among the spotlights: picks the crayon mark and hover box
+	index: number;
+	// The row it follows, as that row's place in the list
+	afterRow: number;
+}
+
+const { post, line, focus, index, afterRow } = Astro.props;
+const image = post.data.mastheadImage ?? post.data.heroImage;
+if (!image) throw new Error(`Spotlight "${post.data.slug}" has no picture`);
+const SPOTLIGHT_MARKS = [MARKS.burst, MARKS.rays, MARKS.asterisk];
+---
+
+<li data-spotlight class="border-t border-surface-4 py-6 md:py-10" style={`order:${afterRow}`}>
+	<a
+		href={post.href}
+		class="plausible-event-name=Blog+Spotlight+Click ring-host group relative block no-underline"
+	>
+		<span class="relative block">
+			<span class="relative block overflow-hidden rounded-xl">
+				<img
+					data-morph={post.href}
+					src={image}
+					alt=""
+					data-halftone={halftoneMode(image)}
+					width="1440"
+					height="810"
+					sizes="(min-width: 1152px) 1096px, 100vw"
+					loading="lazy"
+					decoding="async"
+					style={`object-position:${focus}`}
+					class="block aspect-video w-full object-cover md:aspect-21/9"
+				/>
+			</span>
+			<Scribble
+				{...SPOTLIGHT_MARKS[index % SPOTLIGHT_MARKS.length]}
+				color={CHALK}
+				strokeWidth={6}
+				duration="8s"
+				class="-top-[9%] -right-[2%] z-10 aspect-square w-[14%]"
+			/>
+			<HoverBox featured index={index} />
+		</span>
+		<span class="mt-5 grid gap-x-10 gap-y-3 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end">
+			<span class="block font-display text-[clamp(2.25rem,1.4rem+3.2vw,4.25rem)] leading-[0.95] text-balance text-paper uppercase group-hover:text-pink">
+				{/* A hyphenated word stays whole: "Real-Time" split across lines at this size */}
+				{post.data.title.split(' ').map((word) => (
+					<>
+						<span class={word.includes('-') ? 'whitespace-nowrap' : undefined}>{word}</span>{' '}
+					</>
+				))}
+			</span>
+			<span class="block">
+				<span class="block font-serif text-xl leading-snug text-balance text-paper">{line}</span>
+				<MetaParts
+					class="mt-2 text-sm text-muted"
+					parts={[
+						formatDate(post.data.date),
+						`${getReadingTime(post.body || '')} min read`,
+						post.data.categories.join(', '),
+					]}
+				/>
+			</span>
+		</span>
+	</a>
+</li>

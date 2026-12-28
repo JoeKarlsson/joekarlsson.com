@@ -41,6 +41,23 @@ export function getCategoryCounts(posts: { data: { categories: string[] } }[]): 
 		.sort((a, b) => b.count - a.count);
 }
 
+/** The same counts, ordered by what I've written most for myself in the last year (then by
+ * total), so the topics lead with what the blog is about now, not with work posts. */
+export function getCurrentTopics(
+	posts: { data: { categories: string[]; date: Date; writtenFor?: string } }[],
+): CategoryCount[] {
+	const newest = Math.max(...posts.map((p) => p.data.date.valueOf()));
+	const yearBefore = newest - 365 * 24 * 60 * 60 * 1000;
+	const recent = countBy(
+		posts
+			.filter((p) => !p.data.writtenFor && p.data.date.valueOf() > yearBefore)
+			.map((p) => p.data.categories),
+	);
+	return getCategoryCounts(posts).sort(
+		(a, b) => (recent.get(b.name) ?? 0) - (recent.get(a.name) ?? 0) || b.count - a.count,
+	);
+}
+
 /** Personal first, then each employer that has posts, newest employer first. */
 export function getWrittenForCounts(posts: { data: { writtenFor?: string } }[]): CategoryCount[] {
 	const counts = countBy(posts.map((p) => [p.data.writtenFor ?? PERSONAL]));
