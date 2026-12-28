@@ -4,6 +4,8 @@
 // its bottom edge for how far through the post you are. Header.astro draws the
 // pieces; this fills them in from the <article>'s data attributes (BlogPost.astro).
 
+import type { CurrentSection } from './current-section';
+
 /** How far through the body, 0 to 1: 0 while its top is still below the bar, 1 once its bottom is on screen. */
 export function readingProgress(
 	bodyTop: number,
@@ -41,7 +43,7 @@ export function initReadingContext(nav: HTMLElement): void {
 	const postTitle = article.dataset.postTitle!;
 	name.textContent = postTitle;
 	document.addEventListener('current-section', (event) => {
-		name.textContent = (event as CustomEvent<string>).detail || postTitle;
+		name.textContent = (event as CustomEvent<CurrentSection>).detail.name || postTitle;
 	});
 	// A post with no sections has no list to open, nor does a browser without popovers
 	nav.querySelector<HTMLButtonElement>('.reading-context')!.disabled =

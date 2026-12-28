@@ -1,6 +1,13 @@
 // Which section of an article is being read: the last heading at or above a line under the
-// nav. "On this page" (TableOfContents.astro), the spine (SpineRail.astro) and the
-// phone bar (SectionJump.astro, reading-context.ts) all light the same one.
+// nav. "On this page" (TableOfContents.astro) watches, and sends it as a `current-section` event
+// to the spine (SpineRail.astro) and the phone bar (SectionJump.astro, reading-context.ts).
+
+export interface CurrentSection {
+	/** The section's heading; empty above the first one and past the end */
+	name: string;
+	/** Links (#slug) to every section up to and including it */
+	reached: string[];
+}
 
 /** Just past the lowest spot a jump lands: chapter openers leave room for their numeral. */
 function readingLine(headings: (HTMLElement | null)[]): number {

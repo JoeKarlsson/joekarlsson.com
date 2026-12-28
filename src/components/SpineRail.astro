@@ -39,7 +39,7 @@ const { headings } = Astro.props;
 </section>
 
 <script>
-	import { watchCurrentSection } from '../scripts/current-section';
+	import type { CurrentSection } from '../scripts/current-section';
 
 	const rail = document.querySelector<HTMLElement>('[data-spine-rail]')!;
 	// The section name's length sets how much of the rail is free, which CSS can't measure
@@ -60,26 +60,21 @@ const { headings } = Astro.props;
 	if (list) {
 		const links = [...list.querySelectorAll('a')];
 		const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-		watchCurrentSection(
-			[
-				...links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))),
-				// Past the end of the article no section is current
-				document.getElementById('post-newsletter-heading'),
-			],
-			(index) => {
-				links.forEach((link, i) => {
-					if (i === index) link.setAttribute('aria-current', 'location');
-					else link.removeAttribute('aria-current');
+		// TableOfContents.astro says which section it is; in a subsection, its main one is lit
+		document.addEventListener('current-section', (event) => {
+			const { reached } = (event as CustomEvent<CurrentSection>).detail;
+			const current = links.findLast((link) => reached.includes(link.hash));
+			for (const link of links) {
+				if (link === current) link.setAttribute('aria-current', 'location');
+				else link.removeAttribute('aria-current');
+			}
+			// A long list scrolls inside itself to keep the current section in view
+			if (current)
+				list.scrollTo({
+					top: current.offsetTop - list.clientHeight / 3,
+					behavior: reduceMotion.matches ? 'instant' : 'smooth',
 				});
-				// A long list scrolls inside itself to keep the current section in view
-				const link = links[index];
-				if (link)
-					list.scrollTo({
-						top: link.offsetTop - list.clientHeight / 3,
-						behavior: reduceMotion.matches ? 'instant' : 'smooth',
-					});
-			},
-		);
+		});
 		list.addEventListener('focusin', (event) =>
 			(event.target as Element).scrollIntoView({ block: 'nearest' }),
 		);

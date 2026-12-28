@@ -40,7 +40,7 @@ the notes below show. About keeps it in its sidebar. Narrower screens get the fo
 </div>
 
 <script>
-	import { watchCurrentSection } from '../scripts/current-section';
+	import { type CurrentSection, watchCurrentSection } from '../scripts/current-section';
 
 	(() => {
 		const links = document.querySelectorAll('.toc-link') as NodeListOf<HTMLAnchorElement>;
@@ -107,7 +107,21 @@ the notes below show. About keeps it in its sidebar. Narrower screens get the fo
 			currentActive = index;
 		}
 
-		// Above the first heading the list still lights its first entry
-		watchCurrentSection(headingEls, (index) => setActive(Math.max(0, index)));
+		// The one tracker on the page: it tells the spine's list, the phone's list and the phone bar
+		// too, so they need no script file of their own. Past the end of the article no section is
+		// current, but this list keeps its last entry lit, and its first above the first heading
+		const end = document.getElementById('post-newsletter-heading');
+		watchCurrentSection([...headingEls, end], (index) => {
+			setActive(Math.min(Math.max(0, index), links.length - 1));
+			const reached = index < links.length ? [...links].slice(0, index + 1) : [];
+			document.dispatchEvent(
+				new CustomEvent<CurrentSection>('current-section', {
+					detail: {
+						name: reached.at(-1)?.textContent?.trim() ?? '',
+						reached: reached.map((link) => link.hash),
+					},
+				}),
+			);
+		});
 	})();
 </script>

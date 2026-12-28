@@ -21,27 +21,20 @@ const { headings } = Astro.props;
 </nav>
 
 <script>
-	import { watchCurrentSection } from '../scripts/current-section';
+	import type { CurrentSection } from '../scripts/current-section';
 
 	const list = document.getElementById('section-jump')!;
 	const links = [...list.querySelectorAll('a')];
-	const names = links.map((link) => link.textContent!.trim());
 
-	const headings = links.map((link) =>
-		document.getElementById(decodeURIComponent(link.hash.slice(1))),
-	);
-	// Past the end of the article no section is current: the ask's heading has no name here
-	watchCurrentSection(
-		[...headings, document.getElementById('post-newsletter-heading')],
-		(index) => {
-			links.forEach((link, i) => {
-				if (i === index) link.setAttribute('aria-current', 'location');
-				else link.removeAttribute('aria-current');
-			});
-			// The phone bar shows it (reading-context.ts)
-			document.dispatchEvent(new CustomEvent('current-section', { detail: names[index] ?? '' }));
-		},
-	);
+	// TableOfContents.astro says which section it is
+	document.addEventListener('current-section', (event) => {
+		const { reached } = (event as CustomEvent<CurrentSection>).detail;
+		const current = links.findLast((link) => reached.includes(link.hash));
+		for (const link of links) {
+			if (link === current) link.setAttribute('aria-current', 'location');
+			else link.removeAttribute('aria-current');
+		}
+	});
 	list.addEventListener('click', (event) => {
 		if (!(event.target as Element).closest('a')) return;
 		list.hidePopover?.();

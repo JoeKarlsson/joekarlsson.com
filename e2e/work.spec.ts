@@ -88,7 +88,7 @@ test.describe('Project page', () => {
 			await expect(page.locator('main h1')).toContainText(project.title, { ignoreCase: true });
 
 			// A page with a single section gets no "On this page" list (work/[slug].astro)
-			const toc = page.getByRole('navigation', { name: 'Table of contents' });
+			const toc = page.getByRole('navigation', { name: 'Sections', exact: true });
 			// Not the page's ending (the newsletter ask and More works), which every project has
 			const sections = page.locator('article h2[id]:not(#post-newsletter-heading, #more-works)');
 			if ((await sections.count()) < 2) {
