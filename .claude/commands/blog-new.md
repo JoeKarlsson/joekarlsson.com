@@ -98,7 +98,7 @@ These are real excerpts from Joe's writing. Match this energy, not a sanitized v
 Joe named these as blog posts he likes a lot. Read the one that fits the post before outlining.
 
 - **Paul Graham, [Hackers and Painters](https://www.paulgraham.com/hp.html)**: the model for an essay or opinion post. The first paragraph overturns the reader's picture ("Both of these images are wrong."). The argument moves by concrete people and objects (Leonardo's juniper bush, a pencil versus a pen), never by abstractions. Each section leaves one line worth quoting ("It should be a pencil, not a pen."). First person, plain words, long sentences broken by very short ones, asides pushed into footnotes. It has no images at all: the prose carries everything. Its lack of headings is a choice for an essay; keep this skill's heading rules unless Joe asks for it "in the style of" the essay.
-- **Ralph Ammer, [The Creative Playground](https://ralphammer.com/how-to-get-started/)**: the model for how a post uses animation. About 1,000 words carry 11 small looping drawings, each sitting directly above the paragraph whose bolded term it shows. Every one of them shows something changing: a square folds into a crane, then a rabbit, then a plane, and back to a square. The frame-by-frame breakdown and the rules we take from it are in the `explainers` skill (`references/craft.md`, "Model post: Ralph Ammer"). Phase 2c applies them.
+- **Ralph Ammer, [The Creative Playground](https://ralphammer.com/how-to-get-started/)**: the model for how a post uses animation. About 1,000 words carry 11 small looping drawings, each sitting directly above the paragraph whose bolded term it shows. Every one of them shows something changing: a square folds into a crane, then a rabbit, then a plane, and back to a square. The frame-by-frame breakdown and the rules we take from it are in the `explainers` skill (`references/craft.md`, "Model post: Ralph Ammer"). Phase 2d applies them.
 
 ### 0d. Start a draft branch
 
@@ -210,7 +210,20 @@ Write the full outline (with positioning improvements applied) to `<scratchpad>/
 
 Wait for his approval before going on.
 
-### 2c. Plan the collage scenes
+### 2c. Find the pictures
+
+Every post gets pictures all the way through, so it scans on a phone and each section has something to look at (Joe, 2026-12-28: "I want there to be like images throughout my post to kind of make them easy to scan and kind of have visual supporting media"). Memes, diagrams and collages don't cover this alone: he wants photos, screenshots and clips of the real thing between them. Do this before the outline gate and put the picks on the visual plan page, each under the line it would follow.
+
+1. **Mark the gaps.** List the sections in order with the visual each one has. Any stretch over 3-4 paragraphs without one is a gap. On a post that's already live, measure it on the page.
+2. **Search Immich yourself; never ask Joe to look for photos.** `python3 ~/claude-skills/scripts/social/immich_search.py --out <scratchpad>/immich "query" "query"` prints contact sheets to open with Read. Run 10-15 plain descriptions of what would be in the frame: the thing itself, the messy middle (boxes, cables, the desk), a screen with the app on it, the result in his house, the cat beside any of it. Run it again with `--video`, and with `--after`/`--before` around the dates the story happened. `--get N` downloads originals: keep the ones used in `media-sources/<slug>/`. Check `media-sources/` too. His old Instagram stories with their captions are gold.
+3. **List the screenshots and screen recordings to make**, one row each: section, what the text claims, what the capture shows, and who makes it. Make every one you can yourself: apps from clean test installs with made-up data, a command or a fix run for real on something disposable and removed after. Say so in the caption when waits are sped up. Joe films only what needs his hands or his voice, and each of those gets a one-line shot description.
+4. **Fill what's left from outside**: a clear color photo of the thing the section names (the mini PC, the office PC, the swap meet table), free to use, credited and linked in the caption.
+
+**What doesn't go in the text** (Joe, 2026-12-28, the homelab server guide): old black-and-white archive photos and stand-ins for an idea (a jet engine for fan noise, bank vaults for backups). "That's not a pattern we're following with under other blog posts." His own clip or photo of the real thing takes that spot. **Scope:** pictures between paragraphs; header clips, thumbnails, margin portraits and collages keep their own rules, and so does a post about an old photograph.
+
+**Before pitching a picture**, look at it at full size: no passwords, addresses, serial numbers, private messages or other people's faces. Tag any photo with Joe's face for his call. Don't show the same spot or object twice in a post, or a photo another post already uses. Captions say what it is, or add a small joke; the reader should get the section from its heading, picture and caption alone.
+
+### 2d. Plan the collage scenes
 
 Once the outline is approved, run the project `explainers` skill (Skill tool) on it. Pick two or three moments that are scenes someone can picture (a guest waving at the lights, an agent walking into a locked door) and take each through the skill's gates: the idea (claim, the everyday object that does it, 3-6 pieces, field color, assembly order, label), then the cut-out elements, then an approval still. Joe approves each gate by number. They are paper-collage stop motion in the pasteup look, never diagrams; boxes and arrows belong to the `diagrams` skill. Approved scenes are rendered into the post (`npm run collage -- <scene.json> --post ...`) before Phase 5, so the reviewers see the real thing. Pitch each scene as a change (what the frame turns into), not a picture, the way Ralph Ammer's post does (`craft.md`, "Model post: Ralph Ammer"). A small animation that shows how something in the post works is made as an animated figure with the `diagrams` skill, never a video: Joe's preferred way (its "Animated figures" section). If no section has a scene in it, say so and skip this phase. Why: Joe wants posts to move as more than boiling diagrams, rejected diagram step-throughs, crayon stick figures and a slick serif-and-glass-card mock, and picked pasteup's collage look.
 
@@ -412,9 +425,9 @@ After deploy, the **`distribute`** skill (Phase 9) writes the submission kit: th
 
 Blog posts need visual breaks. Walls of text kill engagement. Include:
 
-**User photos:** Ask the user if they have photos related to the post topic. Check `~/Downloads/` for photo directories. Convert HEIC to JPEG with `sips` and save the JPEG to `public/images/blog/{slug}/`; the pre-commit hook converts it to WebP. Every photo needs descriptive alt text.
+**Joe's photos, screenshots and clips:** the ones approved in Phase 2c go in as the draft is written, each under the line it was pitched with, with alt text and a one-line italic caption (a paragraph of its own right under the picture). HEIC goes through `sips` to JPEG; the pre-commit hook makes the WebP. A clip is a `<figure>` with a `<video>` as in `esp32-ai-desk-gadget.md`. Then read the built page top to bottom at desktop and 390px: no gap over 3-4 paragraphs, and no two pictures in a row showing the same thing.
 
-**Pictures of what the post talks about:** when a section names a real painting, photograph, object, building or place, put a public-domain picture of the thing itself under the paragraph that names it, with a one-line italic caption that says what it is and links its source. Why: without them, long sections read as a wall of text. Search Wikimedia Commons as in `.claude/rules/metaphor-thumbnails.md` (Public domain or CC0 only, license confirmed on the file page), or the other museums and archives in `docs/public-domain-sources.md`, take the clean museum scan over a gallery photo with the frame and wall, and drop the JPG in to be converted to WebP. Show them plain, not in the hero's pink filter. They go alongside the post's own photos, diagrams and small animations, never instead of them, and they count toward the "a visual every 3-4 paragraphs" rule below.
+**Pictures of what the post talks about:** when a section names a real painting, photograph, object, building or place, put a free-to-use picture of the thing itself (in color unless the thing is old, Phase 2c) under the paragraph that names it, with a one-line italic caption that says what it is and links its source. Why: without them, long sections read as a wall of text. Search Wikimedia Commons as in `.claude/rules/metaphor-thumbnails.md` (public domain or CC0, or CC BY and CC BY-SA with the credit and license linked in the caption; license confirmed on the file page), or the other museums and archives in `docs/public-domain-sources.md`, take the clean museum scan over a gallery photo with the frame and wall, and drop the JPG in to be converted to WebP. Show them plain, not in the hero's pink filter. They go alongside the post's own photos, diagrams and small animations, never instead of them, and they count toward the "a visual every 3-4 paragraphs" rule below.
 
 **Memes:** see the Meme generation step below. Never pick templates from memory.
 
@@ -422,7 +435,7 @@ Blog posts need visual breaks. Walls of text kill engagement. Include:
 
 **Diagrams:** Never draw a diagram as ASCII in a code block. Architecture maps, wiring, network topologies, before/after comparisons and flow charts all go through the project `diagrams` skill (Skill tool), which draws them as cut-paper SVGs with real logos, a phone layout and the site's boil on arrows and paper edges. Preview the figure with Joe before it goes in the post. Why: Joe had a shipped ASCII wiring diagram replaced with an animated, boiling one.
 
-**Animated explainers:** the collage scenes approved in Phase 2c and any animated figures sit under the paragraph whose claim they show, as inline animated SVGs (`![alt](/images/blog/{slug}/<scene>.svg)`), never an MP4: Joe doesn't want a play bar on a post's animation. Their finished frame is what reduced motion and the pause button get.
+**Animated explainers:** the collage scenes approved in Phase 2d and any animated figures sit under the paragraph whose claim they show, as inline animated SVGs (`![alt](/images/blog/{slug}/<scene>.svg)`), never an MP4: Joe doesn't want a play bar on a post's animation. Their finished frame is what reduced motion and the pause button get.
 
 **Margins.** On wide screens every post has a 15rem right margin (`.margin-column`, article.css) that `src/plugins/rehype-margin-notes.mjs` fills with notes beside the paragraph they belong to. A new post with sources fills it:
 
@@ -748,6 +761,8 @@ If the post is listed in `src/data/coverage.ts` (someone cites, teaches or build
 - `blog-source-researcher` - verify every dated/version-sensitive claim against current primary sources; find what has changed since the post was written
 - `blog-competitor-analyst` - re-run the SERP for the primary keyword; identify sections or angles the field now covers that this post is missing
 - `blog-internal-link-scout` - find new internal linking opportunities from posts published after this one
+
+**Step 2b: Find the pictures.** Run Phase 2c on the live page: mark the stretches with no visual, search Immich, list the captures to make, and put the picks on a page for Joe beside the refresh plan.
 
 **Step 3: Build a refresh plan.**
 
