@@ -242,8 +242,9 @@ import SectionRule from '../components/SectionRule.astro';
 									>
 										<div
 											class:list={[
-												// clip, not hidden: scrollIntoView can still scroll a hidden box and shift the photo
-												'min-h-0 overflow-clip rounded-xl',
+												// clip, not hidden: scrollIntoView can still scroll a hidden box and shift the photo.
+												// flow-root, since clip alone lets the photo's negative margin move the box instead
+												'flow-root min-h-0 overflow-clip rounded-xl',
 												wide && 'crop-wide',
 												phone && 'crop-phone',
 											]}

@@ -372,6 +372,18 @@ test.describe('Phone layout', () => {
 			.evaluateAll((windows) => windows.map((window) => window.scrollTop));
 		expect(drift.length).toBeGreaterThan(2);
 		expect(Math.max(...drift)).toBe(0);
+		// The offset moves the photo behind its window, not the window itself, so no number is cut off
+		const cut = await page.locator('a.uses-pin').evaluateAll((pins) =>
+			pins
+				.filter((pin) => {
+					const { top, height } = pin.getBoundingClientRect();
+					const frame = pin.closest('.uses-canvas')!.parentElement!.getBoundingClientRect();
+					const middle = top + height / 2;
+					return middle - 17 < frame.top || middle + 17 > frame.bottom;
+				})
+				.map((pin) => pin.getAttribute('aria-label')),
+		);
+		expect(cut).toEqual([]);
 		await page.close();
 	});
 
