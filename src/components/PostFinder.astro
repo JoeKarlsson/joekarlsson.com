@@ -148,7 +148,7 @@ const SORT_INACTIVE =
 					date={post.data.date}
 					slug={post.data.slug}
 					heroImage={post.data.heroImage}
-					cleanImage={post.data.mastheadImage}
+					taped={Boolean(post.data.mastheadImage)}
 					showDescription={false}
 					categories={post.data.categories?.filter((c) => !isPageTag(c, '/blog/category/'))}
 					writtenFor={

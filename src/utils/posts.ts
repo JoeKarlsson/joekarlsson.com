@@ -40,7 +40,7 @@ export interface FeedPost {
 		writtenFor?: string;
 		heroImage?: string;
 		heroAlt?: string;
-		// The picture with no taped border, when heroImage has one
+		// The bare picture, set when heroImage is a taped print of it
 		mastheadImage?: string;
 	};
 }

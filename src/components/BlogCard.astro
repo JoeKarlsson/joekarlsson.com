@@ -21,8 +21,9 @@ interface Props {
 	date: Date;
 	slug: string;
 	heroImage?: string;
-	// The picture with no taped border: a print's frame leaves too little picture at 112px
-	cleanImage?: string;
+	// The thumbnail is a taped print: phones zoom in past its border and tape, which leave
+	// too little picture at 112px
+	taped?: boolean;
 	// Off keeps the description for the list's search without showing it
 	showDescription?: boolean;
 	categories?: string[];
@@ -57,7 +58,7 @@ const {
 	date,
 	slug,
 	heroImage,
-	cleanImage,
+	taped = false,
 	showDescription = true,
 	categories,
 	writtenFor,
@@ -80,7 +81,7 @@ const formattedDate = formatDate(date);
 		{/* data-morph on the picture alone, so the hover box and corner mark don't fly into
 		the post's header with it (BaseHead.astro). Its own frame holds its pink and flies
 		with it (global.css, "Pink pictures") */}
-		<span class:list={['relative block rounded-lg', cleanImage && 'max-sm:hidden']}>
+		<span class:list={['relative block rounded-lg', taped && 'max-sm:overflow-hidden']}>
 			<img
 				data-morph={url}
 				src={image}
@@ -89,29 +90,15 @@ const formattedDate = formatDate(date);
 				data-halftone={halftoneMode(image)}
 				width="560"
 				height="315"
-				sizes="(min-width: 640px) 280px, 112px"
+				sizes={`(min-width: 640px) 280px, ${taped ? 180 : 112}px`}
 				loading="lazy"
 				decoding="async"
-				class="block aspect-video w-full rounded-lg object-cover"
+				class:list={[
+					'block aspect-video w-full rounded-lg object-cover',
+					taped && 'max-sm:scale-160',
+				]}
 			/>
 		</span>
-		{cleanImage && (
-			<span class="relative block rounded-lg sm:hidden">
-				<img
-					data-morph={url}
-					src={cleanImage}
-					alt=""
-					aria-hidden="true"
-					data-halftone={halftoneMode(cleanImage)}
-					width="560"
-					height="315"
-					sizes="112px"
-					loading="lazy"
-					decoding="async"
-					class="block aspect-video w-full rounded-lg object-cover"
-				/>
-			</span>
-		)}
 		{mark && markIndex !== undefined && (
 			<Scribble
 				{...mark}
