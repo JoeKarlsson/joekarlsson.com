@@ -1,10 +1,10 @@
 // /featured/'s JSON-LD: an ItemList of everything on the page, as the CollectionPage's
 // mainEntity, so search engines and AI crawlers can read who cites and covers Joe's work as
-// structured data. The lead story is in it once, as its Press row. Papers are ScholarlyArticles; everything else is a plain CreativeWork,
+// structured data. The lead story is in it once, from its `coverage` entry. Papers are ScholarlyArticles; everything else is a plain CreativeWork,
 // because the specific types (Course, DiscussionForumPosting, NewsArticle) come with Google
 // rich-result requirements these third-party pages can't meet from here.
 import { SITE_URL } from '../consts';
-import { type Coverage, coverage, papersNewestFirst } from '../data/coverage';
+import { type Coverage, coverage, leadPapers, morePapers, studentPapers } from '../data/coverage';
 
 const JOE = { '@id': `${SITE_URL}/#/schema/person` };
 
@@ -18,7 +18,7 @@ function whoMadeIt({ kind, outlet }: Coverage) {
 
 export function featuredItemList() {
 	const items = [
-		...papersNewestFirst.map((paper) => ({
+		...[...leadPapers, ...morePapers, ...studentPapers].map((paper) => ({
 			'@type': 'ScholarlyArticle',
 			name: paper.title,
 			url: paper.url,

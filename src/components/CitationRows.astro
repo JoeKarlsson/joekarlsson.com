@@ -1,0 +1,67 @@
+---
+// The papers /featured/ leads with: the venue, the paper, and the line in it that names me,
+// marked in pink like the page's hero. A line that names only the publisher or a link stays
+// unmarked, as "Cites my...".
+import { joinLastWord } from '../plugins/rehype-no-widows.mjs';
+import type { Paper } from '../data/coverage';
+
+interface Props {
+	papers: Paper[];
+}
+
+const rows = Astro.props.papers.map((paper) => {
+	const [before, after] = paper.reference.split(paper.highlight);
+	return { ...paper, before, after, namesMe: /karlsson/i.test(paper.highlight) };
+});
+---
+
+<ul class="mb-12 md:mb-16">
+	{rows.map((paper, i) => (
+		<li class="border-t border-surface-4 last:border-b">
+			<a
+				href={paper.url}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-labelledby={`cited-venue-${i} cited-title-${i}`}
+				aria-describedby={`cited-line-${i}`}
+				class="group grid gap-x-8 gap-y-3 py-5 text-paper no-underline md:grid-cols-[15rem_1fr] md:py-6"
+			>
+				<span id={`cited-venue-${i}`} class="block">
+					<span class="font-display text-[1.75rem] leading-none uppercase">{paper.venue}</span>{' '}
+					<span class="text-sm font-semibold text-muted tabular-nums">{paper.year}</span>
+					{paper.lead?.venueName && (
+						<span class="mt-1.5 block text-sm text-balance text-muted">{paper.lead.venueName}</span>
+					)}
+				</span>
+				<span class="block max-w-[46rem]">
+					<span
+						id={`cited-title-${i}`}
+						class="block font-serif text-xl leading-snug group-hover:text-pink"
+					>
+						{joinLastWord(paper.title)}
+					</span>
+					{paper.namesMe ? (
+						<span
+							id={`cited-line-${i}`}
+							class="mt-2.5 block font-serif leading-relaxed text-muted [overflow-wrap:anywhere]"
+						>
+							{paper.context && <span class="block italic">…{paper.context}…</span>}
+							{paper.before}
+							<mark class="bg-pink px-1 text-ink [box-decoration-break:clone]">
+								{paper.highlight}
+							</mark>
+							{/* A bare link says nothing the title doesn't, and breaks badly on a phone */}
+							<span class:list={[/^\s*https?:\S+$/.test(paper.after) && 'max-md:hidden']}>
+								{paper.after}
+							</span>
+						</span>
+					) : (
+						<span id={`cited-line-${i}`} class="mt-2 block text-sm text-muted">
+							Cites {paper.cites}
+						</span>
+					)}
+				</span>
+			</a>
+		</li>
+	))}
+</ul>

@@ -1,0 +1,38 @@
+---
+// One row of /featured/'s ledger (CoverageList). Phones put the outlet and year on one line with
+// the title full width under them.
+import { joinLastWord } from '../plugins/rehype-no-widows.mjs';
+import type { Coverage } from '../data/coverage';
+
+type Props = Omit<Coverage, 'kind'> &
+	Partial<Pick<Coverage, 'kind'>> & { cites?: string; lang?: string };
+
+const { kind, date, outlet, title, short, url, note, cites, lang } = Astro.props;
+const aside = cites ? `Cites ${cites}` : note;
+// A phrase about me goes under the title; a tag such as "16 comments" stays beside it
+const ownLine = cites || kind === 'press';
+---
+
+<li>
+	<a
+		href={url}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="group flex flex-wrap items-baseline gap-x-3 py-2.5 text-paper no-underline md:grid md:grid-cols-[3rem_16rem_1fr] md:gap-x-4 md:py-1.5"
+	>
+		<span class="text-sm font-semibold text-muted tabular-nums max-md:order-2">
+			{date?.slice(0, 4)}
+		</span>
+		<span class="min-w-0 font-semibold [overflow-wrap:anywhere] max-md:order-1">{outlet}</span>
+		<span class="font-serif text-[1.0625rem] leading-snug [overflow-wrap:anywhere] max-md:order-3 max-md:w-full">
+			<span lang={lang} class="mr-1.5 group-hover:text-pink">
+				{joinLastWord(short ?? title)}
+			</span>
+			{aside && (
+				<span class:list={['font-sans text-sm text-muted', ownLine ? 'block' : 'inline-block']}>
+					{aside}
+				</span>
+			)}
+		</span>
+	</a>
+</li>

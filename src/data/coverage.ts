@@ -18,6 +18,12 @@ export interface Paper {
 	// The sentence the citation hangs on, copied exactly, when the reference alone doesn't say
 	// what they used it for
 	context?: string;
+	// On the papers /featured/ leads with: the venue's name in full, where the short one needs it
+	lead?: { venueName?: string };
+	// A thesis or a student report, listed apart from the published papers
+	student?: true;
+	// The title's language, when it isn't English
+	lang?: string;
 }
 
 export type CoverageKind =
@@ -29,6 +35,9 @@ export interface Coverage {
 	date?: string;
 	outlet: string;
 	title: string;
+	// /featured/'s shorter line for a course that teaches my MongoDB schema design article,
+	// which the list's intro has already named
+	short?: string;
 	url: string;
 	// A short note after the title: "archived copy", a thread's comment count
 	note?: string;
@@ -55,6 +64,7 @@ export const papers: Paper[] = [
 	{
 		title: 'LazyLog: A New Shared Log Abstraction for Low-Latency Applications',
 		venue: 'SOSP',
+		lead: { venueName: 'ACM Symposium on Operating Systems Principles' },
 		year: 2024,
 		// The ACM page refuses automated visitors; this is the open copy NSF hosts
 		url: 'https://par.nsf.gov/biblio/10557948',
@@ -66,6 +76,7 @@ export const papers: Paper[] = [
 	{
 		title: 'Affective and Contextual Embedding for Sarcasm Detection',
 		venue: 'COLING',
+		lead: { venueName: 'International Conference on Computational Linguistics' },
 		year: 2020,
 		url: 'https://aclanthology.org/2020.coling-main.20/',
 		cites: 'my movie script scraper, which built their sarcasm dataset',
@@ -77,6 +88,7 @@ export const papers: Paper[] = [
 	{
 		title: 'Three Shadowed Dimensions of Feminine Presence in Video Games',
 		venue: 'DiGRA',
+		lead: { venueName: 'Digital Games Research Association' },
 		year: 2016,
 		url: 'https://dl.digra.org/index.php/dl/article/view/778',
 		cites: 'the Bechdel Test Visualizer, the project before Bechdel Script Test',
@@ -86,6 +98,7 @@ export const papers: Paper[] = [
 	{
 		title: 'Low End-to-End Latency atop a Speculative Shared Log with Fix-Ante Ordering',
 		venue: 'OSDI',
+		lead: { venueName: 'USENIX Symposium on Operating Systems Design and Implementation' },
 		year: 2025,
 		url: 'https://www.usenix.org/conference/osdi25/presentation/bhat',
 		cites: 'my event sourcing with Kafka post, and my real-time fraud detection post',
@@ -97,6 +110,7 @@ export const papers: Paper[] = [
 		// The CHI 2016 extended abstracts
 		title: 'Impromptu Crowd Science and the Mystery of the Bechdel-Wallace Test Movement',
 		venue: 'CHI',
+		lead: { venueName: 'ACM Conference on Human Factors in Computing Systems' },
 		year: 2016,
 		url: 'https://dl.acm.org/doi/10.1145/2851581.2892580',
 		cites: 'the Bechdel Test Visualizer, the project before Bechdel Script Test',
@@ -108,6 +122,7 @@ export const papers: Paper[] = [
 	{
 		title: 'Trademark Confusion After the Algorithmic Turn',
 		venue: 'SMU Law Review',
+		lead: {},
 		year: 2026,
 		url: 'https://scholar.smu.edu/smulr/vol79/iss3/6',
 		cites: 'my real-time recommendation system post and quotes it, in footnote 91',
@@ -118,6 +133,7 @@ export const papers: Paper[] = [
 	{
 		title: 'LazyLog: A New Shared Log Abstraction and Design for Modern Low-Latency Applications',
 		venue: 'ACM TOCS',
+		lead: { venueName: 'ACM Transactions on Computer Systems' },
 		year: 2026,
 		url: 'https://jiyuuuhuuu.github.io/publications/2025-08-15-LazyLog-A-New-Shared-Log-Abstraction-and-Design-for-Modern-Low-Latency-Applications/',
 		cites: 'my event sourcing with Kafka post, in the journal version of LazyLog',
@@ -129,6 +145,9 @@ export const papers: Paper[] = [
 		// The open copy; the sources list is the paper’s Zenodo appendix (10.5281/zenodo.10517104), which also keeps S70, the joekarlsson.com copy
 		title: 'A Multivocal Mapping Study of MongoDB Smells',
 		venue: 'IEEE SANER',
+		lead: {
+			venueName: 'International Conference on Software Analysis, Evolution and Reengineering',
+		},
 		year: 2024,
 		url: 'https://folia.unifr.ch/documents/329705/files/Nagy_Lanza_2024_IEEE_SANER.pdf',
 		cites: 'my MongoDB schema design article as a primary source, and its joekarlsson.com copy',
@@ -293,7 +312,9 @@ export const papers: Paper[] = [
 	{
 		title:
 			'Entwicklung einer Echtzeit-basierten Recommendation Engine auf Basis eines Stream-Processing Frameworks',
+		lang: 'de',
 		venue: 'HS Düsseldorf thesis',
+		student: true,
 		year: 2025,
 		// Names the post, not me: the reference has no author
 		url: 'https://web.archive.org/web/20261125032706/https://opus4.kobv.de/opus4-hs-duesseldorf/frontdoor/index/index/docId/5272',
@@ -319,6 +340,7 @@ export const papers: Paper[] = [
 	},
 	{
 		title: 'Analisis Fitur dan Keunggulan Database Mongo dalam Berbagai Bahasa Pemrograman',
+		lang: 'id',
 		venue: 'JSK',
 		year: 2023,
 		url: 'https://ejournal.unpra.ac.id/index.php/jsk/article/view/122',
@@ -329,6 +351,7 @@ export const papers: Paper[] = [
 	{
 		title: 'Developing An End-To-End E-Commerce Web Solution With Next.js',
 		venue: 'VAMK thesis',
+		student: true,
 		year: 2023,
 		url: 'https://www.theseus.fi/handle/10024/802367',
 		cites: 'my MongoDB schema design article, for the data model of a Next.js shop',
@@ -340,7 +363,9 @@ export const papers: Paper[] = [
 	{
 		// A bachelor’s thesis at Haaga-Helia University of Applied Sciences
 		title: 'Modernin mobiilisovelluksen kehittäminen hyvien ohjelmistokehityskäytäntöjen avulla',
+		lang: 'fi',
 		venue: 'Haaga-Helia thesis',
+		student: true,
 		year: 2025,
 		url: 'https://www.theseus.fi/handle/10024/900893',
 		cites: 'my real-time databases post',
@@ -352,7 +377,9 @@ export const papers: Paper[] = [
 	},
 	{
 		title: 'Izrada web aplikacije za upravljanje kalendarom djelatnika fakulteta',
+		lang: 'hr',
 		venue: 'Pula thesis',
+		student: true,
 		year: 2023,
 		url: 'https://repozitorij.unipu.hr/object/unipu:8182',
 		cites:
@@ -363,7 +390,9 @@ export const papers: Paper[] = [
 	},
 	{
 		title: 'Mobilna aplikacija za identifikaciju i njegu biljaka',
+		lang: 'hr',
 		venue: 'Pula thesis',
+		student: true,
 		year: 2022,
 		url: 'https://repozitorij.unipu.hr/object/unipu:7327',
 		cites: 'my MongoDB schema design article, in a master’s thesis on a plant-care app',
@@ -375,6 +404,7 @@ export const papers: Paper[] = [
 		title:
 			'A Performance Comparison of SQL and NoSQL Database Management Systems for 5G Radio Base Station Configuration',
 		venue: 'Linköping thesis',
+		student: true,
 		year: 2022,
 		// Credits the article to MongoDB, where it ran under my byline
 		url: 'https://liu.diva-portal.org/smash/record.jsf?pid=diva2:1681550',
@@ -388,6 +418,7 @@ export const papers: Paper[] = [
 	{
 		title: 'Optimizing Hierarchical Data Storage in MongoDB: Vertex Systems Case Study',
 		venue: 'Tampere thesis',
+		student: true,
 		year: 2025,
 		// Credits the article to MongoDB, where it ran under my byline
 		url: 'https://trepo.tuni.fi/handle/10024/226671',
@@ -401,6 +432,7 @@ export const papers: Paper[] = [
 	{
 		title: 'Machine Gaze on Women: How Everyday Machine-Vision-Technologies See Women in Films',
 		venue: 'Springer',
+		lead: {},
 		year: 2020,
 		url: 'https://link.springer.com/chapter/10.1007/978-3-030-56100-0_15',
 		cites:
@@ -414,6 +446,7 @@ export const papers: Paper[] = [
 		// An MSc Data Science thesis at the International Hellenic University
 		title: 'Music Recommendation System on a Social Media Platform Based on User Following Data',
 		venue: 'IHU thesis',
+		student: true,
 		year: 2026,
 		url: 'https://repository.ihu.gr/items/3e58d1da-94db-45a9-a386-fd2e90c9bd00',
 		cites: 'my real-time recommendation system post',
@@ -425,6 +458,7 @@ export const papers: Paper[] = [
 		// A CS4624 capstone final report
 		title: 'Crisis Events News Coverage Analysis',
 		venue: 'Virginia Tech',
+		student: true,
 		year: 2024,
 		url: 'https://vtechworks.lib.vt.edu/items/60432e79-0da1-42fd-ba83-42e77eb47985',
 		cites: 'my MongoDB schema design article',
@@ -435,7 +469,9 @@ export const papers: Paper[] = [
 	{
 		// A bachelor’s thesis at Poltava State Agrarian University, Ukraine
 		title: 'Проєктування інформаційної системи інтернет-магазину товарів для творчості',
+		lang: 'uk',
 		venue: 'Poltava thesis',
+		student: true,
 		year: 2026,
 		url: 'https://dspace.pdau.edu.ua/items/0edeb853-2c81-41f4-9899-5d8841e0c7a3',
 		cites: 'my MongoDB schema design article',
@@ -447,7 +483,9 @@ export const papers: Paper[] = [
 	{
 		// A bachelor’s thesis at Khmelnytskyi National University, Ukraine
 		title: 'Вебсистема для організації та контролю виконання проєктних завдань',
+		lang: 'uk',
 		venue: 'Khmelnytskyi thesis',
+		student: true,
 		year: 2025,
 		url: 'https://elar.khmnu.edu.ua/handle/123456789/18546',
 		cites: 'my MongoDB schema design article',
@@ -458,7 +496,9 @@ export const papers: Paper[] = [
 	{
 		title:
 			'Razvoj varnega komunikacijskega posrednika in učinkovite arhitekture za povezovanje interneta stvari in spletnih aplikacij',
+		lang: 'sl',
 		venue: 'Ljubljana thesis',
+		student: true,
 		year: 2019,
 		// The PDF has no usable text layer; the line is copied from a render of page 83
 		url: 'https://repozitorij.uni-lj.si/IzpisGradiva.php?id=109431',
@@ -486,6 +526,7 @@ export const coverage: Coverage[] = [
 		title:
 			'‘Seeds of Justice’ crop art exhibition at U.S. Courthouse in Minneapolis takes on the law',
 		url: 'https://www.startribune.com/seeds-of-justice-crop-art-exhibition-at-us-courthouse-in-minneapolis-takes-on-the-law/601321666',
+		note: 'My crop art was in it',
 	},
 	{
 		kind: 'press',
@@ -493,6 +534,7 @@ export const coverage: Coverage[] = [
 		outlet: 'Minnesota Lawyer',
 		title: '‘Seeds of Justice’ exhibit combines crops, art and the law',
 		url: 'https://minnlawyer.com/2025/04/02/seeds-of-justice-crop-art-exhibit-mn-court/',
+		note: 'My crop art was in it',
 	},
 
 	// Interviews
@@ -601,7 +643,7 @@ export const coverage: Coverage[] = [
 		outlet: 'How-To Geek',
 		title: '5 interesting things you can use your old desktop PC for',
 		url: 'https://www.howtogeek.com/interesting-uses-old-desktop-pc/',
-		note: 'links my homelab guide',
+		note: 'Links my homelab guide',
 	},
 	{
 		kind: 'press',
@@ -610,7 +652,7 @@ export const coverage: Coverage[] = [
 		title: 'Turn Google Home Mini into Home Assistant Speaker Using a Drop-In PCB',
 		// Gadget Hacks refuses automated visitors; Joe opened it and checked the line by hand
 		url: 'https://mods-n-hacks.gadgethacks.com/how-to/turn-google-home-mini-into-home-assistant-speaker-using-a-drop-in-pcb/',
-		note: 'cites my wake-word tests',
+		note: 'Cites my wake-word tests',
 	},
 	{
 		kind: 'writeup',
@@ -975,6 +1017,7 @@ export const coverage: Coverage[] = [
 		outlet: 'General Assembly curriculum',
 		title:
 			'General Assembly’s MEN stack embedding lesson lists my MongoDB schema design post as its reference',
+		short: 'The MEN stack embedding lesson lists it as its reference',
 		url: 'https://github.com/ga-curriculum/men-stack-embedding-related-data-skyrockit/blob/main/references/README.md',
 	},
 	{
@@ -983,6 +1026,7 @@ export const coverage: Coverage[] = [
 		outlet: 'Re:Coded bootcamp curriculum',
 		title:
 			'Re:Coded’s backend bootcamp reading on schema design sends students to my MongoDB schema design post',
+		short: 'The backend bootcamp’s schema design reading sends students to it',
 		url: 'https://github.com/ReCoded-Org/curriculum-backend-readings/blob/main/module3-crud-and-data-models/r1.2-principles-of-setting-up-your-schema/README.md',
 	},
 	{
@@ -991,6 +1035,7 @@ export const coverage: Coverage[] = [
 		outlet: 'RMIT COSC3060 course materials',
 		title:
 			'An RMIT web programming course’s schema design examples reuse the sample documents from my MongoDB schema design post',
+		short: 'A web programming course reuses the article’s sample documents',
 		url: 'https://github.com/TomHuynhSG/COSC3060-Web-Programming-Studio-Materials/blob/main/mongodb%20%26%20mongoose/lecture/schema-design-examples/one-to-few/index.js',
 	},
 	{
@@ -999,6 +1044,8 @@ export const coverage: Coverage[] = [
 		outlet: 'OTUS Node.js course',
 		title:
 			'OTUS’s advanced MongoDB lesson builds its schema examples from the sample documents in my schema design post',
+		short:
+			'The advanced MongoDB lesson builds its schema examples from the article’s sample documents',
 		url: 'https://github.com/OtusTeam/node/blob/main/2023-11/11%20-%20mongodb-advanced/src/shema-basics/one-to-one.js',
 	},
 	{
@@ -1006,6 +1053,7 @@ export const coverage: Coverage[] = [
 		date: '2022-09-26',
 		outlet: 'ICT50120 SaaS course (AdyGCode)',
 		title: 'An Australian Diploma of IT course’s link list includes my MongoDB schema design post',
+		short: 'An Australian Diploma of IT course has it in its link list',
 		url: 'https://github.com/AdyGCode/ICT50120-SaaS-Library/blob/main/_docs/ReadMe-99-Links.md',
 	},
 	{
@@ -1316,6 +1364,7 @@ export const coverage: Coverage[] = [
 		outlet: 'TWA Agile Full Stack Bootcamp 2022',
 		title:
 			'The bootcamp’s MongoDB for Dev module teaches schema design from my article, examples included',
+		short: 'The MongoDB for Dev module teaches schema design from it, examples included',
 		url: 'https://github.com/TWA-Agile-Full-Stack-Bootcamp-2022/MongoDB-For-Dev',
 	},
 	{
@@ -1324,6 +1373,7 @@ export const coverage: Coverage[] = [
 		outlet: 'Bases de Datos 2 (Curso_BD2)',
 		title:
 			'A Colombian database course cites my MongoDB schema design article in its module 1 references',
+		short: 'A Colombian database course cites it in its module 1 references',
 		url: 'https://github.com/gisellopez1020/Curso_BD2/blob/HEAD/docs/05-Referencias/05-Referencias-Modulo-1.md',
 	},
 	{
@@ -1331,6 +1381,7 @@ export const coverage: Coverage[] = [
 		date: '2024',
 		outlet: 'GIS WS24 course (heintz-s)',
 		title: 'A German GIS course’s MongoDB reading list links my schema design article',
+		short: 'A German GIS course has it on its MongoDB reading list',
 		url: 'https://heintz-s.github.io/GIS-WS24/db/linksammlung/',
 	},
 	{
@@ -1339,6 +1390,7 @@ export const coverage: Coverage[] = [
 		outlet: 'Bootcamp MongoDB CE (ergrato-dev)',
 		title:
 			'A 24-week Spanish MongoDB bootcamp assigns my schema design article in three weeks’ resources',
+		short: 'A 24-week Spanish MongoDB bootcamp assigns it in three weeks’ resources',
 		url: 'https://github.com/ergrato-dev/bc-mongodb-ce/blob/HEAD/bootcamp/week-07-indices_basicos_y_explain/4-recursos/README.md',
 	},
 	{
@@ -1690,6 +1742,7 @@ export const coverage: Coverage[] = [
 		outlet: 'CS 410 (Old Dominion University)',
 		title:
 			'An Old Dominion University course outline assigns my MongoDB schema design article as supplemental reading',
+		short: 'The course outline assigns it as supplemental reading',
 		url: 'https://github.com/cstkennedy/course-site-mirror/blob/main/cs410/Directory/outline/index.html',
 	},
 	{
@@ -1697,6 +1750,7 @@ export const coverage: Coverage[] = [
 		date: '2025',
 		outlet: 'Advanced Database: NoSQL (EPITA)',
 		title: 'EPITA’s NoSQL course tells students to read my MongoDB schema design article',
+		short: 'The NoSQL course tells students to read it',
 		url: 'https://github.com/SkatAI/Epita_SP25_NoSQL/blob/master/docs/S02.03.mongodb-schema.en.md',
 	},
 	{
@@ -1705,6 +1759,7 @@ export const coverage: Coverage[] = [
 		outlet: 'Advanced databases (EPITA, winter term)',
 		title:
 			'The winter term of EPITA’s databases course links my schema design article in its MongoDB deep dive',
+		short: 'The winter term’s MongoDB deep dive links it',
 		url: 'https://github.com/SkatAI/epita-mongodb/blob/master/docs/S02.03.mongodb-deep-dive.md',
 	},
 	{
@@ -1713,6 +1768,7 @@ export const coverage: Coverage[] = [
 		outlet: 'BUT MMI course materials (DanYellow)',
 		title:
 			'A French BUT MMI course’s NoSQL unit lists my MongoDB schema design article in its sources',
+		short: 'The NoSQL unit lists it in its sources',
 		url: 'https://github.com/DanYellow/cours/blob/main/s5-developpement-front/sae-501/MONGODB-NOSQL.md',
 	},
 	{
@@ -1720,6 +1776,7 @@ export const coverage: Coverage[] = [
 		date: '2022',
 		outlet: 'IABD course (Aitor Medrano)',
 		title: 'A Spanish AI and big data course’s data modeling unit links my schema design article',
+		short: 'A Spanish AI and big data course’s data modeling unit links it',
 		url: 'https://github.com/aitor-medrano/iabd2223/blob/main/docs/sa/03modelado.md',
 	},
 	{
@@ -1727,6 +1784,7 @@ export const coverage: Coverage[] = [
 		date: '2026',
 		outlet: 'Big Data course (Jose Sanchez)',
 		title: 'A Galician big data course’s MongoDB slides list my schema design article',
+		short: 'A Galician course’s MongoDB slides list it',
 		url: 'https://github.com/jfsanchez/bigdata/blob/main/docs/presentacions/mongodb/index.html',
 	},
 	{
@@ -1735,6 +1793,7 @@ export const coverage: Coverage[] = [
 		outlet: 'formation-mongodb (NDXDeveloper)',
 		title:
 			'A 23-chapter French MongoDB course links my schema design article in its modeling chapters',
+		short: 'A 23-chapter French MongoDB course links it in its modeling chapters',
 		url: 'https://github.com/NDXDeveloper/formation-mongodb/blob/main/04-modelisation-des-donnees/06.8-pattern-attribute.md',
 	},
 	{
@@ -1743,6 +1802,7 @@ export const coverage: Coverage[] = [
 		outlet: 'Wizeline Java Mid accelerator',
 		title:
 			'Wizeline’s Java bootcamp uses my schema design article as its MongoDB design reference in week 2',
+		short: 'The Java bootcamp uses it as its MongoDB design reference in week 2',
 		url: 'https://github.com/Georgina-Fraire-Wizeline/BAZJAVAMID5-2023/blob/main/Semana%202/MongoDB/README.md',
 	},
 	{
@@ -1767,6 +1827,7 @@ export const coverage: Coverage[] = [
 		outlet: 'Singulars course docs',
 		title:
 			'A coding course’s Mongoose validation lesson points to my schema design article for design principles',
+		short: 'The Mongoose validation lesson points to it for design principles',
 		url: 'https://github.com/Singulars2021/singusaurus/blob/main/blog/2021-06-15-mongoose-validation.mdx',
 	},
 	{
@@ -1920,15 +1981,24 @@ export const coverage: Coverage[] = [
 	},
 ];
 
-// /featured/'s Cited in research, newest first. The sort is stable, so within a year the order
-// above holds; About keeps the first three of `papers` as written
-export const papersNewestFirst = papers.toSorted((a, b) => b.year - a.year);
+// /featured/'s Cited in research, in three lists. The leading papers keep the order written
+// above (About shows the first three); the rest run newest first
+const newestFirst = (list: Paper[]) => list.toSorted((a, b) => b.year - a.year);
+export const leadPapers = papers.filter((paper) => paper.lead);
+export const morePapers = newestFirst(papers.filter((paper) => !paper.lead && !paper.student));
+export const studentPapers = newestFirst(papers.filter((paper) => paper.student));
 
-// One kind's entries, newest first, undated last: the order /featured/ lists them in
+// One kind's entries, newest first, undated last: the order /featured/ lists them in. Courses
+// that teach something other than the schema design article go after the ones that teach it, so
+// "it" in a `short` line always means that article
 export const coverageOf = (kind: CoverageKind) =>
 	coverage
 		.filter((entry) => entry.kind === kind)
-		.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+		.sort(
+			(a, b) =>
+				(kind === 'course' ? Number(!a.short) - Number(!b.short) : 0) ||
+				(b.date ?? '').localeCompare(a.date ?? ''),
+		);
 
 // /featured/'s Built on my work section, right under the papers (DECISIONS.md 2026-11-22)
 export const BUILT_ON_GROUPS: { kind: CoverageKind; heading: string }[] = [
