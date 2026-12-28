@@ -74,7 +74,7 @@ const SORT_INACTIVE =
 ---
 
 {/* One bar for finding posts: the topics, which go to their own pages, then search and sort */}
-<div class="relative border-t border-paper py-5 sm:py-7">
+<div class="relative mb-6 border-t border-paper pt-5 sm:pt-7">
 	<BlogFilterNav {...filter} big={filter.basePath === '/blog/category/'} class="mb-5 md:mb-7" />
 	<search class="flex flex-col gap-4 sm:flex-row sm:items-center">
 		<div class="relative flex-1">
@@ -345,7 +345,12 @@ const SORT_INACTIVE =
 				}
 			});
 
-			spotlights.forEach((el) => (el.style.display = isDefaultView() ? '' : 'none'));
+			// Same order as the row it follows, so it lands right after it. Set here, not in the
+			// markup: without this script no row has an order, and it would sink to the end
+			spotlights.forEach((el) => {
+				el.style.order = el.dataset.spotlight;
+				el.style.display = isDefaultView() ? '' : 'none';
+			});
 			postsLeft.textContent = `(${total - showing} left)`;
 
 			if (searchQuery) {

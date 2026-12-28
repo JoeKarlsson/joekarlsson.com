@@ -143,12 +143,12 @@ const formattedDate = formatDate(date);
 		clickable, it is. The meta line sits above it, passing clicks through except on its links */}
 		<a
 			href={url}
-			class="card-link block text-lg leading-tight font-semibold text-balance text-paper no-underline group-hover:text-pink after:absolute after:inset-0 sm:text-[clamp(1.25rem,2.2vw,1.75rem)]"
+			class="card-link inline-block text-lg leading-tight font-semibold text-balance text-paper no-underline group-hover:text-pink after:absolute after:inset-0 sm:text-[clamp(1.25rem,2.2vw,1.75rem)]"
 		>
 			{title}
 		</a>
 		{description && (
-			<p class:list={['mt-2 line-clamp-2 max-w-[60ch] text-paper', !showDescription && 'hidden']}>
+			<p hidden={!showDescription} class="mt-2 line-clamp-2 max-w-[60ch] text-paper">
 				{joinLastWord(description)}
 			</p>
 		)}

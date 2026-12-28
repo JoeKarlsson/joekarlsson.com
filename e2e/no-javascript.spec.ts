@@ -112,3 +112,17 @@ test.describe('Readable without JavaScript', () => {
 		});
 	}
 });
+
+test.describe('Blog list without scripts', () => {
+	test.use({ javaScriptEnabled: false });
+
+	test('a picked post still sits between the rows, not at the end', async ({ page }) => {
+		await page.goto('/blog/');
+		const spotlight = (await page.locator('#posts-grid > [data-spotlight]').first().boundingBox())!;
+		const nextRow = (await page
+			.locator('#posts-grid > [data-spotlight] + li')
+			.first()
+			.boundingBox())!;
+		expect(nextRow.y).toBeGreaterThan(spotlight.y);
+	});
+});

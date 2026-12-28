@@ -27,7 +27,7 @@ if (!image) throw new Error(`Spotlight "${post.data.slug}" has no picture`);
 const SPOTLIGHT_MARKS = [MARKS.burst, MARKS.rays, MARKS.asterisk];
 ---
 
-<li data-spotlight class="border-t border-surface-4 py-6 md:py-10" style={`order:${afterRow}`}>
+<li data-spotlight={afterRow} class="border-t border-surface-4 py-6 md:py-10">
 	<a
 		href={post.href}
 		class="plausible-event-name=Blog+Spotlight+Click ring-host group relative block no-underline"
