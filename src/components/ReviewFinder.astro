@@ -448,8 +448,10 @@ const SELECT =
 		// "carol" is found from Me vs. Letterboxd too
 		function leavePreset() {
 			if (!preset) return;
+			const { sort: opened } = presetRules[preset];
 			press('');
-			if (control('sort') !== 'newest') {
+			// The big word's own order goes with it; a sort picked since stays
+			if (opened !== 'newest' && control('sort') === opened) {
 				select('sort').value = 'newest';
 				sort();
 			}

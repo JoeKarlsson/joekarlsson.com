@@ -266,7 +266,13 @@ test('the big words filter the review wall, and All puts it back as it opened', 
 	// A search from inside a big word looks through every film
 	await page.locator('#review-search').fill('eyes wide shut');
 	await expect(page.locator('[data-review-grid] > li:visible').first()).toContainText('Eyes Wide');
+	await expect(page.locator('#review-sort')).toHaveValue('newest');
+
+	// A sort picked inside a big word survives the search
+	await page.getByRole('button', { name: /^The worst/ }).click();
+	await page.locator('#review-sort').selectOption('title');
 	await page.locator('#review-search').fill('zzzz');
+	await expect(page.locator('#review-sort')).toHaveValue('title');
 	await page.getByRole('button', { name: 'Show every review' }).click();
 	expect(await order()).toEqual(opened);
 	await expect(page.getByRole('button', { name: 'All', exact: true })).toBeInViewport();

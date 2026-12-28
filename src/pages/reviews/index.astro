@@ -90,7 +90,7 @@ const firstYear = Math.min(...reviews.map((r) => r.data.date.getUTCFullYear()));
 						</span>
 						<span class="mt-2 block text-sm text-muted">
 							{pick.data.title} ({pick.data.year}){' '}
-							<span class="ml-1 text-base text-pink">
+							<span class="text-base text-pink">
 								<span aria-hidden="true">{stars(pick.data.rating!)}</span>
 								<span class="sr-only">Rated {pick.data.rating} out of 5</span>
 							</span>

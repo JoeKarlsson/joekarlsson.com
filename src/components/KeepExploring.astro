@@ -212,15 +212,15 @@ const firstRandom = randomPool[0];
 										class="block aspect-[2/3] w-full rounded-md object-cover"
 									/>
 								</span>
-								<span class="mt-3 block leading-snug font-semibold text-balance group-hover:text-pink">
-									{title}
-								</span>
-								<span class="mt-1 block text-xl leading-tight text-pink">
+								<span class="mt-3 block text-xl leading-tight text-pink">
 									<span aria-hidden="true">{stars(rating!)}</span>
 									<span class="sr-only">I gave it {rating} out of 5</span>
 								</span>
 								<span class="block text-sm text-muted">
 									Letterboxd {letterboxdAverage!.toFixed(1)}
+								</span>
+								<span class="mt-1 block leading-snug font-semibold text-balance group-hover:text-pink">
+									{title}
 								</span>
 							</a>
 						</li>
