@@ -458,3 +458,22 @@ test('a code block Copy names its code, starting with the word on show', async (
 	await expect(copy).toHaveAccessibleName('Copy bash code');
 	await expect(copy).toHaveText(/^Copy/);
 });
+
+// The block's own line height is the floor for every line in it, so when it kept the prose's
+// 33px, a two-line query took the room of three (2026-12-28)
+test('code lines sit as close as the code asks, not at the line height of the text', async ({
+	page,
+}) => {
+	await page.goto('/blog/mongodb-aggregation-pipeline-queries-vs-sql-queries/');
+	const { pitch, wanted } = await page
+		.locator('.prose pre code')
+		.first()
+		.evaluate((code) => {
+			const [first, second] = code.querySelectorAll('.line');
+			return {
+				pitch: second.getBoundingClientRect().top - first.getBoundingClientRect().top,
+				wanted: parseFloat(getComputedStyle(code).fontSize) * 1.7,
+			};
+		});
+	expect(Math.abs(pitch - wanted)).toBeLessThan(1.5);
+});

@@ -8,6 +8,7 @@ categories: ['Web Dev']
 lane: 'reference'
 writtenFor: 'SingleStore'
 heroImage: '/images/blog/database-sharding-vs-partitioning-whats-the-difference/thumb-604c8ecf.webp'
+mastheadImage: '/images/blog/database-sharding-vs-partitioning-whats-the-difference/archival-79425b23.webp'
 heroAlt: 'A clerk filing papers into a wall of labeled drawers'
 heroVideo: '/images/blog/database-sharding-vs-partitioning-whats-the-difference/archival-79425b23.mp4'
 contentNotice: false

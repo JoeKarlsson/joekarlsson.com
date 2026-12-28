@@ -30,6 +30,7 @@ faq:
   - question: 'Lidarr vs Navidrome: which one do I need?'
     answer: "They do different jobs, so you probably want both. Lidarr finds and files music; Navidrome streams the files you already have to your phone. Jellyfin, or Plex with Plexamp, can take Navidrome's place."
 heroImage: '/images/blog/lidarr-alternatives/thumb-f03e5a51.webp'
+mastheadImage: '/images/blog/lidarr-alternatives/archival-2743272c.webp'
 heroAlt: 'A record spinning on an old turntable, its tone arm resting on the groove'
 ---
 

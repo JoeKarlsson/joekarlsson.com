@@ -20,6 +20,7 @@ faq:
   - question: 'Which CVEs should I fix first in a homelab?'
     answer: 'Fix the ones on services that face the internet first, then the ones on a path from an untrusted device to root. A scanner will list thousands; most sit on packages nothing exposes.'
 heroImage: '/images/blog/homelab-security-audit/thumb-69d3f73f.webp'
+mastheadImage: '/images/blog/homelab-security-audit/archival-4c005c8e.webp'
 heroAlt: 'A factory worker in overalls lowers a gauge into each cylinder of an engine block, one after another'
 ---
 

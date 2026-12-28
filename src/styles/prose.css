@@ -267,6 +267,10 @@
 }
 .prose pre {
 	@apply bg-surface-2 border border-surface-4 rounded-lg pt-9 pb-4 px-4 my-6 overflow-x-auto relative;
+	/* On the block, not only its code: an inline code's lines are never shorter than the block's
+	   own line height, so the prose's 33px held 24px code lines apart (2026-12-28) */
+	font-size: 0.875rem;
+	line-height: 1.7;
 }
 /* Phones: a deep indent shouldn't push the code out of view */
 @media (width < 48rem) {
@@ -275,9 +279,9 @@
 	}
 }
 .prose pre code {
-	@apply bg-transparent p-0 text-paper text-sm;
-	font-size: 0.875rem;
-	line-height: 1.7;
+	@apply bg-transparent p-0 text-paper;
+	font-size: inherit;
+	line-height: inherit;
 }
 /* Shiki's github-dark paints its own blue-gray (#24292e) inline; code sits on the site's gray */
 pre.astro-code {
