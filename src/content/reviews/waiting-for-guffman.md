@@ -27,4 +27,4 @@ heroImage: '/images/reviews/waiting-for-guffman/backdrop.webp'
 heroAlt: 'Five performers in costume posing on stage with hands on their cheeks in front of a painted farm backdrop.'
 ---
 
-Not my favorite Christopher Guest film, but i had to rewatch it after watching [Theater Camp](/reviews/theater-camp-2023-1/).
+Not my favorite Christopher Guest film, but i had to rewatch it after watching [Theater Camp](/reviews/theater-camp-2023/).
