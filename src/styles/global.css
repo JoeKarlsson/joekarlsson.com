@@ -287,21 +287,22 @@
    is shifted left by one bar and clipped, so a piece that wraps to a new line starts
    it bare instead of after a stray bar. Screen readers skip the bar */
 .meta-parts {
-	margin-left: -1.4em;
-	clip-path: inset(-2em -2em -2em 1.4em);
+	--bar: 1.4em;
+	margin-left: calc(-1 * var(--bar));
+	clip-path: inset(-2em -2em -2em var(--bar));
 }
 .meta-parts > *::before {
 	content: '|' / '';
 	display: inline-block;
-	width: 1.4em;
+	width: var(--bar);
 	/* hung in the part's padding, so a part that wraps starts its next line after the
 	   clipped strip, not inside it (a long credit lost its "and" on phones) */
-	margin-left: -1.4em;
+	margin-left: calc(-1 * var(--bar));
 	text-align: center;
 	@apply text-surface-4;
 }
 .meta-parts > * {
-	padding-left: 1.4em;
+	padding-left: var(--bar);
 }
 /* Phones: a link in the line (a post's category) is a 44px-tall tap target; the negative
    margin keeps the line where it was */

@@ -77,6 +77,8 @@ export function newsletterForm(location) {
 				autoCorrect: 'off',
 				spellCheck: 'false',
 				placeholder: 'you@example.com',
+				// The spine's form is a popover, which gives this the focus as it opens
+				...(location === 'spine' && { autoFocus: true }),
 				className: [
 					'min-w-0',
 					'flex-1',

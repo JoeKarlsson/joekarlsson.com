@@ -19,9 +19,6 @@ const shareTitle = z.string().max(SHARE_TITLE_MAX).transform(curlyApostrophes).o
 export const SEO_TITLE_MAX = 45;
 const seoTitle = z.string().max(SEO_TITLE_MAX).transform(curlyApostrophes).optional();
 
-// One line of the page's own text, set alone between two sections (rehype-interlude.mjs)
-const interlude = z.object({ after: z.string(), line: z.string() }).optional();
-
 const postSchema = z.object({
 	title: prose,
 	shareTitle,
@@ -42,6 +39,8 @@ const postSchema = z.object({
 	tags: z.array(z.string()).optional().default([]),
 	heroImage: z.string().optional(),
 	heroAlt: z.string().optional(),
+	// Who or what the hero shows, when heroAlt is too long to read as a caption
+	heroCaption: prose.optional(),
 	// Looping MP4 shown in place of heroImage on the post page. heroImage is
 	// still required as its poster and for og:image and blog cards.
 	heroVideo: z.string().optional(),
@@ -63,7 +62,6 @@ const postSchema = z.object({
 	epigraphs: z
 		.array(z.object({ section: z.string(), quote: z.string(), cite: z.string() }))
 		.optional(),
-	interlude,
 	faq: z.array(z.object({ question: z.string(), answer: z.string() })).optional(),
 	howToSteps: z.array(z.object({ name: z.string(), text: z.string() })).optional(),
 	marginNotes,
@@ -121,7 +119,6 @@ const newsletter = defineCollection({
 		// Slug of the blog post this issue condenses. Recaps stay on /newsletter/ only, so the
 		// blog list, homepage and RSS don't show the same post twice.
 		recapOf: z.string().optional(),
-		interlude,
 		marginNotes,
 	}),
 });

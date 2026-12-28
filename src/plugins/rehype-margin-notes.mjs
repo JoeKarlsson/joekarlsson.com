@@ -154,7 +154,7 @@ function marginPicture(block) {
 	img.properties.sizes = `(width >= 80rem) ${width && height ? Math.min(15, (11 * width) / height).toFixed(1) : 15}rem, 7.5rem`;
 	return el('figure', { className: ['margin-figure'] }, [
 		img,
-		el('figcaption', {}, [text(joinLastWord(caption[1].trim()))]),
+		el('figcaption', {}, [text(joinLastWord(curlyApostrophes(caption[1].trim())))]),
 	]);
 }
 
@@ -377,7 +377,12 @@ function noteBody(note, number) {
 			return [
 				back,
 				text(words),
-				...(note.url ? [text(' '), el('a', { href: note.url }, [text(siteOf(note.url))])] : []),
+				...(note.url
+					? [
+							text(' '),
+							el('a', { href: note.url, className: ['mn-site'] }, [text(siteOf(note.url))]),
+						]
+					: []),
 			];
 	}
 }

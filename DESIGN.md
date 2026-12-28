@@ -33,7 +33,7 @@ PINK-SCRIBBLE.md doesn't cover screen sizes, so they're here. Breakpoints are Ta
   - `/blog` skips its header picture, and its rows are picture, date and topic, title.
   - `/work` and Where to next switch to compact rows; ticker bands are hidden (`e2e/mobile.spec.ts`).
 - **48rem and up:**
-  - The section name runs up a 132 px spine on the left, and the page shifts right to make room.
+  - The section name runs up a 132 px spine on the left, and the page shifts right to make room. On an article the rest of the spine lists its main sections with the current one pink, and Subscribe sits at the foot (`SpineRail.astro`).
   - The nav shows the hand signature and every link (`Header.astro`).
   - Game and demo embeds load only at 48rem wide and 32rem tall (`embed-large` in `global.css`), so a sideways phone gets a link out instead.
 - **Under 64rem:** the homepage Shorts row scrolls sideways.

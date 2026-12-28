@@ -3,7 +3,8 @@
  * heading in Fraunces italic and, when the post's front matter gives one, an epigraph quoted
  * from that section (art book round 2, pick 8B; .chapter in article.css).
  *
- * Long means 3,000 words or more with at least four sections. Every h2 counts except the
+ * Long means about ten minutes (LONG_POST_WORDS, at the site's 250 words a minute), the same as
+ * the halfway newsletter strip, with at least four sections. Every h2 counts except the
  * closing reference lists and an FAQ, which stay plain headings. Runs after the heading
  * permalinks, so it wraps the .heading-group they made.
  */
@@ -11,7 +12,7 @@ import { h2Of, textOf } from './hast-text.mjs';
 import { joinLastWord } from './rehype-no-widows.mjs';
 import { isPaper } from './rehype-paper-citations.mjs';
 
-const LONG_POST_WORDS = 3000;
+export const LONG_POST_WORDS = 2500;
 const MIN_CHAPTERS = 4;
 export const NOT_CHAPTERS =
 	/^(references|sources|footnotes|further reading|faqs?|frequently asked questions)$/i;

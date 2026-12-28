@@ -9,6 +9,7 @@ tags: ['teleprompter', 'whisper.cpp', 'Whisper', 'video production', 'local AI']
 heroImage: '/images/blog/followspot-local-whisper-teleprompter/hero.webp'
 heroVideo: '/images/blog/followspot-local-whisper-teleprompter/demo.mp4'
 heroAlt: 'FollowSpot reading a bread recipe script: words already read are dimmed, the current word is highlighted in yellow, and the page scrolls to keep it on the reading line while a small panel shows Whisper latency'
+heroCaption: 'FollowSpot keeping its place in a bread recipe as I read.'
 tldr: "I can't memorize lines, so I built FollowSpot, a browser teleprompter that follows my voice using a Whisper model running locally through whisper.cpp. It lets me pick the model and set up the screen exactly how I want, including a narrow column centered over the camera lens. I benchmarked five Whisper models on my M5 Max MacBook Pro with my own voice: every one kept up, tiny.en mangled tech jargon, base.en missed one more term than the bigger models, and small.en and up got 14 of 16 right."
 marginNotes:
   - type: 'see'

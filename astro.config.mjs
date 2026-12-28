@@ -10,7 +10,6 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
 import rehypeAmazonAffiliate from './src/plugins/rehype-amazon-affiliate.mjs';
 import rehypeChapters from './src/plugins/rehype-chapters.mjs';
-import rehypeInterlude from './src/plugins/rehype-interlude.mjs';
 import rehypeQuoteMarks from './src/plugins/rehype-quote-marks.mjs';
 import rehypeCollapsibleToc from './src/plugins/rehype-collapsible-toc.mjs';
 import rehypeEmptyCornerCell from './src/plugins/rehype-empty-corner-cell.mjs';
@@ -28,6 +27,7 @@ import rehypeLazyImages from './src/plugins/rehype-lazy-images.mjs';
 import rehypePostPreviews, { previewFingerprint } from './src/plugins/rehype-post-previews.mjs';
 import rehypeSpoilers from './src/plugins/rehype-spoilers.mjs';
 import rehypeStrayThoughts from './src/plugins/rehype-stray-thoughts.mjs';
+import rehypeWideBlocks from './src/plugins/rehype-wide-blocks.mjs';
 import rehypeYouTubeEmbed from './src/plugins/rehype-youtube-embed.mjs';
 import externalLinks from './src/integrations/external-links.mjs';
 import markdownPages from './src/integrations/markdown-pages.mjs';
@@ -235,13 +235,14 @@ export default defineConfig({
 					},
 				],
 				rehypeQuoteMarks,
-				// After the permalinks: these find each h2 inside its .heading-group
-				rehypeInterlude,
-				// After the interlude, which it keeps clear of; before chapters, which hide each h2
+				// After the permalinks: these find each h2 inside its .heading-group. The newsletter
+				// strip goes before chapters, which hide each h2
 				rehypeNewsletterMiddle,
 				rehypeChapters,
 				rehypePaperCitations,
 				rehypeMarginNotes,
+				// Last: it wraps the code blocks the margin notes left alone
+				rehypeWideBlocks,
 			],
 		}),
 	},

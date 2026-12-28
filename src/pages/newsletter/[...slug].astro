@@ -1,6 +1,7 @@
 ---
 import { MORE_LINK } from '../../utils/ui';
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Byline from '../../components/Byline.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleFrame from '../../components/ArticleFrame.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
@@ -113,7 +114,7 @@ const relatedSlugs = rankRelatedPosts(
 		}}
 	>
 		<MetaParts slot="kicker">
-			<FormattedDate date={date} /> <span>{readingTime} min read</span>
+			<Byline /> <FormattedDate date={date} /> <span>{readingTime} min read</span>
 		</MetaParts>
 		{substackUrl && (
 			<p slot="top" class="mb-6 text-sm text-muted" role="note">
@@ -129,9 +130,10 @@ const relatedSlugs = rankRelatedPosts(
 					heading="Keep reading"
 					from={`/newsletter/${issue.data.slug}/`}
 					posts={relatedSlugs}
+					stacked
 				/>
 			)}
-			<nav class="mt-12 flex justify-between gap-4" aria-label="Newsletter issues">
+			<nav class="issue-links mt-12 flex justify-between gap-4" aria-label="Newsletter issues">
 				{prev ? (
 					<a href={`/newsletter/${prev.data.slug}/`} class={MORE_LINK}>
 						Previous issue: {prev.data.title}

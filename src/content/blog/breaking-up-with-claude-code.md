@@ -43,9 +43,6 @@ marginNotes:
     at: 'describes whoever is at the door at 2 AM'
     text: 'How the doorbell description works, and why a bad answer there costs me nothing.'
     post: 'best-home-assistant-automations'
-interlude:
-  after: 'What I use for what'
-  line: 'Claude is the ex I still call when something is hard.'
 heroVideo: '/images/blog/breaking-up-with-claude-code/archival-d971b9c3.mp4'
 mastheadImage: '/images/blog/breaking-up-with-claude-code/archival-d971b9c3.webp'
 newsletterAsk: 'If I write up the next round of tests, it goes out in my newsletter, Works on My Machine. Leave your email if you want it.'

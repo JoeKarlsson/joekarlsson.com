@@ -24,6 +24,22 @@ faq:
     answer: 'The ISP box in bridge mode, then your own gateway, then a managed switch that carries separate VLANs for trusted devices, gadgets, guests, cameras and management. The servers and NAS hang off the switch.'
 heroImage: '/images/blog/homelab-network-setup/thumb-b2f83042.webp'
 heroAlt: 'A telephone operator in a headset working a switchboard through a tangle of crossed patch cords'
+marginNotes:
+  - type: 'aside'
+    at: 'instead of remembering an address'
+    text: "Why home.arpa? It's the one name set aside for home networks, so it can't clash with a real site."
+    url: 'https://www.rfc-editor.org/rfc/rfc8375'
+  - type: 'see'
+    at: 'an empty quarantine network'
+    text: 'A device that touches my decoy lands there on its own, and my phone tells me.'
+    post: 'how-to-get-started-with-homelab-security'
+  - type: 'see'
+    at: 'My pixel-art frame is one of them'
+    text: 'A 32x32 LED panel by my desk that turns into an ON AIR sign and a doorbell alert.'
+    post: 'pixelpane-pixel-art-home-assistant'
+  - type: 'aside'
+    at: 'before anything needed it'
+    text: 'The busiest minute either server has had was about 1.2Gbps, around 12% of one 10G link.'
 ---
 
 My homelab network started the way most people's do: a modem and a router rented from Comcast. Today it's six separate networks, Wi-Fi in every room and 10G between two servers, and it keeps growing.
@@ -101,12 +117,12 @@ Instead, put the ISP's box in **bridge mode**. In bridge mode it acts as just a 
 
 A starter network, with prices as of December 2026:
 
-| What                                                                          | Why                                                                | Price    |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- |
-| [UniFi Cloud Gateway Ultra](https://store.ui.com/us/en/products/ucg-ultra)    | Router and firewall                                                | $129     |
-| [UniFi Switch Lite 8 PoE](https://store.ui.com/us/en/products/usw-lite-8-poe) | Managed switch that also powers the access point                   | $109     |
-| [UniFi U7 Lite](https://store.ui.com/us/en/products/u7-lite)                  | Wi-Fi access point                                                 | $109     |
-| AdGuard Home or Pi-hole                                                       | DNS and ad blocking, on a Raspberry Pi or a server you already run | Free     |
+| What                                                                          | Why                                                                |    Price |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------: |
+| [UniFi Cloud Gateway Ultra](https://store.ui.com/us/en/products/ucg-ultra)    | Router and firewall                                                |     $129 |
+| [UniFi Switch Lite 8 PoE](https://store.ui.com/us/en/products/usw-lite-8-poe) | Managed switch that also powers the access point                   |     $109 |
+| [UniFi U7 Lite](https://store.ui.com/us/en/products/u7-lite)                  | Wi-Fi access point                                                 |     $109 |
+| AdGuard Home or Pi-hole                                                       | DNS and ad blocking, on a Raspberry Pi or a server you already run |     Free |
 | **Total**                                                                     |                                                                    | **$347** |
 
 If your ISP router's Wi-Fi is fine for now, skip the access point and get the $29 Flex Mini instead of the PoE switch: $158 total.

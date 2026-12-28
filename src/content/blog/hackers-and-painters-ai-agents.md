@@ -7,9 +7,6 @@ description: 'I paint and I write code, and AI coding agents made programming fe
 categories: ['AI', 'Career']
 tldr: "I paint and I write code, and since AI coding agents came along, programming feels more like painting to me, not less. I can explore ideas faster and more iteratively, and the idea that programming is sketching (you figure a program out while you write it) fits the way I work now. What I miss is beauty in code nobody reads, though I don't think AI will kill it any more than photography killed painting."
 heroImage: '/images/blog/hackers-and-painters-ai-agents/thumb-979020b8.webp'
-interlude:
-  after: 'Static types came back'
-  line: "That's the part I miss."
 faq:
   - question: 'Is programming like painting?'
     answer: 'For me it is, more than ever. Programming is sketching: you figure a program out while you write it, and painters change their minds on the canvas the same way. AI coding agents make a bad sketch cheap, so I can explore ideas quickly, throw them away and start over.'

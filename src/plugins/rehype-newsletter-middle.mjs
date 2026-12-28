@@ -7,17 +7,15 @@
  * ask at the end made 2 signups. Plausible tells the two apart by location (post-middle,
  * post-end); NewsletterSignup.astro's script records the signup for every form.newsletter-signup.
  *
- * Long means about ten minutes to read (2,500 words at the site's 250 a minute). The strip goes
+ * Long means about ten minutes to read (LONG_POST_WORDS, shared with the chapter openers). The strip goes
  * before the section heading nearest the middle of the text, never before the closing
- * reference lists or FAQ, and never right after an interlude. Runs after rehype-interlude and
- * before rehype-chapters, which wraps each h2 in a chapter opener.
+ * reference lists or FAQ. Runs before rehype-chapters, which wraps each h2 in a chapter opener.
  */
 import { NEWSLETTER } from '../consts.ts';
 import { newsletterForm } from '../utils/newsletter-form.mjs';
 import { h2Of, textOf } from './hast-text.mjs';
-import { NOT_CHAPTERS } from './rehype-chapters.mjs';
+import { LONG_POST_WORDS, NOT_CHAPTERS } from './rehype-chapters.mjs';
 
-export const LONG_POST_WORDS = 2500;
 const LOCATION = 'post-middle';
 
 const el = (tagName, properties, children = []) => ({
@@ -56,9 +54,7 @@ export default function rehypeNewsletterMiddle() {
 		tree.children.forEach((node, index) => {
 			const h2 = h2Of(node);
 			if (h2 && !NOT_CHAPTERS.test(textOf(h2).trim())) {
-				const previous = tree.children.slice(0, index).findLast((n) => n.type === 'element');
-				const afterInterlude = previous?.properties?.className?.includes('interlude');
-				if (!afterInterlude && before > 0) candidates.push({ index, share: before / total });
+				if (before > 0) candidates.push({ index, share: before / total });
 			}
 			before += wordsIn(node);
 		});

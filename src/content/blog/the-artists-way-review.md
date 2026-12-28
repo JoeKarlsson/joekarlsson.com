@@ -21,9 +21,6 @@ faq:
     answer: "The book is a 12-week program with one chapter a week. On top of reading, you write three pages of morning pages every day and take one artist date a week. Some people take a lot longer than 12 weeks, and that's fine."
 heroImage: '/images/blog/the-artists-way-review/thumb-2f108a36.webp'
 heroAlt: 'An artist painting a canvas'
-interlude:
-  after: 'The God language'
-  line: "I'm content with my beautiful little life here in Minnesota."
 heroVideo: '/images/blog/the-artists-way-review/archival-3c33e556.mp4'
 mastheadImage: '/images/blog/the-artists-way-review/archival-3c33e556.webp'
 ---

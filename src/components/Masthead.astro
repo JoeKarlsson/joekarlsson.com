@@ -8,8 +8,6 @@ import { mastheadFontSize, mastheadLineInset, mastheadLines } from '../utils/mas
 
 interface Props {
 	title: string;
-	/** The section the caption names first: Blog, Reviews, Talks, Newsletter */
-	label: string;
 	caption?: string;
 	heroImage?: string;
 	heroVideo?: string;
@@ -21,7 +19,7 @@ interface Props {
 	paper?: boolean;
 }
 
-const { title, label, caption, heroImage, heroVideo, heroAlt, width, height, halftone, paper } =
+const { title, caption, heroImage, heroVideo, heroAlt, width, height, halftone, paper } =
 	Astro.props;
 const lines = mastheadLines(title);
 // A portrait photo (some newsletter card photos) is cropped to 16:9 like every other masthead,
@@ -117,9 +115,5 @@ const HERO_SIZES = '(min-width: 1280px) 928px, (min-width: 768px) 640px, 266px';
 			)}
 		</div>
 	)}
-	{caption && (
-		<p class="masthead-caption">
-			<b>{label}</b> {joinLastWord(caption)}
-		</p>
-	)}
+	{caption && <p class="masthead-caption">{joinLastWord(caption)}</p>}
 </header>

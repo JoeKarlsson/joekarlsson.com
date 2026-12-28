@@ -491,9 +491,14 @@ test.describe('Phone layout', () => {
 			scrollTo(0, body.getBoundingClientRect().top + scrollY + body.clientHeight / 3);
 		});
 		await expect(nav).toHaveAttribute('data-context-on');
-		await expect(nav.locator('[data-context-title]')).toHaveText(
-			'My Homelab Two Years Later, Every Upgrade and What It Cost',
-		);
+		// The section you're in, not the post's title; a tap opens the section list
+		const section = (await nav.locator('[data-context-title]').textContent())!;
+		const list = page.locator('#section-jump');
+		await expect(list.locator('[aria-current="location"]')).toHaveText(section);
+		await nav.locator('.reading-context').click();
+		await expect(list).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(list).toBeHidden();
 		await expect(nav.locator('[data-context-meta]')).toHaveText(/^Homelab, \d+ min left$/);
 		const progress = await nav
 			.locator('[data-read-progress]')

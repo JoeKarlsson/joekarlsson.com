@@ -477,3 +477,62 @@ test('code lines sit as close as the code asks, not at the line height of the te
 		});
 	expect(Math.abs(pitch - wanted)).toBeLessThan(1.5);
 });
+
+test('on a laptop the spine lists the sections, lights the one you are in and takes a signup', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/blog/homelab-network-setup/');
+	const links = page.locator('.spine-rail-list a');
+	await expect(links.first()).toBeInViewport();
+	// The right margin doesn't repeat it
+	await expect(page.locator('#toc-nav')).toBeHidden();
+	const split = links.filter({ hasText: 'Setting up the split' });
+	await split.click();
+	await expect(split).toHaveAttribute('aria-current', 'location');
+	// The last section is too short to scroll up to the line, and still lights when picked
+	await links.last().click();
+	await expect(links.last()).toHaveAttribute('aria-current', 'location');
+
+	await page.getByRole('button', { name: 'Subscribe' }).first().click();
+	await expect(page.locator('#newsletter-email-spine')).toBeFocused();
+	await page.keyboard.press('Escape');
+	await expect(page.locator('#spine-subscribe')).toBeHidden();
+	// Tabbing on closes it, so it never covers what has the focus
+	await page.keyboard.press('Enter');
+	await expect(page.locator('#newsletter-email-spine')).toBeFocused();
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Tab');
+	await expect(page.locator('#spine-subscribe')).toBeHidden();
+	// Signups come first: the footer keeps its own form (DECISIONS.md 2026-12-28)
+	await expect(page.locator('#site-footer form.newsletter-signup')).toHaveCount(1);
+});
+
+test("a post's own hero caption replaces its picture description", async ({ page }) => {
+	await page.goto('/blog/followspot-local-whisper-teleprompter/');
+	await expect(page.locator('.masthead-caption')).toHaveText(/keeping its place in a bread/);
+});
+
+// Notes float in the margin, and a float whose box is zero wide doesn't push a code block aside
+// (--margin-gap, article.css): 22 blocks once ran under their notes
+test('code runs across an empty margin and keeps clear of a note beside it', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	const blocks = async (path: string) => {
+		await page.goto(path);
+		return page.evaluate(() => {
+			const notes = [...document.querySelectorAll('.margin-note, .margin-figure, .margin-toc')]
+				.map((note) => note.getBoundingClientRect())
+				.filter((box) => box.height);
+			return [...document.querySelectorAll('.wide-block > *')].map((block) => {
+				const box = block.getBoundingClientRect();
+				const beside = notes.some((n) => n.top < box.bottom - 1 && n.bottom > box.top + 1);
+				return { beside, width: Math.round(box.width) };
+			});
+		});
+	};
+	const open = await blocks('/blog/mongodb-aggregation-pipeline-queries-vs-sql-queries/');
+	expect(open.some((b) => !b.beside && b.width === 928)).toBe(true);
+	const noted = await blocks('/blog/building-cloud-asset-inventory-with-gcp/');
+	expect(noted.some((b) => b.beside)).toBe(true);
+	for (const block of noted.filter((b) => b.beside)) expect(block.width).toBeLessThanOrEqual(640);
+});

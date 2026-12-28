@@ -1,0 +1,92 @@
+---
+// Under the section name on the spine, from tablets up: every main section of the article with
+// the one you're in lit, and Subscribe at the foot, which opens the form where you are. From
+// 1600px "On this page" has the left gutter to itself (TableOfContents.astro), so the rail
+// keeps only Subscribe. Phones get the list from the nav bar (SectionJump.astro).
+import NewsletterSignup from './NewsletterSignup.astro';
+interface Props {
+	/** Main sections where there are any: the rail is narrow for subsections */
+	headings: { slug: string; text: string }[];
+}
+const { headings } = Astro.props;
+---
+
+<div class="spine-rail" data-spine-rail>
+	{headings.length >= 2 && (
+		<nav class="spine-rail-list" aria-label="Sections">
+			<p>On this page</p>
+			<ol>
+				{headings.map((h) => (
+					<li>
+						{/* The heading's no-break space would split its last word in the narrow rail */}
+						<a href={`#${h.slug}`}>{h.text.replaceAll('\u00A0', ' ')}</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+	)}
+	<button type="button" class="spine-rail-subscribe" popovertarget="spine-subscribe">
+		Subscribe
+	</button>
+</div>
+<section id="spine-subscribe" popover aria-labelledby="spine-subscribe-heading">
+	<h2 id="spine-subscribe-heading">Get the next post by&nbsp;email</h2>
+	<NewsletterSignup location="spine" />
+	<p>
+		Works on My Machine, every week or two. It’s free, and you’ll get an email to
+		confirm&nbsp;first.
+	</p>
+</section>
+
+<script>
+	import { watchCurrentSection } from '../scripts/current-section';
+
+	const rail = document.querySelector<HTMLElement>('[data-spine-rail]')!;
+	// The section name's length sets how much of the rail is free, which CSS can't measure
+	const label = document.querySelector('.spine-label')!;
+	new ResizeObserver(() => {
+		rail.style.top = `${label.getBoundingClientRect().bottom}px`;
+	}).observe(label);
+
+	// Tabbing out of the open form closes it, so it never covers what has the focus
+	const form = document.getElementById('spine-subscribe')!;
+	form.addEventListener('focusout', (event) => {
+		const to = event.relatedTarget as Element | null;
+		if (!to || form.contains(to) || to.matches('.spine-rail-subscribe')) return;
+		form.hidePopover();
+	});
+
+	const list = rail.querySelector<HTMLElement>('.spine-rail-list');
+	if (list) {
+		const links = [...list.querySelectorAll('a')];
+		const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+		watchCurrentSection(
+			[
+				...links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))),
+				// Past the end of the article no section is current
+				document.getElementById('post-newsletter-heading'),
+			],
+			(index) => {
+				links.forEach((link, i) => {
+					if (i === index) link.setAttribute('aria-current', 'location');
+					else link.removeAttribute('aria-current');
+				});
+				// A long list scrolls inside itself to keep the current section in view
+				const link = links[index];
+				if (link)
+					list.scrollTo({
+						top: link.offsetTop - list.clientHeight / 3,
+						behavior: reduceMotion.matches ? 'instant' : 'smooth',
+					});
+			},
+		);
+		list.addEventListener('focusin', (event) =>
+			(event.target as Element).scrollIntoView({ block: 'nearest' }),
+		);
+		list.addEventListener('click', (event) => {
+			const link = (event.target as Element).closest('a');
+			if (!link) return;
+			window.plausible?.('TOC Click', { props: { section: link.textContent!.trim() } });
+		});
+	}
+</script>

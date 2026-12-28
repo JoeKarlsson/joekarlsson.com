@@ -10,6 +10,8 @@ import BackLink from './BackLink.astro';
 import InlineToc from './InlineToc.astro';
 import Logo from './Logo.astro';
 import Masthead from './Masthead.astro';
+import SectionJump from './SectionJump.astro';
+import SpineRail from './SpineRail.astro';
 import NewsletterAsk from './NewsletterAsk.astro';
 import ShareLinks from './ShareLinks.astro';
 import TableOfContents from './TableOfContents.astro';
@@ -57,6 +59,8 @@ const {
 	ask,
 	articleData = {},
 } = Astro.props;
+// The spine lists main sections; a page with fewer than two lists every heading
+const mainSections = toc.filter((h) => h.depth !== 3);
 ---
 
 {/* How far through the article, on every article type. Phones show it in the nav bar instead (reading-context.ts) */}
@@ -66,6 +70,9 @@ const {
 	aria-hidden="true"
 ></div>
 
+{toc.length >= 2 && <SectionJump headings={toc} />}
+<SpineRail headings={mainSections.length >= 2 ? mainSections : toc} />
+
 <div class={PAGE_CONTAINER}>
 	<div>
 		{/* @container: wide pictures, code and embeds size themselves to this column */}
@@ -74,7 +81,6 @@ const {
 				<BackLink href={section.path} label={section.name} />
 				<Masthead
 					title={title}
-					label={section.name}
 					caption={caption}
 					heroImage={heroImage}
 					heroVideo={heroVideo}

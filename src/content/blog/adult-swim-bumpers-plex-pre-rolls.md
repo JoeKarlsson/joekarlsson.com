@@ -8,6 +8,7 @@ tags: ['Plex', 'pre-roll', 'NeXroll', 'ffmpeg', 'Python']
 heroImage: '/images/blog/adult-swim-bumpers-plex-pre-rolls/hero.webp'
 heroVideo: '/images/blog/adult-swim-bumpers-plex-pre-rolls/hero.mp4'
 heroAlt: 'A jellyfish drifting in dark blue water while white text cards read "no ads." then "no algorithm." then "no idea what you should watch." and finally "[joeflix]"'
+heroCaption: 'One of the bumpers I made: a jellyfish, and no idea what you should watch.'
 tldr: 'I built a small CLI that turns a few lines of YAML into Adult Swim-style bumpers, loaded 121 of them into NeXroll, and now every movie on my Plex server Joeflix opens with one.'
 marginNotes:
   - type: 'see'

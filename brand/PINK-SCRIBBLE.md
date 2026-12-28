@@ -43,9 +43,9 @@ Section layout after the `STYLE.md` files in [Lemo-Opuscar](https://github.com/l
 
 ## 4. Type
 
-- **Anton**, caps, for names, headers and labels; **Hanken Grotesk** for phrases and body; **Fraunces** (italic) for reading voice, pull quotes and interludes; **JetBrains Mono** for code (`global.css`, `@theme inline`; diagrams SKILL, rule 2: the kit switches from Anton to Hanken at 24 characters).
+- **Anton**, caps, for names, headers and labels; **Hanken Grotesk** for phrases and body; **Fraunces** (italic) for reading voice and pull quotes; **JetBrains Mono** for code (`global.css`, `@theme inline`; diagrams SKILL, rule 2: the kit switches from Anton to Hanken at 24 characters).
 - **Section headers** are pink Anton with a crayon line drawn the full width under them, on every page (DECISIONS 2026-11-16). On the homepage each header has its own drawing beside it (a cable, a duck, a toilet, a sleeping cat) and its own version of the line (`SectionRule`'s `line`), never the same mark twice (DECISIONS 2026-12-28).
-- **Big type moments**: once per long post, one of Joe's own lines alone between two sections in big white Fraunces italic; a quote gets one huge pink Fraunces quote mark in the left margin (DECISIONS 2026-11-19, 4A and 9A).
+- **Big type moments**: a quote gets one huge pink Fraunces quote mark in the left margin (DECISIONS 2026-11-19, 9A). No giant lone lines between sections (DECISIONS 2026-12-28).
 - **Words never boil.** Text, logos and icons hold still while the marks around them wobble (diagrams SKILL, rule 13; `motion.css`). In animations, words hold still once they land (visuals.md).
 - **Phone text** is 13 px or more at 360 px wide (`draw.mjs` enforces it; visuals.md). See the open question below about 14 px.
 - **No captions that explain a slogan.** Lines stand alone (DECISIONS 2026-11-15, "No explainer subtext"). No big numbers with a caption under them: "It feels very AI slop" (DECISIONS 2026-11-15).

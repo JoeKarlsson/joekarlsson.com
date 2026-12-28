@@ -4,17 +4,23 @@ interface Props {
 	headings: { slug: string; text: string; depth?: number }[];
 }
 const { headings } = Astro.props;
+// At the head of the right margin (1280 to 1599px) a long list ran past the screen, so there it
+// keeps to the main sections
+const LONG_LIST = 12;
 ---
 
 {/* Wide screens only (article.css): from 1600px it sticks in the left gutter beside its
 .margin-column the whole way down; from 1280px it heads the right margin and scrolls away so
 the notes below show. About keeps it in its sidebar. Narrower screens get the folded list. */}
-<div class="margin-toc hidden xl:block">
+<div class:list={['margin-toc hidden xl:block', headings.length > LONG_LIST && 'margin-toc-long']}>
 	<nav class="text-sm" id="toc-nav" aria-label="Table of contents">
 		<p class="mb-3 font-display text-xl tracking-[0.04em] text-paper uppercase">On this page</p>
 		<ul class="border-l border-surface-3">
 			{headings.map((h) => (
-				<li class="-ml-px border-l-2 border-transparent pl-3 transition-colors duration-150">
+				<li
+					data-depth={h.depth}
+					class="-ml-px border-l-2 border-transparent pl-3 transition-colors duration-150"
+				>
 					<a
 						href={`#${h.slug}`}
 						data-toc-slug={h.slug}
@@ -34,6 +40,8 @@ the notes below show. About keeps it in its sidebar. Narrower screens get the fo
 </div>
 
 <script>
+	import { watchCurrentSection } from '../scripts/current-section';
+
 	(() => {
 		const links = document.querySelectorAll('.toc-link') as NodeListOf<HTMLAnchorElement>;
 		if (!links.length) return;
@@ -99,46 +107,7 @@ the notes below show. About keeps it in its sidebar. Narrower screens get the fo
 			currentActive = index;
 		}
 
-		// Past where a jump lands: 96px (html scroll-padding-top), 192px for a chapter opener
-		const offset = 200;
-
-		// The last heading at or above the offset line. Measured once, for the first paint
-		function getActiveIndex(): number {
-			let active = 0;
-			for (let i = 0; i < headingEls.length; i++) {
-				const el = headingEls[i];
-				if (el && el.getBoundingClientRect().top <= offset) active = i;
-			}
-			return active;
-		}
-
-		// After that an IntersectionObserver says when a heading crosses the line, so scrolling
-		// measures nothing (Modern Web Guidance, scrollspy). Its root runs from far above the page
-		// down to the line, so a heading is in it once it's at or above the line. Chrome's native
-		// scroll-target-group isn't used: it moves the highlight to the next section about 150px
-		// sooner than this line does
-		const above = new Set<number>();
-		let observer: IntersectionObserver | undefined;
-		function observeHeadings() {
-			observer?.disconnect();
-			above.clear();
-			observer = new IntersectionObserver(
-				(entries) => {
-					for (const entry of entries) {
-						const index = headingEls.indexOf(entry.target as HTMLElement);
-						if (entry.isIntersecting) above.add(index);
-						else above.delete(index);
-					}
-					setActive(above.size ? Math.max(...above) : 0);
-				},
-				{ rootMargin: `1000000px 0px ${offset - innerHeight}px 0px` },
-			);
-			for (const el of headingEls) if (el) observer.observe(el);
-		}
-		observeHeadings();
-		// The line sits a fixed distance from the top, so a new window height moves the root's bottom
-		addEventListener('resize', observeHeadings);
-
-		setActive(getActiveIndex());
+		// Above the first heading the list still lights its first entry
+		watchCurrentSection(headingEls, (index) => setActive(Math.max(0, index)));
 	})();
 </script>

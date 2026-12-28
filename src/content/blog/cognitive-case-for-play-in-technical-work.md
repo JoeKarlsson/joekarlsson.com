@@ -13,9 +13,6 @@ marginNotes:
     text: 'The researchers found that what really mattered was less about who is on the team, and more about how the team worked together.'
     by: 'Google re:Work, on Project Aristotle'
     url: 'https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness'
-interlude:
-  after: 'The planning trap'
-  line: 'Only one had room to play.'
 heroVideo: '/images/blog/cognitive-case-for-play-in-technical-work/archival-0f532831.mp4'
 mastheadImage: '/images/blog/cognitive-case-for-play-in-technical-work/archival-0f532831.webp'
 ---

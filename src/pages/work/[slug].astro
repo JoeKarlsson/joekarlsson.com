@@ -3,6 +3,7 @@ import { inlineMarkdown } from '../../utils/inline-markdown';
 import { annotate, checkAllPlaced, parseProjectNotes } from '../../utils/project-margin-notes';
 import { ARTICLE_HEADING, META, MORE_LINK, PRIMARY_BUTTON, SECTION_HEADING } from '../../utils/ui';
 import { Code } from 'astro:components';
+import Byline from '../../components/Byline.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleFrame from '../../components/ArticleFrame.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -90,12 +91,6 @@ if (page.introFigure && !introFigure)
 	throw new Error(`${project.title}'s statement figure ${page.introFigure.src} isn't in public/`);
 if (madeDiagram && !diagram)
 	throw new Error(`${project.title}'s diagram ${madeDiagram.src} isn't in public/`);
-// The interlude repeats a line of the statement, so it must still say it, word for word
-if (page.interlude && !(page.made && page.intro.some((p) => p.includes(page.interlude!))))
-	throw new Error(
-		`${project.title}'s interlude isn't in its statement, or it has no How it's made`,
-	);
-
 // Margin notes beside the statement, supporting text and How it's made, numbered in page order
 const marginNotes = parseProjectNotes(page.slug, page.marginNotes);
 const placed = { count: 0, used: new Set<(typeof marginNotes)[number]>() };
@@ -167,7 +162,14 @@ const sections = [
 				'If you liked this project, you might like what I write: homelab builds, AI tools and open source, by email when I have something to\u00A0say.',
 		}}
 	>
-		<MetaParts slot="kicker" parts={byline} />
+		<MetaParts slot="kicker">
+			<Byline />{' '}
+			{byline.filter(Boolean).map((part) => (
+				<>
+					<span>{part}</span>{' '}
+				</>
+			))}
+		</MetaParts>
 		<div slot="top" class="mb-12 flex flex-wrap items-center gap-x-6 gap-y-3">
 			{page.download && (
 				<a
@@ -441,14 +443,6 @@ const sections = [
 					))}
 				</div>
 			</section>
-		)}
-
-		{page.interlude && (
-			<div class="prose">
-				<p class="interlude" aria-hidden="true">
-					{page.interlude}
-				</p>
-			</div>
 		)}
 
 		{page.made && (

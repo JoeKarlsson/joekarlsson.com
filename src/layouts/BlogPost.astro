@@ -4,6 +4,7 @@ import pastelTldrFont from '../assets/fonts/joe-pastel-tldr.woff2?inline';
 import { getCollection, getEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import BaseLayout from './BaseLayout.astro';
+import Byline from '../components/Byline.astro';
 import { categorySlug } from '../utils/categories';
 import { isOwnPost } from '../utils/posts';
 import { AMAZON_DISCLOSURE } from '../utils/affiliate';
@@ -188,11 +189,13 @@ const relatedSlugs =
 		popularPosts.visitorsByPath,
 	);
 
-// The description is the masthead's caption, unless the text opens with it (a review's
+// Under a TL;DR, which already sums the post up, the caption says what the picture shows.
+// Elsewhere the description is the caption, unless the text opens with it (a review's
 // description is its first lines), which would say the same thing twice in a row. The
 // schema curled the description's quotes, so the body is curled the same way to compare
 const captionText =
 	heroCaption ??
+	(tldr && heroAlt && curlyApostrophes(heroAlt).replace(/[^.!?”]$/, '$&.')) ??
 	(description &&
 	!curlyApostrophes((body ?? '').replace(/\s+/g, ' ')).includes(description.slice(0, 60))
 		? description
@@ -261,16 +264,27 @@ const captionText =
 			{/* Room between wrapped rows: Written for's 44px tap box would reach the row above, and on
 			phones the category's 44px box does too, so both get a 24px gap there */}
 			<MetaParts class="gap-y-3 max-md:gap-y-6">
+				<Byline />{' '}
 				<span>
-					<FormattedDate date={date} />
-					{updatedDate && (
+					{/* Phones show one date, the newest, so the row stays short */}
+					{updatedDate ? (
 						<>
-							{' '}
-							(Updated <FormattedDate date={updatedDate} />)
+							<span class="max-md:hidden">
+								<FormattedDate date={date} /> (
+							</span>
+							Updated <FormattedDate date={updatedDate} />
+							<span class="max-md:hidden">)</span>
 						</>
+					) : (
+						<FormattedDate date={date} />
 					)}
 				</span>{' '}
-				{readingTime && <span>{readingTime} min read</span>}{' '}
+				{/* Phones drop "read", so the name, date, minutes and category fit one line */}
+				{readingTime && (
+					<span>
+						{readingTime} min<span class="max-md:sr-only"> read</span>
+					</span>
+				)}{' '}
 				{categories &&
 					categories.map((cat) => (
 						<>
@@ -500,6 +514,7 @@ const captionText =
 					from={slug}
 					posts={relatedSlugs}
 					eventName="Related+Post+Click"
+					stacked
 				/>
 			)}
 		</Fragment>

@@ -1,5 +1,6 @@
 // Phones, on a post: once the post's title scrolls up under the nav bar, the bar
-// shows the post's category, the minutes left and its title, with a pink line along
+// shows the post's category, the minutes left and the section you're in (its title before the
+// first one), and opens the section list (SectionJump.astro), with a pink line along
 // its bottom edge for how far through the post you are. Header.astro draws the
 // pieces; this fills them in from the <article>'s data attributes (BlogPost.astro).
 
@@ -37,7 +38,14 @@ export function initReadingContext(nav: HTMLElement): void {
 	if (!title || !body || !meta || !name || !line) {
 		throw new Error('reading context: a post needs an h1 and .prose, the nav its context slots');
 	}
-	name.textContent = article.dataset.postTitle!;
+	const postTitle = article.dataset.postTitle!;
+	name.textContent = postTitle;
+	document.addEventListener('current-section', (event) => {
+		name.textContent = (event as CustomEvent<string>).detail || postTitle;
+	});
+	// A post with no sections has no list to open, nor does a browser without popovers
+	nav.querySelector<HTMLButtonElement>('.reading-context')!.disabled =
+		!document.getElementById('section-jump') || !('popover' in HTMLElement.prototype);
 	const category = article.dataset.postCategory;
 	const minutes = Number(article.dataset.readingTime) || 0;
 

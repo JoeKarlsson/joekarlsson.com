@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import rehypeNewsletterMiddle, {
-	LONG_POST_WORDS,
-} from '../src/plugins/rehype-newsletter-middle.mjs';
+import { LONG_POST_WORDS } from '../src/plugins/rehype-chapters.mjs';
+import rehypeNewsletterMiddle from '../src/plugins/rehype-newsletter-middle.mjs';
 
 type Node = {
 	type: string;
@@ -49,37 +48,6 @@ describe('rehype-newsletter-middle', () => {
 		expect(run(review, { path: '/site/src/content/reviews/a.md' })).not.toContain('ASK');
 		// Only the reference list sits near the middle: no ask
 		expect(run([words(long * 2), h2('References'), words(long * 2)])).not.toContain('ASK');
-	});
-
-	it('never sits right after an interlude: it takes the next-nearest heading', () => {
-		const interlude: Node = {
-			type: 'element',
-			tagName: 'p',
-			properties: { className: ['interlude'] },
-			children: [{ type: 'text', value: 'a line' }],
-		};
-		const part = Math.ceil(LONG_POST_WORDS / 5);
-		const sections = ['One', 'Two', 'Three', 'Four', 'Five'].flatMap((title) => [
-			...(title === 'Three' ? [interlude] : []),
-			h2(title),
-			words(part),
-		]);
-		// Three opens the middle of the post, but the interlude sits before it
-		expect(run([words(part), ...sections])).toEqual([
-			'p',
-			'One',
-			'p',
-			'ASK',
-			'Two',
-			'p',
-			'p',
-			'Three',
-			'p',
-			'Four',
-			'p',
-			'Five',
-			'p',
-		]);
 	});
 
 	it('posts to listmonk with its own location, so Plausible tells it from the end ask', () => {

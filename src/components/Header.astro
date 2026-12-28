@@ -46,15 +46,29 @@ the menu is the first thing on screen; from md up the homepage hero comes first 
 			<Logo hand="signature" class="max-md:hidden" />
 			<Logo hand="jk" class="md:hidden" />
 		</a>
-		{/* Phones, on a post: the category, minutes left and title (reading-context.ts). It
-		repeats the page's own heading, so screen readers skip it */}
-		<div
-			aria-hidden="true"
-			class="reading-context hidden min-w-0 flex-1 flex-col gap-0.5 font-sans normal-case"
+		{/* Phones, on a post: the category, minutes left and the section you're in
+		(reading-context.ts). A tap opens the post's section list (SectionJump.astro) */}
+		<button
+			type="button"
+			popovertarget="section-jump"
+			class="reading-context hidden min-h-11 min-w-0 flex-1 cursor-pointer flex-col justify-center gap-0.5 text-left font-sans normal-case disabled:cursor-auto"
 		>
 			<span data-context-meta class="text-sm leading-tight text-surface-4"></span>
-			<span data-context-title class="truncate text-base leading-tight font-bold"></span>
-		</div>
+			<span class="flex max-w-full items-center gap-1.5 text-base leading-tight font-bold">
+				<span class="sr-only">On this page:</span>
+				<span data-context-title class="truncate"></span>
+				<svg
+					viewBox="0 0 12 8"
+					class="w-3 shrink-0 in-disabled:hidden"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.4"
+					aria-hidden="true"
+				>
+					<path d="M1.5 1.5 6 6l4.5-4.5"></path>
+				</svg>
+			</span>
+		</button>
 		<button
 			type="button"
 			data-nav-menu-toggle

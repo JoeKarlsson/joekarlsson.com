@@ -29,6 +29,9 @@ interface Props {
 	newest?: number;
 	door?: { href: string; label: string; blurb: string };
 	pickRandom?: boolean;
+	// At the end of an article: the first card's picture runs the full width, the rest are
+	// compact rows under it at every size, as on phones
+	stacked?: boolean;
 	// Plausible event name; posts keep their older "Related Post Click"
 	eventName?: string;
 }
@@ -41,6 +44,7 @@ const {
 	newest = 0,
 	door,
 	pickRandom = false,
+	stacked = false,
 	eventName = 'Keep+Exploring+Click',
 } = Astro.props;
 
@@ -93,7 +97,11 @@ const firstRandom = randomPool[0];
 ---
 
 {/* data-page-turn: the post it opens turns in like a page (BaseHead.astro) */}
-<nav class="mt-12 md:mt-32" aria-labelledby="keep-exploring" data-page-turn>
+<nav
+	class:list={['mt-12 md:mt-32', stacked && 'keep-stacked']}
+	aria-labelledby="keep-exploring"
+	data-page-turn
+>
 	<h2 id="keep-exploring" class={SECTION_HEADING}>
 		{heading}
 	</h2>
@@ -110,13 +118,19 @@ const firstRandom = randomPool[0];
 	{/* Phones: the lead card keeps its big picture; the rest are compact rows with a
 	thumbnail beside the title, like the homepage's Writing section */}
 	{cards.length > 0 && (
-		<ul class="grid gap-5 sm:grid-cols-[1fr_1.35fr] sm:gap-9">
+		<ul class:list={['grid gap-5', stacked ? 'sm:gap-7' : 'sm:grid-cols-[1fr_1.35fr] sm:gap-9']}>
 			{cards.map(({ data, href }, index) => {
-				const image = data.heroImage || DEFAULT_HERO_IMAGE;
 				const lead = index === 0;
+				// The full-width picture is the masthead's flat one: a taped card's black border
+				// grows with it
+				const flat = lead && stacked && 'mastheadImage' in data ? data.mastheadImage : undefined;
+				const image = flat || data.heroImage || DEFAULT_HERO_IMAGE;
 				return (
 					<li
-						class:list={['ring-host group', lead && 'sm:col-start-2 sm:row-span-2 sm:row-start-1']}
+						class:list={[
+							'ring-host group',
+							lead && !stacked && 'sm:col-start-2 sm:row-span-2 sm:row-start-1',
+						]}
 					>
 						<a
 							href={href}
@@ -124,6 +138,7 @@ const firstRandom = randomPool[0];
 								'grid gap-3.5 text-paper no-underline',
 								!lead &&
 									'keep-compact max-sm:grid-cols-[112px_1fr] max-sm:items-center max-sm:gap-4',
+								!lead && stacked && 'sm:grid-cols-[200px_1fr] sm:items-center sm:gap-6',
 								track(data.slug, index + 1),
 							]}
 						>
@@ -136,11 +151,20 @@ const firstRandom = randomPool[0];
 									width="560"
 									height="315"
 									sizes={
-										lead ? '(min-width: 640px) 350px, 100vw' : '(min-width: 640px) 260px, 112px'
+										lead
+											? stacked
+												? '(min-width: 1280px) 928px, (min-width: 768px) 640px, 100vw'
+												: '(min-width: 640px) 350px, 100vw'
+											: stacked
+												? '(min-width: 640px) 200px, 112px'
+												: '(min-width: 640px) 260px, 112px'
 									}
 									loading="lazy"
 									decoding="async"
-									class="block aspect-video w-full rounded-lg object-cover"
+									class:list={[
+										'block w-full rounded-lg object-cover',
+										lead && stacked ? 'aspect-video sm:aspect-[5/2]' : 'aspect-video',
+									]}
 								/>
 								<HoverBox featured={lead} index={index} />
 							</span>

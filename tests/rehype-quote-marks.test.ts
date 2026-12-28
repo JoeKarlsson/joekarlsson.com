@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import rehypeInterlude from '../src/plugins/rehype-interlude.mjs';
 import rehypeQuoteMarks from '../src/plugins/rehype-quote-marks.mjs';
 
 type Node = {
@@ -55,40 +54,5 @@ describe('rehype-quote-marks', () => {
 		run({ type: 'root', children: [note] });
 		expect(note.properties!.className).toBeUndefined();
 		expect(note.children).toHaveLength(1);
-	});
-});
-
-describe('rehype-interlude', () => {
-	const post = () => ({
-		type: 'root',
-		children: [
-			el('h2', [text('One')]),
-			el('p', [text('That’s the part I miss. More words.')]),
-			el('div', [el('h2', [text('Two')])], { className: ['heading-group'] }),
-		],
-	});
-	const run = (root: Node, interlude: object) =>
-		(rehypeInterlude() as (root: Node, file: object) => void)(root, {
-			data: { astro: { frontmatter: { interlude } } },
-		});
-
-	it("sets the post's own curled line before the next section", () => {
-		const root = post();
-		run(root, { after: 'One', line: "That's the part I miss." });
-		expect(root.children[2].properties!.className).toEqual(['interlude']);
-		expect(root.children[2].children![0].value).toBe('That’s the part I miss.');
-	});
-
-	it('matches a line that ends its paragraph, where no-widows tied the last word', () => {
-		const root = post();
-		root.children[1].children![0].value = 'Only one had room to\u00a0play.';
-		run(root, { after: 'One', line: 'Only one had room to play.' });
-		expect(root.children[2].children![0].value).toBe('Only one had room to\u00a0play.');
-	});
-
-	it('fails the build on a line the post never says or a missing section', () => {
-		expect(() => run(post(), { after: 'One', line: 'Not in the post.' })).toThrow(/word for word/);
-		expect(() => run(post(), { after: 'Gone', line: 'More words.' })).toThrow(/no section/);
-		expect(() => run(post(), { after: 'Two', line: 'More words.' })).toThrow(/last section/);
 	});
 });

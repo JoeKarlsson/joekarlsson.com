@@ -181,18 +181,6 @@
 		margin-left: -0.08em;
 	}
 }
-/* One line of the post, alone between two sections (rehype-interlude.mjs; big type round 4A).
-   The black around it stays short enough that the end of the last section and the start
-   of the next still show on screen with it (DECISIONS.md 2026-11-20). */
-.prose .interlude {
-	@apply font-serif italic text-paper text-balance;
-	/* svh, so the space doesn't jump when a phone's address bar hides */
-	margin-block: clamp(2.5rem, 15svh, 10rem);
-	/* 3rem to 7rem with the width, but smaller on a narrow phone (12.5vw) or a short screen
-	   (12svh), so the longest line and the black around it still fit on screen together */
-	font-size: max(2.25rem, min(clamp(3rem, 1rem + 5vw, 7rem), 12.5vw, 12svh));
-	line-height: 1.02;
-}
 /* A short newsletter ask halfway down a long post (rehype-newsletter-middle.mjs; newsletter
    round 1, option B, DECISIONS.md 2026-11-27): a thick pink rule above, a thin one below */
 .prose .newsletter-middle {
@@ -217,13 +205,6 @@
 }
 .prose .newsletter-middle-fine {
 	@apply mt-2 mb-0 text-sm text-muted;
-}
-/* A sideways phone: the sticky header takes a fifth of the height, so the pause shrinks more */
-@media (height < 30rem) {
-	.prose .interlude {
-		margin-block: 1.75rem;
-		font-size: 2.25rem;
-	}
 }
 .prose .callout {
 	@apply border-l-4 border-pink pl-4 py-1 my-6 font-sans text-base;

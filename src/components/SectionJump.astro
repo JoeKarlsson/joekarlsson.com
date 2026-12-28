@@ -1,0 +1,63 @@
+---
+// Phones: the nav bar's middle names the section you're in and opens this list of all of them
+// (reading-context.ts), except on project pages, whose text is in several .prose blocks its
+// progress line can't measure. Wider screens have the list on the spine (SpineRail.astro).
+interface Props {
+	headings: { slug: string; text: string; depth?: number }[];
+}
+const { headings } = Astro.props;
+---
+
+<nav id="section-jump" popover aria-label="Jump to a section">
+	<ol>
+		{headings.map((h) => (
+			<li>
+				<a href={`#${h.slug}`} class:list={[h.depth === 3 && 'section-jump-sub']}>
+					{h.text}
+				</a>
+			</li>
+		))}
+	</ol>
+</nav>
+
+<script>
+	import { watchCurrentSection } from '../scripts/current-section';
+
+	const list = document.getElementById('section-jump')!;
+	const links = [...list.querySelectorAll('a')];
+	const names = links.map((link) => link.textContent!.trim());
+
+	const headings = links.map((link) =>
+		document.getElementById(decodeURIComponent(link.hash.slice(1))),
+	);
+	// Past the end of the article no section is current: the ask's heading has no name here
+	watchCurrentSection(
+		[...headings, document.getElementById('post-newsletter-heading')],
+		(index) => {
+			links.forEach((link, i) => {
+				if (i === index) link.setAttribute('aria-current', 'location');
+				else link.removeAttribute('aria-current');
+			});
+			// The phone bar shows it (reading-context.ts)
+			document.dispatchEvent(new CustomEvent('current-section', { detail: names[index] ?? '' }));
+		},
+	);
+	list.addEventListener('click', (event) => {
+		if (!(event.target as Element).closest('a')) return;
+		list.hidePopover?.();
+		window.plausible?.('TOC Click', {
+			props: { section: (event.target as Element).textContent?.trim() || 'unknown' },
+		});
+	});
+	// Tabbing out of the open list closes it, so it never covers what has the focus
+	list.addEventListener('focusout', (event) => {
+		const to = event.relatedTarget as Element | null;
+		if (!to || list.contains(to) || to.matches('[popovertarget="section-jump"]')) return;
+		list.hidePopover();
+	});
+	// A long list opens on the section you're in
+	list.addEventListener('toggle', () => {
+		const current = list.querySelector<HTMLElement>('[aria-current]');
+		if (current) list.scrollTop = current.offsetTop - list.clientHeight / 3;
+	});
+</script>
