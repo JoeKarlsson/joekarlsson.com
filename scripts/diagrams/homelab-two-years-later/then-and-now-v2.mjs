@@ -1,5 +1,5 @@
 export const alt =
-	'The homelab in 2023 versus 2026. Servers: 1 Lenovo ThinkServer, then 2 Dell R730s. CPU: a quad-core Xeon E3, then 80 cores and 160 threads at about 13% busy. RAM: 32GB, then 256GB with about 72GB used. GPU: none, then 2 NVIDIA GPUs with 24GB of VRAM. Workloads: about 15 containers, then 73 containers and 1 VM. Network: flat with no VLANs, then 4 VLANs with 10G between hosts. Monitoring: none, then Prometheus, Loki and 185 health checks. Config: by hand, then every container in OpenTofu. Power: about 80W estimated, then about 430W average metered. Hardware: $200, then about $7,400. Power cost: about $105 a year, then about $565 a year.';
+	'The homelab in 2023 versus 2026. Servers: 1 Lenovo ThinkServer, then 2 Dell R730s. CPU: a quad-core Xeon E3, then 80 cores and 160 threads at about 13% busy. RAM: 32GB, then 256GB with about 72GB used. GPU: none, then 2 NVIDIA GPUs with 24GB of VRAM. Workloads: about 15 containers, then 73 containers and 1 VM. Network: flat with no VLANs, then 4 VLANs with 10G between hosts. Monitoring: none, then Prometheus, Loki and 185 health checks. Config: by hand, then every container in OpenTofu. Power: about 80W estimated, then about 430W average metered. Hardware: $150, then about $7,400. Power cost: about $105 a year, then about $565 a year.';
 
 const ROWS = [
 	['Servers', '1 Lenovo ThinkServer', '2 Dell R730s'],
@@ -11,7 +11,7 @@ const ROWS = [
 	['Monitoring', 'none', 'Prometheus, Loki, 185 checks'],
 	['Config', 'by hand', 'every container in OpenTofu'],
 	['Power draw', '~80W (estimated)', '~430W average (metered)'],
-	['Hardware', '$200', '~$7,400'],
+	['Hardware', '$150', '~$7,400'],
 	['Power cost', '~$105 a year', '~$565 a year'],
 ];
 

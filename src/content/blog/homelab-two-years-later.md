@@ -2,13 +2,13 @@
 title: 'My Homelab Two Years Later, Every Upgrade and What It Cost'
 seoTitle: 'My Homelab Two Years Later'
 date: 2026-03-05
-updatedDate: 2026-12-17
+updatedDate: 2026-12-28
 slug: 'homelab-two-years-later'
-description: 'Two years after a $200 ThinkServer: two Dell R730s, 73 containers, metered power data, and whether a homelab pays for itself.'
+description: 'Two years after a $150 ThinkServer: two Dell R730s, 73 containers, metered power data, and whether a homelab pays for itself.'
 categories: ['Homelab']
 heroImage: '/images/blog/homelab-two-years-later/thumb-2d1459bb.webp'
 heroAlt: 'A man working on electronics in an equipment rack'
-tldr: 'Two years after my first homelab post, I went from a $200 ThinkServer with 15 containers to a server rack with two Dell R730s (80 cores, 256GB RAM), two NVIDIA GPUs, 10G networking, VLANs, and 73 containers managed in OpenTofu. Hardware cost about $7,400. The rack averages about 430W, roughly $47/month at $0.15/kWh. On paper it pays for itself in about 4.7 years, but that leans on one $80/month line item - take it out and break-even is over a decade. I also bought a lot more than I use.'
+tldr: 'Two years after my first homelab post, I went from a $150 ThinkServer with 15 containers to a server rack with two Dell R730s (80 cores, 256GB RAM), two NVIDIA GPUs, 10G networking, VLANs, and 73 containers managed in OpenTofu. Hardware cost about $7,400. The rack averages about 430W, roughly $47/month at $0.15/kWh. On paper it pays for itself in about 4.7 years, but that leans on one $80/month line item - take it out and break-even is over a decade. I also bought a lot more than I use.'
 corrections:
   - date: 2026-03-10
     note: "I wrote that I'd only been reading about Home Assistant before this build. I'd run it for years on its own hardware."
@@ -30,6 +30,8 @@ corrections:
     note: 'I listed 1Password as a subscription Vaultwarden replaced. I still pay for 1Password, so the savings drop to $127 a month and break-even moves from 4.6 to 4.7 years.'
   - date: 2026-12-17
     note: 'The network diagram showed the gateway plugged into the MikroTik. It plugs into the UniFi 1G switch, which reaches the MikroTik over one 1G cable.'
+  - date: 2026-12-28
+    note: 'I said the ThinkServer cost $200. It cost $150. The hardware total still rounds to $7,400, and break-even never counted it.'
 marginNotes:
   - type: 'exhibit'
     at: 'bonded with LACP'
@@ -55,17 +57,12 @@ marginNotes:
   - type: 'aside'
     at: 'reported a flat 541W'
     text: "The check that would catch this, one that flags any sensor that stops changing, is still on my list. Until then I only trust the plug's last week."
-  - type: 'exhibit'
-    at: 'I get a live battery-level notification'
-    text: 'The two CyberPower units on the living room rug the day they arrived.'
-    image: '/images/blog/homelab-gift-ideas-2026/ups-unboxed.webp'
-    alt: 'My two CyberPower OR1500PFCRT2U rack UPSes stacked on the living room rug, just out of the box'
 heroVideo: '/images/blog/homelab-two-years-later/archival-ea921b10.mp4'
 mastheadImage: '/images/blog/homelab-two-years-later/archival-ea921b10.webp'
 newsletterAsk: 'Anything I write up from that list goes out in my newsletter, Works on My Machine. Leave your email if you want to hear how it goes.'
 ---
 
-Two years ago I bought a $200 ThinkServer off Facebook Marketplace, put Proxmox on it, ran about 15 containers, and wrote an [original homelab post](/blog/how-to-get-started-building-a-homelab-server/) telling everyone that was all a homelab needed.
+Two years ago I bought a $150 ThinkServer off Facebook Marketplace, put Proxmox on it, ran about 15 containers, and wrote an [original homelab post](/blog/how-to-get-started-building-a-homelab-server/) telling everyone that was all a homelab needed.
 
 Today I have two Dell R730s in a rack in my attic, 73 containers, two NVIDIA GPUs, and 10G networking. The rack averages about 430W, or about $47 a month in electricity, and I've spent about $7,400 on hardware.
 
@@ -75,9 +72,13 @@ None of it was planned. I'd get curious about something or annoyed by something,
 
 **Updated October 2026:** I first published this in March. Since then I've retired Open WebUI, Nextcloud, and Readarr and moved every container into OpenTofu. I also pulled 30 days of data out of Prometheus for this update, which turned up a few things I got wrong in March. The numbers below are current.
 
-## Where the $200 ThinkServer ran out
+## Where the $150 ThinkServer ran out
 
 The original setup was great. It was a Xeon E3-1226 v3 with 4 cores, 32GB of RAM, and 2TB of storage, running [Proxmox](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) with LXC containers for [Plex](https://www.plex.tv/), the \*arr stack, Pi-Hole, and download clients, and for six months it handled everything without complaint.
+
+![A black Lenovo ThinkServer tower standing on a dark patterned rug](/images/blog/homelab-two-years-later/thinkserver-september-2023.webp)
+
+_The ThinkServer, September 2023._
 
 ![A small silver Coral USB accelerator with a ridged heat-sink top and a clear plastic edge, lying on a dark wood table.](/images/blog/homelab-two-years-later/my-coral-usb-accelerator-about-the.webp 'margin: My Coral USB accelerator, about the size of a pack of gum.')
 
@@ -107,6 +108,10 @@ From outside the house I reach it over Tailscale, through a subnet router that r
 
 **Dual PSU.** If one power supply dies, the server keeps running and the fix is an Amazon order.
 
+![The back of a rack server with power, video and network cables plugged in, and a paper label reading PRXBOX 2](/images/blog/homelab-two-years-later/back-of-prxbox2.webp)
+
+_The back of prxbox2, November 2025._
+
 **PCIe expansion.** There are enough slots for GPUs, 10G network cards, and whatever I decide I need six months from now.
 
 ### Where to buy used enterprise servers
@@ -120,6 +125,10 @@ The best places I've found are eBay (sort by newly listed, because the good deal
 ### Desktop GPUs don't fit in a 2U server
 
 After years of building desktop PCs where any GPU fits in any case, it didn't occur to me that a 2U rack server is a different universe. With Dell's GPU kit, the R730 can take full-length, double-wide cards. Most gaming GPUs still fail somewhere: they're taller than a standard PCIe bracket, their power connectors stick up past the lid of a chassis that fits in 3.5 inches of rack space, and their open-air coolers dump heat sideways into a box built for front-to-back airflow. Anything that pulls more than the slot's 75W also needs Dell's GPU power cable off the riser. A full-size RTX 4090 is three-plus slots thick and doesn't fit at all.
+
+![A hand holding a large two-fan Aorus gaming graphics card, its cooler taller than the metal bracket at the end](/images/blog/homelab-two-years-later/desktop-gaming-card-in-hand.webp)
+
+_A desktop gaming card. The cooler is taller than its own metal bracket._
 
 Single-slot workstation cards with blower coolers skip the size, connector-height, and airflow problems, which is why both of mine are NVIDIA's pro cards. Both still draw more than 75W, so both still need the riser power cable. I spent a weekend figuring all of this out before buying anything.
 
@@ -142,6 +151,10 @@ There's no good way around this. You can watch r/homelabsales for deals and buy 
 ### A second R730 so Frigate and Plex stop fighting over one GPU
 
 The second server was about GPU time-sharing. I wanted local LLMs, Frigate's object detection, speech-to-text for Home Assistant voice, Plex transcoding, and Tdarr video encoding all running at once. A model that needs about 15GB of VRAM and an 8GB card don't fit together, and I didn't want Plex stuttering every time Frigate spotted a squirrel.
+
+![A server rack under a sloped, foil-lined attic roof, with cables and spare gear across the floor](/images/blog/homelab-two-years-later/rack-in-attic-november-2025.webp)
+
+_The attic in November 2025, mid-setup._
 
 Two GPUs on two hosts split the work:
 
@@ -223,6 +236,10 @@ There are 73 LXC containers plus the Home Assistant VM, 45 on prxbox1 and 28 on 
 
 **Media:** Plex - the busiest it got in the last 30 days was 5 streams and 3 transcodes at once. Immich, self-hosted Google Photos, holds 55,581 photos and 12,296 videos, and the only thing I miss from Google is photo editing. Plus the \*arr stack ([Sonarr](https://sonarr.tv/), [Radarr](https://radarr.video/), [Prowlarr](https://prowlarr.com/), [Lidarr](https://lidarr.audio/), and a few more; for music I run [SoulSync next to Lidarr](/blog/lidarr-alternatives/)), [LazyLibrarian](https://lazylibrarian.gitlab.io/) for books since Readarr was retired, Tdarr for automated video health checking and transcoding, a [GPU-accelerated subtitle generator](/blog/building-a-gpu-accelerated-subtitle-generator/) I built with Whisper AI, and [Audiobookshelf](https://audiobookshelf.org/).
 
+![The Immich photo timeline in a browser: photos grouped by day, with a menu on the left and years down the right side](/images/blog/homelab-two-years-later/immich-demo-timeline.webp)
+
+_Immich, on its public demo. These are stock photos, not mine._
+
 **Security:** Frigate NVR, [Vaultwarden](https://github.com/dani-garcia/vaultwarden) (self-hosted Bitwarden), [Authentik](https://goauthentik.io/) (SSO for every service), [CrowdSec](https://www.crowdsec.net/) (community threat intelligence)
 
 **Home automation:** Home Assistant as a full VM (not a container - it needs the supervisor for add-ons and updates), [Zigbee2MQTT](https://www.zigbee2mqtt.io/) for local Zigbee control without any cloud dependency
@@ -241,6 +258,10 @@ Home Assistant lived on its own hardware for years because of that flat network.
 - **Backup failure recovery.** If the Home Assistant backup fails to upload, it reloads the NAS mount, re-runs the backup, and checks the result five minutes later.
 - **UPS monitor.** When either UPS switches to battery, I get a live battery-level notification with a link to the Grafana UPS dashboard.
 
+![The back of two rack battery backups, with red reset buttons, a cooling fan and a thick power cord](/images/blog/homelab-two-years-later/back-of-two-ups-units.webp)
+
+_The back of my two UPS units._
+
 The downside is that it's not independent anymore. The VM, the Zigbee coordinator (a ConBee II USB stick passed into the Zigbee2MQTT container), and the Bluetooth adapter all live on prxbox1. There's no failover, so if prxbox1 reboots, the house loses its automations until the VM comes back. The wall switches still work, because I build every automation to fail that way.
 
 I wrote more about why Home Assistant matters so much to me in my post about [replacing Alexa with a private, local-first setup](/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/).
@@ -254,6 +275,10 @@ My homelab started feeling like production infrastructure I was responsible for 
 **Prometheus** scrapes metrics from every host and container every 15 seconds: CPU, memory, disk, network throughput, GPU utilization, VRAM usage, inlet temperature, exhaust temperature, iDRAC power readings, and the rack's power draw from Home Assistant. It keeps 30 days, which is where almost every number in this post came from.
 
 **Grafana** turns that into dashboards. The main overview shows both servers at a glance - power draw, CPU load, memory pressure, GPU status, disk I/O. I pull it up most mornings over coffee.
+
+![Two Grafana line charts covering 24 hours. CPU averages 16% on prxbox1 and 14% on prxbox2; memory averages 35% and 26%](/images/blog/homelab-two-years-later/grafana-cpu-memory-by-host.webp)
+
+_CPU and memory on both servers, from my main Grafana dashboard, December 28, 2026._
 
 **Loki** aggregates logs from every container. When something breaks, I search from one Grafana panel instead of SSH-ing into individual containers and tailing log files like it's 2003.
 
@@ -319,6 +344,10 @@ Per-server numbers come from each R730's iDRAC, and the rack total comes from a 
 
 The plug reads about 25W more than the two servers, which covers the switches, NAS, gateway, and UPS overhead.
 
+![An old electric meter with five small dials and snow piled on top of its box](/images/blog/homelab-two-years-later/electric-meter-in-snow.webp)
+
+_My electric meter, January 2022._
+
 ### What I tried to cut the power bill
 
 **Killed the third server.** I had prxbox3, the original ThinkServer from my first blog post, still running 9 containers. I migrated all of them to the two R730s, which had plenty of room, and powered it off. I never metered it, so I can't tell you what that saved. It's fully out of the Proxmox cluster now, and a Raspberry Pi running a quorum device gives the two-node cluster its tiebreaker vote instead.
@@ -339,7 +368,7 @@ Yes, a couple of modern mini PCs would run most of these 73 containers at a frac
 
 ## 2023 vs. 2026
 
-![The homelab in 2023 versus 2026. Servers: 1 Lenovo ThinkServer, then 2 Dell R730s. CPU: a quad-core Xeon E3, then 80 cores and 160 threads at about 13% busy. RAM: 32GB, then 256GB with about 72GB used. GPU: none, then 2 NVIDIA GPUs with 24GB of VRAM. Workloads: about 15 containers, then 73 containers and 1 VM. Network: flat with no VLANs, then 4 VLANs with 10G between hosts. Monitoring: none, then Prometheus, Loki and 185 health checks. Config: by hand, then every container in OpenTofu. Power: about 80W estimated, then about 430W average metered. Hardware: $200, then about $7,400. Power cost: about $105 a year, then about $565 a year.](/images/blog/homelab-two-years-later/then-and-now.svg)
+![The homelab in 2023 versus 2026. Servers: 1 Lenovo ThinkServer, then 2 Dell R730s. CPU: a quad-core Xeon E3, then 80 cores and 160 threads at about 13% busy. RAM: 32GB, then 256GB with about 72GB used. GPU: none, then 2 NVIDIA GPUs with 24GB of VRAM. Workloads: about 15 containers, then 73 containers and 1 VM. Network: flat with no VLANs, then 4 VLANs with 10G between hosts. Monitoring: none, then Prometheus, Loki and 185 health checks. Config: by hand, then every container in OpenTofu. Power: about 80W estimated, then about 430W average metered. Hardware: $150, then about $7,400. Power cost: about $105 a year, then about $565 a year.](/images/blog/homelab-two-years-later/then-and-now-v2.svg)
 
 ![That Escalated Quickly meme: Ron Burgundy saying 'that escalated quickly'](/images/blog/homelab-two-years-later/escalated-quickly.webp)
 
@@ -353,7 +382,7 @@ People always ask what this cost:
 | ---------------------------------------------------- | ----------- |
 | R730 #1 (Server Design Lab, configured)              | $1,857      |
 | R730 #2 (Server Design Lab, configured)              | $1,839      |
-| ThinkServer (original post, now retired)             | $200        |
+| ThinkServer (original post, now retired)             | $150        |
 | Quadro RTX 4000 8GB (eBay)                           | $230        |
 | RTX A4000 16GB (eBay)                                | $895        |
 | UniFi Cloud Gateway Ultra                            | $129        |

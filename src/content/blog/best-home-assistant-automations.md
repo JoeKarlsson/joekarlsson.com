@@ -161,6 +161,10 @@ If you own a leak sensor and it isn't wired to an automation, you own an expensi
 - **Heat:** if the thermostat turns off between November and March, or when it's under 50°F outside, Home Assistant forces the heat back on at 62°F so the pipes don't freeze in a Minnesota winter because someone bumped the thermostat.
 - **CO2:** above 1000 ppm, the office pushes me after 5 minutes and announces after 10. I keep an Aranet4 on my desk because I start getting foggy before I notice why.
 
+![A small white leak sensor on a black mat under a kitchen sink, next to a small fan heater](/images/blog/best-home-assistant-automations/leak-sensor-under-sink.webp)
+
+_The leak sensor under my kitchen sink._
+
 The trash reminder uses the same plumbing with lower stakes. Every Tuesday at 6 PM my phone tells me the bins go out tonight, and the "Done" and "Remind in 1hr" buttons are on the notification itself. Without the snooze button I'd swipe it away and forget.
 
 These alerts only fire when a sensor changes state, so a sensor that stops reporting never sends one. My [health checks](#find-broken-home-assistant-automations-with-health-checks) catch that.
@@ -181,6 +185,10 @@ Plain motion lighting is bad at movies. The Great Room has two layers on top of 
 
 - **Home Assistant never turns the Great Room lights off while the TV or a Great Room speaker is playing.** You can sit perfectly still through a three-hour movie.
 - **Kitchen motion is ignored while a movie is playing in the Great Room.** Paused doesn't count. Nothing kills a movie like the kitchen lighting up because you went for popcorn.
+
+![A living room lit deep red while a movie plays on the TV](/images/blog/best-home-assistant-automations/great-room-movie-lighting.webp)
+
+_The Great Room during a movie, August 2024._
 
 Then Plex drives the scenes. When the Great Room TV (an LG OLED with an onn 4K Pro running Plex) turns on, the lights fade into a movie scene over 10 seconds. When I press play, they step down to almost nothing over a few seconds. Pause or stop, and a lighter movie scene fades back in so you can find your drink. Turn the TV off, and the room goes back to its normal scene.
 
@@ -208,6 +216,10 @@ Most laundry automations watch a smart plug's power draw and notify when it drop
 
 - **Washer:** a door contact sensor. The door closes, the cycle starts, and 70 minutes later it's done. That makes it a timer: 70 minutes fits my usual cycle, so a quick wash or an extra-long one gets the time wrong.
 - **Dryer:** a vibration sensor. 5 minutes of continuous shaking means it started; 9 minutes of stillness means it's finished.
+
+![A white front-loading washer and dryer in a basement with pink light on the walls](/images/blog/best-home-assistant-automations/washer-and-dryer.webp)
+
+_The washer and dryer, March 2025._
 
 There are no power thresholds to tune, and the washer pausing mid-cycle can't trigger a false finish.
 
@@ -245,6 +257,11 @@ actions:
 </details>
 
 My Prusa gets the same treatment through OctoPrint: a push when a print starts, finishes, or fails. When a print finishes, the printer turns itself off once the bed cools below 95°F, and the notification has a "Keep On" button in case I'm about to start another one.
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/best-home-assistant-automations/print-off-the-prusa-poster.webp" width="1280" height="720" src="/images/blog/best-home-assistant-automations/print-off-the-prusa.mp4" aria-label="A hand lifts a small white 3D printed boat off the bed of a Prusa printer and turns it around"></video>
+<figcaption>A finished print coming off my Prusa, December 2026.</figcaption>
+</figure>
 
 ### Nightlight and TV alerts
 
@@ -307,6 +324,10 @@ These need more hardware and more trust in your setup. They still have to pass t
 
 The first piece is a "sustained activity" sensor in six rooms. It turns on when the room shows a pattern a person makes and a cat doesn't: motion again at least 45 seconds after the lights came on, someone using the room's dimmer, voice satellite, or bedside button, or the lights getting turned back on within 2 minutes of the motion automation turning them off. A cat crossing the room is one burst of motion, so it leaves the sensor off. In the office, CO2 climbing faster than 2 ppm a minute also counts, using a [derivative sensor](https://www.home-assistant.io/integrations/derivative/).
 
+![A black cat in silhouette in front of a TV in a room lit red](/images/blog/best-home-assistant-automations/cat-silhouette-at-tv.webp)
+
+_Not a person._
+
 ### Bayesian room presence
 
 Each room then gets a [Bayesian sensor](https://www.home-assistant.io/integrations/bayesian/). You give it a starting probability and a list of observations, and for each observation you say how often it's true when someone's in the room and how often it's true when nobody is. Home Assistant combines them into one probability, and my rooms read as occupied above 50%. The bedroom uses sustained activity, any motion, a TV or speaker playing, the bedroom Light Lock, and whether I'm home or guest mode is on.
@@ -361,6 +382,10 @@ Three automations use it. The morning routine turns on the kitchen lights and th
 
 Tuning it took a few rounds. Before "no other room is occupied" was an observation, charging, Focus, and a dark bedroom added up to 82% while I was sitting in the Great Room, so now another room being occupied is the strongest sign I'm awake. The cats sleep on the bed too, so the bedroom radar only counts as moderate evidence. And the window used to end at a hard 7 AM, which released the held alerts before I was up.
 
+![A black cat curled up asleep on a gray bed](/images/blog/best-home-assistant-automations/cat-asleep-on-bed.webp)
+
+_Moderate evidence._
+
 ### Local AI that makes yes-or-no calls
 
 The basic version of local AI writes text that nothing depends on. The advanced version lets the answer change what the house does, and I think **that's where local AI is worth it: when it answers a yes-or-no question**.
@@ -371,6 +396,10 @@ These two earn their keep:
 
 - **Package detection.** When a person stands at the front door for 10 to 60 seconds without ringing, the AI returns `has_package: true` or `false`.
 - **Person or pet.** When there's motion in the Great Room while I'm away, the AI returns `is_person` and `is_animal`. A person gets a real alert, a pet gets a quiet note, and if Frigate recognized my face in the last 60 seconds, it doesn't bother asking.
+
+![A big cardboard box on snowy front steps, with one black cat outside and another standing in the open door](/images/blog/best-home-assistant-automations/package-and-two-cats.webp)
+
+_One package, two animals. December 2025._
 
 Package detection is rarely wrong. Frigate's person detection is spottier, especially at night, when it regularly sees people who aren't there.
 
@@ -405,6 +434,10 @@ The doorbell also pauses all six [self-hosted music players](/blog/self-hosted-m
 ## Keeping 134 Home Assistant automations working
 
 Most of my time on Home Assistant over 10 years has gone into automations that stopped working without telling me. A device goes offline, I replace my phone and every notification target changes, an integration update renames an entity, or I delete a script that a dashboard button still calls. Home Assistant keeps running and doesn't flag any of it.
+
+![A wall-mounted tablet showing a Home Assistant dashboard with weather, music, lights and a thermostat](/images/blog/best-home-assistant-automations/wall-dashboard-2022.webp)
+
+_The dashboard I had on the wall in April 2022._
 
 A few from September 2026 alone:
 

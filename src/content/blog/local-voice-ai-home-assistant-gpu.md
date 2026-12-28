@@ -118,11 +118,19 @@ Every entity you expose goes into the model's prompt, and the model can act on a
 
 Start from what you want to do by voice, not from the list. Play music? Run the lights? Set the thermostat? Start a bedtime routine? Write those down, expose the entities they need, and prune everything else. Expose only what you'd want someone to control by voice. The list lives under Settings → Voice assistants → Expose, and a good test for each entry is whether you'd ever say it out loud.
 
+![The Expose tab in Home Assistant: a list of devices such as AC, Bed Light and Carbon dioxide, each with a remove button](/images/blog/local-voice-ai-home-assistant-gpu/home-assistant-expose-tab.webp)
+
+_The Expose tab, on a fresh test install full of demo devices. It had already exposed 48 of them before I touched anything._
+
 For me that's lights, climate, music and a few routines. What I keep exposed:
 
 - Lights, by room or fixture. Not every bulb inside a fixture that's already there.
 - Thermostats, fans, blinds and the media players I actually talk to.
 - The scenes and scripts I ask for by name, like "movie time" or "good night".
+
+![A dark living room with a green lamp and blue and purple light behind the TV](/images/blog/local-voice-ai-home-assistant-gpu/living-room-lights-2021.webp)
+
+_My living room lights in January 2021._
 
 What I took out:
 
@@ -161,6 +169,11 @@ Ollama unloads a model after five idle minutes, and reloading took me 10 seconds
 
 Empty answers, or raw JSON read out loud, mean the prompt didn't fit. Search the Ollama log for `truncating input prompt`, then raise the context size or expose less.
 
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/local-voice-ai-home-assistant-gpu/ollama-truncating-input-prompt-poster.webp" width="1280" height="440" src="/images/blog/local-voice-ai-home-assistant-gpu/ollama-truncating-input-prompt.mp4" aria-label="A terminal recording. With a 2,048-token context the model says the first of 400 devices is Device 291, and the Ollama log says truncating input prompt. With 16,384 it correctly says Room 1"></video>
+<figcaption>The same question twice, on a test copy of Ollama. The small context cut off the start of the list, so the model got the first device wrong. The wait before the second answer is trimmed.</figcaption>
+</figure>
+
 ### Whisper hears words in silence
 
 Whisper turned a second of silence into "Good night." and ran my bedtime routine at 2:37 in the afternoon. Turn on faster-whisper's `--vad-filter`, and only let routines that shut the house down run at night.
@@ -172,6 +185,13 @@ The model waits for any script it runs to finish, so a script with a one-hour de
 ## Is it worth it?
 
 If you already have the hardware, yes. No audio leaves my house, and voice runs on GPUs that were already there for other things.
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/local-voice-ai-home-assistant-gpu/okay-nabu-great-room-off-poster.webp" width="720" height="1280" src="/images/blog/local-voice-ai-home-assistant-gpu/okay-nabu-great-room-off.mp4" aria-label="I tell the Voice Preview Edition speaker on my shelf to turn off the great room. Its ring lights up, it says the great room is now off, and the ceiling light goes out">
+  <track kind="captions" srclang="en" label="English" src="/images/blog/local-voice-ai-home-assistant-gpu/okay-nabu-great-room-off.vtt" />
+</video>
+<figcaption>Me turning off the great room, February 2026. Turn the sound on to hear it answer.</figcaption>
+</figure>
 
 Setup takes an afternoon. Writing a system prompt that makes the assistant useful takes weeks. Explaining why "turn off the office" is now a forbidden phrase takes approximately one incident.
 

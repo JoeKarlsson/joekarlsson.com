@@ -50,6 +50,10 @@ mastheadImage: '/images/blog/self-hosted-music-still-sucks-in-2026/archival-bd61
 
 Look, I need to get something off my chest. After fifteen years of curating seasonal playlists and being a power Spotify user since 2011 (recently migrated to Apple Music for reasons we won’t get into here), I’m having a technical existential crisis about self-hosted music solutions. And frankly, it’s driving me insane.
 
+![A Spotify playlist on a phone called Fall 2021, by Joe Karlsson, with a cover of orange trees and mountains](/images/blog/self-hosted-music-still-sucks-in-2026/fall-2021-playlist.webp)
+
+_One of my seasonal playlists, Fall 2021._
+
 Video automation is solved. Sonarr and Radarr grab the files, Overseerr takes requests, and it all runs from a Compose file.
 
 But music? Music is where technical elegance goes to die a slow death.
@@ -72,11 +76,20 @@ Since 2011, my music consumption has been relentlessly focused on **track-level 
 
 This isn’t because I’m anti-album. I deeply miss the full album experience and the artistic cohesion of a complete work. But streaming services rewired how I discover and consume music.
 
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/self-hosted-music-still-sucks-in-2026/the-cure-on-my-turntable-poster.webp" width="900" height="900" src="/images/blog/self-hosted-music-still-sucks-in-2026/the-cure-on-my-turntable.mp4" aria-label="A record spinning on my turntable next to the sleeve of The Cure's Greatest Hits"></video>
+<figcaption>The Cure's Greatest Hits, September 2026.</figcaption>
+</figure>
+
 Now I want to self-host this workflow, and I keep running into the same technical brick wall: **current solutions are architected around release-centric data models that completely ignore modern consumption patterns**.
 
 ## The dream workflow that doesn’t exist yet
 
 I’m sitting in a coffee shop, some incredible track comes on that I’ve never heard before. I pull out my phone, Shazam identifies it as “Midnight City” by M83. Perfect. Now, in my ideal world, I open my self-hosted music app (or even just a simple PWA), search for “Midnight City,” and hit “Add to Library.” Maybe I even specify which playlist I want it in.
+
+![The Shazam app on a phone, a big blue screen reading Tap to Shazam](/images/blog/self-hosted-music-still-sucks-in-2026/shazam-ready.webp)
+
+_Step one of the workflow I want._
 
 That’s all I’d do.
 
@@ -100,6 +113,10 @@ I don’t care if my server downloads entire albums behind the scenes. Storage i
 
 Lidarr, despite being part of the \*arr family, approaches music with an album-first data model that's misaligned with how humans actually consume music in 2026. The entire system is built around MusicBrainz releases, complete albums that exist as indivisible units in the database schema.
 
+![Lidarr's Add New Album window for Hurry Up, We're Dreaming by M83, with Monitor and Monitor New Albums both set to All Albums](/images/blog/self-hosted-music-still-sucks-in-2026/lidarr-add-album.webp)
+
+_Adding one M83 album on a clean test copy of Lidarr. The smallest thing I can add is an album, and it defaults to watching every M83 album._
+
 **Update for 2026**: Lidarr has had a rough year. The metadata server has been unreliable, breaking core functions like adding artists and library imports. The team is working on it, but it's made an already frustrating tool even more painful to use. And no, track-level support still hasn't materialized - the fundamental architecture remains album-centric.
 
 **The technical problems are architectural**:
@@ -118,6 +135,10 @@ I've been deep in the weeds investigating every possible solution, and each one 
 
 **Navidrome has gotten better** - I'll give credit where it's due. Version 0.60 (February 2026) introduced a WebAssembly-based plugin system that lets developers extend functionality using Go, Rust, Python, or JavaScript. The plugins run in a sandbox, so you can add custom metadata sources and integrations without worrying about breaking your server. There's also a new "Instant Mix" feature that generates playlists of similar songs based on a selected track, pulling recommendations from Last.fm or Deezer.
 
+![Navidrome's album page: a grid of colorful album covers beside a menu of albums, artists, songs and playlists](/images/blog/self-hosted-music-still-sucks-in-2026/navidrome-demo-albums.webp)
+
+_Navidrome's public demo._
+
 Earlier versions added multi-artist album support, composer/conductor metadata, and smart playlists that can use custom tags. The 0.59 release brought selective folder scanning and scrobble history. Multi-library support landed back in 0.58.
 
 But **Navidrome is still architecturally a media server, not an automation system**. It's a Go-based application that implements the Subsonic API specification, provides a clean React frontend, and handles audio transcoding through FFmpeg integration. The technical execution is excellent - Docker deployment, SQLite/PostgreSQL backend options, LDAP authentication support [[Navidrome](https://www.navidrome.org/docs/overview/)]. But it's saying "bring your own music collection and I'll serve it beautifully," which completely sidesteps the workflow integration problem. Instant Mix is nice for discovery within your existing library, but it doesn't help you get music into that library in the first place.
@@ -125,6 +146,10 @@ But **Navidrome is still architecturally a media server, not an automation syste
 **Music Assistant takes a different architectural approach**, designed as a Home Assistant app with focus on multi-room audio and streaming service integration. The technical innovation is in the provider system - it can connect simultaneously to Spotify, YouTube Music, local libraries, and physical audio equipment through a unified API abstraction layer [[Music Assistant](https://github.com/music-assistant)]. But again, it’s not solving the core problem of building local libraries - it’s assuming you’re either streaming everything or already have local files.
 
 **Lyrion Music Server (formerly Logitech Media Server)** offers sophisticated playlist management and a plugin ecosystem, but it’s built on Perl architecture from 2001 that predates modern container orchestration and API design patterns [[Lyrion](https://lyrion.org/)]. While functionally capable, the technical debt makes integration with modern self-hosted stacks painful. (I still run it for multi-room audio, and my house [pauses every player when someone's at the door](/blog/best-home-assistant-automations/).)
+
+![A tall bookshelf with two speakers, books and a row of records against a green wall](/images/blog/self-hosted-music-still-sucks-in-2026/speakers-and-records-great-room.webp)
+
+_Speakers and records in my great room, August 2026._
 
 **Every established solution has excellent technical execution within its domain, but the domains don’t overlap to solve the acquisition + automation + serving pipeline**.
 
@@ -145,6 +170,10 @@ Video automation succeeds because of clean data modeling. One episode maps to on
 - **Version/Release Multiplicity**: The same song might have 20+ different releases in MusicBrainz - original single, album version, remaster, radio edit, acoustic version, live recordings, etc. The database complexity for handling all these variants is exponentially higher than video content.
 
 - **Distribution/Consumption Mismatch**: Video torrents contain exactly what users want (complete episodes). Music torrents contain what labels release (complete albums), creating a fundamental architectural tension where the acquisition layer doesn’t match the consumption layer.
+
+![MusicBrainz search results for Midnight City by M83, a long list of albums, singles and compilations that include it](/images/blog/self-hosted-music-still-sucks-in-2026/musicbrainz-midnight-city.webp)
+
+_Searching MusicBrainz for M83’s “Midnight City” brings up 43 results._
 
 ## Technical barriers in the song-level automation dream
 
