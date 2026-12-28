@@ -221,6 +221,8 @@ Every post gets pictures all the way through, so it scans on a phone and each se
 
 **What doesn't go in the text** (Joe, 2026-12-28, the homelab server guide): old black-and-white archive photos and stand-ins for an idea (a jet engine for fan noise, bank vaults for backups). "That's not a pattern we're following with under other blog posts." His own clip or photo of the real thing takes that spot. **Scope:** pictures between paragraphs; header clips, thumbnails, margin portraits and collages keep their own rules, and so does a post about an old photograph.
 
+**Clips go in with the audio removed** (`ffmpeg -an`) unless Joe has said what the sound is. A volume reading says there is sound, not what it is: a clip captioned as server fans was music playing off his phone (2026-12-28). **Scope:** clips pulled from Immich or his phone; not recordings made to be heard, like a talk or a demo he narrates.
+
 **Before pitching a picture**, look at it at full size: no passwords, addresses, serial numbers, private messages or other people's faces. Tag any photo with Joe's face for his call. Don't show the same spot or object twice in a post, or a photo another post already uses. Captions say what it is, or add a small joke; the reader should get the section from its heading, picture and caption alone.
 
 ### 2d. Plan the collage scenes

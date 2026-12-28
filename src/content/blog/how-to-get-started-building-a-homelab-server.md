@@ -105,11 +105,19 @@ Not everyone needs the same thing, and your living situation matters more than y
 
 **Start with what you already own.** If you've got an old laptop collecting dust, install Ubuntu Server or Debian on it, throw Docker on top, and start playing. A Raspberry Pi 5 works too, but it's not the cheap option it used to be: the 8GB model launched at $80 and cost about $175 after the April 2026 increase, so check the current price. You won't run 20 containers on these, but you can run Pi-hole, a small media server, and a few other things. The point is to learn Linux, Docker, and networking basics without spending real money.
 
+![A hand holding a green Raspberry Pi 4 board in front of leafy wallpaper.](/images/blog/how-to-get-started-building-a-homelab-server/raspberry-pi-4-in-hand.webp)
+
+_My Raspberry Pi 4, the small end of the homelab._
+
 **Best for:** People who aren't sure they'll stick with it, apartment dwellers with zero space, students.
 
 ### Tier 2: Mini PCs
 
 **Beelink, ASUS NUC, or Minisforum mini PCs.** This is the quiet homelab sweet spot. These things idle at 10-25W (your electricity bill won't even notice), they're dead silent, and they fit on a bookshelf. A used Intel NUC or a Beelink Mini S with 16GB RAM and a small SSD will run 10-15 containers comfortably. Intel left the NUC business in 2023, and ASUS makes the new ones now.
+
+![Two hands holding a small silver and black Intel NUC, tilted to show the ports on its back.](/images/blog/how-to-get-started-building-a-homelab-server/intel-nuc-in-hand.webp)
+
+_An Intel NUC, a whole PC that fits in your hand. Photo: [Intel Free Press](https://commons.wikimedia.org/w/index.php?curid=30118537), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)._
 
 Mini PCs that ship with RAM and an SSD have cost more since late 2025. A barebones unit plus RAM you already own can come out cheaper.
 
@@ -119,17 +127,30 @@ Mini PCs that ship with RAM and an SSD have cost more since late 2025. A barebon
 
 **Dell OptiPlex, HP EliteDesk, Lenovo ThinkCentre.** This is what I'd recommend for most people starting out. Businesses cycle these out every 3-5 years by the thousands, and they end up on eBay and Facebook Marketplace cheap. Look for one with the RAM already in it, because adding 16-32GB of DDR4 yourself costs a lot more than it used to. An OptiPlex 7040 or ThinkCentre M920 with an i5, 16-32GB RAM, and an SSD will handle pretty much anything a beginner throws at it.
 
+![A flat black and silver Dell OptiPlex desktop PC on a desk.](/images/blog/how-to-get-started-building-a-homelab-server/dell-optiplex-745.webp)
+
+_A Dell OptiPlex. This is an old 745, so look for a newer one with an i5. Photo: [BrokenSphere](https://commons.wikimedia.org/w/index.php?curid=4234478), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)._
+
 **Best for:** Anyone who wants the best balance of price, performance, and upgradeability. My recommendation for most beginners.
 
 ### Tier 4: Used enterprise servers
 
 **Dell PowerEdge, HP Proliant, Lenovo ThinkServer.** This is what I started with, and it's overkill for most beginners. The servers are still cheap, but the ECC RAM to fill them costs about five times what it did. These have Xeon CPUs, tons of RAM slots, and hardware RAID controllers. But they're also loud (small high-RPM fans), power-hungry (100-200W idle for older models), and heavy. Don't start here unless you have a basement, garage, or attic to put it in.
 
+![Two silver rack servers, large boxes and packing material spread across a room with a yellow patterned couch.](/images/blog/how-to-get-started-building-a-homelab-server/rack-servers-arrive.webp)
+
+_The week my rack servers showed up, November 2025._
+
 **Best for:** People with dedicated space who know they want to go deep into virtualization and containers.
 
 ### A note about noise and power
 
 Rack servers sound like a jet engine when they boot up. Tower servers and mini PCs are fine, but anything designed for a data center rack is going to be loud.
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/how-to-get-started-building-a-homelab-server/rack-servers-running-poster.webp" width="1080" height="640" src="/images/blog/how-to-get-started-building-a-homelab-server/rack-servers-running.mp4" aria-label="Two Dell PowerEdge R730 servers running in my rack, with green lights on their drives"></video>
+<figcaption>My two R730s, just idling.</figcaption>
+</figure>
 
 Power is the other thing. Here's what different setups actually cost to run 24/7 (at $0.15/kWh, the rate I use in my other homelab posts):
 
@@ -141,8 +162,6 @@ Power is the other thing. Here's what different setups actually cost to run 24/7
 | My ThinkServer (Xeon E3)                | ~80W         | ~$9          | ~$105       |
 | Enterprise rack server (R730, etc.)     | 100-200W     | $11-22+      | $130-260+   |
 | My current rack (two R730s and network) | ~430W        | ~$47         | ~$565       |
-
-![A black server rack with a four-bay Synology NAS at the top, two Dell PowerEdge R730 servers with green drive lights in the middle, and two CyberPower battery units at the bottom.](/images/blog/how-to-get-started-building-a-homelab-server/the-rack-now-synology-on-top.webp 'margin: The rack now: Synology on top, two R730s, two UPSes.')
 
 My ThinkServer probably idled around 80W, about $9 a month. That's not bad. My current rack with two Dell R730s averages about 430W on the smart plug, or about $47 a month. Rule of thumb: multiply your idle wattage by 0.11 to get your rough monthly cost at $0.15/kWh.
 
@@ -156,6 +175,10 @@ My ThinkServer probably idled around 80W, about $9 a month. That's not bad. My c
 - **[r/homelabsales](https://www.reddit.com/r/homelabsales/)** - The subreddit where homelab people sell their old gear when they upgrade.
 - **Local e-waste recyclers** - Some will sell you old business PCs for next to nothing.
 
+![A white iMac G4, an old black laptop with a five dollar price tag and a basket marked 4 for $1 on a folding table outdoors.](/images/blog/how-to-get-started-building-a-homelab-server/used-computers-swap-meet.webp)
+
+_Not every bargain is a server. Photo: [oskay](https://www.flickr.com/photos/17425845@N00/416664348), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)._
+
 What to look for in any used hardware:
 
 - **CPU**: Any Intel i5/i7 from the last 8-10 years, or a Xeon E3/E5. These are more than enough for a starter homelab.
@@ -164,9 +187,11 @@ What to look for in any used hardware:
 
 ## Buying my first server
 
-![A black Lenovo ThinkServer tower computer standing on a blue patterned rug.](/images/blog/how-to-get-started-building-a-homelab-server/the-150-thinkserver-the-day-it.webp 'margin: The $150 ThinkServer, the day it came home, Sept 2023.')
-
 I found a used Lenovo ThinkServer on Facebook Marketplace that some local business was getting rid of. $150.
+
+![My black ThinkServer tower on a red rug beside a wire shelf, with text over the photo: Just picked up a used ThinkServer to set up my first real Homelab (My NAS, Pi-Hole DNS, and Home Assistant servers don't count :P).](/images/blog/how-to-get-started-building-a-homelab-server/first-server-story-2023.webp)
+
+_What I posted the week I bought it, September 2023._
 
 ![Drake meme - rejecting buying a brand new server for $800, approving finding a used ThinkServer on Facebook Marketplace for $150](/images/blog/how-to-get-started-building-a-homelab-server/drake-used-server.webp)
 
@@ -189,6 +214,10 @@ I'm glad I did. Here's what sold me:
 **Proxmox is built for exactly this.** It's a free, open-source virtualization platform that supports both full VMs (via KVM) and lightweight containers (via LXC). Ubuntu can do containerization, sure, but Proxmox was _designed_ for it.
 
 **The web UI is great.** You get a full management interface out of the box. Create containers, manage storage, monitor resources, take snapshots - all from your browser. No SSHing into the machine for every little thing.
+
+![A black cat asleep on its back in bed, its head against a laptop showing Proxmox graphs.](/images/blog/how-to-get-started-building-a-homelab-server/cat-asleep-by-proxmox.webp)
+
+_Managing my server from bed, with help._
 
 **Snapshots and backups are built in.** Before I make any changes to a container, I take a snapshot. If I break something (and I break things constantly), I roll back in 30 seconds. This alone makes Proxmox worth it for a homelab.
 
@@ -224,6 +253,10 @@ When you've got your server running, it's tempting to install everything. Resist
 
 That's a solid afternoon project. Once those are running and you're comfortable, branch out to the full list below.
 
+![Four app screens: Pi-hole showing 32 of 110 queries blocked, Jellyfin with movies to continue watching, a Homepage dashboard linking to each service, and Uptime Kuma with a list of services and their uptime.](/images/blog/how-to-get-started-building-a-homelab-server/four-starter-apps.webp)
+
+_Clockwise from top left: Pi-hole, Jellyfin, Uptime Kuma and Homepage, on test setups._
+
 ## The containers I run
 
 The [Community Scripts project](https://github.com/community-scripts/ProxmoxVE) (formerly the tteck Proxmox Helper Scripts) has one-liner install scripts for most popular homelab services. It makes setup almost embarrassingly easy.
@@ -254,6 +287,10 @@ I use the [TRaSH Guides](https://trash-guides.info/) to configure all of my Arr 
 - **[MagicMirror](https://magicmirror.builders/)** - Moved my [smart mirror project](/work/) to Proxmox for centralized management.
 - **[Grocy](https://grocy.info/)** - Grocery and household management. My partner actually uses this one, which is the ultimate test of any self-hosted app.
 - **[Minecraft server](https://raspberrytips.com/install-minecraft-server-debian/)** - Because of course I run a Minecraft server.
+
+![A black cat sitting in front of a framed smart mirror that shows the weather, with me taking the photo in a round mirror behind it.](/images/blog/how-to-get-started-building-a-homelab-server/smart-mirror-with-cat.webp)
+
+_My smart mirror, and a cat who does not care that it runs on Proxmox._
 
 For a much bigger list of self-hosted apps, check out [Awesome Self-Hosted](https://github.com/awesome-selfhosted/awesome-selfhosted) on GitHub.
 
@@ -326,6 +363,10 @@ After running this setup for a while (and eventually scaling to a full rack with
 
 It's tempting to give every container 4GB of RAM "just in case." Don't. Most services need way less than you think. Start with 512MB or 1GB per container and bump it up only if you see actual memory pressure. Use `htop` inside your containers to monitor real usage.
 
+![Four green sticks of Samsung server memory in a row on a wood table.](/images/blog/how-to-get-started-building-a-homelab-server/four-sticks-of-server-ram.webp)
+
+_Four sticks of server RAM on my table. You need less of this than you think._
+
 ### Don't install everything at once
 
 I know the [awesome-selfhosted list](https://github.com/awesome-selfhosted/awesome-selfhosted) is exciting. But deploying 30 containers you'll never actually use is a waste of resources and a maintenance headache. Install what you'll actually use this week, not what sounds cool.
@@ -334,9 +375,18 @@ I know the [awesome-selfhosted list](https://github.com/awesome-selfhosted/aweso
 
 I didn't do this at first and it was a nightmare. Every time my router reassigned an IP, half my services would break because they referenced each other by IP address. Assign static IPs to your server and containers from day one, or use your router's DHCP reservation feature.
 
+![A black router with four antennas, a modem, two power adapters and three coiled network cables laid out on a striped rug.](/images/blog/how-to-get-started-building-a-homelab-server/router-modem-and-cables.webp)
+
+_My old router and modem. The router is what hands out the addresses._
+
 ### Take snapshots before you change anything
 
 Proxmox snapshots are free and fast. Before updating a container, changing a config, or trying something new - take a snapshot. I can't count the number of times this has saved me from a full reinstall.
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view preload="none" data-poster="/images/blog/how-to-get-started-building-a-homelab-server/snapshot-rollback-poster.webp" width="1280" height="720" src="/images/blog/how-to-get-started-building-a-homelab-server/snapshot-rollback.mp4" aria-label="A screen recording: a snapshot is taken, a bad update takes a small web app down, and rolling back to the snapshot brings the app back"></video>
+<figcaption>A snapshot, a bad update and a rollback on a test container. The waits are sped up.</figcaption>
+</figure>
 
 ### Use VLANs if you're exposing anything to the internet
 
@@ -350,6 +400,10 @@ LXC containers share the host kernel and use way fewer resources than full VMs. 
 
 Set up automated backups to a separate disk or your NAS. Proxmox has built-in scheduled backup support. Don't be the person who loses their entire setup because a drive died. The [3-2-1 backup rule](https://www.backblaze.com/blog/the-3-2-1-backup-strategy/) is worth reading about: 3 copies of your data, on 2 different types of media, with 1 offsite.
 
+![A four-bay Synology NAS in my rack under a network switch, lit blue by the switch lights.](/images/blog/how-to-get-started-building-a-homelab-server/synology-in-the-rack.webp)
+
+_My Synology in the rack. A NAS is a good first place to send backups._
+
 ### Document what you do
 
 Future you will not remember why you changed that config file. Keep notes. A simple markdown file in a git repo works great. When something breaks six months later, you'll thank yourself.
@@ -357,6 +411,11 @@ Future you will not remember why you changed that config file. Keep notes. A sim
 ## Where to go from here
 
 My setup started as a single $150 ThinkServer running 15 containers. Today it's two Dell R730s with dual NVIDIA GPUs, 10G networking, VLANs, about 70 containers, and a full Home Assistant smart home setup. You can read about that evolution in [My Homelab Two Years Later: From Desktop Tower to Server Rack](/blog/homelab-two-years-later/).
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/how-to-get-started-building-a-homelab-server/whole-rack-blinking-poster.webp" width="900" height="900" src="/images/blog/how-to-get-started-building-a-homelab-server/whole-rack-blinking.mp4" aria-label="My full server rack in the attic with its switch lights blinking"></video>
+<figcaption>My rack in March 2026, two and a half years after the ThinkServer.</figcaption>
+</figure>
 
 But none of that would have happened if I'd waited until I could afford the "right" hardware. I started with what I could get cheap, learned as I went, and upgraded when I hit a real limitation.
 
