@@ -88,7 +88,7 @@ Work in a worktree (other sessions share the checkout), commit with explicit pat
 
 ## 5. Review, then show Joe
 
-1. Run the newsletter skill's step 3 gate on the email draft: the voice/humanizer, fact-checker, E-E-A-T and positioning reviewers, in parallel. Point the fact-checker at the blog post as the source for first-hand claims. Tell it not to curl `/email/` URLs before deploy, because Cloudflare caches the 404 for hours.
+1. Run the newsletter skill's step 2b on the email draft (a fresh `picky-editor` critique, then a full rewrite; Joe's lines from the post stay as they are), then its step 3 gate: the voice/humanizer, fact-checker, E-E-A-T and positioning reviewers, in parallel. Point the fact-checker at the blog post as the source for first-hand claims. Tell it not to curl `/email/` URLs before deploy, because Cloudflare caches the 404 for hours.
 2. Run `vale` with the main checkout's `.vale.ini`. In a worktree, run it from the main checkout, where `.vale/styles` exists.
 3. Count the words: `awk 'n>=2{print} /^---$/{n++}' <file> | sed -E 's/!\[[^]]*\]\([^)]*\)//g' | wc -w`. Then check for walls of text, and add a picture wherever this prints anything: `awk 'n>=2{print} /^---$/{n++}' <file> | awk '/^!\[/{if(w>250)print w" words in a row before body line "NR; w=0; next} {w+=NF} END{if(w>250)print w" words after the last picture"}'`.
 4. Run `npx astro build` and check that the issue page has its images, the button, and any section anchors you linked. Then `npx astro preview` and launch the `design-reviewer` agent on the issue page's preview URL, asking it to focus on the first phone screen (hook plus an image above the fold) and the end of the issue (peak-end: the last thing a subscriber sees). Fix High and Medium findings.

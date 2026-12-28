@@ -528,7 +528,11 @@ Write the draft to `src/content/blog/{slug}.md` so subsequent phases can grep an
 
 ## Phase 4: Self-Edit Pass
 
-Your own revision of the draft, before any reviewer sees it: structure and voice first, then the two craft passes below. Rewrite only what you can name a problem with; rewriting sections that were fine is how drafts end up flat and even.
+Before Phase 5's reviewers see the draft: one full rewrite from a picky editor's notes (structure and voice), then your own two craft passes. In the craft passes, rewrite only what you can name a problem with; rewriting sections that were fine is how drafts end up flat and even, and it's why the full rewrite puts back any section that came out worse.
+
+### 4-pre. Picky editor, then a full rewrite
+
+Read `~/.claude/knowledge/picky-rewrite.md` and follow it: a fresh `picky-editor` agent critiques the draft as a whole, then you rewrite the whole post from its notes, once. Locked here: the outline and hook Joe approved, and every sentence taken from his brief. 4a, 4b and Phase 5's reviewers read the rewrite, never the first draft.
 
 ### 4a. Sentence craft
 
@@ -713,7 +717,7 @@ Read the file as topic notes/outline and use that as the starting point. Still r
 
 ### Quick-review mode: `--review <path>`
 
-When `$ARGUMENTS` starts with `--review`, skip Phases 0-3 entirely. Run only the review agents against the existing draft at `<path>`:
+When `$ARGUMENTS` starts with `--review`, skip Phases 0-4 entirely. Run only the review agents against the existing draft at `<path>`:
 
 1. Launch the Phase 5a reviewers once, in parallel: `blog-fact-checker`, `blog-voice-reviewer`, `blog-eeat-reviewer`, `blog-seo-aeo-reviewer`, `blog-positioning-reviewer` (draft mode), and `dataviz-reviewer` if the post has a figure
 2. Also launch `blog-internal-link-scout` to find any missing internal link opportunities
@@ -774,7 +778,7 @@ Present the plan to the user with AskUserQuestion before making any changes.
 
 **Step 4: Apply approved changes, then run `--review` mode.**
 
-Apply the user-approved refresh items, then run `--review` mode's reviewers once on the updated file: `blog-fact-checker` always, the others only when the refresh touched their area (a light refresh of dates and facts needs only the fact-checker). Commit with:
+Apply the user-approved refresh items (a Major rewrite also gets step 4-pre), then run `--review` mode's reviewers once on the updated file: `blog-fact-checker` always, the others only when the refresh touched their area (a light refresh of dates and facts needs only the fact-checker). Commit with:
 
 ```bash
 git commit -m "feat: Refresh /blog/<slug> - <summary of what changed>"

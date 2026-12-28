@@ -95,7 +95,7 @@ Copy for each row:
 - **Curator pitch:** subject line = the finding or build in plain words; under 200 words: what it is, why *their* readers care, one number or image, the tagged link. One curator per email; one follow-up after 3-7 days, then stop.
 - **Social:** the angle, media and date for the launch post and each follow-up (one point each); `/social` writes the copy from these rows and schedules it after Joe approves.
 
-Run every title, comment and pitch through `reader-reviewer`, then the humanizer (fact ledger and fact diff against the post, at minimum), then Vale with the site's config; passive-voice hints on community copy are noise. Fix what they find.
+Once the copy for every row is drafted, send it all to one `picky-editor` agent and rewrite it from the notes (`~/.claude/knowledge/picky-rewrite.md`). Then run every title, comment and pitch through `reader-reviewer`, then the humanizer (fact ledger and fact diff against the post, at minimum), then Vale with the site's config; passive-voice hints on community copy are noise. Fix what they find.
 
 Write the plan to `.mockups/distribute-<slug>/plan.md` (the record the checks and `/social` read) and `.mockups/distribute-<slug>/index.html` (rule and date beside each row, a copy button per draft, a checkbox per row), and `open` the page. Commit any `channels.md` changes (`chore: Distribution channels re-checked for <slug>`).
 
