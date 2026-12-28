@@ -242,7 +242,7 @@ import SectionRule from '../components/SectionRule.astro';
 									>
 										<div
 											class:list={[
-												'uses-window overflow-hidden rounded-xl',
+												'overflow-hidden rounded-xl',
 												wide && 'crop-wide',
 												phone && 'crop-phone',
 											]}
@@ -262,7 +262,7 @@ import SectionRule from '../components/SectionRule.astro';
 													sizes={
 														photo.tall
 															? '(min-width: 1024px) 40vw, 100vw'
-															: `(min-width: 1152px) ${Math.round(1096 * (wide?.zoom ?? 1))}px, ${Math.round(100 * (phone?.zoom ?? 1))}vw`
+															: `(min-width: 1152px) ${Math.round(1096 * (wide?.zoom ?? 1))}px, (min-width: 768px) ${Math.round(100 * (wide?.zoom ?? 1))}vw, ${Math.round(100 * (phone?.zoom ?? 1))}vw`
 													}
 													loading={si === 0 && bi === 0 ? 'eager' : 'lazy'}
 												/>
@@ -312,7 +312,7 @@ import SectionRule from '../components/SectionRule.astro';
 														class="-bottom-[0.38em] left-0 h-[0.3em] w-full"
 													/>
 												</h3>
-												<ul data-collapse-body class:list={['uses-list', !photo?.tall && 'two-up']}>
+												<ul data-collapse-body class:list={[!photo?.tall && 'two-up']}>
 													{group.items.map((item) => (
 														<li
 															id={item.id}
@@ -500,6 +500,8 @@ import SectionRule from '../components/SectionRule.astro';
 	// Pins and list entries light each other up on hover. Clicking a pin (or tapping near
 	// one on a phone) or a jump link circles its entry until another is picked.
 	const STICKY_TOP = 100;
+	const scrollBehavior = () =>
+		matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 	const pairOf = (id: string) => document.querySelectorAll<HTMLElement>(`[data-pin="${id}"]`);
 
 	document.querySelectorAll<HTMLElement>('[data-pin]').forEach((el) => {
@@ -523,7 +525,7 @@ import SectionRule from '../components/SectionRule.astro';
 			const list = entry.closest('[data-collapse-body]')!;
 			await Promise.allSettled(list.getAnimations().map((animation) => animation.finished));
 		}
-		const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+		const behavior = scrollBehavior();
 		const pin = document.querySelector(`.uses-pin[data-pin="${entry.id}"]`);
 		const side = pin?.closest<HTMLElement>('.uses-shot[data-side]');
 		if (side && matchMedia('(width >= 64rem)').matches) {
@@ -561,8 +563,7 @@ import SectionRule from '../components/SectionRule.astro';
 		number.addEventListener('click', (event) => {
 			event.preventDefault();
 			hold(entry);
-			const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-			pin.scrollIntoView({ block: 'center', behavior: still ? 'instant' : 'smooth' });
+			pin.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
 			pin.focus({ preventScroll: true });
 		});
 	});
