@@ -46,6 +46,11 @@ describe('coverage.ts', () => {
 		}
 	});
 
+	it('lists every thesis with the student papers', () => {
+		for (const { venue, student } of papers)
+			if (/thesis/i.test(venue)) expect(student, venue).toBe(true);
+	});
+
 	it('has the lead story’s picture and the share card', () => {
 		expect(existsSync(`public${LEAD_STORY.image}`)).toBe(true);
 		expect(existsSync(`public${SHARE_CARD}`), 'run npm run featured:card').toBe(true);

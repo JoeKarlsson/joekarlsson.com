@@ -72,6 +72,8 @@ An agent's find is a claim. For each one:
 Each confirmed find goes in `src/data/coverage.ts`:
 
 - A paper goes in `papers`, ordered by how notable the venue is (top conferences and journals first). The first three show on About, so only move one into the top three if it's at least as strong as what's there.
+- Label the paper for its list on /featured/: `lead` (with `venueName`, the venue's full name) for a top venue, which shows its reference line in pink; `student: true` for a thesis or student report; neither for the rest. A title that isn't in English gets `lang`.
+- A course that teaches the MongoDB schema design article also gets `short`, the same line with "it" for the article.
 - Everything else goes in `coverage` with the right `kind`. /featured/ shows Built on my work (`BUILT_ON_GROUPS`: `code` for repos and projects built on his work, `course`, `reuse` for lists and handbooks that recommend it) and then the coverage (`COVERAGE_GROUPS`: `press`, `interview`, `newsletter`, `writeup`, `thread`). A test fails on a kind no group shows. `date` as `YYYY-MM-DD` when the page has one, else the year. `note` stays short.
 - Each URL appears once (the test checks).
 

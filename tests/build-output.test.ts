@@ -8,6 +8,7 @@ import { resolve } from 'path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { ART_PIECES } from '../src/data/art';
+import { coverage, papers } from '../src/data/coverage';
 
 const dist = resolve(import.meta.dirname, '..', 'dist');
 
@@ -1492,5 +1493,27 @@ describe('end-of-post newsletter ask', () => {
 		const html = readDist('reviews/the-little-hours/index.html');
 		expect(html).toMatch(/id="post-newsletter-heading"[^>]*>\s*Works on My Machine\s*</);
 		expect(html).toContain('If you read this far for a movie review');
+	});
+});
+
+// Joe, on the redesign: "I don't want to lose those" (DECISIONS.md 2026-12-28)
+describe('/featured/ keeps every entry', () => {
+	const linksIn = (html: string) =>
+		new Set(
+			[...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => href.replace(/&(amp|#38);/g, '&')),
+		);
+	const html = readDist('featured/index.html');
+
+	it('links every paper and every mention', () => {
+		const links = linksIn(html);
+		const missing = [...papers, ...coverage].filter(({ url }) => !links.has(url));
+		expect(missing.map(({ url }) => url)).toEqual([]);
+	});
+
+	it('never folds a paper behind a button', () => {
+		const folds = [...html.matchAll(/<details[^>]*data-fold[\s\S]*?<\/details>/g)].join('');
+		const folded = linksIn(folds);
+		expect(folded.size).toBeGreaterThan(0);
+		expect(papers.filter(({ url }) => folded.has(url))).toEqual([]);
 	});
 });

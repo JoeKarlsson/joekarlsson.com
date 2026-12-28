@@ -517,7 +517,6 @@ export const coverage: Coverage[] = [
 		outlet: 'NPR All Things Considered',
 		title: LEAD_STORY.title,
 		url: LEAD_STORY.url,
-		note: 'and member stations',
 	},
 	{
 		kind: 'press',

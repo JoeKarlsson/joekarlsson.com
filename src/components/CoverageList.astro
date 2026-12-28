@@ -10,28 +10,28 @@ import CoverageRow from './CoverageRow.astro';
 interface Props {
 	rows: (Omit<Coverage, 'kind'> &
 		Partial<Pick<Coverage, 'kind'>> & { cites?: string; lang?: string })[];
-	heading?: string;
+	heading: string;
+	// For the papers, which never go behind the button (DECISIONS.md 2026-12-28)
+	showAll?: boolean;
 }
 
-const { rows, heading } = Astro.props;
+const { rows, heading, showAll = false } = Astro.props;
 // Lists up to this long show in full: a button hiding a handful isn't worth the press
 const FOLD_OVER = 15;
 const SHOWN = 8;
-const shown = rows.length > FOLD_OVER ? rows.slice(0, SHOWN) : rows;
+const shown = !showAll && rows.length > FOLD_OVER ? rows.slice(0, SHOWN) : rows;
 const folded = rows.slice(shown.length);
 // An id, so the heading can be linked to (and copies its link when clicked, heading-links.ts)
 const id = heading
-	?.toLowerCase()
+	.toLowerCase()
 	.replace(/[^a-z0-9]+/g, '-')
 	.replace(/^-|-$/g, '');
 ---
 
 <section class="mb-12 md:mb-16">
-	{heading && (
-		<h3 id={id} class:list={[GROUP_HEADING, 'mb-4 w-fit']}>
-			{heading}
-		</h3>
-	)}
+	<h3 id={id} class:list={[GROUP_HEADING, 'mb-4 w-fit']}>
+		{heading}
+	</h3>
 	<slot />
 	<ul>
 		{shown.map((row) => (
@@ -47,10 +47,10 @@ const id = heading
 				]}
 			>
 				<span class="group-open/rest:hidden">
-					Show {folded.length} more{heading && <span class="sr-only"> in {heading}</span>}
+					Show {folded.length} more<span class="sr-only"> in {heading}</span>
 				</span>
 				<span class="hidden group-open/rest:inline">
-					Show fewer{heading && <span class="sr-only"> in {heading}</span>}
+					Show fewer<span class="sr-only"> in {heading}</span>
 				</span>
 			</summary>
 			<ul>
