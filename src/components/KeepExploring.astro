@@ -7,6 +7,7 @@
 // - `door`: one giant link with a sentence on why
 // - `pickRandom`: a random post from the archive, with a button to pick another
 // Each click is a Plausible event with which page led where.
+import { readFileSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import { DEFAULT_HERO_IMAGE } from '../consts';
 import { MARKS } from '../data/scribbles';
@@ -67,10 +68,16 @@ const cards = [
 const track = (to: string, position: number) =>
 	`plausible-event-name=${eventName} plausible-event-from=${from} plausible-event-to=${to} plausible-event-position=${position}`;
 
+// A boiling diagram card (an animated WebP) gets a still for phones and reduced motion,
+// stamped on its tag at build time; the picker swaps only the file, so the first post's still
+// would stay on whichever post it picks
+const isAnimated = (image: string) =>
+	readFileSync(`public${image}`).subarray(0, 64).includes('ANIM');
+
 const randomPool = pickRandom
 	? ownPosts.flatMap(({ data }) =>
 			// Only pictures that come pink already: the live pink is measured per picture at build
-			data.heroImage && isPretreatedThumbnail(data.heroImage)
+			data.heroImage && isPretreatedThumbnail(data.heroImage) && !isAnimated(data.heroImage)
 				? [
 						{
 							slug: data.slug,

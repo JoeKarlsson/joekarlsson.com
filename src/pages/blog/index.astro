@@ -57,7 +57,8 @@ const categories = getCurrentTopics(allPosts.filter((p) => !p.isNewsletter));
 	<div class={PAGE_CONTAINER}>
 		{/* The featured post's picture (its title on a dark strip) beside the pink band with the
 		post to start with and a dark panel with BLOG. Only the picture is clipped; the marks sit
-		in front. Phones skip the picture, so the topics and first posts come up sooner */}
+		in front. Phones skip the picture, so the topics and first posts come up sooner
+		(its 1px in sizes has them fetch the smallest copy) */}
 		<PosterHero
 			title="Blog"
 			wordRatio={1.86}
@@ -83,7 +84,7 @@ const categories = getCurrentTopics(allPosts.filter((p) => !p.isNewsletter));
 							data-halftone={halftoneMode(featuredImage)}
 							width="1120"
 							height="630"
-							sizes="(min-width: 768px) 50vw, 100vw"
+							sizes="(min-width: 768px) 50vw, 1px"
 							class="block aspect-video w-full object-cover md:aspect-auto md:size-full"
 							loading="eager"
 							data-morph={featuredPost.href}

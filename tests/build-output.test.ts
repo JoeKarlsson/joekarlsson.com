@@ -1517,3 +1517,19 @@ describe('/featured/ keeps every entry', () => {
 		expect(papers.filter(({ url }) => folded.has(url))).toEqual([]);
 	});
 });
+
+describe('/blog/ on a phone', () => {
+	const html = readDist('blog/index.html');
+
+	// It once opened on the first post's still under another post's title
+	it('Pick one for me has no build-stamped still to put back over the post it picks', () => {
+		const image = html.match(/<img\b[^>]*data-random-image[^>]*>/)?.[0];
+		expect(image).toBeDefined();
+		expect(image).not.toContain('data-still');
+	});
+
+	it("doesn't preload the full header picture that phones skip", () => {
+		const preload = html.match(/<link rel="preload" as="image"[^>]*>/)?.[0];
+		expect(preload).toContain('imagesizes="(min-width: 768px) 50vw, 1px"');
+	});
+});
