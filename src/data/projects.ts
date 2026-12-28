@@ -184,14 +184,9 @@ export const ERAS: {
 // names the piece on screen from it
 export const REEL_SLICE_SECONDS = 2.4;
 // Images cache for 30 days: a new cut needs a new name, or returning visitors see the old one
-export const REEL_VIDEO = '/images/projects/selected-works-reel-5.mp4';
+export const REEL_VIDEO = '/images/projects/selected-works-reel-6.mp4';
 
-export const SELECTED_WORKS = [
-	'Babel Strip',
-	'Art Projector',
-	'Bechdel Script Test',
-	'Connect AI × DOOM',
-];
+export const SELECTED_WORKS = ['Babel Strip', 'Punc', 'Bechdel Script Test', 'Connect AI × DOOM'];
 // The hero reel opens on the last one, so the first screen doesn't show the same piece twice:
 // the first selected work sits right under it
 export const REEL_WORKS = [...SELECTED_WORKS.slice(-1), ...SELECTED_WORKS.slice(0, -1)];
@@ -304,7 +299,6 @@ export const projects: Project[] = curlEveryString(
 				'A Roku app I wrote that turns a cheap projector into an ambient light: real footage of fish, moon jellies, embers and lightning, floating on black across a ceiling or wall. It runs on the projector, and Home Assistant can drive it.',
 			image: `${ART_PROJECTOR_DIR}/ceiling-jellies-poster.webp`,
 			video: `${ART_PROJECTOR_DIR}/ceiling-jellies.mp4`,
-			reelStart: 1,
 			imageAlt:
 				'My office at night: pink moon jellies drifting across the ceiling above my desk and monitors, projected by Art Projector',
 			date: '2026-11',
@@ -1426,6 +1420,7 @@ export const projects: Project[] = curlEveryString(
 				'Punc takes the words out of a book and leaves the punctuation where it was. Pick one off the shelf or bring your own.',
 			image: '/images/projects/punc-poster.webp',
 			video: '/images/projects/punc.mp4',
+			reelStart: 3,
 			imageAlt:
 				"Punc's site: the shelf of books shown as punctuation, then Alice's Adventures in Wonderland with 26,777 words removed and 8,076 marks left, and the book's punctuation laid out in reading order",
 			date: '2016-02',
