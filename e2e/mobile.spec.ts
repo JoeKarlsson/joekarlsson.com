@@ -213,20 +213,24 @@ test.describe('Phone layout', () => {
 
 	test('/work lists projects as compact rows with stills, no clips', async ({ page }) => {
 		await page.goto('/work/');
-		// Every era's projects; the five selected works above them are big rows on purpose
+		// The cards under each era's lead; the leads and selected works are big rows on purpose
 		const heights = await page
 			.locator('.era-grid .project-card')
 			.evaluateAll((cards) => cards.map((c) => c.getBoundingClientRect().height));
 		expect(heights.length).toBeGreaterThan(10);
-		// Worst case by design: a title clamped to three lines plus the link row wrapped
-		// to two, since cards with their own /work page show four links (Project page,
-		// Source, Demo, Blog Post). That measured 208px (the Hawaii hackathon card,
-		// 2026-11-09); the big selected-work rows aren't in .era-grid.
+		// The tallest by design is the Hawaii hackathon card: a four-line title, its tagline,
+		// the year and a Demo link
 		for (const height of heights) expect(height).toBeLessThan(220);
 		const visibleClips = await page
 			.locator('.era-grid video')
 			.evaluateAll((videos) => videos.filter((v) => (v as HTMLElement).offsetParent !== null));
 		expect(visibleClips).toHaveLength(0);
+		// A row opens the project's page, which links its post; a project with no page keeps the
+		// post's link on its row
+		const postLinks = await page
+			.locator('.era-grid .project-card > div > a:visible', { hasText: 'Blog Post' })
+			.evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+		expect(postLinks).toEqual(['/blog/complete-guide-node-client-server-communication/']);
 	});
 
 	test('project demos and the DOOM post show a link out instead of a shrunken embed', async ({
