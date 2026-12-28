@@ -50,8 +50,6 @@ The aggregation framework has a variety of [stages](https://docs.mongodb.com/man
 
 The following table provides an overview of common SQL aggregation terms, functions, and concepts and the corresponding MongoDB aggregation operators:
 
-##### Terminology and Concepts
-
 | SQL Terms, Functions, and Concepts | MongoDB Aggregation Operators                                                                                                                                                                              |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | WHERE                              | [$match](https://docs.mongodb.com/manual/reference/operator/aggregation/match/#pipe._S_match)                                                                                                              |
@@ -74,7 +72,7 @@ Alright, now that we’ve covered the basics of MongoDB Aggregations, let’s ju
 
 The SQL examples assume _two_ tables, _album_ and _songs_, that join by the _song.album_id_ and the _songs.id_ columns. Here’s what the tables look like:
 
-##### Albums
+### Albums
 
 | id  | name                              | band_name        | price | status |
 | --- | --------------------------------- | ---------------- | ----- | ------ |
@@ -82,7 +80,7 @@ The SQL examples assume _two_ tables, _album_ and _songs_, that join by the _son
 | 2   | Moon Rocks                        | Silicon Infinite | 1.99  | B      |
 | 3   | Flavour                           | Organical        | 4.99  | A      |
 
-##### Songs
+### Songs
 
 | id  | title                 | plays | album_id |
 | --- | --------------------- | ----- | -------- |
