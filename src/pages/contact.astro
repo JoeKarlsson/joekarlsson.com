@@ -1,73 +1,54 @@
 ---
 import IndexRow from '../components/IndexRow.astro';
-import { getSentIssues } from '../utils/posts';
+import PosterHero from '../components/PosterHero.astro';
 import Scribble from '../components/Scribble.astro';
+import SectionRule from '../components/SectionRule.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BEST, SECTIONS } from '../data/contact-links';
-import { CHALK, MARKS } from '../data/scribbles';
-import PosterHero from '../components/PosterHero.astro';
-import {
-	HERO_LEAD,
-	PAGE_CONTAINER,
-	PRIMARY_BUTTON,
-	SECONDARY_BUTTON,
-	SECTION_HEADING,
-	formatDate,
-} from '../utils/ui';
+import { ARROW, CHALK, MARKS } from '../data/scribbles';
+import { HERO_LEAD, PAGE_CONTAINER, SECTION_HEADING } from '../utils/ui';
 
-// The pink band pushes the newsletter's newest issue: a way to keep in touch without writing
-const [newestIssue] = (await getSentIssues())
-	.filter((issue) => !issue.data.substackUrl)
-	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-if (!newestIssue) throw new Error('No newsletter issue for the featured band');
 // Each link reports its platform to Plausible as a "Contact Social Click" event
 const track = (platform: string) =>
 	`plausible-event-name=Contact+Social+Click plausible-event-platform=${platform.replace(/[^A-Za-z0-9.]+/g, '+')}`;
-import SectionRule from '../components/SectionRule.astro';
 ---
 
 <BaseLayout
 	title="Contact | Joe Karlsson"
-	description="How to reach me: LinkedIn for work and speaking gigs, Bluesky for everything else, plus every other place I post."
+	description="How to reach me: LinkedIn for work and speaking gigs, Bluesky for homelabs, databases and weird IoT, plus every other place I post."
 	schemaType="ContactPage"
 >
 	<div class={PAGE_CONTAINER}>
-		{/* A halftone montage that opens on Joe already at his homelab rack (no walk-in),
-		then cuts to the river wave, the desk and two homepage shots, beside
-		the newsletter's latest issue in the pink band and the best two ways to reach me. The pink is drawn live
-		(global.css, "Pink pictures"); in-view-play stops it with pause-motion and reduced motion. */}
-		<PosterHero
-			decorativeMedia
-			title="Contact"
-			wordRatio={3.2}
-			featured={{
-				label: 'Latest',
-				title: newestIssue.data.title,
-				href: `/newsletter/${newestIssue.data.slug}/`,
-				meta: `Newsletter, ${formatDate(newestIssue.data.date)}`,
-			}}
-		>
-			<div slot="media" class="relative z-10 aspect-[4/3] md:aspect-auto md:min-h-[420px]">
+		{/* A montage that opens on Joe's thumbs up at his homelab rack, beside the two ways to
+		reach him, each named by its subject. Phones get the doors right under the page's name,
+		then the montage's still. The clip is 4:3 at the camera's full height, so the desktop
+		column only trims the sides, never his head. preload="none": a phone only shows the
+		still, and iPhone Safari pulled the whole clip for it (Masthead.astro). */}
+		<PosterHero title="Contact" wordRatio={3.2}>
+			<div slot="media" class="relative z-10 aspect-[4/3] md:aspect-auto md:min-h-[460px]">
 				<video
 					tabindex="-1"
-					src="/images/about/joe-homelab.mp4"
-					poster="/images/about/joe-homelab-poster.webp"
+					src="/images/about/joe-contact-2026-12-28.mp4"
+					poster="/images/about/joe-contact-2026-12-28-poster.webp"
 					data-halftone="flat"
 					data-autoplay-in-view
+					data-phone-still
 					muted
 					loop
 					playsinline
-					preload="metadata"
+					preload="none"
 					aria-label="Montage of Joe Karlsson: giving a thumbs up next to his homelab server rack, waving a peace sign by a river, waving at the camera, talking at his desk and eating ice cream"
-					class="absolute inset-0 block size-full rounded-xl bg-ink object-cover object-[50%_8%] md:object-center"
+					class="absolute inset-0 block size-full rounded-xl bg-ink object-cover object-[42%_50%]"
 				></video>
 				<Scribble
-					{...MARKS.burst}
+					path={ARROW}
 					color={CHALK}
-					strokeWidth={6}
-					duration="8s"
-					delay="1.6s"
-					class="-top-[7%] -left-[5%] z-10 size-[20%]"
+					viewBox="0 0 260 140"
+					strokeWidth={8}
+					once
+					duration="6s"
+					delay="0.8s"
+					class="top-[43%] -right-[8%] z-20 hidden h-[16%] w-[26%] -scale-x-100 lg:block"
 				/>
 				<Scribble
 					{...MARKS.lines}
@@ -77,27 +58,31 @@ import SectionRule from '../components/SectionRule.astro';
 					class="-bottom-[7%] -left-[4%] z-10 h-[14%] w-[70%]"
 				/>
 			</div>
-			{/* Phones keep the one-line pitch, so visitors know what to message me about, but skip
-			the two buttons so the platform list, which LinkedIn opens, starts right after it */}
-			<div>
-				<p class={HERO_LEAD}>
-					Message me on LinkedIn about work or a speaking gig, or on Bluesky to talk homelabs,
-					databases, or weird IoT&nbsp;projects.
-				</p>
-				<div class="mt-5 flex flex-wrap gap-3 max-md:hidden">
-					{BEST.map(({ label, meta, href }, i) => (
-						<a
-							href={href}
-							target="_blank"
-							rel="noopener noreferrer"
-							title={meta}
-							class:list={[track(label), i === 0 ? PRIMARY_BUTTON : SECONDARY_BUTTON]}
-						>
-							{label}
-						</a>
-					))}
-				</div>
+			<div slot="band" class="grid auto-rows-fr gap-4">
+				{BEST.map(({ topic, detail, action, label, href }, i) => (
+					<a
+						href={href}
+						target="_blank"
+						rel="noopener noreferrer"
+						class:list={[
+							'group flex flex-col justify-center rounded-xl px-5 py-4 text-ink no-underline md:px-6 md:py-5',
+							i === 0 ? 'bg-pink' : 'bg-paper',
+							track(label),
+						]}
+					>
+						<span class="block font-display text-[clamp(2.375rem,4.2vw,3.75rem)] leading-none uppercase">
+							{topic}
+						</span>
+						<span class="mt-2 block text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-tight">
+							<span class="block text-balance">{detail}</span>{' '}
+							<span class="block font-bold decoration-2 underline-offset-4 group-hover:underline group-focus-visible:underline">
+								{action}&nbsp;&rarr;
+							</span>
+						</span>
+					</a>
+				))}
 			</div>
+			<p class={HERO_LEAD}>What do you want to talk about?</p>
 		</PosterHero>
 
 		{SECTIONS.map(({ heading, links }, s) => (
@@ -110,21 +95,26 @@ import SectionRule from '../components/SectionRule.astro';
 							color="#ff4fd8"
 							duration="8s"
 							delay={`${s * 0.6}s`}
-							class="-top-[0.45em] -left-[0.4em] h-[0.45em] w-[0.6em]"
+							class="-top-[0.45em] -left-[0.4em] h-[0.45em] w-[0.6em] max-md:hidden"
 						/>
 					)}
 				</h2>
 				<SectionRule />
-				{links.map(({ label, meta, href }, i) => (
-					<IndexRow
-						href={href}
-						label={label}
-						meta={meta}
-						index={i + s}
-						external
-						class={track(label)}
-					/>
-				))}
+				{/* The accounts I post to most get the poster rows, the rest a compact two-column list */}
+				<div class:list={[s > 0 && 'grid gap-x-10 md:grid-cols-2']}>
+					{links.map(({ label, meta, href }, i) => (
+						<IndexRow
+							href={href}
+							label={label}
+							meta={meta}
+							index={i + s}
+							external
+							compact={s > 0}
+							metaBeside={s === 0}
+							class={track(label)}
+						/>
+					))}
+				</div>
 			</section>
 		))}
 	</div>

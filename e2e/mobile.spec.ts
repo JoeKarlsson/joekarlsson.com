@@ -177,7 +177,7 @@ test.describe('Phone layout', () => {
 	test('pages open on their title, skipping decorative pictures of Joe, but keep featured content', async ({
 		page,
 	}) => {
-		for (const path of ['/uses/', '/resume/', '/contact/', '/talks/']) {
+		for (const path of ['/uses/', '/resume/', '/talks/']) {
 			await page.goto(path);
 			await expect(page.locator('.poster-media-decorative > *').first(), path).toBeHidden();
 		}
@@ -188,6 +188,17 @@ test.describe('Phone layout', () => {
 				path,
 			).toBeVisible();
 		}
+		// Contact opens on its name, then the two ways to reach Joe, then his picture
+		await page.goto('/contact/');
+		const tops = await page
+			.locator('#first-screen h1, #first-screen a, #first-screen video')
+			.evaluateAll((els) =>
+				els
+					.map((el) => ({ tag: el.tagName, top: el.getBoundingClientRect().top }))
+					.sort((a, b) => a.top - b.top)
+					.map(({ tag }) => tag),
+			);
+		expect(tops).toEqual(['H1', 'A', 'A', 'VIDEO']);
 		// About's portrait is the page's content; it takes the talk band's place on phones
 		await page.goto('/about/');
 		await expect(page.locator('#first-screen video, #first-screen img').first()).toBeVisible();

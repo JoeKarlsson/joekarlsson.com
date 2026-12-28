@@ -13,8 +13,10 @@ interface Props {
 	// The title's width in ems at font-size 1, so it fills the panel: about 0.47 per
 	// letter in Anton caps ("BLOG" is 1.86)
 	wordRatio: number;
-	// The one thing this page pushes, in the pink band (FeaturedBand)
-	featured: { label: string; title: string; href: string; meta?: string };
+	// The one thing this page pushes, in the pink band (FeaturedBand). A page with its own
+	// links there (Contact) fills the `band` slot instead, which stays under the name
+	// panel, and the panel puts the page's name above its line, so that line leads into them
+	featured?: { label: string; title: string; href: string; meta?: string };
 	// The media is a picture or clip of Joe rather than content (a featured post or
 	// project), so phones skip it and open on the title panel
 	decorativeMedia?: boolean;
@@ -53,20 +55,22 @@ const { title, wordRatio, featured, decorativeMedia = false, portrait = false } 
 		>
 			<Scribble
 				{...MARKS.hatch}
-				color="#ff4fd8"
+				color={featured ? '#ff4fd8' : CHALK}
 				duration="8s"
 				delay="3.2s"
 				class="-right-[4%] -bottom-[9%] z-10 h-[16%] w-[22%]"
 			/>
 			{/* z-10: the huge title's text box reaches above its line (leading 0.84) and
 			would otherwise sit over this slot's buttons and take their clicks */}
-			<div class="relative z-10">
-				<slot />
-			</div>
+			{featured && (
+				<div class="relative z-10">
+					<slot />
+				</div>
+			)}
 			{/* The title fills the panel's width, but no title gets bigger than ABOUT's (ratio
 			2.4): short words like USES and BLOG would otherwise tower over every other page.
 			Phones put it first, so every page opens on its name, as the homepage does */}
-			<div class="@container max-md:order-first">
+			<div class:list={['@container', featured && 'max-md:order-first']}>
 				<h1
 					class="relative font-display text-[calc(100cqw/max(var(--word-ratio),2.4))] leading-[0.84] font-normal whitespace-nowrap text-paper uppercase"
 					style={`--word-ratio:${wordRatio}`}
@@ -81,11 +85,20 @@ const { title, wordRatio, featured, decorativeMedia = false, portrait = false } 
 					/>
 				</h1>
 			</div>
+			{!featured && (
+				<div class="relative z-10">
+					<slot />
+				</div>
+			)}
 		</div>
 		{/* After the panel, so the page's name is read first; wider screens show it on top */}
-		<FeaturedBand
-			{...featured}
-			class={portrait ? 'max-md:hidden md:order-first' : 'md:order-first'}
-		/>
+		{featured ? (
+			<FeaturedBand
+				{...featured}
+				class={portrait ? 'max-md:hidden md:order-first' : 'md:order-first'}
+			/>
+		) : (
+			<slot name="band" />
+		)}
 	</div>
 </header>

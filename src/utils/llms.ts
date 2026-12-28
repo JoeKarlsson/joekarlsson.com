@@ -8,7 +8,7 @@ import { getSentIssues } from './posts';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_DESCRIPTION, SITE_URL } from '../consts';
-import { SECTIONS } from '../data/contact-links';
+import { BEST, SECTIONS } from '../data/contact-links';
 import popularPosts from '../data/popular-posts.json';
 import { SELECTED_WORKS, projects } from '../data/projects';
 import { roles } from '../data/resume';
@@ -162,10 +162,20 @@ export function listExperience(): string[] {
 	);
 }
 
-/** The accounts /contact/ lists, under its own headings. */
+/** The two ways to reach me, then the accounts /contact/ lists, under its own headings. */
 export function listSocialSections(): string {
-	return SECTIONS.map(
-		({ heading, links }) =>
-			`### ${heading}\n\n${links.map(({ label, meta, href }) => `- [${label}](${href}): ${meta}`).join('\n')}`,
-	).join('\n\n');
+	const contact = {
+		heading: 'To reach me',
+		links: BEST.map(({ label, topic, detail, href }) => ({
+			label,
+			meta: `${topic}. ${detail}`,
+			href,
+		})),
+	};
+	return [contact, ...SECTIONS]
+		.map(
+			({ heading, links }) =>
+				`### ${heading}\n\n${links.map(({ label, meta, href }) => `- [${label}](${href}): ${meta}`).join('\n')}`,
+		)
+		.join('\n\n');
 }
