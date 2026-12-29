@@ -70,6 +70,10 @@ Here's how the whole setup fits together. Don't worry about the names yet; each 
 
 One assumption before step 1: the front door is shut. Nothing port-forwarded that doesn't need to be. Remote access goes over [Tailscale](https://tailscale.com/), [WireGuard](https://www.wireguard.com/) or a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/). All my public sites go through one tunnel, so my router has zero open ports. If yours has a pile of forwards, close them tonight. Tunnels pile up too: [my audit found two old ones going around my proxy](/blog/homelab-security-audit/#1-what-can-reach-my-homelab-from-the-internet).
 
+![A white fiber internet box with a green cable plugged in and its lights glowing](/images/blog/how-to-get-started-with-homelab-security/fiber-box.webp)
+
+_Where the internet comes into my house._
+
 ## Step 1: Set up alerts before any security tool
 
 Every later step finds something and has to tell you about it. A scanner that finds a hole and tells nobody hasn't helped you. So build the pipe the alerts travel through first.
@@ -87,6 +91,10 @@ When something goes down, your phone buzzes.
 Mine is bigger, but it's the same shape. [Prometheus](https://prometheus.io/) collects metrics, [Loki](https://grafana.com/oss/loki/) collects logs, Gatus checks every service answers, and [Healthchecks](https://healthchecks.io/) watches the cron jobs. All of them feed [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/), which emails me and pushes to my phone through Home Assistant.
 
 One rule keeps this bearable: **only page for what needs you now.** Ask of every alert, "would I get up at 3 a.m. for this?" If not, it goes in a daily report instead of your pocket.
+
+![A night camera view of a cat walking up a front path](/images/blog/how-to-get-started-with-homelab-security/doorbell-night-cat.webp)
+
+_A visitor on my doorbell camera, March 2026. Not worth a 3 a.m. page._
 
 **Prompt: set up alerts that reach my phone**
 
@@ -107,6 +115,10 @@ A VLAN is a separate network on the same hardware, with firewall rules between t
 ![My home networks and what each one can reach. The main network holds the servers, computers, Home Assistant and the DNS server, and it can reach every network below it. Gadgets such as the TV, speakers and plugs can reach Home Assistant, DNS, a few media apps and the internet. Cameras can reach the video recorder, Home Assistant and DNS. Visitors can reach the internet, DNS, the speakers and the printer. The server management cards let in only my admin machines. The quarantine network holds nothing until a device trips the alarm, and anything on it can reach DNS only.](/images/blog/how-to-get-started-with-homelab-security/vlan-map.svg)
 
 I use UniFi. I put the gadgets on an IoT network, wrote the firewall rules, then tested them from a device on the IoT network: can I reach the servers? You shouldn't be able to.
+
+![The front of a network switch with 18 ethernet ports and a small VLAN light](/images/blog/how-to-get-started-with-homelab-security/switch-ports.webp)
+
+_A network switch. The VLAN light is on the far left._
 
 Then cut the internet off anything that doesn't need it. My rule: **if Home Assistant can control it on the LAN, it doesn't need the internet.**
 
@@ -139,6 +151,11 @@ Then scan on a schedule:
 - [Trivy](https://trivy.dev/), monthly, on your container images. It lists outdated packages with known holes.
 - [testssl.sh](https://testssl.sh/) on your certificates.
 
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/how-to-get-started-with-homelab-security/trivy-old-vs-current-nginx-poster.webp" width="1280" height="720" src="/images/blog/how-to-get-started-with-homelab-security/trivy-old-vs-current-nginx.mp4" aria-label="A terminal runs Trivy on two public nginx images. The old one, 1.14, has 31 critical vulnerabilities and the current one, 1.31, has 1"></video>
+<figcaption>Trivy on two public nginx images, one from 2019 and a current one: 31 critical holes against 1.</figcaption>
+</figure>
+
 The findings go in the daily report from step 1, never to your phone. An old version string at 3 a.m. can wait for coffee. What a scan turns up in a real lab, and which of it matters, is in [my audit post](/blog/homelab-security-audit/#8-which-of-my-outdated-software-actually-matters).
 
 **Prompt: scan what I expose**
@@ -156,6 +173,10 @@ Explain each flag. Don't run anything yourself.
 This is phase two. Skip it for a while if you like.
 
 Most of a house is gadgets that can't run security software: the TV, the speakers, the plugs. So you watch them from the network. A network intrusion detection system reads a copy of the traffic and matches it against public rules for malware check-ins and attacks.
+
+![A robot vacuum on the wood floor of a small room, its green light on](/images/blog/how-to-get-started-with-homelab-security/roomba-in-office.webp)
+
+_I can’t install a security agent on this._
 
 **The beginner version:** turn on your router's IPS. UniFi has one, [OPNsense's is built on Suricata](https://docs.opnsense.org/manual/ips.html 'cite: OPNsense documentation, Intrusion Prevention System'), and pfSense has Suricata and [Snort](https://www.snort.org/) packages.
 
@@ -185,7 +206,15 @@ A tripwire is something nothing legitimate ever touches. If anything touches it,
 
 **The beginner version** is [Canarytokens](https://canarytokens.org/), free from Thinkst: a fake file, URL or API key that emails you when someone opens it. Drop one named `passwords.xlsx` on your NAS and you have a tripwire in five minutes. For the button, block the device in your router, Pi-hole or AdGuard by hand.
 
+![The Canarytokens form for a Microsoft Excel token, asking for an email address and a reminder note](/images/blog/how-to-get-started-with-homelab-security/canarytokens-excel-form.webp)
+
+_The form for a fake Excel file. An email address and a note to yourself, and that’s it._
+
 **Mine** is [OpenCanary](https://github.com/thinkst/opencanary) posing as a backup NAS, with tempting file names, a login page, and SSH that never lets anyone in. It sits on the main network and the IoT network, since the gadgets are the likeliest thing to get hacked.
+
+![A dark login page titled DiskStation with username and password boxes and a clock](/images/blog/how-to-get-started-with-homelab-security/opencanary-fake-nas-login.webp)
+
+_Not a NAS. This is OpenCanary’s stock fake login page on a test copy, and it logs every login attempt._
 
 ![The quarantine loop. A device touches the OpenCanary tripwire, a fake backup NAS. Wazuh flags the touch and hands it to a short responder script, which asks UniFi to move that device onto the Quarantine network, where it can reach DNS and nothing else. No one has to be awake for that part. Then Home Assistant pushes it to my phone, and a Release button puts the device back if it was a false alarm.](/images/blog/how-to-get-started-with-homelab-security/quarantine-loop.svg)
 

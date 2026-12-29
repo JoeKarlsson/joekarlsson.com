@@ -52,15 +52,27 @@ Here's why I think Home Assistant stands out from the alternatives:
 
 I’ve learned a lot from the community and given a few ideas back.
 
+![A Home Assistant dashboard on a phone, with tiles for lights, weather, energy and each room](/images/blog/how-to-get-started-with-home-assistant/home-assistant-phone-dashboard.webp)
+
+_My Home Assistant dashboard on my phone, March 2025._
+
 ## What's new in Home Assistant for 2027
 
 Most of what changed in 2026 makes the first week easier. These are the changes I'd want to know about if I were starting today, as of Home Assistant 2026.11 (November 2026):
 
 - **The Marketplace replaced HACS.** Community integrations, cards, and themes now install from **Settings > Marketplace**, and you don't need a GitHub account. The HACS installer stops at 2026.11, and existing HACS installs move over on their own ([2026.11 release notes](https://www.home-assistant.io/blog/2026/11/04/release-202611/)).
 
+![The Marketplace in Home Assistant, open on its Discover tab, listing popular community add-ins like Xiaomi Home, Mushroom and Bubble Card](/images/blog/how-to-get-started-with-home-assistant/home-assistant-marketplace.webp)
+
+_The Marketplace on a clean test install of Home Assistant 2026.12._
+
 - **Add-ons are now called Apps.** Nothing else about them changed. Older guides, including older posts on this site, still say add-ons ([2026.6 release notes](https://www.home-assistant.io/blog/2026/06/03/release-20266/)).
 
-- **Triggers that read like sentences are the default.** In 2026.7 the purpose-specific triggers and conditions left Labs. You start from something like "Battery low" or "Temperature crossed threshold" and point it at a whole area instead of one sensor, and the trigger deals with sensors that drop offline. Some trigger names changed along the way, so YAML copied from an old forum post may not match ([2026.7 release notes](https://www.home-assistant.io/blog/2026/07/01/release-20267/)).
+- **Triggers that read like sentences are the default.** In 2026.7 the purpose-specific triggers and conditions left Labs. You start from something like "Battery became low" or "Temperature crossed threshold" and point it at a whole area instead of one sensor, and the trigger deals with sensors that drop offline. Some trigger names changed along the way, so YAML copied from an old forum post may not match ([2026.7 release notes](https://www.home-assistant.io/blog/2026/07/01/release-20267/)).
+
+![The Add trigger window in Home Assistant with Battery picked, listing triggers such as Battery became low and Battery level crossed threshold](/images/blog/how-to-get-started-with-home-assistant/home-assistant-sentence-triggers.webp)
+
+_Pick Battery and the triggers read like sentences. This is a test install with sample devices._
 
 - **"Someone arrived home" works differently.** Home Assistant removed the Person "entered home" and "left home" triggers in 2026.5, and zone triggers came back as a Labs feature in 2026.6. If a tutorial tells you to use the old ones, that's why you can't find them ([2026.5](https://www.home-assistant.io/blog/2026/05/06/release-20265/), [2026.6](https://www.home-assistant.io/blog/2026/06/03/release-20266/)).
 
@@ -71,6 +83,11 @@ Most of what changed in 2026 makes the first week easier. These are the changes 
 - **Home Assistant Cloud is becoming Home Assistant Link.** It's the same paid service for remote access and cloud voice, with a new name planned for the December 2026 release ([2026.10 release notes](https://www.home-assistant.io/blog/2026/10/07/release-202610/)).
 
 A few things from earlier in 2026 are still worth knowing. Robot vacuums can clean by area, and you can ask Assist to clean the kitchen. The Android Companion app has an experimental wake word ("Okay Nabu", "Hey Jarvis", or "Hey Mycroft"). And "Continue on error" is in the visual editor, so you don't have to hand-edit YAML to keep one failed step from stopping a whole automation ([2026.3](https://www.home-assistant.io/blog/2026/03/04/release-20263/), [2026.4](https://www.home-assistant.io/blog/2026/04/01/release-20264/)).
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/how-to-get-started-with-home-assistant/bunny-and-robot-vacuum-poster.webp" width="720" height="1280" src="/images/blog/how-to-get-started-with-home-assistant/bunny-and-robot-vacuum.mp4" aria-label="A small white and gray rabbit sits on a striped rug as a robot vacuum drives past"></video>
+<figcaption>The robot vacuum making its rounds, February 2023.</figcaption>
+</figure>
 
 ## What to install it on
 
@@ -89,6 +106,10 @@ The Home Assistant Yellow went out of production in October 2025, so skip it unl
 ## How I got started
 
 When I first got into home automation, I jumped in with Amazon Alexa. It was a great starting point because it was easy to set up and use, and there were a ton of compatible devices available. I was able to control my lights, thermostat, and even my TV with just my voice, which was cool.
+
+![A round black Amazon Echo Dot on a marble counter](/images/blog/how-to-get-started-with-home-assistant/echo-dot.webp)
+
+_One of my old Echos, May 2025._
 
 However, I quickly ran into limitations on how deeply I could customize my home automations. I found that I was limited to the pre-built routines and commands provided by Amazon, which didn’t always fit my needs. I wanted more control over my house, so I started looking at other options.
 
@@ -110,6 +131,10 @@ When I first started with Home Assistant, I focused on automating simple tasks l
 
 - Turn off all lights when you leave the house: You can set up an automation to turn off all lights when you leave the house.
 
+![A living room lit bright purple, with framed art on the wall and a TV](/images/blog/how-to-get-started-with-home-assistant/purple-lights.webp)
+
+_My living room lights, January 2021._
+
 ## Progressing to more advanced integrations
 
 Once I got comfortable with the basics, I started to explore more advanced integrations. Here are a few ideas to help you get started:
@@ -119,6 +144,10 @@ Once I got comfortable with the basics, I started to explore more advanced integ
 - Create a smart security system: You can use Home Assistant to create a smart security system that includes motion sensors, door sensors, and cameras. You can set up automations to receive notifications when someone enters your home or if there’s any unusual activity.
 
 - Monitor your energy usage: You can use Home Assistant to monitor your energy usage and identify areas where you can save energy. You can set up automations to turn off devices when they’re not in use or to adjust the temperature based on the weather outside.
+
+![A hand holding a black TV remote over a wood floor](/images/blog/how-to-get-started-with-home-assistant/tv-remote.webp)
+
+_The thing I’m trying not to hunt for._
 
 ## More home automation ideas
 
@@ -143,5 +172,9 @@ Once I got comfortable with the basics, I started to explore more advanced integ
 - Create a smart irrigation system for your garden
 
 - Monitor your home’s air quality and adjust the ventilation system accordingly
+
+![A black and white cat sitting beside a door with a smart lock](/images/blog/how-to-get-started-with-home-assistant/cat-by-smart-lock.webp)
+
+_Two kinds of home security._
 
 These are generic ideas to get you going. For the ones I actually still run after a decade, with the details that make them work, I wrote up [the best Home Assistant automations I've built in 10 years](/blog/best-home-assistant-automations/).

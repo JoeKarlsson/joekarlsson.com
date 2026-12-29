@@ -42,15 +42,27 @@ mastheadImage: '/images/blog/adding-custom-domain-names-on-your-internal-network
 
 I got tired of typing IP addresses to access services on my homelab, so I set up custom domain names on my internal network. If you don't have a homelab yet, check out my guide on [how to get started building a homelab server](/blog/how-to-get-started-building-a-homelab-server/) first. I use [Pi-hole](https://pi-hole.net/) for local DNS and [Nginx Proxy Manager](https://nginxproxymanager.com/) to route requests and handle certificates.
 
+![A smart mirror showing the time, the weather and the message Uff da, you look great today](/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/magic-mirror.webp)
+
+_My smart mirror, November 2026._
+
 ![How a custom local domain resolves. The browser asks Pi-hole where magic.mirror is, and Pi-hole's local DNS record answers with Nginx Proxy Manager's IP. The browser sends its request for magic.mirror to Nginx Proxy Manager, whose proxy host forwards it to the IP of the server running Magic Mirror, and the page comes back the same way.](/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/request-flow.svg)
 
 ## Step 1: Add a local DNS record in Pi-hole
+
+![A Pi-hole installer screen reading Installation Complete, with the password and addresses blurred](/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/pi-hole-installed.webp)
+
+_Installing Pi-hole in April 2019._
 
 Pi-hole is best known for ad blocking, but it's also a local DNS server. To set a custom domain:
 
 1. Log into the Pi-hole admin page.
 2. Go to Settings > Local DNS Records.
 3. Enter your custom domain (such as `magic.mirror`) and the IP address of your Nginx Proxy Manager server. The domain doesn't need to be registered or use a real top-level domain (TLD), but Let's Encrypt won't issue a certificate for it (see Step 3).
+
+![Pi-hole’s Local DNS Settings page with magic.mirror typed in the domain box and the proxy’s address in the IP box](/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/pi-hole-local-dns-record.webp)
+
+_The name on the left, the address of Nginx Proxy Manager on the right, then the green plus. All the screens here are test copies._
 
 ## Step 2: Add a proxy host in Nginx Proxy Manager
 
@@ -60,6 +72,15 @@ Next, I configured Nginx Proxy Manager to forward requests for the custom domain
 2. Go to Proxy Hosts, click Add Proxy Host, and enter the custom domain you set in Pi-hole (such as `magic.mirror`).
 3. Under Forward Hostname / IP, enter the IP address of the server running the service (such as your MagicMirror server), and its port (MagicMirror defaults to 8080).
 4. Optionally, turn on Cache Assets for speed and Block Common Exploits for security.
+
+![The Add Proxy Host window in Nginx Proxy Manager, sending magic.mirror to the MagicMirror server on port 8080 with Block Common Exploits on](/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/nginx-proxy-manager-add-host.webp)
+
+_This time the address is the MagicMirror server itself._
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/magic-mirror-domain-start-to-finish-poster.webp" width="1280" height="840" src="/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/magic-mirror-domain-start-to-finish.mp4" aria-label="Adding magic.mirror to Pi-hole, then to Nginx Proxy Manager, then opening magic.mirror in a browser and seeing the MagicMirror page"></video>
+<figcaption>Both steps, then the name working. I added the address bar on top because the recording leaves it out.</figcaption>
+</figure>
 
 ## Step 3: HTTPS certificates
 
@@ -80,6 +101,10 @@ If you have a real domain - even a cheap one - this is the cleanest path. Get a 
 - Your browser hits `magic.home.yourdomain.com`, Pi-hole resolves it locally, NPM serves it with a valid cert
 
 The cert renewal is automatic and nothing on your network needs to be publicly reachable.
+
+![The Let’s Encrypt via DNS window in Nginx Proxy Manager with *.home.example.com, Cloudflare as the provider and a box for the API token](/images/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/nginx-proxy-manager-dns-challenge.webp)
+
+_The DNS challenge form. The token shown is the placeholder; yours goes there._
 
 ### Option B: No public domain at all
 

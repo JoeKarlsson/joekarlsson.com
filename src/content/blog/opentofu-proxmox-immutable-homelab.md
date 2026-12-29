@@ -89,7 +89,15 @@ I'd been running a [Proxmox homelab](/blog/how-to-get-started-building-a-homelab
 
 Not a spectacular mess, just the slow kind.
 
+![A wooden table piled with cables, chargers and adapters](/images/blog/opentofu-proxmox-immutable-homelab/cable-pile.webp)
+
+_The spectacular kind, December 2021._
+
 Forty-plus containers, each configured by hand. Some had documentation. Most didn't. A few were experiments I'd started, half-finished, and forgotten about. The ones that actually mattered - Plex, Immich, Home Assistant, the \*arr stack - had been stable long enough that I'd stopped thinking about _how_ they were configured and just assumed they'd keep working.
+
+![A Proxmox screen showing the Notes box for a MagicMirror container](/images/blog/opentofu-proxmox-immutable-homelab/magicmirror-lxc-notes.webp)
+
+_The notes on my MagicMirror container, November 2024._
 
 "If this container died tomorrow, could I rebuild it from scratch?"
 
@@ -215,6 +223,10 @@ Some configuration got lost anyway. Services that had been running for years, co
 
 Things broke during the migration. One service had an undocumented dependency on a shared volume I didn't know existed. Another needed a specific kernel module the provision script didn't enable. A third had been relying on a network alias I hadn't set up in the new container config.
 
+![An open white PC case on a table with a graphics card box, a cooler and tools](/images/blog/opentofu-proxmox-immutable-homelab/open-pc.webp)
+
+_A different upgrade, same feeling. June 2021._
+
 None were catastrophic, because I never destroyed the old container first.
 
 ![Afraid to Ask Andy meme: I don't know what this container does, and at this point I'm too afraid to delete it](/images/blog/opentofu-proxmox-immutable-homelab/meme-afraid-to-ask-container.webp)
@@ -238,6 +250,10 @@ Before: notice a problem, SSH in, edit the config, restart the service, done. Th
 
 Now: notice a problem, figure out what the provision script needs to change, update it, run `tofu apply`, wait for the container to reprovision, verify. Twenty minutes on a good run. Longer if it doesn't go smoothly.
 
+![A black cat asleep by a snowy window next to a laptop showing code](/images/blog/opentofu-proxmox-immutable-homelab/cat-asleep-by-code.webp)
+
+_Minute 14 of 20._
+
 That's real friction. And for small, quick changes, it feels like a step backward.
 
 ![The IT Crowd debugging GIF](/images/blog/opentofu-proxmox-immutable-homelab/it-crowd-debugging.gif)
@@ -255,6 +271,11 @@ Troubleshooting is easier, though not dramatically. When something breaks, I com
 Real example from last week: Lidarr was OOMing. Old me would have SSHed in, poked around, maybe found it. New me opened the provision script, checked the memory limit, pulled up the Prometheus graph showing it pegging the ceiling, bumped the limit in `main.tf`, ran `tofu apply`. Ten minutes. And now there's a commit that says exactly what changed and why.
 
 Less surprised by issues overall. The health checks give me a baseline expectation. The provision scripts give me a spec. Together they make the gap between "what should be happening" and "what is happening" much smaller.
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/opentofu-proxmox-immutable-homelab/opentofu-catches-drift-poster.webp" width="1280" height="720" src="/images/blog/opentofu-proxmox-immutable-homelab/opentofu-catches-drift.mp4" aria-label="A terminal shows a container set to 256 MB in code, someone lowering it to 64 MB by hand, OpenTofu plan flagging 64 to 256, and apply putting it back"></video>
+<figcaption>OpenTofu catching a change someone made by hand. This is a small Docker test container, not one of my Proxmox ones.</figcaption>
+</figure>
 
 Git history is the audit trail now. Here's what that actually looks like:
 
@@ -283,6 +304,10 @@ Every other container's state lives in CT 202, and in October 2026 I found out I
 MinIO's company put the community edition into maintenance mode at the end of 2025 and later [archived the repo](https://github.com/minio/minio). My provision script downloads the MinIO binary, and `dl.min.io` now answers `410 Gone`. So if CT 202 died, `tofu apply` would have failed to rebuild the thing that stores every other container's state. No new binaries also means no security fixes, on the box that holds that state.
 
 I moved it to [Silo](https://github.com/pgsty/silo), a MinIO fork maintained by PGSTY. Garage and SeaweedFS are the usual suggestions, but both meant migrating the data into a new format. Silo reads MinIO's on-disk format as it is and takes the same `MINIO_*` settings, ports and health routes, so the cutover was a binary swap: the data, the bucket and every service's `backend.hcl` stayed exactly the same. The systemd unit is even still called `minio.service`, so none of my health checks had to change.
+
+![Silo’s web page listing three saved versions of a terraform.tfstate file, each with its date and download and restore buttons](/images/blog/opentofu-proxmox-immutable-homelab/silo-state-file-versions.webp)
+
+_Every apply leaves an older copy of the state to go back to. This is a test copy of Silo._
 
 Two things are different now:
 

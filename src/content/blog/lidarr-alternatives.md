@@ -70,6 +70,10 @@ This is the one to look at if you want Overseerr for music. You search the Music
 
 _The top of [DroppedNeedle's README](https://github.com/DroppedNeedle/DroppedNeedle 'quote: One container. No Lidarr.'), with its own screenshot of the app._
 
+![DroppedNeedle search results for Fleetwood Mac, with the top artist, a top album with a green Request button, and a list of songs](/images/blog/lidarr-alternatives/droppedneedle-search.webp)
+
+_Searching on a clean test install. The green button is the Overseerr part._
+
 It started as MusicSeerr, a request app that sat on top of Lidarr. With [version 2.0 in July 2026](https://github.com/DroppedNeedle/DroppedNeedle/releases/tag/v2.0.0 'cite: DroppedNeedle release notes, July 2026') it renamed itself and dropped Lidarr. It runs your library on its own now, and plays it too. Old MusicSeerr containers move over to DroppedNeedle on their own.
 
 That makes older MusicSeerr guides wrong. If a page tells you MusicSeerr needs Lidarr, it was written before July 2026.
@@ -102,15 +106,27 @@ Helpers and discovery:
 - **[Digarr](https://github.com/iuliandita/digarr)** and **[DeepCrate](https://github.com/jordojordo/deepcrate)** suggest new artists. Digarr can send its picks to Lidarr; DeepCrate downloads them through Soulseek itself.
 - **[Headphones](https://github.com/rembo10/headphones)** still tops some alternatives lists, but nobody has [worked on it](https://github.com/rembo10/headphones/commits/master/) since mid-2025. Skip it.
 
+![A tall outdoor sculpture made of dozens of stacked boomboxes](/images/blog/lidarr-alternatives/boombox-tower.webp)
+
+_More ways to play music than anyone needs. August 2021._
+
 ## Lidarr vs Navidrome
 
 These aren't competitors. Lidarr finds music and files it into a folder. [Navidrome](https://www.navidrome.org/) streams the music in a folder to your phone or any Subsonic app. Point both at the same folder and Navidrome picks up whatever Lidarr adds on its next scan.
 
 Navidrome isn't the only player. [Jellyfin](https://jellyfin.org/) does music alongside movies, Plex has [Plexamp](https://www.plex.tv/plexamp/), and [Music Assistant](https://www.music-assistant.io/) plays any of them on speakers around the house through Home Assistant. I use Plex: Music Assistant is nice for automations, but if I'm just streaming from my phone, it's easier to use Plexamp. They both use Plex as the source.
 
+![A turntable and a speaker on a long wooden sideboard in a green room](/images/blog/lidarr-alternatives/turntable-sideboard.webp)
+
+_The great room, August 2026._
+
 ## SoulSync for playlist songs
 
 I listen in playlists, and Lidarr thinks in albums. In June 2026 I added [SoulSync](https://github.com/Nezreka/SoulSync) next to Lidarr.
+
+![The Spotify playlist Divorced Dad Rock on a phone, playing Dragula by Rob Zombie](/images/blog/lidarr-alternatives/divorced-dad-rock.webp)
+
+_You can’t ask Lidarr for this._
 
 ![Running Away Balloon meme: a smiling figure reaches for a yellow balloon labeled The one song I wanted, then a pink figure labeled The other 13 tracks on the album wraps its arms around him and holds him back as the balloon floats off.](/images/blog/lidarr-alternatives/meme-running-away-balloon.webp)
 
@@ -129,6 +145,10 @@ It keeps growing, too. It does movies and TV now, which I don't use, so expect i
 ## Why I still keep Lidarr
 
 I keep Lidarr for discographies and the odd whole album. When there's an artist I want everything from, I add them, and it grabs the albums and picks up new releases as they come out. Lidarr gets music from Soulseek through the Tubifarry plugin.
+
+![A hand holding the record Saturday Night Fiedler in front of crates of classical records](/images/blog/lidarr-alternatives/saturday-night-fiedler.webp)
+
+_The odd whole album. November 2019._
 
 I don't love Lidarr, and it doesn't fit how I listen to music these days. It's been fine, though, and I could get rid of it if I needed to.
 
