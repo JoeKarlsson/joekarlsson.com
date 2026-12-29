@@ -1,5 +1,5 @@
 export const alt =
-	'How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a basic router of my own, a Pi-hole, a Plex server, my first server and then a rack joined, all still on one network. Third, the ISP box went into bridge mode behind a router built for this, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.';
+	'How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a Pi-hole, a Plex server, my first server and then a rack joined, and a basic router of my own replaced the rented one, all still on one network. Third, the ISP box went into bridge mode behind a router that can do VLANs, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.';
 
 const STAGES = [
 	{
@@ -13,7 +13,7 @@ const STAGES = [
 	{
 		label: '2. Pi-hole, Plex, servers',
 		boxes: [
-			{ label: 'Basic router', sub: 'one I bought', icon: 'router' },
+			{ label: 'Basic router', sub: 'replaced the rented one', icon: 'router' },
 			{ label: 'Still one network', sub: 'plus Pi-hole and servers', logo: 'pihole' },
 		],
 		chain: true,
@@ -30,7 +30,7 @@ const STAGES = [
 	{
 		label: '4. Today',
 		boxes: [
-			{ label: 'Six networks', sub: 'two added this month', icon: 'shield-check', kind: 'pink' },
+			{ label: 'Six networks', sub: 'two added Dec 2026', icon: 'shield-check', kind: 'pink' },
 			{ label: 'Three Wi-Fi APs', sub: 'one per floor', icon: 'wifi' },
 			{ label: '10G', sub: 'between servers', logo: 'mikrotik' },
 		],

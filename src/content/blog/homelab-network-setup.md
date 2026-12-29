@@ -8,7 +8,7 @@ mastheadImage: '/images/blog/homelab-network-setup/archival-7a4574cb.webp'
 description: 'My homelab network setup, from a rented Comcast router to six VLANs and 10G: the questions that drove each upgrade, where I would start today, and what is next.'
 categories: ['Homelab']
 lane: 'story'
-tldr: 'Start small, on the router you already have: DHCP reservations and a Pi-hole or AdGuard DNS server work on most ISP routers. When you have enough devices to want them split up, get your own router and a managed switch and put the gadgets on their own VLAN. After that, let a real question pick each upgrade: more access points, a PoE switch, a faster port for the NAS, a faster gateway, and 10G last. Prices as of December 2026: a UniFi Cloud Gateway Ultra is about $129 and a Flex Mini switch about $29.'
+tldr: 'Start small, on the router you already have: DHCP reservations and a Pi-hole or AdGuard DNS server work on most ISP routers. When you have enough devices to want them split up, get a router that does VLANs and a managed switch, and put the gadgets on their own VLAN. After that, let a real question pick each upgrade: more access points, a PoE switch, a faster port for the NAS, a faster gateway, and 10G last. Prices as of December 2026: a UniFi Cloud Gateway Ultra is about $129 and a Flex Mini switch about $29.'
 faq:
   - question: 'Do I need a managed switch for a homelab?'
     answer: 'Yes, once you want more than one network. A managed switch understands VLAN tags, so one cable can carry your trusted, gadget and guest networks. Small ones start around $29.'
@@ -48,7 +48,7 @@ None of that was a plan. Every upgrade started with a question I couldn't answer
 
 Here are the questions I asked, in the order I asked them, what each piece of gear or software does, and what I'd buy today (prices as of December 2026). Here's the short version:
 
-![How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a basic router of my own, a Pi-hole, a Plex server, my first server and then a rack joined, all still on one network. Third, the ISP box went into bridge mode behind a router built for this, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.](/images/blog/homelab-network-setup/journey.svg)
+![How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a Pi-hole, a Plex server, my first server and then a rack joined, and a basic router of my own replaced the rented one, all still on one network. Third, the ISP box went into bridge mode behind a router that can do VLANs, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.](/images/blog/homelab-network-setup/journey.svg)
 
 ## Start with the router you already have
 
@@ -98,7 +98,7 @@ The answer is **VLANs** (virtual LANs). A VLAN is a separate network that runs o
 
 Splitting your network up takes two pieces of gear:
 
-- **A router that understands VLANs.** Many ISP routers don't, which is where my next question came from.
+- **A router that understands VLANs.** Many ISP and basic home routers don't, which is where my next question came from.
 - **A managed switch.** A switch gives you more Ethernet ports. A cheap **unmanaged** switch just passes everything along. A **managed** switch understands VLAN tags, so one cable can carry several separate networks at once, and each port can be assigned to the right one. UniFi's [Flex Mini](https://store.ui.com/us/en/products/usw-flex-mini) is about $29 and handles basic VLANs. Unmanaged switches are still fine for adding ports later, but the first switch next to your router should be managed.
 
 ![A small blue Netgear 8-port network switch on a wooden table](/images/blog/homelab-network-setup/netgear-switch.webp)
@@ -153,7 +153,7 @@ With a router and a managed switch in place, here's how I'd split a home network
 - **IoT** ("internet of things"): smart plugs, speakers, TVs and other gadgets.
 - **Guest:** visitors' phones and laptops.
 
-Add **cameras** and a **management** network (for the remote-control cards built into servers) when you have them. I'm at six now. This month's two were the management network and an empty quarantine network that a misbehaving device gets moved into automatically.
+Add **cameras** and a **management** network (for the remote-control cards built into servers) when you have them. I'm at six now. December's two were the management network and an empty quarantine network that a misbehaving device gets moved into automatically.
 
 **Then write the firewall rules.** Block the IoT network from everything, then let each gadget earn its exceptions. My living room TV can reach Plex and Immich and nothing else on the trusted network. Guests can reach the internet, the speakers and the printer. Here's what each of my networks can reach:
 
