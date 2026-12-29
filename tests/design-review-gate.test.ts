@@ -99,7 +99,17 @@ describe('subagent-stop', () => {
 		const git = (...args: string[]) =>
 			execFileSync(
 				'git',
-				['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args],
+				[
+					'-C',
+					dir,
+					'-c',
+					'user.name=t',
+					'-c',
+					'user.email=t@example.com',
+					'-c',
+					'commit.gpgsign=false',
+					...args,
+				],
 				{ env, stdio: 'pipe' },
 			);
 		const hook = (command: string, input: object) =>
