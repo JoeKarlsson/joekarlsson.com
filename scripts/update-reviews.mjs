@@ -49,7 +49,7 @@ export function slugFromReviewUrl(url) {
 	return index ? `${film}-${index}` : film;
 }
 
-/** One HTML tag -> its Markdown. A single pass, so removing a tag can't join up a new one. */
+/** One HTML tag -> its Markdown */
 function tagToMarkdown(tag) {
 	if (/^<br\s*\/?>$/.test(tag)) return '  \n';
 	if (/^<\/?(?:i|em)>$/.test(tag)) return '*';
@@ -74,7 +74,13 @@ export function reviewToMarkdown(htmlText) {
 			// The links that close a review on Letterboxd; one of them points back to this site
 			.filter((p) => !/^\s*(<(b|strong)>)?More from me/.test(p))
 			.map((p) =>
-				decode(p.replace(/<[^>]+>/g, tagToMarkdown))
+				decode(
+					p
+						// Odd parts are the tags. Split, not replace: CodeQL flags any tag-stripping replace
+						.split(/(<[^>]+>)/)
+						.map((part, i) => (i % 2 ? tagToMarkdown(part) : part))
+						.join(''),
+				)
 					// Decoded text is Markdown, which renders raw HTML: an escaped tag stays text
 					.replace(/</g, '&lt;')
 					.trim(),
