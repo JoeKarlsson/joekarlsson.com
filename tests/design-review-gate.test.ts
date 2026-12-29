@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import {
 	decide,
 	diffTouchesTable,
@@ -81,5 +85,46 @@ describe('decide', () => {
 	it('allows a waived change only for the exact change it was waived for', () => {
 		expect(decide(change, { ...empty(), waivers: [{ hash: 'abc' }] })).toBe('allow');
 		expect(decide(change, { ...empty(), waivers: [{ hash: 'other' }] })).toBe('block');
+	});
+});
+
+describe('subagent-stop', () => {
+	it('records a review for the worktree the brief names when the session sits in the main checkout', () => {
+		const dir = realpathSync(mkdtempSync(join(tmpdir(), 'review-gate-')));
+		onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
+		// A git hook running this suite sets GIT_DIR and friends, which would point git at the real repo
+		const env = Object.fromEntries(
+			Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')),
+		);
+		const git = (...args: string[]) =>
+			execFileSync(
+				'git',
+				['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args],
+				{ env, stdio: 'pipe' },
+			);
+		const hook = (command: string, input: object) =>
+			execFileSync('node', [resolve('scripts/design-review-gate.mjs'), command], {
+				encoding: 'utf8',
+				env,
+				input: JSON.stringify(input),
+			});
+
+		git('init', '-q');
+		git('-c', 'core.hooksPath=/dev/null', 'commit', '-q', '--allow-empty', '-m', 'chore: Start');
+		git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+		const worktree = join(dir, '.claude/worktrees/posts');
+		git('-c', 'core.hooksPath=/dev/null', 'worktree', 'add', '-q', worktree, '-b', 'posts');
+		mkdirSync(join(worktree, 'scripts/diagrams'), { recursive: true });
+		writeFileSync(join(worktree, 'scripts/diagrams/chart.mjs'), 'export {};\n');
+		const transcript = join(dir, 'agent.jsonl');
+		writeFileSync(transcript, `${JSON.stringify({ content: `Review ${worktree}; go` })}\n`);
+
+		expect(hook('stop', { cwd: worktree })).toContain('"decision":"block"');
+		hook('subagent-stop', {
+			cwd: dir,
+			agent_type: 'dataviz-reviewer',
+			agent_transcript_path: transcript,
+		});
+		expect(hook('stop', { cwd: worktree })).toBe('');
 	});
 });
