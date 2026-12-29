@@ -45,6 +45,14 @@ describe('reviewToMarkdown', () => {
 		);
 	});
 
+	it('drops the links that close a review on Letterboxd', () => {
+		expect(
+			reviewToMarkdown(
+				'<p>Hook.</p><p><b>More from me</b><br />On my list: <a href="https://x.y">Z</a></p>',
+			),
+		).toBe('Hook.');
+	});
+
 	it('drops the RSS poster paragraph and keeps the review as Markdown paragraphs', () => {
 		const rss =
 			'<p><img src="https://a.ltrbxd.com/p.jpg"/></p> <p>I don&#039;t think she was <i>acting</i>.<br />Line two.</p><p>Second &amp; last.</p>';

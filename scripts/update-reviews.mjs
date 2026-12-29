@@ -61,21 +61,25 @@ export function reviewToMarkdown(htmlText) {
 						!/^(<\/?em>)*This review may contain spoilers\.(<\/?em>)*$/.test(p.trim()),
 				)
 		: htmlText.split(/\n\s*\n/);
-	return paragraphs
-		.map((p) =>
-			decode(
-				p
-					.replace(/<br\s*\/?>/g, '  \n')
-					.replace(/<\/?(?:i|em)>/g, '*')
-					.replace(/<\/?(?:b|strong)>/g, '**')
-					.replace(/<[^>]+>/g, ''),
+	return (
+		paragraphs
+			// The links that close a review on Letterboxd; one of them points back to this site
+			.filter((p) => !/^\s*(<(b|strong)>)?More from me/.test(p))
+			.map((p) =>
+				decode(
+					p
+						.replace(/<br\s*\/?>/g, '  \n')
+						.replace(/<\/?(?:i|em)>/g, '*')
+						.replace(/<\/?(?:b|strong)>/g, '**')
+						.replace(/<[^>]+>/g, ''),
+				)
+					// Decoded text is Markdown, which renders raw HTML: an escaped tag stays text
+					.replace(/</g, '&lt;')
+					.trim(),
 			)
-				// Decoded text is Markdown, which renders raw HTML: an escaped tag stays text
-				.replace(/</g, '&lt;')
-				.trim(),
-		)
-		.filter(Boolean)
-		.join('\n\n');
+			.filter(Boolean)
+			.join('\n\n')
+	);
 }
 
 /** Rating 0.5-5 -> "★★★½" */
