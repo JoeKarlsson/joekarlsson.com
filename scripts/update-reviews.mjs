@@ -49,6 +49,14 @@ export function slugFromReviewUrl(url) {
 	return index ? `${film}-${index}` : film;
 }
 
+/** One HTML tag -> its Markdown. A single pass, so removing a tag can't join up a new one. */
+function tagToMarkdown(tag) {
+	if (/^<br\s*\/?>$/.test(tag)) return '  \n';
+	if (/^<\/?(?:i|em)>$/.test(tag)) return '*';
+	if (/^<\/?(?:b|strong)>$/.test(tag)) return '**';
+	return '';
+}
+
 /** Letterboxd's review HTML (RSS description or export) -> Markdown paragraphs */
 export function reviewToMarkdown(htmlText) {
 	const paragraphs = htmlText.includes('<p>')
@@ -66,13 +74,7 @@ export function reviewToMarkdown(htmlText) {
 			// The links that close a review on Letterboxd; one of them points back to this site
 			.filter((p) => !/^\s*(<(b|strong)>)?More from me/.test(p))
 			.map((p) =>
-				decode(
-					p
-						.replace(/<br\s*\/?>/g, '  \n')
-						.replace(/<\/?(?:i|em)>/g, '*')
-						.replace(/<\/?(?:b|strong)>/g, '**')
-						.replace(/<[^>]+>/g, ''),
-				)
+				decode(p.replace(/<[^>]+>/g, tagToMarkdown))
 					// Decoded text is Markdown, which renders raw HTML: an escaped tag stays text
 					.replace(/</g, '&lt;')
 					.trim(),
