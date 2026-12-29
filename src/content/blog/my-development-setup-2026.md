@@ -207,6 +207,10 @@ If you use Claude Code, read through your `.zshrc` for anything that prompts or 
 
 The aliases that survived are the ones I type without thinking, which means git and moving between directories. `gs` is probably the most-typed thing on my keyboard.
 
+![A small mechanical keyboard on a wooden desk with the words Dude, I love my mechanical keyboard so much](/images/blog/my-development-setup-2026/keyboard-2019.webp)
+
+_August 2019. Still true._
+
 <details>
 <summary>Show my everyday aliases</summary>
 
@@ -268,6 +272,10 @@ Full file: [`starship.toml`](https://github.com/JoeKarlsson/dotfiles/blob/main/h
 
 I talk to my agents far more than I type to them. Hold a key, say what I want, let go, and the text lands in whichever Claude pane has focus. It feels a lot like having Jarvis: I narrate the problem the way I'd explain it to a coworker, and the agent goes and does it. Talking also makes me explain what I want instead of firing off half a thought.
 
+![A black and white cat on a yellow blanket at a desk, with one paw on a person's arm, beside a microphone](/images/blog/my-development-setup-2026/cat-on-arm.webp)
+
+_Why I talk to my agents instead of typing. June 2026._
+
 Superwhisper was good. Handy is [open source](https://github.com/cjpais/Handy), free, and runs any local model I want: Whisper, or NVIDIA's [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), which is what I use. Its cleanup pass (punctuation, misheard words) points at a local model on my homelab GPU, so nothing leaves hardware I own. Keeping my data on hardware I own isn't one of the four goals, but I pick the local option when there is one.
 
 The same rule applies to recording: I built an [open source screen recorder that edits the video for me](/blog/screencast-director-screen-recorder/), and its transcription runs locally.
@@ -287,6 +295,11 @@ git worktree remove ../docs-nav               # clean up after merging
 ```
 
 At work I've had five agents in one docs repo at once, each in its own worktree: one restructuring navigation, one fixing broken links, a few rewriting pages. The costs are small. Each worktree needs its own `npm install`, dev servers can fight over a port, and I still resolve conflicts at merge time.
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/my-development-setup-2026/git-worktrees-two-agents-poster.webp" width="1280" height="720" src="/images/blog/my-development-setup-2026/git-worktrees-two-agents.mp4" aria-label="Screen recording: two git worktrees are made from one repo, a different file is changed in each, and git status shows each worktree only its own change while the main checkout stays clean"></video>
+<figcaption>Two worktrees in a throwaway repo. Each one only sees its own change, and main stays clean.</figcaption>
+</figure>
 
 More agents doesn't mean less review. My repos have tests, I read all the code before it merges, and on a collaborative project other people review and test it too.
 
@@ -458,6 +471,11 @@ When an AI helps you write, the drafts drift toward _generic_: em dashes everywh
 
 A [LanguageTool](https://languagetool.org/) server in my homelab handles grammar without sending drafts anywhere. **Agents run the same checks.** The linters run in the editor, before commits, and in CI, so the rules apply whether I wrote the sentence or Claude did.
 
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/my-development-setup-2026/vale-catches-ai-writing-poster.webp" width="1280" height="720" src="/images/blog/my-development-setup-2026/vale-catches-ai-writing.mp4" aria-label="Screen recording: Vale checks a short draft in a terminal and flags the phrases that sound like AI writing, then passes the rewrite"></video>
+<figcaption>A deliberately robotic sentence, then the way I'd say it.</figcaption>
+</figure>
+
 <details>
 <summary>Show my blog’s Vale config</summary>
 
@@ -471,7 +489,7 @@ Packages = https://github.com/Syntaf/vale-llm-slop/releases/latest/download/vale
 BasedOnStyles = JoeKarlsson, Slop, write-good
 
 # write-good: disable rules that conflict with my voice
-write-good.EPrime = NO
+write-good.E-Prime = NO
 write-good.So = NO
 write-good.Passive = warning
 write-good.Weasel = warning
@@ -517,6 +535,10 @@ If you want to see how far open models get today, I tried swapping Claude Code f
 SSH keys live in [1Password](https://1password.com/) and get served by [its SSH agent](https://www.1password.dev/ssh/). My SSH config is in my dotfiles; the keys never are. Commits are signed with the same key, Touch ID once per session.
 
 My git config got an upgrade, mostly from Scott Chacon's [How Core Git Developers Configure Git](https://blog.gitbutler.com/how-git-core-devs-configure-git/ 'cite: Chacon, February 2025'). It pays off when I'm merging five worktree branches back in a row: `zdiff3` shows the original in conflicts, `rerere` replays conflict resolutions I've already made, and [delta](https://github.com/dandavison/delta) makes diffs readable. delta only kicks in when git writes to a terminal, so an agent piping `git diff` still gets plain text.
+
+![A git diff in delta: the old and new versions of nav.py side by side with line numbers and syntax colors, and only the changed words highlighted in red and green.](/images/blog/my-development-setup-2026/delta-side-by-side.webp)
+
+_The same git diff command, with delta on. The highlight lands on the words that changed, not the whole line._
 
 <details>
 <summary>Show my git config highlights</summary>
@@ -577,6 +599,10 @@ Full file: [`topgrade.toml`](https://github.com/JoeKarlsson/dotfiles/blob/main/h
 **Last year:** a hand-rolled `install.sh` that symlinked files into my home directory. **Now:** [chezmoi](https://www.chezmoi.io/).
 
 The script worked for one Mac. It fell apart with several machines that were mostly the same, one of which wasn't a Mac at all. When I audited it, one laptop had months of uncommitted changes and another had pushed commits that conflicted with them. Having my dotfiles in git hadn't kept my machines matching them.
+
+![A laptop lid completely covered in programming and Minneapolis stickers](/images/blog/my-development-setup-2026/sticker-laptop.webp)
+
+_One of my old machines, January 2020. The stickers didn't sync either._
 
 chezmoi fixes that with machine profiles. Each Mac gets asked once whether it's work or personal; Linux is always a server, so provisioning a container never hangs on a prompt. The Linux container skips the Mac stuff but gets the same git config and the same `CLAUDE.md`. Most files that aren't templates are symlinks, so editing `~/.zshrc` edits the repo.
 

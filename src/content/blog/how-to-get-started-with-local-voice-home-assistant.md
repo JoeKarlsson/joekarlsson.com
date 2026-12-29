@@ -15,6 +15,10 @@ I got rid of Alexa when Amazon [removed the option to keep voice recordings off 
 
 Home Assistant can do the same job with nothing leaving your house. I've run a local voice assistant every day since, on four speakers around my place. This guide assumes you've never set one up. It explains each piece, what hardware runs what, how to test it on what you already own, and how to set it up.
 
+![Seven round Amazon Echo speakers and an Echo Show lined up on a marble counter with their power cords](/images/blog/how-to-get-started-with-local-voice-home-assistant/echo-lineup.webp)
+
+_Everything I unplugged, May 2025._
+
 If you're new to Home Assistant itself, start with [how to get started with Home Assistant](/blog/how-to-get-started-with-home-assistant/). If you already know this stuff and want the model I run and what I learned running it, that's in [my local voice setup](/blog/local-voice-ai-home-assistant-gpu/).
 
 ## How local voice works
@@ -39,6 +43,10 @@ You don't need a graphics card (GPU) if you mostly want to control your house by
 ### A Raspberry Pi or Home Assistant Green
 
 This is where most people already run Home Assistant, and it's enough to start. Install Speech-to-Phrase and Piper and use the built-in intents. Home Assistant's own guide says Speech-to-Phrase handles a command [in under a second on a Green or a Pi 4](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/ 'cite: Home Assistant docs, local voice pipeline'), and Piper speaks faster than real time on a Pi.
+
+![A hand holding a Raspberry Pi 3 box while a black cat stares at it](/images/blog/how-to-get-started-with-local-voice-home-assistant/pi-3-and-cat.webp)
+
+_An older Pi than you want, and a tough reviewer. November 2019._
 
 The trade-off: Speech-to-Phrase only recognizes phrases about your devices, rooms and the commands Home Assistant knows. "Turn off the living room lights" works. "What should I make for dinner" doesn't, and Speech-to-Phrase [can't hand those off to an LLM](https://www.home-assistant.io/blog/2025/06/25/voice-chapter-10 'cite: Home Assistant, Voice chapter 10, June 2025'). Whisper on a Pi 4 takes about 8 seconds per command, which is too slow to live with.
 
@@ -74,6 +82,10 @@ How I run a bake-off:
 2. **Run every command through every option** you're comparing, with the same exposed devices each time. Home Assistant's [debug view](https://www.home-assistant.io/voice_control/troubleshooting/#viewing-debug-information) (Settings → Voice assistants, then the three dots next to an assistant, then Debug) shows how long each step took.
 3. **Score each one right or wrong**, and note the time. For speech-to-text, record yourself talking normally, quietly, and with music or a fan on, since that's where it goes wrong.
 4. **Pick the fastest option that gets nearly all of them right.** For an LLM, `ollama run <model> --verbose` also prints how fast it writes, in tokens (roughly words) per second, as its "eval rate".
+
+![Home Assistant's debug view for the command turn on the kitchen lights: speech-to-text took 2.61 seconds, natural language processing 0 seconds and text-to-speech 0 seconds.](/images/blog/how-to-get-started-with-local-voice-home-assistant/assist-debug-step-times.webp)
+
+_The debug view for one command, on a test copy running on my laptop. Nearly all the time went to speech-to-text, which includes the second it spent listening._
 
 Models keep getting faster, lighter and more accurate, so this isn't a one-time job. I rerun my bake-off about every three months. In April no small model got Home Assistant's commands right for me; by July qwen3:8b did.
 
@@ -124,6 +136,11 @@ Go to Settings → Voice assistants → Add assistant. Pick your speech-to-text,
 
 ![The Assist card on Home Assistant's Voice assistants page, listing my three assistants (Local Voice, Gateway Voice marked as preferred with a star, and Cloud Voice), an Add assistant button, the Expose new entities switch, and links to 138 exposed entities and 4 Assist devices.](/images/blog/how-to-get-started-with-local-voice-home-assistant/voice-assistants-settings.webp)
 
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/how-to-get-started-with-local-voice-home-assistant/typed-kitchen-lights-poster.webp" width="1080" height="840" src="/images/blog/how-to-get-started-with-local-voice-home-assistant/typed-kitchen-lights.mp4" aria-label="Screen recording: the kitchen lights start off, turn on the kitchen lights is typed into Assist, it answers Turned on the light, and the lights card shows them on"></video>
+<figcaption>Try it by typing first, with no microphone in the way. This is a test copy with a pretend kitchen.</figcaption>
+</figure>
+
 ```
 Walk me through creating a voice assistant in Home Assistant under
 Settings > Voice assistants, using [Speech-to-Phrase or Whisper] for
@@ -147,6 +164,10 @@ loud, then walk me through changing them on the Expose tab.
 
 Plug in the Voice Preview Edition and follow the setup in the Home Assistant app, or use the app itself as your first speaker. Pick the assistant you just made.
 
+![A gray lop-eared rabbit sniffing a square white voice speaker on a striped rug](/images/blog/how-to-get-started-with-local-voice-home-assistant/rabbit-voice.webp)
+
+_Quality control, February 2025._
+
 ```
 I have a [Voice Preview Edition / ATOM Echo / ESP32-S3-BOX-3B / just my
 phone]. Walk me through adding it to Home Assistant as a voice satellite,
@@ -156,6 +177,10 @@ picking my local voice assistant for it, and choosing a wake word.
 ### 5. (Optional) Add a local LLM
 
 If you have a GPU, install [Ollama](https://ollama.com/download), run `ollama pull qwen3:8b`, and add the [Ollama integration](https://www.home-assistant.io/integrations/ollama/) in Home Assistant. Pick the model (qwen3:8b, with thinking turned off), let it control your exposed devices, and set it as the conversation agent in your voice assistant. Leave "Prefer handling commands locally" on, so the built-in intents still handle "turn on the lights" in about a tenth of a second and the LLM only gets what they can't.
+
+![A voice assistant's settings in Home Assistant, with Local LLM (Ollama) as the conversation agent and the Prefer handling commands locally switch turned on.](/images/blog/how-to-get-started-with-local-voice-home-assistant/prefer-handling-commands-locally.webp)
+
+_The switch sits right under the conversation agent._
 
 ```
 I have a [GPU model] with [X]GB of VRAM on [machine]. Help me install

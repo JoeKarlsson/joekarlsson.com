@@ -48,11 +48,11 @@ None of that was a plan. Every upgrade started with a question I couldn't answer
 
 Here are the questions I asked, in the order I asked them, what each piece of gear or software does, and what I'd buy today (prices as of December 2026). Here's the short version:
 
-![How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a Pi-hole, a Plex server, my first server and then a rack joined, all still on that one network. Third, the ISP box went into bridge mode behind my own router, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.](/images/blog/homelab-network-setup/journey.svg)
+![How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a basic router of my own, a Pi-hole, a Plex server, my first server and then a rack joined, all still on one network. Third, the ISP box went into bridge mode behind a router built for this, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.](/images/blog/homelab-network-setup/journey.svg)
 
 ## Start with the router you already have
 
-The box your ISP gives you is usually three things in one: a **modem** (it talks to your ISP's line), a **router** (it hands out addresses and moves traffic between your devices and the internet) and a **Wi-Fi access point**. For years, that one rented box was my whole network, and it's a fine place to start. The first two things I learned ran on it.
+The box your ISP gives you is usually three things in one: a **modem** (it talks to your ISP's line), a **router** (it hands out addresses and moves traffic between your devices and the internet) and a **Wi-Fi access point**. At first, that one rented box was my whole network, and it's a fine place to start. The first two things I learned work on almost any router.
 
 ### "How do I keep this device at the same address?"
 
@@ -64,6 +64,10 @@ That's fine for a phone. It's a problem for a server or a smart-home device, bec
 
 The fix is a **DHCP reservation**: you tell the router "always give this device this address". It lives in your router's settings, usually next to the list of connected devices. Every ISP router I've had supported it, so this is something you can do today, before you buy anything.
 
+![The list of reserved addresses on an OpenWrt router: plex-server and printer each have a MAC address, a fixed IPv4 address and a lease time of infinite.](/images/blog/homelab-network-setup/dhcp-reservation-openwrt.webp)
+
+_Two reservations on a test router running OpenWrt. Yours will look different, but it asks for the same two things: which device, and which address._
+
 ### "How can I block ads on the whole network?"
 
 I'd heard about [Pi-hole](https://pi-hole.net/) and wanted to see if I could block ads for every device in the house at once, including the TV and phones where you can't install an ad blocker.
@@ -74,7 +78,15 @@ Pi-hole works through **DNS**, the system that turns names like `google.com` int
 
 That Pi-hole turned out to be my way into building a smart home. Running my own DNS also means I can give my own services names, so I type `plex.home.arpa` instead of remembering an address ([here's how to set that up](/blog/adding-custom-domain-names-on-your-internal-network-using-nginx-proxy-manager-and-pi-hole/)). I run [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) now, which does the same job.
 
-Then came a Plex server, then my [first real server](/blog/how-to-get-started-building-a-homelab-server/), then a whole rack of them. Even then, networking wasn't a big deal. Everything sat on the rented router's one network, and it worked. If you don't have a server yet, [start there first](/blog/how-to-get-started-building-a-homelab-server/).
+![AdGuard Home's query log. Requests from a living room TV and a phone for ad domains like ads.roku.com are marked Blocked, while github.com, wikipedia.org and netflix.com go through.](/images/blog/homelab-network-setup/adguard-home-query-log.webp)
+
+_AdGuard Home on a test copy with made-up devices. The ad servers get blocked and everything else goes through, even on the TV._
+
+Then came a Plex server, then my [first real server](/blog/how-to-get-started-building-a-homelab-server/), then a whole rack of them. Along the way I swapped the rented router for a basic one of my own. Even then, networking wasn't a big deal. Everything still sat on one network, and it worked. If you don't have a server yet, [start there first](/blog/how-to-get-started-building-a-homelab-server/).
+
+![A wooden shelf under a row of records holding a NAS, a Raspberry Pi, a small switch, a router and a modem](/images/blog/homelab-network-setup/network-shelf-2021.webp)
+
+_My whole network in May 2021, under the records._
 
 ## "How do I keep devices I don't trust away from the things that need to stay secure?"
 
@@ -89,11 +101,15 @@ Splitting your network up takes two pieces of gear:
 - **A router that understands VLANs.** Many ISP routers don't, which is where my next question came from.
 - **A managed switch.** A switch gives you more Ethernet ports. A cheap **unmanaged** switch just passes everything along. A **managed** switch understands VLAN tags, so one cable can carry several separate networks at once, and each port can be assigned to the right one. UniFi's [Flex Mini](https://store.ui.com/us/en/products/usw-flex-mini) is about $29 and handles basic VLANs. Unmanaged switches are still fine for adding ports later, but the first switch next to your router should be managed.
 
+![A small blue Netgear 8-port network switch on a wooden table](/images/blog/homelab-network-setup/netgear-switch.webp)
+
+_An unmanaged switch. It passes everything along and has no opinions._
+
 If you already know you'll want this, set it up before the homelab grows. Adding VLANs to my running homelab meant updating every service that had an IP address hardcoded somewhere, a weekend I'd rather have spent on anything else.
 
 ## "How do I get more control over my network?"
 
-Until a year or two ago, the rented router still ran my entire network. Rented routers are built for consumers, not for advanced networking. Changing anything meant digging through a slow, clunky web page, even for something as simple as a DHCP reservation, and the things I wanted (VLANs, my own firewall rules, a way to see what every device was doing) weren't there at all.
+Until a year or two ago, a basic router still ran my entire network: first the rented one, then one I'd bought myself. Routers like that are built for consumers, not for advanced networking. Changing anything meant digging through a slow, clunky web page, even for something as simple as a DHCP reservation, and the things I wanted (VLANs, my own firewall rules, a way to see what every device was doing) weren't there at all.
 
 So I [tore the network down and rebuilt it](/blog/homelab-two-years-later/) around a [UniFi Cloud Gateway Ultra](https://store.ui.com/us/en/products/ucg-ultra) (about $129). It's a router, a firewall and the controller for UniFi switches and Wi-Fi in one small box, all managed from one app. That's when things took off.
 
@@ -151,6 +167,10 @@ Add **cameras** and a **management** network (for the remote-control cards built
 
 If you'd rather not sort 60 devices by hand, my [homelab security guide](/blog/how-to-get-started-with-homelab-security/) has a prompt that turns your router's device list into a VLAN plan.
 
+![Ten white smart plugs lined up in a row on a wooden table](/images/blog/homelab-network-setup/smart-plugs.webp)
+
+_How you end up with 60 devices. April 2024._
+
 ## The questions that come next
 
 After the split, the questions get narrower. My rule for each one: **buy for the bottleneck**. Don't buy anything until you can point at the problem it fixes. I've only had to answer two of these myself so far.
@@ -167,9 +187,18 @@ After the split, the questions get narrower. My rule for each one: **buy for the
 
 An **access point** is the part that broadcasts Wi-Fi. One in the middle of each floor works better than one powerful one at the far end of the house, which is why I have three. If you can, run an Ethernet cable to each one instead of relying on a wireless mesh, which spends some of its Wi-Fi capacity talking to itself. Mine are all wired.
 
+![A hand holding a coiled yellow network cable in front of a staircase](/images/blog/homelab-network-setup/yellow-cable.webp)
+
+_The boring answer to bad Wi-Fi. June 2021._
+
 ### "How do I power a camera with no outlet nearby?"
 
 **Power over Ethernet (PoE)** sends power down the same network cable as the data, so a camera on the porch or an access point on the ceiling needs one cable and no outlet. A PoE switch provides that power. Before you buy one, add up what your devices draw and check it against the switch's total PoE budget. I haven't needed one yet.
+
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/homelab-network-setup/outdoor-outlet-poster.webp" width="720" height="1280" src="/images/blog/homelab-network-setup/outdoor-outlet.mp4" aria-label="A new outdoor outlet on white siding, with the words Successfully installed an outdoor outlet without killing myself"></video>
+<figcaption>The other way to power something outside. June 2022.</figcaption>
+</figure>
 
 ### "Why do copies to the NAS crawl?"
 
@@ -192,3 +221,7 @@ If you do buy 10G, the cheap way is switches and network cards with **SFP+** por
 The NAS is next. It moves more data than anything else in my house and it's still on 1G ports, so it gets a faster port before anything else does. For me that means 10G, because the servers it talks to already have it.
 
 And if I were buying the 10G part again, I'd stay in one ecosystem. I run UniFi for the router, the Wi-Fi and most of the switching, plus a MikroTik switch for 10G, and that means two apps for one network. A single UniFi switch with 10G ports, like the [UniFi Pro HD 24](https://techspecs.ui.com/unifi/switching/usw-pro-hd-24) ([about $599](https://store.ui.com/us/en/products/usw-pro-hd-24)), would have done the same job in the app I already use. If you can, pick one ecosystem and grow inside it. One place to manage everything is worth paying a little more for. The MikroTik works fine, so it stays for now.
+
+![A MikroTik switch above a UniFi switch and a small UniFi gateway in a rack, lit blue](/images/blog/homelab-network-setup/switches-in-rack.webp)
+
+_MikroTik on top, UniFi below. Two apps for one network. March 2026._

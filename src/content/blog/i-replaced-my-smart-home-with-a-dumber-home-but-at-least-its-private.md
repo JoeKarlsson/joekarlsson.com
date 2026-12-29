@@ -118,6 +118,10 @@ actions:
 
 What started as a weekend project turned into weeks of automation development. Every room needed its own variation, every device type required custom logic, and every family member’s preferred phrasing had to be anticipated and programmed.
 
+![The Alexa app's routines list: reboot the printer, good morning, good night, shut it down, clean, movie mode](/images/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/alexa-routines.webp)
+
+_What I had to rebuild: my Alexa routines in December 2019._
+
 “Are you still working on that voice thing?” became a running joke in our household.
 
 The intensive automation development process forced me to architect better systems than I’d ever built with Alexa. Instead of relying on Amazon’s black-box natural language processing, I created variable-driven templates that scale across multiple rooms and device types. [[Home Assistant](https://www.home-assistant.io/voice_control/best_practices/)]
@@ -144,11 +148,19 @@ The speaker was the next problem. The Voice Preview Edition’s audio output qua
 
 This forced me down an unexpected rabbit hole that’s become its own multi-month project. Initially, I connected external speakers via the 3.5 mm output, but that created configuration challenges around audio routing and volume control. [[Smart Home Junkie](https://www.smarthomejunkie.net/enhancing-voice-assistant-integrate-an-external-speaker-using-esphome/)]
 
+![A round Echo Spot playing a song beside a JBL speaker on a wooden nightstand](/images/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/echo-spot-jbl.webp)
+
+_Even the Echo needed a better speaker. October 2020._
+
 That led me into the world of self-hosted music solutions. I’m currently experimenting with [Music Assistant](https://www.music-assistant.io/installation/) as the audio coordinator, [Navidrome](https://www.navidrome.org/) for my personal music library, and a [Lyrion Squeezebox server](https://lyrion.org/) for multi-room audio. I’ve been testing WiiM smart speakers as potential endpoints, but I haven’t landed on anything definitive yet.
 
 “So now you’re rebuilding our entire music system too?” my partner asked when she saw me researching yet another audio protocol.
 
 Each solution solves different problems but creates new ones. Music Assistant provides excellent Home Assistant integration but requires learning another interface. Navidrome handles my personal music collection beautifully but doesn’t connect to streaming services. The WiiM speakers sound great but add another layer of complexity to an already complex system.
+
+![An old brown wall plate with two brass sockets labeled radio aerial and radio ground](/images/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/radio-wall-plate.webp)
+
+_My house was already wired for audio once._
 
 ![Four Amazon Echo Dot speakers, one white and three black, on a white stone counter.](/images/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/the-echo-dots-i-unplugged-may.webp 'margin: The Echo Dots I unplugged, May 2025.')
 
@@ -172,6 +184,11 @@ We developed different usage patterns than we had with Alexa. Instead of casual 
 
 Training family members on effective phrasing became essential. Commands like “turn on the living room lights” work reliably, while natural variations like “brighten up the living room” require specific automation creation. [[Home Assistant Community](https://community.home-assistant.io/t/one-week-of-home-assistant-voice-a-pretty-good-start/826175)] The learning curve is steep, but the payoff is much more predictable behavior than Alexa’s sometimes mysterious interpretation failures.
 
+<figure>
+<video controls playsinline muted loop data-autoplay-in-view data-phone-still preload="none" data-poster="/images/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/two-ways-to-ask-for-light-poster.webp" width="1080" height="840" src="/images/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/two-ways-to-ask-for-light.mp4" aria-label="Screen recording: brighten up the living room gets an error in Assist, then turn on the living room lights works and both lights show as on"></video>
+<figcaption>Both phrases on a fresh test copy of Home Assistant. It knows I mean the living room, just not what to do about it.</figcaption>
+</figure>
+
 ## Calendar and context
 
 Once past the initial setup challenges, the advanced automation capabilities began justifying the migration effort. Automations can respond to time of day, room occupancy, or the current state of the house. [[Home Assistant](https://www.home-assistant.io/docs/automation/trigger/)]
@@ -189,6 +206,10 @@ For example, my calendar integration automation dynamically handles queries abou
 ```
 
 “OK, that’s actually pretty cool,” my partner admitted when I demonstrated asking “what’s on my calendar tomorrow morning” and getting a contextually relevant response. If you want to see what I've built on top of it since, here are [the automations I ended up keeping](/blog/best-home-assistant-automations/). And for a physical display of all of it, I built [a pixel art frame that shows my house's status](/blog/pixelpane-pixel-art-home-assistant/).
+
+![Home Assistant's Assist chat. Asked what's on my calendar tomorrow morning, it answers: Tomorrow morning you have Dentist at 9:00 AM and Coffee with Sam at 10:30 AM.](/images/blog/i-replaced-my-smart-home-with-a-dumber-home-but-at-least-its-private/calendar-tomorrow-morning.webp)
+
+_The same question on a test copy, with a made-up calendar._
 
 ## Current limitations justify preview designation
 

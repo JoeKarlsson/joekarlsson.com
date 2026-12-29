@@ -75,6 +75,10 @@ It's been nice having different agents that specialize in different things, with
 
 That's also the downside of the split. I don't trust Meta with my data, so I don't give Muse the information that would make it useful in my life, which sucks.
 
+![A round gadget in an open palm, showing a smiling pixel character, under pink light](/images/blog/esp32-ai-desk-gadget/muse-in-palm.webp)
+
+_The same board running Muse. Cute, and I still don't tell it much._
+
 ## How I pick the agent
 
 I didn't plan this split. It grouped itself. Each agent ended up doing what its parent company is best at: Meta knows Meta's apps, Claude knows my work because that's where I do my work, and my own server knows my house. What I did on purpose was notice which agent I was reaching for to do which kind of work, and then decide how much I trust each agent and each service behind it.
@@ -87,7 +91,15 @@ I know where I stand on it, but everyone's comfort is different, and people have
 
 Mostly my smart home. I ask it to turn lights off, set the thermostat, or tell me what lights are on. "What lights are on in the house right now?" is faster than finding my phone, unlocking it and opening the app, and I get status alerts about things in the house without looking at a screen. It's best when I'm working on an art project and don't want my phone around at all.
 
+![A thermostat on a green wall below an animal skull](/images/blog/esp32-ai-desk-gadget/thermostat.webp)
+
+_One of the things it controls. The skull is not smart._
+
 The other job is my homelab. I ask it whether anything is down, and when something is wrong, I hand it the job. If a movie on Plex acts up while I'm watching it, I ask the radar to go figure out what's going on, and Hermes digs through the server.
+
+![A painting on a green cutting mat on a wooden table between two studio lights](/images/blog/esp32-ai-desk-gadget/art-table.webp)
+
+_Where I don't want my phone._
 
 ## What self-hosting costs
 
@@ -125,6 +137,11 @@ You need the board, a USB-C cable, and a [Hermes Agent](https://github.com/NousR
 
 1. **Install the plugin** on your Hermes server and enable its gadget platform. The [plugin README](https://github.com/Adolanium/hermes-gadget-sdk/blob/main/plugin/README.md) has the steps.
 2. **Flash the board** from the project's [browser installer](https://adolanium.github.io/hermes-gadget-sdk/installer.html) over USB. If it ran Muse before, clear the "Keep the board's settings" box so it starts clean.
+
+   ![The Hermes Gadget browser installer asking which board you have, with Waveshare ESP32-S3-Touch-AMOLED-1.75C selected in a list of boards](/images/blog/esp32-ai-desk-gadget/browser-installer-board-list.webp)
+
+   _The installer runs in the browser. Pick the exact model printed on your board; mine is the 1.75C._
+
 3. **Connect it.** The first time it boots, the board opens its own setup Wi-Fi network. Join it and enter your Wi-Fi and your Hermes server's address.
 4. **Pair it.** The screen shows a code. Run this on the server, check the code matches, and approve:
 

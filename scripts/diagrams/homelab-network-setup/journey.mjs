@@ -1,5 +1,5 @@
 export const alt =
-	'How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a Pi-hole, a Plex server, my first server and then a rack joined, all still on that one network. Third, the ISP box went into bridge mode behind my own router, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.';
+	'How my homelab network grew, in four stages. First, a modem and router rented from Comcast ran one network for every device. Second, a basic router of my own, a Pi-hole, a Plex server, my first server and then a rack joined, all still on one network. Third, the ISP box went into bridge mode behind a router built for this, a UniFi Cloud Gateway Ultra, and a managed switch split the house into trusted, IoT, guest and camera networks. Today there are six networks, three Wi-Fi access points and 10G between the two servers.';
 
 const STAGES = [
 	{
@@ -13,13 +13,13 @@ const STAGES = [
 	{
 		label: '2. Pi-hole, Plex, servers',
 		boxes: [
-			{ label: 'Comcast box', sub: 'modem, router, Wi-Fi', icon: 'router' },
+			{ label: 'Basic router', sub: 'one I bought', icon: 'router' },
 			{ label: 'Still one network', sub: 'plus Pi-hole and servers', logo: 'pihole' },
 		],
 		chain: true,
 	},
 	{
-		label: '3. My own router',
+		label: '3. A router with VLANs',
 		boxes: [
 			{ label: 'ISP box', sub: 'bridge mode', icon: 'router' },
 			{ label: 'Gateway', sub: 'router, firewall', logo: 'ubiquiti' },
