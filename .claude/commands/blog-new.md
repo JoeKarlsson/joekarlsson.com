@@ -223,6 +223,13 @@ Every post gets pictures all the way through, so it scans on a phone and each se
 
 **Clips go in with the audio removed** (`ffmpeg -an`) unless Joe has said what the sound is. A volume reading says there is sound, not what it is: a clip captioned as server fans was music playing off his phone (2026-12-28). **Scope:** clips pulled from Immich or his phone; not recordings made to be heard, like a talk or a demo he narrates.
 
+**Making captures on test copies** (what worked on ten posts, 2026-12-28):
+
+- Run each app in a throwaway container on localhost with a demo login, and remove the containers, volumes and newly pulled images after. Apps that talk to each other go on one container network with invented addresses. Files under `/private/tmp` don't mount into colima; use `docker cp` or pass them in.
+- Every command on screen is the exact command that ran, with its real output. Cut waits, never results.
+- Alt text and captions never spell out a private address, invented ones included: `tests/no-ip-addresses.test.ts` fails the push.
+- Open every cropped file at full size before it goes in, and check that the names in the post match the names on the screen (the post said "Battery low", the app says "Battery became low").
+
 **Before pitching a picture**, look at it at full size: no passwords, addresses, serial numbers, private messages or other people's faces. Tag any photo with Joe's face for his call. Don't show the same spot or object twice in a post, or a photo another post already uses. Captions say what it is, or add a small joke; the reader should get the section from its heading, picture and caption alone.
 
 ### 2d. Plan the collage scenes
