@@ -66,6 +66,15 @@ export function decide(change, state) {
 	return (state.blocks[change.hash] ?? 0) >= MAX_BLOCKS ? 'capped' : 'block';
 }
 
+/** The checkouts a brief names by full path; naming a worktree inside the main checkout doesn't name the main one */
+export const worktreesNamedIn = (brief, worktrees) =>
+	worktrees.filter((path) =>
+		brief
+			.split(path)
+			.slice(1)
+			.some((after) => !/^([\w-]|\/\.claude\/worktrees\/)/.test(after)),
+	);
+
 const git = (root, ...args) =>
 	execFileSync('git', ['-C', root, ...args], {
 		encoding: 'utf8',
@@ -139,6 +148,22 @@ function saveState(file, state) {
 	writeFileSync(file, `${JSON.stringify(state, null, '\t')}\n`);
 }
 
+/**
+ * The checkouts a finished reviewer covered: the session's own, plus any worktree its brief names. The
+ * session's cwd can be back in the main checkout by then, and the review went unrecorded (2026-12-29).
+ */
+function reviewedChanges(input, own) {
+	const transcript = input.agent_transcript_path;
+	if (!transcript || !existsSync(transcript)) return [own];
+	const brief = readFileSync(transcript, 'utf8').split('\n', 1)[0];
+	const worktrees = git(own.root, 'worktree', 'list', '--porcelain')
+		.split('\n')
+		.filter((line) => line.startsWith('worktree '))
+		.map((line) => line.slice('worktree '.length))
+		.filter((path) => path !== own.root && existsSync(path));
+	return [own, ...worktreesNamedIn(brief, worktrees).map(currentChanges)];
+}
+
 const readHookInput = () => JSON.parse(readFileSync(0, 'utf8') || '{}');
 
 function main() {
@@ -151,12 +176,14 @@ function main() {
 	if (command === 'subagent-stop') {
 		const agent = String(input.agent_type ?? '');
 		for (const [gate, { reviewers }] of Object.entries(GATES)) {
-			const change = changes[gate];
-			if (!change.paths.length) continue;
 			if (!reviewers.some((name) => agent === name || agent.endsWith(`:${name}`))) continue;
-			const { file, state } = loadState(changes.root, gate);
-			state.reviews.push({ hash: change.hash, paths: change.paths, by: agent, at });
-			saveState(file, state);
+			for (const reviewed of reviewedChanges(input, changes)) {
+				const change = reviewed[gate];
+				if (!change.paths.length) continue;
+				const { file, state } = loadState(reviewed.root, gate);
+				state.reviews.push({ hash: change.hash, paths: change.paths, by: agent, at });
+				saveState(file, state);
+			}
 		}
 		return;
 	}

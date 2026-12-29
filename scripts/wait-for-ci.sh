@@ -7,6 +7,8 @@
 set -euo pipefail
 
 COMMIT_SHA="${1:?usage: wait-for-ci.sh <commit-sha>}"
+# The run is matched on the full SHA, so a short one never matched and read as "no CI run" (2026-12-29)
+[[ ${#COMMIT_SHA} -eq 40 ]] || COMMIT_SHA=$(git rev-parse --verify "$COMMIT_SHA^{commit}")
 SHORT_SHA="${COMMIT_SHA:0:8}"
 
 # A run can take a few seconds to show up after a push. Match the SHA in the recent runs

@@ -4,6 +4,7 @@ import {
 	diffTouchesTable,
 	isDatavizPath,
 	isDesignPath,
+	worktreesNamedIn,
 } from '../scripts/design-review-gate.mjs';
 
 const empty = () => ({ reviews: [], waivers: [], blocks: {} });
@@ -42,6 +43,16 @@ describe('diffTouchesTable', () => {
 			false,
 		);
 		expect(diffTouchesTable(' | Film | Kept |\n+New prose line.')).toBe(false);
+	});
+});
+
+describe('worktreesNamedIn', () => {
+	it('finds the worktree a brief names, not one whose name only starts the same', () => {
+		const trees = ['/repo', '/repo/.claude/worktrees/posts', '/repo/.claude/worktrees/posts-2'];
+		const brief =
+			'{"content":"Review the diagram (repo worktree: /repo/.claude/worktrees/posts-2; post x.md)"}';
+		expect(worktreesNamedIn(brief, trees)).toEqual(['/repo/.claude/worktrees/posts-2']);
+		expect(worktreesNamedIn('Review http://localhost:4471/', trees)).toEqual([]);
 	});
 });
 
