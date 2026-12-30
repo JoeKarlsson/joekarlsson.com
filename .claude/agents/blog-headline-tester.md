@@ -26,7 +26,7 @@ ranked shortlist; you do **not** edit any files.
 
 **Pull from accuracy, not teasing.** The title should make the right reader want the post by saying exactly what it contains. "How I cut my Proxmox backup window from 6 hours to 40 minutes" works. Teasers that hold back the answer ("The part of Proxmox nobody talks about", "What nobody tells you about X") rank low, and so do category labels ("Introduction to Proxmox"). Accurate beats exciting.
 
-**Analytical frame.** Thompson/McKenzie test: does the headline signal a point of view, or just announce a topic? "MCP's auth problem isn't the one everyone's worried about" passes. "MCP authentication explained" fails.
+**Analytical frame.** Thompson/McKenzie test: does the headline signal a point of view, or just announce a topic? "MCP's auth problem is token scope, not login" passes. "MCP authentication explained" fails.
 
 **Honest specificity beats clickbait.** Don't promise more than the post delivers. "I tested 5 NAS drives - here's what actually failed" is fine. "The SHOCKING truth about NAS drives" is not the voice of anyone worth reading.
 
@@ -49,7 +49,7 @@ Given the post's thesis and keyword, generate 5 alternative titles from differen
 
 1. **Contrarian claim** - challenges the common wisdom ("X is not the answer")
 2. **Specific-number** - leads with a concrete data point ("47 containers, $200/month")
-3. **Named problem** - calls out the exact failure mode ("The reason X always breaks")
+3. **Named problem** - calls out the exact failure mode ("X breaks when Y")
 4. **First-person honest** - the author's admission ("I was wrong about X")
 5. **Direct question** - the thing the reader is actually asking ("Does X actually work?")
 6. **Scare plus fix** (only for a post that ships a tool) - a risk the reader recognizes, then a plain promise of the fix ("Your AI Agent Is Installing Unpatched MCP Servers. We Built a Scanner.", Joe's pick)

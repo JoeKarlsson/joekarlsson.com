@@ -326,7 +326,7 @@ These are the moves that separate analysis from topic coverage. They apply to wr
 
 > Core craft: adapters of the blog core (`.claude/blog-core.md`) read this section.
 
-AI writing has tells beyond word choice. Older models wrote uniform 15-25 word sentences in uniform paragraphs. Current models overcorrect: fragment stacks, a punchline closing every paragraph, staged reveals, performed honesty. That's what got the homelab post called "whole goddamn thing written by a model" on HN in October 2026, and several of the old rules in this section caused it. Vary length because the thoughts vary, not to create a beat. The `humanizer` skill (`~/.claude/skills/humanizer/SKILL.md` (source: the claude-private repo)), its `references/structural-patterns.md`, is the reference, and STYLE_GUIDE.md **Moves that read as AI even in my voice** has the short list.
+AI writing has tells beyond word choice: fragment stacks, a punchline closing every paragraph, staged reveals, performed honesty, and sentences and paragraphs of uniform length. Readers call it out: HN said of the homelab post, "whole goddamn thing written by a model". Vary length because the thoughts vary, not to create a beat. The `humanizer` skill (`~/.claude/skills/humanizer/SKILL.md` (source: the claude-private repo)), its `references/structural-patterns.md`, is the reference, and STYLE_GUIDE.md **Moves that read as AI even in my voice** has the short list.
 
 #### Sentence-level rules
 
@@ -406,7 +406,7 @@ My track record so far (HN Algolia, 2026-11-22): five joekarlsson.com submission
 
 #### Titles for Reddit
 
-- **Every subreddit has its own rules, and they change.** Some ban blog links outright, some want a text post or a flair, some ban AI-assisted posts, and many expect your account to take part beyond posting your own links. The `distribute` skill reads each sub's rules on the day and keeps what it found in `.claude/skills/distribute/channels.md`.
+- **Every subreddit has its own rules, and they change.** Some ban blog links outright, some want a text post or a flair, some ban AI-assisted posts, and many expect your account to take part beyond posting your own links. The `distribute` skill keeps each sub's rules in `.claude/skills/distribute/channels.md` and asks Joe to paste them when they're missing or over 90 days old.
 - **Reddit titles can be more personal and descriptive than HN titles.** Write them as a person talking to the sub: "Two years and $7,400 later, here's what my homelab actually costs to run (with metered power data)". A question or an invitation brings in comments, and comments drive ranking.
 - **Lead with the thing the sub cares about.** r/homelab votes on rack photos, power numbers and hardware. r/selfhosted votes on the service list and the "what I replaced" angle. r/homeassistant votes on the automation itself. One post can produce several angles, so write a different title for each sub and never cross-post the same title everywhere.
 - **Prefer a text post with the substance inline.** Use 3-6 bullets of the actual findings and put the link at the bottom. A bare link to your own blog reads as promotion. A summary that stands on its own reads as a contribution.
@@ -428,7 +428,7 @@ An HN- or Reddit-bound draft is done when every derived number has been recomput
 
 #### Submission (for the user, not the agent)
 
-After deploy, the **`distribute`** skill (Phase 9) writes the submission kit: the HN title and author comment, a title and text-post body per subreddit with that sub's rules read the same day, newsletters that take submissions, the 3 likeliest objections with an honest answer each, and the skip list. Never submit, vote, or ask anyone to upvote on the user's behalf.
+After deploy, the **`distribute`** skill (Phase 9) writes the submission kit: the HN title and author comment, a title and text-post body per subreddit checked against that sub's rules in `channels.md`, newsletters that take submissions, the 3 likeliest objections with an honest answer each, and the skip list. Never submit, vote, or ask anyone to upvote on the user's behalf.
 
 ### Photos and Visual Content
 

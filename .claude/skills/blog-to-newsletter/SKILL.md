@@ -13,7 +13,7 @@ This skill covers adapting the post. Sending (push to listmonk, test email, sche
 
 Read `src/content/blog/<slug>.md` in full, and look at every image, clip and diagram it uses.
 
-- **Default: a full letter.** Joe: "I don't want it to be a preview." He has no affiliate links, so nothing is gained by holding information back. This is also what personal newsletter writers recommend (Simon Willison sends everything in full).
+- **Default: a full letter.** Joe: "I don't want it to be a preview." This is also what personal newsletter writers recommend (Simon Willison sends everything in full).
 - **Preview only for list posts**, like the gift guide: a flipbook of the picks, one line each, and a button to the full list (`what-to-buy-a-homelabber-2026`). If you're unsure which shape fits, ask.
 - Not every post deserves an issue. If a post is a thin update or pure reference material, say so before you write anything.
 
