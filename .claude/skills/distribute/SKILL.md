@@ -68,7 +68,7 @@ Rank by fit (would this community's regulars upvote or reply?), then Joe's track
 For each recommended channel, the plan shows its rule, the URL and the date it was checked.
 
 - **Non-Reddit channels:** re-read the rules page when `channels.md`'s `verified` date is over 90 days old; update the entry.
-- **Reddit:** no tool here can read Reddit (it refuses automated reads, Chrome blocks it, and mirrors and disguised browsers are off limits). For each sub with `verified: never` or older than 90 days, the plan's first box lists `https://www.reddit.com/r/<sub>/about/rules` links and asks Joe to paste the rules (or say "checked, nothing new"). Record them in `channels.md` with `verified-by: Joe` and the date. A sub checked in the last 90 days needs nothing from him. Until a sub is checked, its row says **read the rules before posting**; never guess a rule.
+- **Reddit:** threads can be read through the archive `research-sources` uses (`reddit read`, `reddit search`; Joe, 2026-12-30). Rules pages can't: Reddit refuses automated reads, Chrome blocks it, and disguised browsers are off limits. For each sub with `verified: never` or older than 90 days, the plan's first box lists `https://www.reddit.com/r/<sub>/about/rules` links and asks Joe to paste the rules (or say "checked, nothing new"). Record them in `channels.md` with `verified-by: Joe` and the date. A sub checked in the last 90 days needs nothing from him. Until a sub is checked, its row says **read the rules before posting**; never guess a rule.
 
 ## 5. Write the plan
 
