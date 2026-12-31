@@ -1,5 +1,13 @@
 [
 	{
+		"title": "The Debut",
+		"year": 2026,
+		"watched": "2026-12-30",
+		"logged": "2026-12-31",
+		"rating": 4.5,
+		"rewatch": false
+	},
+	{
 		"title": "Werwulf",
 		"year": 2026,
 		"watched": "2026-12-27",
