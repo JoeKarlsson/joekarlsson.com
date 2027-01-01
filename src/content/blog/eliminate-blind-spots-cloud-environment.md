@@ -8,7 +8,6 @@ categories: ['Cloud']
 writtenFor: 'CloudQuery'
 tags: ['Product News']
 heroImage: '/images/blog/eliminate-blind-spots-cloud-environment/thumb-95cbafea.webp'
-canonicalUrl: 'https://www.cloudquery.io/blog/eliminate-blind-spots-cloud-environment'
 contentNotice: 'This post was originally published on CloudQuery blog.'
 heroAlt: "A car's side mirror reflecting the street behind it"
 marginNotes:

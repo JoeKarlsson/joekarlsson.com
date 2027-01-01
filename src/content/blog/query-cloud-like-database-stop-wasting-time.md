@@ -8,7 +8,6 @@ categories: ['Cloud']
 writtenFor: 'CloudQuery'
 tags: ['Product News']
 heroImage: '/images/blog/query-cloud-like-database-stop-wasting-time/thumb-723a6d70.webp'
-canonicalUrl: 'https://www.cloudquery.io/blog/query-cloud-like-database-stop-wasting-time'
 contentNotice: 'This post was originally published on CloudQuery blog.'
 heroAlt: 'A woman pulling open file drawers'
 updatedDate: 2026-11-12
