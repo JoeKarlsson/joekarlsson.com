@@ -198,6 +198,9 @@ const SORT_INACTIVE =
 		const grid = document.getElementById('posts-grid');
 		const cards = Array.from(grid.querySelectorAll(':scope > li:not([data-spotlight])'));
 		const spotlights = grid.querySelectorAll('[data-spotlight]');
+		// The built page's order is the default view: newest first, each spotlight after its row
+		const builtOrder = Array.from(grid.children);
+		let gridOrder = builtOrder;
 		const postsLeft = document.querySelector('[data-posts-left]');
 		const searchInput = document.getElementById('blog-search');
 		const sentinel = document.getElementById('load-more');
@@ -216,7 +219,7 @@ const SORT_INACTIVE =
 			(event) => {
 				const card = event.target.closest('#posts-grid > li');
 				if (!card) return;
-				visibleCount = Math.max(visibleCount, Number(card.style.order) + 1);
+				visibleCount = Math.max(visibleCount, getFiltered().findIndex(({ el }) => el === card) + 1);
 				render();
 			},
 			{ capture: true },
@@ -329,7 +332,6 @@ const SORT_INACTIVE =
 
 			cardData.forEach(({ el }) => {
 				el.style.display = 'none';
-				el.style.order = '';
 				el.removeAttribute('hidden');
 			});
 
@@ -337,7 +339,6 @@ const SORT_INACTIVE =
 			// (hidden="until-found"), so find in page still finds an older post's title and
 			// beforematch below shows it; Safari has no until-found, so there they're hidden
 			filtered.forEach(({ el }, i) => {
-				el.style.order = String(i);
 				if (i < showing) el.style.display = '';
 				else if (canFindHidden) {
 					el.style.display = '';
@@ -345,10 +346,13 @@ const SORT_INACTIVE =
 				}
 			});
 
-			// Same order as the row it follows, so it lands right after it. Set here, not in the
-			// markup: without this script no row has an order, and it would sink to the end
+			// Move the rows themselves: CSS order would leave Tab and screen readers in the old one
+			const nextOrder = isDefaultView() ? builtOrder : filtered.map(({ el }) => el);
+			if (nextOrder.length !== gridOrder.length || nextOrder.some((el, i) => el !== gridOrder[i])) {
+				grid.append(...nextOrder);
+				gridOrder = nextOrder;
+			}
 			spotlights.forEach((el) => {
-				el.style.order = el.dataset.spotlight;
 				el.style.display = isDefaultView() ? '' : 'none';
 			});
 			postsLeft.textContent = `(${total - showing} left)`;

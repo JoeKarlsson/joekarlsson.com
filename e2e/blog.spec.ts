@@ -112,9 +112,41 @@ test.describe('Blog Index Page', () => {
 			'aria-pressed',
 			'false',
 		);
-		// Rows are reordered with CSS order, so find the one placed first
-		const firstShown = page.locator('#posts-grid > li[style*="order: 0"]');
+		const firstShown = page.locator(SHOWN_ROWS).first();
 		await expect(firstShown.getByText(flame, { exact: true })).toBeAttached();
+	});
+
+	test('Tab and screen readers meet the rows in the order they show on screen', async ({
+		page,
+	}) => {
+		const grid = page.locator('#posts-grid');
+		const tops = () =>
+			page
+				.locator('#posts-grid > li:visible')
+				.evaluateAll((rows) =>
+					rows.map((row) => Math.round(row.getBoundingClientRect().top + scrollY)),
+				);
+		const expectScreenOrder = async () => {
+			await expect(grid).not.toHaveClass(/sort-in/); // rows slide in after a sort
+			const found = await tops();
+			expect(found.length).toBeGreaterThan(1);
+			expect(found).toEqual(found.toSorted((a, b) => a - b));
+		};
+		const links = () =>
+			grid
+				.locator(':scope > li:visible')
+				.evaluateAll((rows) => rows.map((row) => row.querySelector('a')?.getAttribute('href')));
+		const newest = await links();
+
+		await page.getByRole('button', { name: 'Popular' }).click();
+		expect(await links()).not.toEqual(newest);
+		await expectScreenOrder();
+		await page.getByPlaceholder(/search/i).fill('home assistant');
+		await expectScreenOrder();
+		await page.getByPlaceholder(/search/i).fill('');
+		await page.getByRole('button', { name: 'Newest' }).click();
+		await expectScreenOrder();
+		expect(await links()).toEqual(newest);
 	});
 
 	test('a category link opens its page with that category marked current', async ({ page }) => {
